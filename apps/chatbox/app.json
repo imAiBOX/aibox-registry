@@ -88,8 +88,8 @@
         ],
         "notes": "dmg 挂载 + 拷贝 Chatbox.app + 卸载（hdiutil 惯例，destName=URL 末段）。",
         "probe": {
-          "cmd": "/Applications/Chatbox.app/Contents/MacOS/Chatbox --version",
-          "expect": "(\\d+\\.\\d+\\.\\d+)"
+          "cmd": "defaults read /Applications/Chatbox.app/Contents/Info.plist CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
         }
       }
     },
@@ -123,8 +123,8 @@
         ],
         "notes": "dmg 挂载 + 拷贝 Chatbox.app + 卸载（hdiutil 惯例，destName=URL 末段）。",
         "probe": {
-          "cmd": "/Applications/Chatbox.app/Contents/MacOS/Chatbox --version",
-          "expect": "(\\d+\\.\\d+\\.\\d+)"
+          "cmd": "defaults read /Applications/Chatbox.app/Contents/Info.plist CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
         }
       }
     }
