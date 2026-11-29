@@ -165,7 +165,7 @@
         "args": [
           "bash",
           "-lc",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/64cbedeea2feedb4eda9b2139c91ea87016061b57cb14966fbbf00d582e914e0.dmg\"; cp -R \"$M\"/Zed.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/64cbedeea2feedb4eda9b2139c91ea87016061b57cb14966fbbf00d582e914e0.dmg\"; rm -rf /Applications/Zed.app; cp -R \"$M\"/Zed.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "Official dmg ships Zed.app at the root (upstream bundle-mac moves Zed.app into the dmg); copy into /Applications.",
         "probe": {
@@ -214,7 +214,7 @@
         "args": [
           "bash",
           "-lc",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/36ab60379627730fc3ac6ab79bc57dba7a1cf6d6df8117b8e22190d9b639fff5.dmg\"; cp -R \"$M\"/Zed.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/36ab60379627730fc3ac6ab79bc57dba7a1cf6d6df8117b8e22190d9b639fff5.dmg\"; rm -rf /Applications/Zed.app; cp -R \"$M\"/Zed.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "Official dmg ships Zed.app at the root (upstream bundle-mac moves Zed.app into the dmg); copy into /Applications.",
         "probe": {
