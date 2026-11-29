@@ -169,8 +169,8 @@
         ],
         "notes": "Official dmg ships Zed.app at the root (upstream bundle-mac moves Zed.app into the dmg); copy into /Applications.",
         "probe": {
-          "cmd": "bash -lc \"ls -d /Applications/Zed.app >/dev/null 2>&1 && echo installed\"",
-          "expect": "installed"
+          "cmd": "defaults read /Applications/Zed.app/Contents/Info.plist CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
         }
       }
     },
@@ -218,8 +218,8 @@
         ],
         "notes": "Official dmg ships Zed.app at the root (upstream bundle-mac moves Zed.app into the dmg); copy into /Applications.",
         "probe": {
-          "cmd": "bash -lc \"ls -d /Applications/Zed.app >/dev/null 2>&1 && echo installed\"",
-          "expect": "installed"
+          "cmd": "defaults read /Applications/Zed.app/Contents/Info.plist CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
         }
       }
     }
