@@ -29,7 +29,7 @@
       "id": "chatbox-win-x64",
       "name": "Chatbox Windows Installer (x64)",
       "kind": "app",
-      "version": "1.24.3",
+      "version": "1.24.4",
       "platforms": [
         "windows"
       ],
@@ -62,7 +62,7 @@
       "id": "chatbox-mac-arm64",
       "name": "Chatbox macOS dmg (Apple Silicon)",
       "kind": "app",
-      "version": "1.24.3",
+      "version": "1.24.4",
       "platforms": [
         "macos"
       ],
@@ -97,7 +97,7 @@
       "id": "chatbox-mac-x64",
       "name": "Chatbox macOS dmg (Intel)",
       "kind": "app",
-      "version": "1.24.3",
+      "version": "1.24.4",
       "platforms": [
         "macos"
       ],
