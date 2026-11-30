@@ -28,6 +28,7 @@
         "ollama"
       ],
       "keyProviders": [
+        "TokensHubs",
         "openrouter",
         "anthropic",
         "openai",
@@ -79,6 +80,7 @@
         "google"
       ],
       "keyProviders": [
+        "TokensHubs",
         "openrouter",
         "anthropic",
         "openai",
@@ -109,6 +111,7 @@
         "google"
       ],
       "keyProviders": [
+        "TokensHubs",
         "openrouter",
         "anthropic",
         "openai",
@@ -139,6 +142,7 @@
         "google"
       ],
       "keyProviders": [
+        "TokensHubs",
         "openrouter",
         "anthropic",
         "openai",
@@ -168,6 +172,7 @@
         "ollama"
       ],
       "keyProviders": [
+        "TokensHubs",
         "openrouter",
         "openai-compatible"
       ],
@@ -196,6 +201,7 @@
         "nous-portal"
       ],
       "keyProviders": [
+        "TokensHubs",
         "openrouter",
         "openai",
         "anthropic"
@@ -281,6 +287,7 @@
         "ollama"
       ],
       "keyProviders": [
+        "TokensHubs",
         "anthropic",
         "openai",
         "openrouter"
@@ -332,6 +339,7 @@
         "ollama"
       ],
       "keyProviders": [
+        "TokensHubs",
         "openrouter",
         "anthropic",
         "openai"
@@ -386,6 +394,7 @@
         "ollama"
       ],
       "keyProviders": [
+        "TokensHubs",
         "anthropic",
         "openai",
         "openrouter"
@@ -415,6 +424,7 @@
         "ollama"
       ],
       "keyProviders": [
+        "TokensHubs",
         "openai",
         "anthropic",
         "openrouter"
@@ -445,6 +455,7 @@
         "ollama"
       ],
       "keyProviders": [
+        "TokensHubs",
         "openai",
         "anthropic",
         "google",
@@ -502,6 +513,7 @@
         "ollama"
       ],
       "keyProviders": [
+        "TokensHubs",
         "openrouter",
         "anthropic",
         "openai",
@@ -530,6 +542,7 @@
         "ollama"
       ],
       "keyProviders": [
+        "TokensHubs",
         "anthropic",
         "openai",
         "openrouter"
@@ -560,6 +573,7 @@
         "ollama"
       ],
       "keyProviders": [
+        "TokensHubs",
         "openrouter",
         "anthropic",
         "openai",
@@ -591,6 +605,7 @@
         "ollama"
       ],
       "keyProviders": [
+        "TokensHubs",
         "openrouter",
         "anthropic",
         "openai",
@@ -620,6 +635,7 @@
         "ollama"
       ],
       "keyProviders": [
+        "TokensHubs",
         "anthropic",
         "openai",
         "openrouter"
@@ -648,6 +664,7 @@
         "ollama"
       ],
       "keyProviders": [
+        "TokensHubs",
         "anthropic",
         "openai",
         "openrouter"
@@ -698,6 +715,7 @@
         "ollama"
       ],
       "keyProviders": [
+        "TokensHubs",
         "openrouter",
         "anthropic"
       ]
@@ -806,6 +824,7 @@
         "ollama"
       ],
       "keyProviders": [
+        "TokensHubs",
         "openrouter",
         "anthropic"
       ]
