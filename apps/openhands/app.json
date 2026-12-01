@@ -112,12 +112,12 @@
         "args": [
           "bash",
           "-lc",
-          "hdiutil attach -nobrowse -quiet \"$HOME/.aibox/cache/downloads/5e5ba4c2a20bae00a6e6cc5b83459dc992e486952b1537a3d696e2615d58a7d2.dmg\" && cp -R \"/Volumes/OpenHands*/OpenHands.app\" /Applications/ && hdiutil detach -quiet \"/Volumes/OpenHands*\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/5e5ba4c2a20bae00a6e6cc5b83459dc992e486952b1537a3d696e2615d58a7d2.dmg\"; rm -rf /Applications/OpenHands*.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
-        "notes": "Mount dmg, copy .app to /Applications (user-writable).",
+        "notes": "Mount dmg at temp mountpoint, copy the contained .app (bundle filename varies by release, e.g. 'OpenHands Agent Canvas.app') to /Applications (user-writable).",
         "probe": {
-          "cmd": "bash -lc \"ls -d /Applications/OpenHands.app >/dev/null 2>&1 && echo installed\"",
-          "expect": "installed"
+          "cmd": "defaults read \"/Applications/OpenHands Agent Canvas.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
         }
       }
     }
