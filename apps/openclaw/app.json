@@ -414,6 +414,20 @@
           "region": "global",
           "operator": "openclaw",
           "note": "GitHub Releases 直连。"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/openclaw/openclaw/releases/download/v2026.11.13/OpenClaw-2026.11.13-x86_64.dmg",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/openclaw/openclaw/releases/download/v2026.11.13/OpenClaw-2026.11.13-x86_64.dmg",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway"
         }
       ],
       "install": {
@@ -449,6 +463,20 @@
           "region": "global",
           "operator": "openclaw",
           "note": "GitHub Releases 直连。"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/openclaw/openclaw/releases/download/v2026.11.13/OpenClaw-2026.11.13-arm64.dmg",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/openclaw/openclaw/releases/download/v2026.11.13/OpenClaw-2026.11.13-arm64.dmg",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway"
         }
       ],
       "install": {
