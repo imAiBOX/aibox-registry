@@ -92,8 +92,8 @@
         ],
         "notes": "Feeds the hash-verified official installer into bash exactly like `curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash`; installs into ~/.hermes (bundled toolchain, no admin). Interactive prompts possible.",
         "probe": {
-          "cmd": "test -x \"$HOME/.local/bin/hermes\"",
-          "expect": ".*"
+          "cmd": "bash -lc \"test -x $HOME/.local/bin/hermes\"",
+          "expect": "present"
         }
       }
     }
