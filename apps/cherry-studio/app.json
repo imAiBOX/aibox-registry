@@ -163,8 +163,8 @@
         ],
         "notes": "dmg 挂载 + 拷贝 Cherry Studio.app + 卸载（hdiutil 惯例，destName=URL 末段）。",
         "probe": {
-          "cmd": "/Applications/Cherry Studio.app/Contents/MacOS/Cherry Studio --version",
-          "expect": "(\\d+\\.\\d+\\.\\d+)"
+          "cmd": "defaults read \"/Applications/Cherry Studio.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
         }
       }
     },
@@ -212,8 +212,8 @@
         ],
         "notes": "dmg 挂载 + 拷贝 Cherry Studio.app + 卸载（hdiutil 惯例，destName=URL 末段）。",
         "probe": {
-          "cmd": "/Applications/Cherry Studio.app/Contents/MacOS/Cherry Studio --version",
-          "expect": "(\\d+\\.\\d+\\.\\d+)"
+          "cmd": "defaults read \"/Applications/Cherry Studio.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
         }
       }
     }

@@ -116,7 +116,7 @@
         ],
         "notes": "dmg mount + copy .app + unmount (same convention as other desktop apps). If /Applications is not writable for the current (non-admin) account, fall back to ~/Applications — manual route in the guide. Upstream builds are notarized Electron dmgs.",
         "probe": {
-          "cmd": "/Applications/CowAgent.app/Contents/MacOS/CowAgent --version",
+          "cmd": "defaults read \"/Applications/CowAgent.app/Contents/Info.plist\" CFBundleShortVersionString",
           "expect": "\\d+\\.\\d+\\.\\d+"
         }
       }
@@ -165,7 +165,7 @@
         ],
         "notes": "Intel build of the same release; identical dmg flow. Use ~/Applications manually if /Applications is not writable.",
         "probe": {
-          "cmd": "/Applications/CowAgent.app/Contents/MacOS/CowAgent --version",
+          "cmd": "defaults read \"/Applications/CowAgent.app/Contents/Info.plist\" CFBundleShortVersionString",
           "expect": "\\d+\\.\\d+\\.\\d+"
         }
       }

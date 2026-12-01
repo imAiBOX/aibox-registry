@@ -115,8 +115,8 @@
         ],
         "notes": "dmg mount + copy LobeHub.app + detach (hdiutil convention, destName = URL basename; same shape as Chatbox/Jan). Signed & notarized build (desktop README).",
         "probe": {
-          "cmd": "/Applications/LobeHub.app/Contents/MacOS/LobeHub --version",
-          "expect": "(\\d+\\.\\d+\\.\\d+)"
+          "cmd": "defaults read \"/Applications/LobeHub.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
         }
       }
     },
@@ -164,8 +164,8 @@
         ],
         "notes": "Same dmg flow as arm64 (Intel Macs).",
         "probe": {
-          "cmd": "/Applications/LobeHub.app/Contents/MacOS/LobeHub --version",
-          "expect": "(\\d+\\.\\d+\\.\\d+)"
+          "cmd": "defaults read \"/Applications/LobeHub.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
         }
       }
     }

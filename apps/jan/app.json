@@ -163,8 +163,8 @@
         ],
         "notes": "dmg 挂载 + 拷贝 Jan.app + 卸载（hdiutil 惯例，destName=URL 末段）。单一 universal dmg 覆盖 Intel/Apple Silicon → arch=any。",
         "probe": {
-          "cmd": "/Applications/Jan.app/Contents/MacOS/Jan-Desktop --version",
-          "expect": "(\\d+\\.\\d+\\.\\d+)"
+          "cmd": "defaults read \"/Applications/Jan.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
         }
       }
     }

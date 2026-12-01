@@ -137,7 +137,7 @@
       "platforms": [
         "macos"
       ],
-      "arch": "universal",
+      "arch": "x64",
       "sha256": "d0d98ab465de516af6d50fc013abbf9a8967274f2d171bbf69198873ce255b5f",
       "sizeBytes": 319600812,
       "hashSource": "GitHub release asset ships no digest field — full local download and sha256 measured (2026-11-12)",
@@ -173,8 +173,8 @@
         ],
         "notes": "dmg contains the Qt IFW installer app; running its binary with --silent performs the non-interactive install. Source evidence (cmake cpack_config + component qs): target = /Applications/gpt4all (bin/gpt4all.app) plus symlink /Applications/GPT4All.app.",
         "probe": {
-          "cmd": "/Applications/GPT4All.app/Contents/MacOS/gpt4all --version",
-          "expect": "(\\d+\\.\\d+\\.\\d+)"
+          "cmd": "defaults read \"/Applications/GPT4All.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
         }
       }
     }
