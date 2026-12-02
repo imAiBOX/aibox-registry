@@ -74,8 +74,8 @@
         ],
         "notes": "Clones into the user home, builds a user-level venv (zero admin). Prerequisites: git + Python 3.10+. First run fetches large ML deps — set PIP_INDEX_URL to a CN mirror if slow.",
         "probe": {
-          "cmd": "bash -lc \"grep -m1 __version__ $HOME/Fooocus/fooocus_version.py 2>/dev/null || ls $HOME/Fooocus\"",
-          "expect": "version"
+          "cmd": "bash -lc \"grep -m1 '^version' $HOME/Fooocus/fooocus_version.py || echo no-version-file\"",
+          "expect": "version\\s*=\\s*['\"]?\\d+\\.\\d+\\.\\d+"
         }
       }
     }
@@ -257,8 +257,8 @@
     "upgrade": {
       "type": "rerun-dag",
       "probe": {
-        "cmd": "bash -lc \"grep -m1 __version__ $HOME/Fooocus/fooocus_version.py 2>/dev/null || ls $HOME/Fooocus\"",
-        "expect": "version"
+        "cmd": "bash -lc \"grep -m1 '^version' $HOME/Fooocus/fooocus_version.py || echo no-version-file\"",
+        "expect": "version\\s*=\\s*['\"]?\\d+\\.\\d+\\.\\d+"
       },
       "notes": "Re-pull the tag archive and refresh the venv (generated outputs are preserved)."
     },
