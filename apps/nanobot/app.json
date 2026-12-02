@@ -36,6 +36,9 @@
       "sha256": "bfe9488ec0703ea624cbcba9a916e09bdc63b98831e19a912c94a2be652dd3f0",
       "sizeBytes": 59893537,
       "hashSource": "GitHub API release asset digest (measured 2026-11-21 UTC by auto-bump CI)",
+      "requires": {
+        "python": ">=3.11"
+      },
       "channels": [
         {
           "type": "direct",
@@ -88,6 +91,9 @@
       "sha256": "e41ce2bb607485ee37c57716576929f15cf04d455d34b9480be8a30cd347bff9",
       "sizeBytes": 40803993,
       "hashSource": "GitHub API release asset digest (measured 2026-11-21 UTC by auto-bump CI)",
+      "requires": {
+        "python": ">=3.11"
+      },
       "channels": [
         {
           "type": "direct",
@@ -137,6 +143,9 @@
       "sha256": "2e96e13662c835481387a2521824d53f12c94aded9d5460ea8a0cef7232a34f8",
       "sizeBytes": 43407693,
       "hashSource": "GitHub API release asset digest (measured 2026-11-21 UTC by auto-bump CI)",
+      "requires": {
+        "python": ">=3.11"
+      },
       "channels": [
         {
           "type": "direct",

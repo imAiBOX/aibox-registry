@@ -83,6 +83,9 @@
       "hashSource": "GitHub source archive pinned to commit 7f1864f4da5689484f8ea647e74b4b508ebe7984. The decompressed tar SHA-256 is required for installation.",
       "hashMode": "content",
       "contentSha256": "40c24ba7e2781589a8942f37dc5d1e5a037956794341c94955bfa9a18c026e80",
+      "requires": {
+        "python": ">=3.10"
+      },
       "channels": [
         {
           "type": "direct",

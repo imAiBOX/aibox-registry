@@ -37,6 +37,9 @@
         "macos"
       ],
       "hashSource": "GitHub tag source archive full download sha256 (2026-11-16 measured, 1841263 bytes)",
+      "requires": {
+        "python": ">=3.10"
+      },
       "channels": [
         {
           "type": "direct",

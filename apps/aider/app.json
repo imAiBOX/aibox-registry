@@ -36,6 +36,9 @@
       "sha256": "64f6a0c66c9f4633ad9f479bca3e64ebcba02b9da03c6b604b74a44736b2416e",
       "sizeBytes": 377009,
       "hashSource": "PyPI JSON API digest; wheel fully downloaded and hashed locally (2026-11-14 measured)",
+      "requires": {
+        "python": ">=3.10,<3.13"
+      },
       "channels": [
         {
           "type": "direct",
@@ -74,6 +77,9 @@
       "sha256": "64f6a0c66c9f4633ad9f479bca3e64ebcba02b9da03c6b604b74a44736b2416e",
       "sizeBytes": 377009,
       "hashSource": "PyPI JSON API digest; wheel fully downloaded and hashed locally (2026-11-14 measured)",
+      "requires": {
+        "python": ">=3.10,<3.13"
+      },
       "channels": [
         {
           "type": "direct",

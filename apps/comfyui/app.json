@@ -81,6 +81,9 @@
       "sha256": "1281a61ab7b5f32b4d771c4f89633573eadcd820f5e1e93e92c261f54ac3890a",
       "sizeBytes": 12979257,
       "hashSource": "Full download sha256 measured 2026-11-20 UTC by auto-bump CI (source github.com)",
+      "requires": {
+        "python": ">=3.10"
+      },
       "channels": [
         {
           "type": "direct",

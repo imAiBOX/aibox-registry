@@ -217,6 +217,17 @@
           "type": "string",
           "pattern": "^[a-f0-9]{64}$",
           "description": "hashMode=content 时的期望摘要（gzip 解压后的内容 sha256）。"
+        },
+        "requires": {
+          "type": "object",
+          "description": "安装本包的机器前置条件（机器可判 → AiBOX 在下载前给一句人话提示，**不阻断**继续安装）。只声明需要主机系统环境的包；自带运行时的包（portable 内置解释器、uv 自举、WSL 内部环境）不写。",
+          "properties": {
+            "python": {
+              "type": "string",
+              "pattern": "^(>=|<=|>|<|=)\\d+(\\.\\d+){0,2}(\\s*,\\s*(>=|<=|>|<|=)\\d+(\\.\\d+){0,2})*$",
+              "description": "主机 Python 版本要求：比较符+版本号，逗号分隔可写多个条件。如 `>=3.11`、`>=3.10,<3.13`。"
+            }
+          }
         }
       },
       "allOf": [
