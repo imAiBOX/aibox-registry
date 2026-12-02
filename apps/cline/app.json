@@ -36,6 +36,9 @@
       "sha256": "83b87f50bbe83b8192f3f19c2a6c69be12526a58adaf6dcbc6bb8a2d0e382582",
       "sizeBytes": 14277755,
       "hashSource": "GitHub API release asset digest (measured 2026-11-27 UTC by auto-bump CI)",
+      "requires": {
+        "vscode": ">=1.101.0"
+      },
       "channels": [
         {
           "type": "direct",
@@ -88,6 +91,9 @@
       "sha256": "83b87f50bbe83b8192f3f19c2a6c69be12526a58adaf6dcbc6bb8a2d0e382582",
       "sizeBytes": 14277755,
       "hashSource": "GitHub API release asset digest (measured 2026-11-27 UTC by auto-bump CI)",
+      "requires": {
+        "vscode": ">=1.101.0"
+      },
       "channels": [
         {
           "type": "direct",

@@ -36,6 +36,9 @@
       "sha256": "0aa7844bcd6b042517e1bd5d77d26a14c2d68914d832fbfc6a0d49d921ac8f88",
       "sizeBytes": 74469477,
       "hashSource": "Open VSX download fully hashed locally; Content-Length on the download URL matches (2026-11-14 measured)",
+      "requires": {
+        "vscode": ">=1.70.0"
+      },
       "channels": [
         {
           "type": "direct",
@@ -74,6 +77,9 @@
       "sha256": "739d26de25aa7f66a11d3eb85b8bbd16c48d8bd8a628cc477e686659a700ef1d",
       "sizeBytes": 77895110,
       "hashSource": "Open VSX download fully hashed locally; Content-Length on the download URL matches (2026-11-14 measured)",
+      "requires": {
+        "vscode": ">=1.70.0"
+      },
       "channels": [
         {
           "type": "direct",
@@ -109,6 +115,9 @@
       "sha256": "1663c19546ff568f25a7c032347f6b3699dc052f2a046c9b4c4809d207d08b5c",
       "sizeBytes": 113239087,
       "hashSource": "Open VSX download fully hashed locally (second pass after a truncated first download); Content-Length on the download URL matches (2026-11-14 measured)",
+      "requires": {
+        "vscode": ">=1.70.0"
+      },
       "channels": [
         {
           "type": "direct",
