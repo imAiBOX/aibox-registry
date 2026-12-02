@@ -56,7 +56,7 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "code --install-extension \"$env:USERPROFILE\\.aibox\\cache\\downloads\\Continue.continue-2.1.0@win32-x64.vsix\" --force"
+          "code --install-extension \"$env:USERPROFILE\\.aibox\\cache\\downloads\\0aa7844bcd6b042517e1bd5d77d26a14c2d68914d832fbfc6a0d49d921ac8f88.vsix\" --force"
         ],
         "notes": "Installs the hash-verified VSIX through VS Code's own CLI (`code --install-extension`), the same mechanism the Marketplace uses — per-user, zero admin. Prerequisites: VS Code installed and `code` on PATH (Windows default).",
         "probe": {

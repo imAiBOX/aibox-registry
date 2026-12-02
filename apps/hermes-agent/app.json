@@ -53,7 +53,7 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "Invoke-Expression (Get-Content -Raw \"$env:USERPROFILE\\.aibox\\cache\\downloads\\install.ps1\")"
+          "Invoke-Expression (Get-Content -Raw \"$env:USERPROFILE\\.aibox\\cache\\downloads\\9bd2c1402427414a2ac9a3c3f33c66d78073ba81bb2d15634c13a52e9615d2d7.ps1\")"
         ],
         "notes": "Runs the hash-verified official installer exactly like `iex (irm https://hermes-agent.nousresearch.com/install.ps1)` (stdin/iex semantics preserved), landing in %LOCALAPPDATA%\\hermes with bundled Python/Node toolchain — zero admin. Interactive prompts may appear (setup wizard offers `hermes setup --portal` afterwards).",
         "probe": {

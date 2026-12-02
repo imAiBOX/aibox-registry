@@ -68,7 +68,7 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "& \"$env:USERPROFILE\\.aibox\\cache\\downloads\\gpt4all-installer-win64-v3.10.0.exe\" --silent"
+          "& \"$env:USERPROFILE\\.aibox\\cache\\downloads\\e284f2d72cf0026dc49c3dce8b5f1a19c088737b36e37bc8e0d48b668926ef52.exe\" --silent"
         ],
         "notes": "Qt Installer Framework silent mode (`--silent`, official Qt IFW CLI). Default target directory is @HomeDir@\\gpt4all = %USERPROFILE%\\gpt4all (cpack_config.cmake, measured from source) — per-user, no admin needed; binary lands in %USERPROFILE%\\gpt4all\\bin\\chat.exe.",
         "probe": {
@@ -120,7 +120,7 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "& \"$env:USERPROFILE\\.aibox\\cache\\downloads\\gpt4all-installer-win64-arm-v3.10.0.exe\" --silent"
+          "& \"$env:USERPROFILE\\.aibox\\cache\\downloads\\2b5a0486f12bbac232352e393b60b98ff94d924ffee66365fc71071aec42b9be.exe\" --silent"
         ],
         "notes": "Same Qt IFW silent mode and per-user default target as x64. Supports Qualcomm Snapdragon / Microsoft SQ1/SQ2 (README).",
         "probe": {

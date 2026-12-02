@@ -60,7 +60,7 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "New-Item -ItemType Directory -Force -Path \"$env:LOCALAPPDATA\\Programs\" | Out-Null; tar -xf \"$env:USERPROFILE\\.aibox\\cache\\downloads\\ComfyUI_windows_portable_nvidia.7z\" -C \"$env:LOCALAPPDATA\\Programs\""
+          "New-Item -ItemType Directory -Force -Path \"$env:LOCALAPPDATA\\Programs\" | Out-Null; tar -xf \"$env:USERPROFILE\\.aibox\\cache\\downloads\\8ab3f3f22161689436befe60fcc127a306577ab4eec3b524d0ef6ecd1aed8153.7z\" -C \"$env:LOCALAPPDATA\\Programs\""
         ],
         "notes": "Extracts the hash-verified official portable into %LOCALAPPDATA%\\Programs\\ComfyUI_windows_portable (per-user, zero admin, no Python install needed — the portable ships python_embeded). Uses Windows' built-in `tar`, which reads 7z on recent Windows (README: extract with 7-Zip or Explorer on recent Windows); if `tar` fails, install 7-Zip and extract manually. First run: double-click run_nvidia_gpu.bat (or run_cpu.bat under ComfyUI\\advanced for CPU-only). ~2 GB download.",
         "probe": {

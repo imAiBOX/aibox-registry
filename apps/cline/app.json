@@ -70,7 +70,7 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "code --install-extension \"$env:USERPROFILE\\.aibox\\cache\\downloads\\cline-4.1.28.vsix\" --force"
+          "code --install-extension \"$env:USERPROFILE\\.aibox\\cache\\downloads\\83b87f50bbe83b8192f3f19c2a6c69be12526a58adaf6dcbc6bb8a2d0e382582.vsix\" --force"
         ],
         "notes": "Installs the hash-verified VSIX through VS Code's own CLI (`code --install-extension`), the same mechanism the Marketplace uses — per-user, zero admin. Prerequisites: VS Code installed and `code` on PATH (Windows default).",
         "probe": {
