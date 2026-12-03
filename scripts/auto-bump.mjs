@@ -44,7 +44,10 @@ export function stripV(v) {
 }
 
 export function semverTriple(v) {
-  const m = /^(\d+)\.(\d+)\.(\d+)/.exec(stripV(String(v)));
+  // Match the first x.y.z anywhere: covers `v2.56.1.windows.1` (anchor after
+  // stripV) and `rust-v0.170.0` (no leading v — anchor would miss, leaving
+  // app.version stale after a bump, as happened to codex 0.170.0 → 0.173.0).
+  const m = /(\d+)\.(\d+)\.(\d+)/.exec(stripV(String(v)));
   return m ? `${m[1]}.${m[2]}.${m[3]}` : null;
 }
 
@@ -159,6 +162,25 @@ export function planBump(app, drifts) {
   if (entries.length === 0) return { stale: true, entries: [] };
   const pairs = dedupePairs(entries.flatMap((e) => e.pairs));
   const affected = [...new Set(entries.flatMap((e) => e.affected))];
+  // A drift whose channels reference the source but carry no version token
+  // (commit-pinned archives like aidog, or assets renamed upstream like
+  // git-for-windows `Git-2.56.1-*.exe` → `Git-2.56.1.2-*.exe`) cannot be
+  // rewritten by token replacement. Bumping version/tag alone would make the
+  // registry claim a version its channels do not ship — refuse and let the
+  // drift surface as a manual-review issue instead.
+  for (const e of entries) {
+    const mark = e.drift.source === 'github'
+      ? `github.com/${e.drift.repo}/`
+      : `/${e.drift.package}/-/`;
+    for (const pkg of app.packages || []) {
+      const refs = (pkg.channels || []).some((c) => String(c.url || '').includes(mark));
+      if (refs && !affected.includes(pkg.id)) {
+        throw new Error(
+          `${pkg.id}: channel references ${mark} but carries no version token ` +
+          `(commit-pinned archive or renamed asset?) — manual review required`);
+      }
+    }
+  }
   requireByteMode(app, affected);
   const primary = (entries.find((e) => e.drift.source === 'github') || entries[0]).drift;
   return {

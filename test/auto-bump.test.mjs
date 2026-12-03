@@ -350,6 +350,38 @@ test('applyTextPatch: no-op returns the original bytes; scalar edits are minimal
   assert.equal(JSON.parse(patched).version, '0.24.0');
   assert.ok(patched.includes('"tag": "v0.24.0"'));
   // prose fields that mention the old version are not touched (version-related fields only)
-  assert.ok(patched.includes('releases/latest v0.23.1 has 0 assets'));
+  assert.ok(patched.includes('releases/latest v0.23.6 has 0 assets'));
   assert.equal(patched.length, orig.length); // same-length value splice, no reflow
+});
+
+// ---------------------------------------------------------------- coverage-fix guards (2026-12-03)
+
+test('semverTriple parses non-v-prefixed tags (codex rust-v0.170.0 left app.version stale)', () => {
+  assert.equal(semverTriple('rust-v0.170.0'), '0.170.0');
+  assert.equal(semverTriple('rust-v0.173.0'), '0.173.0');
+  const pairs = Object.fromEntries(tokenPairs({ currentTag: 'rust-v0.170.0', latestTag: 'rust-v0.173.0' }));
+  assert.equal(pairs['0.170.0'], '0.173.0'); // bare triple now rewritten → app.version bumps too
+});
+
+test('planBump refuses channels that reference the repo without a version token (commit-pinned aidog)', () => {
+  const app = {
+    id: 'aidog', name: 'AiDog', version: '0.5.92', updatedAt: '2026-11-16T00:00:00Z',
+    upstream: { github: [{ repo: 'AiDog-im/AiDog', tag: 'v0.5.92' }] },
+    packages: [{
+      id: 'aidog-win', kind: 'app', version: '0.5.92', sha256: 'a'.repeat(64), sizeBytes: 100,
+      hashMode: 'content', contentSha256: 'b'.repeat(64),
+      channels: [{ type: 'direct', url: 'https://github.com/AiDog-im/AiDog/archive/7f1864f4da5689484f8ea647e74b4b508ebe7984.tar.gz' }],
+      install: { type: 'script', args: ['tar', 'xzf', '7f1864f4da5689484f8ea647e74b4b508ebe7984.tar.gz'] },
+    }],
+  };
+  const drift = ghDrift({ app: 'aidog', repo: 'AiDog-im/AiDog', currentTag: 'v0.5.92', latestTag: 'v0.5.117' });
+  // Without the guard: affected=[] → version/tag bumped while channels keep shipping 0.5.92 (lying bump).
+  assert.throws(() => planBump(app, [drift]), /aidog-win: channel references github\.com\/AiDog-im\/AiDog\/ but carries no version token/);
+});
+
+test('planBump still refuses content-mode packages that DO carry tokens (existing policy)', () => {
+  const app = staleArgsApp();
+  const drift = ghDrift({ app: 'aidog', repo: 'AiDog-im/AiDog', currentTag: 'v0.5.88', latestTag: 'v0.5.89' });
+  Object.assign(app.packages[0], { hashMode: 'content', contentSha256: 'b'.repeat(64) });
+  assert.throws(() => planBump(app, [drift]), /content-mode package requires manual review/);
 });
