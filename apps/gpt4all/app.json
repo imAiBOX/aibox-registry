@@ -68,12 +68,12 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "& \"$env:USERPROFILE\\.aibox\\cache\\downloads\\e284f2d72cf0026dc49c3dce8b5f1a19c088737b36e37bc8e0d48b668926ef52.exe\" --silent"
+          "& \"$env:USERPROFILE\\.aibox\\cache\\downloads\\e284f2d72cf0026dc49c3dce8b5f1a19c088737b36e37bc8e0d48b668926ef52.exe\" install --accept-licenses --confirm-command --accept-messages"
         ],
-        "notes": "Qt Installer Framework silent mode (`--silent`, official Qt IFW CLI). Default target directory is @HomeDir@\\gpt4all = %USERPROFILE%\\gpt4all (cpack_config.cmake, measured from source) — per-user, no admin needed; binary lands in %USERPROFILE%\\gpt4all\\bin\\chat.exe.",
+        "notes": "Qt Installer Framework headless CLI (measured 2026-12-03, win x64): this build has no `--silent` option — passing it opens the interactive wizard and hangs forever; `install --accept-licenses --confirm-command --accept-messages` runs fully headless (exit 0, Components installed successfully). Default target directory is @HomeDir@\\gpt4all = %USERPROFILE%\\gpt4all (cpack_config.cmake, measured from source) — per-user, no admin needed. Probe reads %USERPROFILE%\\gpt4all\\components.xml (Qt IFW package metadata `<Version>` tag) because `chat.exe --version` launches the GUI, prints no version and never exits (measured).",
         "probe": {
-          "cmd": "\"%USERPROFILE%\\gpt4all\\bin\\chat.exe\" --version",
-          "expect": "(\\d+\\.\\d+\\.\\d+)"
+          "cmd": "type \"%USERPROFILE%\\gpt4all\\components.xml\"",
+          "expect": "<Version>(\\d+\\.\\d+\\.\\d+)</Version>"
         }
       }
     },
@@ -120,12 +120,12 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "& \"$env:USERPROFILE\\.aibox\\cache\\downloads\\2b5a0486f12bbac232352e393b60b98ff94d924ffee66365fc71071aec42b9be.exe\" --silent"
+          "& \"$env:USERPROFILE\\.aibox\\cache\\downloads\\2b5a0486f12bbac232352e393b60b98ff94d924ffee66365fc71071aec42b9be.exe\" install --accept-licenses --confirm-command --accept-messages"
         ],
-        "notes": "Same Qt IFW silent mode and per-user default target as x64. Supports Qualcomm Snapdragon / Microsoft SQ1/SQ2 (README).",
+        "notes": "Same Qt IFW headless CLI and per-user default target as x64 (the x64 build was measured 2026-12-03: `--silent` is not an option of this Qt IFW generation and hangs; the ARM64 installer ships the same Qt IFW build, so it takes the same `install ...` CLI). Supports Qualcomm Snapdragon / Microsoft SQ1/SQ2 (README).",
         "probe": {
-          "cmd": "\"%USERPROFILE%\\gpt4all\\bin\\chat.exe\" --version",
-          "expect": "(\\d+\\.\\d+\\.\\d+)"
+          "cmd": "type \"%USERPROFILE%\\gpt4all\\components.xml\"",
+          "expect": "<Version>(\\d+\\.\\d+\\.\\d+)</Version>"
         }
       }
     },
