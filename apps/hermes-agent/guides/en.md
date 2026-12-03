@@ -12,7 +12,7 @@ One line: **Hermes Agent (Nous Research, 262k+ stars) is an open-source personal
 
 - **Windows**: native PowerShell on Windows 10/11 — **no WSL needed**; installs to `%LOCALAPPDATA%\hermes`
 - **macOS**: a single curl command; installs to `~/.hermes`
-- One model key (OpenAI / Anthropic / OpenRouter…), or just use a **Nous Portal** subscription (one subscription covers models + web search + image gen + speech)
+- One model key (TokensHubs recommended — an OpenAI/Anthropic-compatible relay, one key for every model; or OpenAI / Anthropic / OpenRouter…), or just use a **Nous Portal** subscription (one subscription covers models + web search + image gen + speech)
 - Not needed: administrator rights, Docker, pre-installed Python/Node (the installer brings its own)
 
 > ⚠️ **Antivirus note** (official): Windows Defender / Bitdefender may quarantine `hermes\bin\uv.exe` — it is Astral's `uv` Python package manager, a well-known false positive. Follow the vendor guidance and whitelist the **bin folder** (whitelist the folder, not the file hash — Hermes updates uv between versions).

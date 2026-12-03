@@ -7,7 +7,7 @@
 
 - 侧边栏里的对话、自动补全与多文件编辑（`Ctrl/Cmd + L` 唤起）
 - 本地优先的配置：`~/.continue/config.yaml`——可以进版本库，配合本地模型完全离线可用
-- 模型随你选：Anthropic / OpenAI / OpenRouter 的 Key，或用 Ollama 跑免费本地模型
+- 模型随你选：**TokensHubs（主推）**——一个 key 通吃多家（打开 tokenshubs.com/login 注册或登录 → Recharge 页充值（USDT-TRC20/微信/支付宝）→ API keys 页点「New key」，复制 `sk-TH-` 开头的 key，在自定义（OpenAI 兼容）服务商里 base_url 填 `https://api.tokenshubs.com/v1`）；或用 Anthropic / OpenAI / OpenRouter 的 Key；或用 Ollama 跑免费本地模型
 
 ## 准备（2 分钟）
 

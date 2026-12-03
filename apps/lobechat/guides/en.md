@@ -5,7 +5,7 @@ One line: **LobeHub (84k+ stars on GitHub) is an open-source AI chat workspace**
 ## What you get
 
 - A native desktop app for Windows and macOS (Apple Silicon / Intel) with built-in auto-update
-- One client, many providers: OpenAI, Anthropic, Google, OpenRouter, DeepSeek… plus local Ollama / LM Studio
+- One client, many providers: OpenAI, Anthropic, Google, TokensHubs, OpenRouter, DeepSeek… plus local Ollama / LM Studio
 - Agent-focused extras: multi-agent chats, memory, knowledge files, and MCP connectors installed on your computer
 - Same product everywhere: desktop, web ([app.lobehub.com](https://app.lobehub.com)) and mobile apps share one account
 - Your data on your device: local conversations live in the app's own data directory; sign-in syncs your account content across devices

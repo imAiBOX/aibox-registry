@@ -15,7 +15,8 @@ AiBOX 会先检查你的电脑：Node 版本是否受支持（推荐 ≥26.12.1�
 按计划自动下载、哈希校验（SHA256）、静默安装，全程无需管理员权限。
 
 ## 4. 填 Key（你只需要做这一步）
-六选一：OpenRouter（推荐）/ Anthropic / OpenAI / Google / Claude 订阅登录 / 本地 Ollama。
+七选一：**TokensHubs（主推）** / OpenRouter / Anthropic / OpenAI / Google / Claude 订阅登录 / 本地 Ollama。
+TokensHubs 选自定义 OpenAI 兼容提供方：打开 tokenshubs.com/login 注册或登录 → Recharge 页充值（USDT-TRC20/微信/支付宝）→ API keys 页点「New key」，复制 `sk-TH-` 开头的 key（在自定义（OpenAI 兼容）服务商里 base_url 填 `https://api.tokenshubs.com/v1`）。
 粘贴 Key → 自动写入 `~/.config/openclaw/openclaw.json5`（先备份原文件）。
 
 ## 5. 验证（自动）

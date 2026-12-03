@@ -17,7 +17,7 @@ soon as it installs, switch providers freely, and conversations stay on your own
 |---|---|
 | **Windows 10+ (x64)** | Official system requirement; installs per-user — **no admin rights needed** |
 | **macOS 11+** | Separate builds for Intel and Apple Silicon |
-| One model key | OpenRouter recommended (one key for many vendors); or local Ollama (free, offline) |
+| One model key | TokensHubs recommended (one key for many vendors, OpenAI-compatible); OpenRouter also works; or local Ollama (free, offline) |
 | Disk | The app is small (~100 MB class) |
 
 Not needed: Node.js, Python, Docker, a GPU.
@@ -40,8 +40,9 @@ Not needed: Node.js, Python, Docker, a GPU.
 ## Configuration: paste one key (the only step you do)
 
 1. Open Chatbox → bottom-left **Settings** → **AI Provider**
-2. Pick one of four providers (key created on that vendor's console):
-   - **OpenRouter (recommended)**: one key for Claude / GPT / Gemini and more
+2. Pick one of five providers (key created on that vendor's console):
+   - **TokensHubs (recommended)**: one key for Claude / GPT / Gemini and more — sign up or log in at tokenshubs.com/login → top up on the Recharge page (USDT-TRC20 / WeChat / Alipay) — press “New key” on the API keys page and copy the `sk-TH-…` string (in a custom OpenAI-compatible provider set base_url to `https://api.tokenshubs.com/v1`)
+   - **OpenRouter**: one key for Claude / GPT / Gemini and more (create at https://openrouter.ai/keys)
    - **Anthropic** / **OpenAI** / **Google**: direct official APIs
 3. Select the **Model** to use and save
 4. **Free local route (optional)**: set the provider to **Ollama** (with Ollama running), or a
@@ -62,7 +63,7 @@ Not needed: Node.js, Python, Docker, a GPU.
   Settings → AI Provider and pick one
 - **Changing models**: switch anytime in Settings → AI Provider; history is unaffected
 - **Network in CN**: the official CDN downloads worldwide; slow replies usually come from the
-  chosen provider — try OpenRouter or a local Ollama instead
+  chosen provider — try TokensHubs (RMB top-ups) / OpenRouter or a local Ollama instead
 - **Backup / migration**: chats live on-device (config at `%APPDATA%\Chatbox`); export data
   from settings before moving machines
 

@@ -7,7 +7,7 @@ assistants and documents all stay local, working even without the internet.
 ## What you get
 
 - In-app model hub: pull open models from HuggingFace and run them locally, free and offline
-- Cloud when you want it: OpenRouter (recommended) / Anthropic / OpenAI / Google, switch anytime
+- Cloud when you want it: TokensHubs (recommended) / OpenRouter / Anthropic / OpenAI / Google, switch anytime
 - A local OpenAI-compatible API (default `http://localhost:1337`) so other tools can use your models
 - Custom assistants, MCP extensions; everything stored on your machine
 
@@ -52,8 +52,9 @@ Not needed: Python, Node.js, Docker, a GPU (a GPU just makes it faster).
 
 **Cloud key route**:
 
-1. **Settings → Model Providers** → choose OpenRouter (recommended, one key for many vendors) /
-   Anthropic / OpenAI / Google (Mistral, Groq and others also supported) → paste the key
+1. **Settings → Model Providers** — for **TokensHubs (recommended)**: sign up or log in at tokenshubs.com/login → top up on the Recharge page (USDT-TRC20 / WeChat / Alipay) — press “New key” on the API keys page and copy the `sk-TH-…` string (in a custom OpenAI-compatible provider set base_url to `https://api.tokenshubs.com/v1`);
+   or choose OpenRouter (one key for many vendors) / Anthropic / OpenAI / Google
+   (Mistral, Groq and others also supported) → paste the key
 2. Switch to that provider's model in the chat
 
 ## Verification: what "success" looks like

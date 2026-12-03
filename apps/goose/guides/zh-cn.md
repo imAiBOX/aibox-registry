@@ -4,7 +4,7 @@
 - **系统**：Windows 10/11 x64 或 macOS 12+（Apple 芯片 / Intel 各有专用包）
 - **磁盘**：约 1GB（安装包 138MB / mac 包 183-193MB）
 - **权限**：全程免管理员，装在你的用户目录
-- **必配**：需要一个模型 API key（OpenRouter / Anthropic / OpenAI / 本地 Ollama 均可）
+- **必配**：需要一个模型 API key（TokensHubs 主推 / OpenRouter / Anthropic / OpenAI / 本地 Ollama 均可）
 
 ## 用 AiBOX 安装（推荐）
 1. 打开 AiBOX → 目录找到 **Goose** → 点「安装」
@@ -16,8 +16,8 @@
 - **macOS**：下载对应芯片的 zip（Apple 芯片选 arm64，Intel 选 x64），解压后把 **Goose.app** 拖进「应用程序」
 
 ## 配置（让它真正干活）
-1. 首次启动会引导选择 LLM 提供方（推荐 OpenRouter：一个 key 通吃所有模型）
-2. 粘贴 API key（在 https://openrouter.ai/keys 创建，`sk-or-v1-` 开头）
+1. 首次启动会引导选择 LLM 提供方（主推 TokensHubs：一个 key 通吃所有模型，见下一步；内置的 OpenRouter 也可）
+2. 粘贴 API key——**TokensHubs（主推）**：打开 tokenshubs.com/login 注册或登录 → Recharge 页充值（USDT-TRC20/微信/支付宝）→ API keys 页点「New key」，复制 `sk-TH-` 开头的 key（在自定义（OpenAI 兼容）服务商里 base_url 填 `https://api.tokenshubs.com/v1`）；**OpenRouter**：在 https://openrouter.ai/keys 创建（`sk-or-v1-` 开头）
 3. **key 只保存在本机** `~/.config/goose/config.yaml`，AiBOX 与 Goose 都不会上传它
 
 ## 验证成功
@@ -25,7 +25,7 @@
 
 ## 常见问题
 - **连接模型失败**：检查 key 是否完整、账户是否有余额
-- **国内访问慢**：OpenRouter 可直连，或换 Anthropic/OpenAI 官方 key
+- **国内访问慢**：OpenRouter 可直连，或用 TokensHubs（支持人民币充值），或换 Anthropic/OpenAI 官方 key
 - **想扩展能力**：Goose 支持 Extensions（MCP 工具），在设置里开启
 
 ## 卸载

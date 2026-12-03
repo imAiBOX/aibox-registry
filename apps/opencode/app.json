@@ -3,8 +3,8 @@
   "name": "OpenCode",
   "version": "1.19.6",
   "description": {
-    "zh-CN": "OpenCode 是 MIT 开源的 AI 开发工具：桌面应用与终端 TUI 二合一，接入 OpenRouter/Anthropic/Ollama 等任意模型，帮你写代码、改文件、跑命令。",
-    "en": "OpenCode is an MIT-licensed AI development tool (desktop app + terminal TUI). Plug in OpenRouter/Anthropic/Ollama and let it write code, edit files and run commands."
+    "zh-CN": "OpenCode 是 MIT 开源的 AI 开发工具：桌面应用与终端 TUI 二合一，接入 TokensHubs/OpenRouter/Anthropic/Ollama 等任意模型，帮你写代码、改文件、跑命令。",
+    "en": "OpenCode is an MIT-licensed AI development tool (desktop app + terminal TUI). Plug in TokensHubs/OpenRouter/Anthropic/Ollama and let it write code, edit files and run commands."
   },
   "updatedAt": "2026-11-17T20:10:01Z",
   "upstream": {
@@ -267,7 +267,7 @@
   },
   "modelProviders": {
     "openrouter": {
-      "label": "OpenRouter (recommended)",
+      "label": "OpenRouter (TokensHubs recommended; one key, every model)",
       "note": "One key for every model; pick models inside OpenCode settings.",
       "authType": "api-key",
       "keyFormat": "sk-or-v1-...",

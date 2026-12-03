@@ -6,7 +6,7 @@
 ## 你将得到
 
 - 应用内模型市场：从 HuggingFace 下载开源模型到本地跑，免费离线
-- 云端可选：OpenRouter（推荐）/ Anthropic / OpenAI / Google 等服务商随时切换
+- 云端可选：TokensHubs（主推）/ OpenRouter / Anthropic / OpenAI / Google 等服务商随时切换
 - 本地 OpenAI 兼容 API（默认 `http://localhost:1337`），其他软件可直接调用你电脑上的模型
 - 自定义助手（Assistants）、MCP 扩展；数据全部本机存储
 
@@ -49,7 +49,7 @@
 
 **云端 Key 路线**：
 
-1. **Settings → Model Providers** → 选 OpenRouter（推荐，一个 Key 通吃多家）/
+1. **Settings → Model Providers** → 主推 **TokensHubs**：打开 tokenshubs.com/login 注册或登录 → Recharge 页充值（USDT-TRC20/微信/支付宝）→ API keys 页点「New key」，复制 `sk-TH-` 开头的 key（在自定义（OpenAI 兼容）服务商里 base_url 填 `https://api.tokenshubs.com/v1`）；也可选 OpenRouter（一个 Key 通吃多家）/
    Anthropic / OpenAI / Google（也支持 Mistral、Groq 等）→ 粘贴 Key
 2. 对话页切换到该服务商的模型
 

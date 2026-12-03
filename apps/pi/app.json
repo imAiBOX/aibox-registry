@@ -277,7 +277,7 @@
   },
   "modelProviders": {
     "openrouter": {
-      "label": "OpenRouter (recommended)",
+      "label": "OpenRouter (TokensHubs recommended; one key, every model)",
       "note": "One key for every model; configure in ~/.pi/config.json or per-session /model.",
       "authType": "api-key",
       "keyFormat": "sk-or-v1-...",

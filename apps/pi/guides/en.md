@@ -4,7 +4,7 @@
 - **OS**: Windows 10/11 (x64/ARM64) or macOS 12+ (Apple silicon / Intel)
 - **Disk**: ~200MB (bundles 48-62MB)
 - **Permissions**: no admin rights — installs into your user folder
-- **Required**: a model API key (OpenRouter / Anthropic / local Ollama)
+- **Required**: a model API key (TokensHubs recommended / OpenRouter / Anthropic / local Ollama)
 - **No Node needed**: platform bundles are self-contained
 
 ## Install with AiBOX (recommended)
@@ -18,7 +18,7 @@
 
 ## Configure (make it actually work)
 1. `cd` into a project folder and run `pi`
-2. On first run, pick a model (OpenRouter recommended: one key for everything; `/model` switches anytime)
+2. On first run, pick a model (TokensHubs recommended: one key for everything — sign up or log in at tokenshubs.com/login → top up on the Recharge page (USDT-TRC20 / WeChat / Alipay) — press “New key” on the API keys page and copy the `sk-TH-…` string (in a custom OpenAI-compatible provider set base_url to `https://api.tokenshubs.com/v1`); OpenRouter also works; `/model` switches anytime)
 3. **The key stays on this machine** (`~/.pi/`) — neither AiBOX nor Pi uploads it
 
 ## Verify success

@@ -4,7 +4,7 @@
 - **系统**：Windows 10/11（x64/ARM64）或 macOS 12+（Apple 芯片 / Intel）
 - **磁盘**：约 400MB（安装包 119-156MB）
 - **权限**：全程免管理员，装在你的用户目录
-- **必配**：需要一个模型 API key（OpenRouter / Anthropic / Ollama 本地均可）
+- **必配**：需要一个模型 API key（TokensHubs 主推 / OpenRouter / Anthropic / Ollama 本地均可）
 
 ## 用 AiBOX 安装（推荐）
 1. 打开 AiBOX → 目录找到 **OpenCode** → 点「安装」
@@ -16,8 +16,8 @@
 - **macOS**：下载对应芯片的 dmg，打开后把 **OpenCode.app** 拖进「应用程序」
 
 ## 配置（让它真正干活）
-1. 打开 OpenCode → 设置里选择模型提供方（推荐 OpenRouter：一个 key 通吃所有模型）
-2. 粘贴 API key（在 https://openrouter.ai/keys 创建，`sk-or-v1-` 开头）
+1. 打开 OpenCode → 设置里选择模型提供方（主推 TokensHubs：一个 key 通吃所有模型，见下一步；内置的 OpenRouter 也可）
+2. 粘贴 API key——**TokensHubs（主推）**：打开 tokenshubs.com/login 注册或登录 → Recharge 页充值（USDT-TRC20/微信/支付宝）→ API keys 页点「New key」，复制 `sk-TH-` 开头的 key（在自定义（OpenAI 兼容）服务商里 base_url 填 `https://api.tokenshubs.com/v1`）；**OpenRouter**：在 https://openrouter.ai/keys 创建（`sk-or-v1-` 开头）
 3. **key 只保存在本机** `~/.config/opencode/`，AiBOX 与 OpenCode 都不会上传它
 
 ## 验证成功
@@ -25,7 +25,7 @@
 
 ## 常见问题
 - **连接模型失败**：检查 key 是否完整、账户是否有余额
-- **国内访问慢**：OpenRouter 可直连，或用本地 Ollama（零成本）
+- **国内访问慢**：OpenRouter 可直连，或用 TokensHubs（支持人民币充值），或用本地 Ollama（零成本）
 - **想要终端体验**：桌面版内置终端 TUI，或在设置里查看 CLI 用法
 
 ## 卸载

@@ -7,7 +7,7 @@ One line: **Continue (36k+ stars on GitHub) is an open-source AI coding assistan
 - Chat, autocomplete and multi-file editing in the sidebar (`Ctrl/Cmd + L`)
 - Local-first configuration: `~/.continue/config.yaml` — committable, works offline with local models
 - Free and open source (Apache-2.0); a matching CLI (`@continuedev/cli` on npm) covers terminal use with the same local-config philosophy
-- Bring your own model: Anthropic / OpenAI / OpenRouter keys, or free local models through Ollama
+- Bring your own model: **TokensHubs (recommended)** — one key for many vendors (sign up or log in at tokenshubs.com/login → top up on the Recharge page (USDT-TRC20 / WeChat / Alipay) — press “New key” on the API keys page and copy the `sk-TH-…` string, in a custom OpenAI-compatible provider set base_url to `https://api.tokenshubs.com/v1`); or Anthropic / OpenAI / OpenRouter keys; or free local models through Ollama
 
 ## Before you start (2 minutes)
 

@@ -4,7 +4,7 @@
 - **系统**：Windows 10/11（x64/ARM64）或 macOS 12+（Apple 芯片 / Intel）
 - **磁盘**：约 200MB（安装包 48-62MB）
 - **权限**：全程免管理员，装在你的用户目录
-- **必配**：需要一个模型 API key（OpenRouter / Anthropic / Ollama 本地均可）
+- **必配**：需要一个模型 API key（TokensHubs 主推 / OpenRouter / Anthropic / Ollama 本地均可）
 - **无需 Node**：平台包自包含运行时，不用装 Node.js
 
 ## 用 AiBOX 安装（推荐）
@@ -18,7 +18,7 @@
 
 ## 配置（让它真正干活）
 1. 终端里进入你的项目目录，运行 `pi` 启动
-2. 首次使用按提示配置模型（推荐 OpenRouter：一个 key 通吃所有模型，`/model` 可随时切换）
+2. 首次使用按提示配置模型（主推 TokensHubs：一个 key 通吃所有模型——打开 tokenshubs.com/login 注册或登录 → Recharge 页充值（USDT-TRC20/微信/支付宝）→ API keys 页点「New key」，复制 `sk-TH-` 开头的 key（在自定义（OpenAI 兼容）服务商里 base_url 填 `https://api.tokenshubs.com/v1`）；OpenRouter 也可，`/model` 可随时切换）
 3. **key 只保存在本机** `~/.pi/`，AiBOX 与 Pi 都不会上传它
 
 ## 验证成功

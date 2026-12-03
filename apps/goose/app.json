@@ -3,8 +3,8 @@
   "name": "Goose",
   "version": "1.61.1",
   "description": {
-    "zh-CN": "Goose 是 Block 开源的可扩展 AI 智能体，桌面版 + 命令行。接入任意 LLM（OpenRouter/Anthropic/Ollama 等），它能自己动手完成开发任务。",
-    "en": "Goose is Block’s extensible AI agent (desktop + CLI). Plug in any LLM (OpenRouter/Anthropic/Ollama…) and let it do the work for you."
+    "zh-CN": "Goose 是 Block 开源的可扩展 AI 智能体，桌面版 + 命令行。接入任意 LLM（TokensHubs/OpenRouter/Anthropic/Ollama 等），它能自己动手完成开发任务。",
+    "en": "Goose is Block’s extensible AI agent (desktop + CLI). Plug in any LLM (TokensHubs/OpenRouter/Anthropic/Ollama…) and let it do the work for you."
   },
   "updatedAt": "2026-11-27T05:36:54Z",
   "upstream": {

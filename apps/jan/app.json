@@ -220,7 +220,7 @@
   },
   "modelProviders": {
     "openrouter": {
-      "label": "OpenRouter（推荐，一个 key 通吃所有模型）",
+      "label": "OpenRouter（主推 TokensHubs；一个 key 通吃所有模型）",
       "authType": "api-key",
       "keyFormat": "^sk-or-v1-[A-Za-z0-9]{64}$",
       "configTarget": "~/AppData/Roaming/Jan/settings.json",

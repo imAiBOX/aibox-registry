@@ -3,8 +3,8 @@
   "name": "LobeHub",
   "version": "2.3.6",
   "description": {
-    "zh-CN": "开源 AI 聊天工作台的官方桌面版：一个客户端接入 OpenAI / Anthropic / Google / OpenRouter 等多家模型和本地 Ollama，多 Agent、记忆、MCP 连接器都在本地应用里，凭据加密存储。",
-    "en": "Official desktop app of the open-source AI chat workspace — one client for OpenAI / Anthropic / Google / OpenRouter and local Ollama, with multi-agent chats, memory and MCP connectors; credentials are stored encrypted on your machine."
+    "zh-CN": "开源 AI 聊天工作台的官方桌面版：一个客户端接入 OpenAI / Anthropic / Google / TokensHubs / OpenRouter 等多家模型和本地 Ollama，多 Agent、记忆、MCP 连接器都在本地应用里，凭据加密存储。",
+    "en": "Official desktop app of the open-source AI chat workspace — one client for OpenAI / Anthropic / Google / TokensHubs / OpenRouter and local Ollama, with multi-agent chats, memory and MCP connectors; credentials are stored encrypted on your machine."
   },
   "updatedAt": "2026-11-27T05:37:01Z",
   "upstream": {

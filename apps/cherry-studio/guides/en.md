@@ -6,7 +6,7 @@ with conversation history stored on your own machine.
 
 ## What you get
 
-- Multiple models side by side: cloud keys for OpenAI, Anthropic, Gemini, OpenRouter — plus
+- Multiple models side by side: cloud keys for OpenAI, Anthropic, Gemini, TokensHubs, OpenRouter — plus
   local Ollama / LM Studio
 - Knowledge bases (RAG): drop in files, reference them in conversations
 - Agents with MCP extensions, multi-model comparisons, Markdown/diagram/formula rendering
@@ -18,7 +18,7 @@ with conversation history stored on your own machine.
 |---|---|
 | **Windows 10+** | x64 and ARM64 installers, installed per-user — **no admin rights needed** |
 | **macOS** | Separate dmg for Intel / Apple Silicon |
-| One model source | Either ① any cloud API key (one OpenRouter key covers many vendors) or ② a local Ollama / LM Studio (free, offline) |
+| One model source | Either ① any cloud API key (TokensHubs recommended: one key covers many vendors; OpenRouter too) or ② a local Ollama / LM Studio (free, offline) |
 | Disk | App is a few hundred MB; local models are extra |
 
 Not needed: Node.js, Python, Docker.
@@ -44,8 +44,9 @@ Not needed: Node.js, Python, Docker.
 ## Configuration: connect a model (the only step you do)
 
 1. Open Cherry Studio → bottom-left **Settings** → **Model Providers**
-2. Pick one of four providers and paste the key (created on that vendor's console):
-   - **OpenRouter (recommended)**: one key for Claude / GPT / Gemini and more
+2. Pick one of five providers and paste the key (created on that vendor's console):
+   - **TokensHubs (recommended)**: one key for Claude / GPT / Gemini and more — sign up or log in at tokenshubs.com/login → top up on the Recharge page (USDT-TRC20 / WeChat / Alipay) — press “New key” on the API keys page and copy the `sk-TH-…` string (in a custom OpenAI-compatible provider set base_url to `https://api.tokenshubs.com/v1`)
+   - **OpenRouter**: one key for Claude / GPT / Gemini and more (create at https://openrouter.ai/keys)
    - **Anthropic** / **OpenAI** / **Google**: direct official APIs
 3. **Add the models you want** under that provider — only checked models appear in the chat model picker
 4. **Local models (optional)**: start Ollama first; Cherry Studio detects it — pick a model, no key needed

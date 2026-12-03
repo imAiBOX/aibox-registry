@@ -5,7 +5,7 @@
 ## 你将得到
 
 - 本地网页版聊天室：`127.0.0.1:8000`，角色卡 / 群聊 / 世界书 / 记忆应有尽有
-- 模型随便接：OpenAI、Claude、Google、OpenRouter、DeepSeek、AI Horde（免费白嫖）、KoboldCpp、Ollama 本地模型……
+- 模型随便接：TokensHubs（主推，一个 key 通吃）、OpenAI、Claude、Google、OpenRouter、DeepSeek、AI Horde（免费白嫖）、KoboldCpp、Ollama 本地模型……
 - 扩展生态：翻译、图片生成、语音、TTS、表情图、检索增强等，面板里一键装
 
 ## 准备（5 分钟）
@@ -48,7 +48,7 @@ cd ~/SillyTavern && ./start.sh        # Windows 双击 Start.bat 或在 Git Bash
 
 | 类型 | 什么时候用 | 典型选项 |
 |---|---|---|
-| **Chat Completion** | 云端对话型 API（最省心） | OpenAI、Claude、Google、OpenRouter、DeepSeek |
+| **Chat Completion** | 云端对话型 API（最省心） | OpenAI、Claude、Google、OpenRouter、DeepSeek（或自定义 OpenAI 兼容服务商用 TokensHubs，一个 key 通吃） |
 | **Text Completion** | 本地模型 / 续写型 API，需配 Instruct 模板 | Ollama、KoboldCpp、TabbyAPI、llama.cpp |
 | **AI Horde** | 完全免费、志愿者算力，速度看运气 | key 填 `0000000000` 即可开聊 |
 | 其他 | 特殊需求 | NovelAI、Mancer、Pollinations 等 |

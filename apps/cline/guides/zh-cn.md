@@ -7,7 +7,7 @@
 
 - 侧边栏常驻的 AI 编程助手：Plan（先出计划）/ Act（动手执行）两种模式
 - 自动读项目结构、改多文件、跑终端命令、盯 lint 报错，全部带 Diff 预览和检查点（可回滚）
-- 模型随你选：Cline 官方云端模型、ClinePass 订阅，或自带 Anthropic / OpenAI / OpenRouter / 本地 Ollama 的 Key
+- 模型随你选：Cline 官方云端模型、ClinePass 订阅，或自带 TokensHubs（主推，一个 key 通吃）/ Anthropic / OpenAI / OpenRouter / 本地 Ollama 的 Key
 
 ## 准备（2 分钟）
 
@@ -39,7 +39,7 @@
 2. 三选一：
    - **Cline Provider**：按量付费的官方云端模型，登录即用
    - **ClinePass**：包月订阅
-   - **自带 Key**：选 Anthropic / OpenAI / OpenRouter 粘贴 Key；或选 Ollama 填本地端点（免费离线）
+   - **自带 Key**：主推 **TokensHubs**（一个 key 通吃——打开 tokenshubs.com/login 注册或登录 → Recharge 页充值（USDT-TRC20/微信/支付宝）→ API keys 页点「New key」，复制 `sk-TH-` 开头的 key，在自定义（OpenAI 兼容）服务商里 base_url 填 `https://api.tokenshubs.com/v1`）；或选 Anthropic / OpenAI / OpenRouter 粘贴 Key；或选 Ollama 填本地端点（免费离线）
 3. 项目级规则写在仓库根目录 `.clinerules` 文件里（编码规范、构建命令等），Cline 会自动读取
 
 ## 验证：怎样算成功

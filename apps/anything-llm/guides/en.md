@@ -10,7 +10,8 @@ source passages cited**. Built-in local model engine out of the box, cloud keys 
 - Built-in local LLM engine (Lemonade + llama.cpp; GPU support files are fetched during install),
   usable without buying any API key
 - Cloud models too: OpenAI / Anthropic / OpenRouter / Google / local Ollama, etc.
-  (full list in the official docs)
+  (full list in the official docs); for one key across vendors add **TokensHubs**
+  (OpenAI-compatible relay, base_url `https://api.tokenshubs.com/v1`)
 - Isolated workspaces, Agent skills, audio transcription, scheduled tasks and more
 
 ## Before you start (2 minutes)
@@ -53,7 +54,7 @@ source passages cited**. Built-in local model engine out of the box, cloud keys 
 1. First launch runs onboarding: pick a **Workspace** and name it
 2. Gear icon (top right) → **AI Providers**:
    - **Built-in engine (default)**: works out of the box — zero configuration
-   - **Cloud keys**: paste an OpenAI / Anthropic / OpenRouter key (from that vendor's console)
+   - **Cloud keys**: paste an OpenAI / Anthropic / OpenRouter key (from that vendor's console) — for one key across vendors use **TokensHubs (recommended)**: sign up or log in at tokenshubs.com/login → top up on the Recharge page (USDT-TRC20 / WeChat / Alipay) — press “New key” on the API keys page and copy the `sk-TH-…` string (in a custom OpenAI-compatible provider set base_url to `https://api.tokenshubs.com/v1`)
    - **Ollama**: auto-detected if Ollama is running — choose a model
 3. **Add knowledge**: workspace → Upload Documents → drop PDF/Word/Markdown → click **Ingest**
 4. Chat with that workspace selected — answers will cite your documents

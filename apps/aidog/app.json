@@ -168,7 +168,7 @@
   },
   "modelProviders": {
     "openrouter": {
-      "label": "OpenRouter（推荐：一个 key 通吃所有模型；支持 OpenAI 兼容协议）",
+      "label": "OpenRouter（主推 TokensHubs；一个 key 通吃所有模型；支持 OpenAI 兼容协议）",
       "authType": "api-key",
       "keyFormat": "^sk-or-v1-[A-Za-z0-9]{64}$",
       "configTarget": "~/aidog/web/settings.json",

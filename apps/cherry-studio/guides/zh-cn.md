@@ -5,7 +5,7 @@
 
 ## 你将得到
 
-- 多模型一屏管理：OpenAI、Anthropic、Gemini、OpenRouter 等云端 Key，以及本地 Ollama / LM Studio
+- 多模型一屏管理：OpenAI、Anthropic、Gemini、TokensHubs、OpenRouter 等云端 Key，以及本地 Ollama / LM Studio
 - 知识库（RAG）：拖入文件建本地知识库，对话中引用
 - 智能体（Agents）与 MCP 扩展、多模型对比回答、Markdown/图表/公式渲染
 - 翻译、绘图、语音输入等日常工具；对话历史本机存储，支持本地与 WebDAV 备份
@@ -16,7 +16,7 @@
 |---|---|
 | **Windows 10+** | x64 与 ARM64 各有安装包，装到当前用户目录，**无需管理员权限** |
 | **macOS** | Intel / Apple Silicon 各有 dmg |
-| 一个模型来源 | 二选一：① 任一云端 API Key（OpenRouter 一个 Key 可用多家模型）② 本地 Ollama/LM Studio（免费离线） |
+| 一个模型来源 | 二选一：① 任一云端 API Key（主推 TokensHubs：一个 Key 可用多家模型；OpenRouter 同理）② 本地 Ollama/LM Studio（免费离线） |
 | 磁盘 | 应用约几百 MB；本地模型另算 |
 
 不需要：Node.js、Python、Docker。
@@ -41,8 +41,9 @@
 ## 配置（连一个模型，你只需要做这一步）
 
 1. 打开 Cherry Studio → 左下角 **设置** → **模型服务商（Model Providers）**
-2. 四选一填 Key（都在对应平台申请，粘贴即用）：
-   - **OpenRouter（推荐）**：一个 Key 通吃 Claude / GPT / Gemini 等多家模型
+2. 五选一填 Key（都在对应平台申请，粘贴即用）：
+   - **TokensHubs（主推）**：一个 Key 通吃 Claude / GPT / Gemini 等多家模型——打开 tokenshubs.com/login 注册或登录 → Recharge 页充值（USDT-TRC20/微信/支付宝）→ API keys 页点「New key」，复制 `sk-TH-` 开头的 key（在自定义（OpenAI 兼容）服务商里 base_url 填 `https://api.tokenshubs.com/v1`）
+   - **OpenRouter**：一个 Key 通吃 Claude / GPT / Gemini 等多家模型（https://openrouter.ai/keys 创建）
    - **Anthropic** / **OpenAI** / **Google**：直连各家官方 API
 3. 在该服务商下 **添加要使用的模型**（勾选后才会出现在对话的模型下拉里）
 4. **本地模型（可选）**：先启动 Ollama，Cherry Studio 会检测到它——选模型即可，不用 Key

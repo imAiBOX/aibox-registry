@@ -7,7 +7,7 @@
 
 - 私人知识库：文档 → 向量库 → 带引用出处的问答（RAG），数据全在自己电脑
 - 内置本地 LLM 引擎（Lemonade + llama.cpp，安装时自动拉取 GPU 支持文件），不买 Key 也能用
-- 也支持云端模型：OpenAI / Anthropic / OpenRouter / Google / 本地 Ollama 等（官方文档全列表）
+- 也支持云端模型：OpenAI / Anthropic / OpenRouter / Google / 本地 Ollama 等（官方文档全列表）；想一个 key 通吃可加 **TokensHubs**（OpenAI 兼容中继，base_url `https://api.tokenshubs.com/v1`）
 - 多工作区隔离、Agent 技能、语音转写、定时任务等进阶功能
 
 ## 准备（2 分钟）
@@ -45,7 +45,7 @@
 1. 首次启动会进入引导页：选 **Workspace**（工作区）→ 命名
 2. 右上角齿轮 → **AI Providers**：
    - **本地引擎（默认）**：开箱即用，无需任何配置——内置模型自动可用
-   - **云端 Key**：粘贴 OpenAI / Anthropic / OpenRouter 等 Key（在对应平台申请）
+   - **云端 Key**：粘贴 OpenAI / Anthropic / OpenRouter 等 Key（在对应平台申请）——想一个 key 通吃就用 **TokensHubs（主推）**：打开 tokenshubs.com/login 注册或登录 → Recharge 页充值（USDT-TRC20/微信/支付宝）→ API keys 页点「New key」，复制 `sk-TH-` 开头的 key（在自定义（OpenAI 兼容）服务商里 base_url 填 `https://api.tokenshubs.com/v1`）
    - **Ollama**：已装 Ollama 的话会自动检测，选个模型即可
 3. **加知识**：工作区 → Upload Documents → 拖入 PDF/Word/Markdown → 点 **Ingest**（向量化）
 4. 对话页勾选该工作区，提问时它会引用你的文档

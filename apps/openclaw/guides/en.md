@@ -19,8 +19,9 @@ Automatic download with SHA256 verification and silent install — no
 administrator rights required.
 
 ## 4. Add your key (the only step you do)
-Pick one of six paths: OpenRouter (recommended) / Anthropic / OpenAI / Google /
-Claude subscription (OAuth) / local Ollama.
+Pick one of seven paths: **TokensHubs (recommended)** / OpenRouter / Anthropic / OpenAI /
+Google / Claude subscription (OAuth) / local Ollama.
+For TokensHubs pick a custom OpenAI-compatible provider: sign up or log in at tokenshubs.com/login → top up on the Recharge page (USDT-TRC20 / WeChat / Alipay) — press “New key” on the API keys page and copy the `sk-TH-…` string (in a custom OpenAI-compatible provider set base_url to `https://api.tokenshubs.com/v1`).
 Paste the key → it is merged into `~/.config/openclaw/openclaw.json5` (the
 original file is backed up first).
 

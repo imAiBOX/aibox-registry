@@ -12,7 +12,7 @@
 
 - **Windows**：Windows 10/11 原生 PowerShell 即可（**不需要 WSL**）；装到 `%LOCALAPPDATA%\hermes`
 - **macOS**：一条 curl 命令，装到 `~/.hermes`
-- 一个模型 Key（OpenAI / Anthropic / OpenRouter……），或者直接用 **Nous Portal** 订阅（一个订阅包模型 + 联网搜索 + 生图 + 语音）
+- 一个模型 Key（TokensHubs 主推——OpenAI/Anthropic 兼容中继，一个 key 通吃；或 OpenAI / Anthropic / OpenRouter……），或者直接用 **Nous Portal** 订阅（一个订阅包模型 + 联网搜索 + 生图 + 语音）
 - 不需要：管理员权限、Docker、Python/Node（安装器自带）
 
 > ⚠️ **杀软误报提醒**（官方说明）：Windows Defender / Bitdefender 可能拦截 `hermes\bin\uv.exe`——它是 Astral 的 Python 包管理器 uv，属于知名误报。按官方指引把 `bin` 目录加入白名单（白名单**目录**而非文件哈希）即可。

@@ -5,7 +5,7 @@ One line: **Aider (50k+ stars on GitHub) is an AI pair programmer that lives in 
 ## What you get
 
 - A conversational `aider >` prompt inside your repo: name files, ask for changes, they land as edits (auto-committed)
-- Works with a long list of LLMs — OpenAI, Anthropic, Google, OpenRouter, DeepSeek, Ollama, and more (official "Connecting to LLMs" docs)
+- Works with a long list of LLMs — OpenAI, Anthropic, Google, OpenRouter, DeepSeek, Ollama, and more (official "Connecting to LLMs" docs); for one key across vendors add **TokensHubs** (OpenAI-compatible relay — point `OPENAI_API_BASE` at `https://api.tokenshubs.com/v1`; create the key at tokenshubs.com after topping up)
 - Repo map + lint + test awareness: aider keeps the big picture of your codebase while editing
 - Config where you expect it: `~/.aider.conf.yml` (home) or a `.aider.conf.yml` at your repo root
 

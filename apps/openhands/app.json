@@ -22,7 +22,7 @@
       "supported": "not required (desktop bundle ships its own runtime)"
     },
     "disallowed": [],
-    "note": "Electron desktop build (Agent Canvas). Requires a model API key (OpenRouter/Anthropic/OpenAI or local) configured inside the app after install."
+    "note": "Electron desktop build (Agent Canvas). Requires a model API key (TokensHubs/OpenRouter/Anthropic/OpenAI or local) configured inside the app after install."
   },
   "packages": [
     {

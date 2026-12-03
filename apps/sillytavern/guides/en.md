@@ -5,7 +5,7 @@ One line: **SillyTavern is a roleplay-focused AI chat frontend that runs on your
 ## What you get
 
 - A local web chatroom at `127.0.0.1:8000`: character cards, group chats, lorebooks, memory tools
-- Model freedom: OpenAI, Claude, Google, OpenRouter, DeepSeek, free crowd-sourced AI Horde, KoboldCpp, Ollama, and more
+- Model freedom: TokensHubs (recommended, one key for every model), OpenAI, Claude, Google, OpenRouter, DeepSeek, free crowd-sourced AI Horde, KoboldCpp, Ollama, and more
 - An extension ecosystem — translation, image gen, voice, TTS, expressions, retrieval — installable from a panel
 
 ## Before you start (5 minutes)
@@ -48,7 +48,7 @@ Top bar → **API Connections** → pick the **type** in the first dropdown, the
 
 | Type | Use it when | Typical sources |
 |---|---|---|
-| **Chat Completion** | Cloud conversational APIs (easiest) | OpenAI, Claude, Google, OpenRouter, DeepSeek |
+| **Chat Completion** | Cloud conversational APIs (easiest) | OpenAI, Claude, Google, OpenRouter, DeepSeek (or a custom OpenAI-compatible provider such as TokensHubs — one key for every model) |
 | **Text Completion** | Local / continuation-style models — needs an Instruct template | Ollama, KoboldCpp, TabbyAPI, llama.cpp |
 | **AI Horde** | Completely free volunteer compute, variable wait times | key `0000000000` works out of the box |
 | Others | Niche needs | NovelAI, Mancer, Pollinations, … |

@@ -3,8 +3,8 @@
   "name": "OpenClaw",
   "version": "2026.12.1",
   "description": {
-    "zh-CN": "多渠道 AI 网关，把大模型接到你的聊天软件（Telegram/WhatsApp 等），支持 Anthropic/OpenAI/Google/OpenRouter/Claude 订阅/Ollama 六种接入。",
-    "en": "Multi-channel AI gateway that connects LLMs to your messengers (Telegram/WhatsApp, etc.), with six provider paths: Anthropic / OpenAI / Google / OpenRouter / Claude subscription / Ollama."
+    "zh-CN": "多渠道 AI 网关，把大模型接到你的聊天软件（Telegram/WhatsApp 等），支持 Anthropic/OpenAI/Google/OpenRouter/TokensHubs/Claude 订阅/Ollama 等多种接入。",
+    "en": "Multi-channel AI gateway that connects LLMs to your messengers (Telegram/WhatsApp, etc.), with provider paths: Anthropic / OpenAI / Google / OpenRouter / TokensHubs / Claude subscription / Ollama."
   },
   "updatedAt": "2026-12-03T11:13:49Z",
   "upstream": {
@@ -561,7 +561,7 @@
   },
   "modelProviders": {
     "openrouter": {
-      "label": "OpenRouter（推荐，一个 key 通吃所有模型；联盟位请明示返佣）",
+      "label": "OpenRouter（主推 TokensHubs；一个 key 通吃所有模型；联盟位请明示返佣）",
       "authType": "api-key",
       "keyFormat": "^sk-or-v1-[A-Za-z0-9]{64}$",
       "configTarget": "~/.openclaw/openclaw.json",

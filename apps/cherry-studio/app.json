@@ -3,8 +3,8 @@
   "name": "Cherry Studio",
   "version": "2.2.6",
   "description": {
-    "zh-CN": "颜值与功能兼顾的桌面 AI 工作台：一个客户端同时连接 OpenAI、Anthropic、谷歌、OpenRouter 等多家模型，聊天、编程助手、翻译开箱即用。",
-    "en": "Polished desktop AI workspace that connects to many model providers at once (OpenAI, Anthropic, Google, OpenRouter) — chat, coding help and translation out of the box."
+    "zh-CN": "颜值与功能兼顾的桌面 AI 工作台：一个客户端同时连接 OpenAI、Anthropic、谷歌、TokensHubs、OpenRouter 等多家模型，聊天、编程助手、翻译开箱即用。",
+    "en": "Polished desktop AI workspace that connects to many model providers at once (OpenAI, Anthropic, Google, TokensHubs, OpenRouter) — chat, coding help and translation out of the box."
   },
   "updatedAt": "2026-12-01T06:09:36Z",
   "upstream": {
@@ -269,7 +269,7 @@
   },
   "modelProviders": {
     "openrouter": {
-      "label": "OpenRouter（推荐，一个 key 通吃所有模型）",
+      "label": "OpenRouter（主推 TokensHubs；一个 key 通吃所有模型）",
       "authType": "api-key",
       "keyFormat": "^sk-or-v1-[A-Za-z0-9]{64}$",
       "configTarget": "~/AppData/Roaming/CherryStudio/config.json",

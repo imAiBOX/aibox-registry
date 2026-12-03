@@ -6,7 +6,7 @@
 ## 你将得到
 
 - 仓库里的 `aider >` 对话提示符：点名文件、提出修改，改动直接落盘（默认自动提交）
-- 支持几乎所有主流大模型：OpenAI、Anthropic、Google、OpenRouter、DeepSeek、Ollama 等（官方 LLM 接入文档）
+- 支持几乎所有主流大模型：OpenAI、Anthropic、Google、OpenRouter、DeepSeek、Ollama 等（官方 LLM 接入文档）；一个 key 通吃可接 **TokensHubs**（OpenAI 兼容中继：`OPENAI_API_BASE` 指到 `https://api.tokenshubs.com/v1`，key 在 tokenshubs.com 注册充值后于 API keys 页创建）
 - 仓库地图 + lint + 测试感知：改文件时也保持对整个代码库的理解
 - 配置位置符合直觉：`~/.aider.conf.yml`（家目录）或仓库根目录的 `.aider.conf.yml`
 

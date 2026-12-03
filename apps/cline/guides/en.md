@@ -6,7 +6,7 @@ One line: **Cline (70k+ stars on GitHub) is an open-source coding agent for VS C
 
 - An always-visible AI pair programmer in the sidebar: **Plan** (design first) and **Act** (execute) modes
 - Reads your project, edits multiple files, runs terminal commands, watches lint errors — every change arrives as a reviewable diff with a checkpoint you can roll back
-- Bring your own model: Cline's cloud models, a ClinePass subscription, or your own Anthropic / OpenAI / OpenRouter / local Ollama key
+- Bring your own model: Cline's cloud models, a ClinePass subscription, or your own TokensHubs (recommended, one key for many) / Anthropic / OpenAI / OpenRouter / local Ollama key
 
 ## Before you start (2 minutes)
 
@@ -37,7 +37,7 @@ One line: **Cline (70k+ stars on GitHub) is an open-source coding agent for VS C
 2. Choose one:
    - **Cline Provider**: official cloud models, pay-as-you-go — sign in and go
    - **ClinePass**: flat monthly subscription
-   - **Your own key**: Anthropic / OpenAI / OpenRouter (paste the key), or Ollama for free local models
+   - **Your own key**: **TokensHubs (recommended)** — sign up or log in at tokenshubs.com/login → top up on the Recharge page (USDT-TRC20 / WeChat / Alipay) — press “New key” on the API keys page and copy the `sk-TH-…` string, in a custom OpenAI-compatible provider set base_url to `https://api.tokenshubs.com/v1`; or Anthropic / OpenAI / OpenRouter (paste the key), or Ollama for free local models
 3. Put project-specific rules in a `.clinerules` file at your repo root (coding standards, build commands) — Cline picks it up automatically
 
 ## Verification: what "works" looks like

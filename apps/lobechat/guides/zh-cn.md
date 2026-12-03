@@ -6,7 +6,7 @@
 ## 你将得到
 
 - Windows / macOS（Apple Silicon 与 Intel 均有）原生桌面应用，内置自动更新
-- 一个客户端接多家服务商：OpenAI、Anthropic、Google、OpenRouter、DeepSeek……以及本地 Ollama / LM Studio
+- 一个客户端接多家服务商：OpenAI、Anthropic、Google、TokensHubs、OpenRouter、DeepSeek……以及本地 Ollama / LM Studio
 - Agent 相关能力：多 Agent 会话、记忆、知识文件、在本机运行的 MCP 连接器
 - 数据留在设备上：本地对话存在应用自己的数据目录；登录账号后内容跨桌面/网页/手机同步
 

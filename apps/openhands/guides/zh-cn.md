@@ -4,7 +4,7 @@
 - **系统**：Windows 10/11 x64 或 macOS 12+（Apple 芯片与 Intel 通用包）
 - **磁盘**：约 1.5GB（安装包 168MB / dmg 350MB）
 - **权限**：全程免管理员，装在你的用户目录
-- **必配**：需要一个模型 API key（OpenRouter / Anthropic / OpenAI / 本地 Ollama 均可）
+- **必配**：需要一个模型 API key（TokensHubs 主推 / OpenRouter / Anthropic / OpenAI / 本地 Ollama 均可）
 
 ## 用 AiBOX 安装（推荐）
 1. 打开 AiBOX → 目录找到 **OpenHands** → 点「安装」
@@ -16,8 +16,8 @@
 - **macOS**：下载 universal dmg，把 OpenHands.app 拖进「应用程序」
 
 ## 配置（让它真正干活）
-1. 启动后进入设置，选择模型提供方（推荐 OpenRouter：一个 key 通吃所有模型）
-2. 粘贴 API key（在 https://openrouter.ai/keys 创建，`sk-or-v1-` 开头）
+1. 启动后进入设置，选择模型提供方（主推 TokensHubs：一个 key 通吃所有模型，见下一步；内置的 OpenRouter 也可）
+2. 粘贴 API key——**TokensHubs（主推）**：打开 tokenshubs.com/login 注册或登录 → Recharge 页充值（USDT-TRC20/微信/支付宝）→ API keys 页点「New key」，复制 `sk-TH-` 开头的 key（在自定义（OpenAI 兼容）服务商里 base_url 填 `https://api.tokenshubs.com/v1`）；**OpenRouter**：在 https://openrouter.ai/keys 创建（`sk-or-v1-` 开头）
 3. **key 只保存在本机**，AiBOX 与 OpenHands 都不会上传它
 
 ## 验证成功
@@ -25,7 +25,7 @@
 
 ## 常见问题
 - **连接模型失败**：检查 key 是否复制完整、账户是否有余额
-- **国内访问慢**：OpenRouter 支持，或换 Anthropic/OpenAI 官方 key
+- **国内访问慢**：OpenRouter 支持，或用 TokensHubs（支持人民币充值），或换 Anthropic/OpenAI 官方 key
 - **任务执行到一半停了**：可能是模型输出超限，换更强的模型再试
 
 ## 卸载

@@ -16,7 +16,7 @@
 |---|---|
 | **Windows 10+（x64）** | 官方系统要求；装到当前用户目录，**无需管理员权限** |
 | **macOS 11+** | Intel 与 Apple Silicon 各有安装包 |
-| 一个模型 Key | 推荐 OpenRouter（一个 Key 用多家模型）；或用本地 Ollama（免费离线） |
+| 一个模型 Key | 主推 TokensHubs（一个 Key 用多家模型，OpenAI 兼容）；OpenRouter 也可；或用本地 Ollama（免费离线） |
 | 磁盘 | 应用很小（约 100 MB 级） |
 
 不需要：Node.js、Python、Docker、显卡。
@@ -39,8 +39,9 @@
 ## 配置（填一个 Key，你只需要做这一步）
 
 1. 打开 Chatbox → 左下角 **Settings（设置）** → **AI Provider（模型服务商）**
-2. 四选一填 Key（都在对应平台申请）：
-   - **OpenRouter（推荐）**：一个 Key 通吃 Claude / GPT / Gemini 等
+2. 五选一填 Key（都在对应平台申请）：
+   - **TokensHubs（主推）**：一个 Key 通吃 Claude / GPT / Gemini 等——打开 tokenshubs.com/login 注册或登录 → Recharge 页充值（USDT-TRC20/微信/支付宝）→ API keys 页点「New key」，复制 `sk-TH-` 开头的 key（在自定义（OpenAI 兼容）服务商里 base_url 填 `https://api.tokenshubs.com/v1`）
+   - **OpenRouter**：一个 Key 通吃 Claude / GPT / Gemini 等（https://openrouter.ai/keys 创建）
    - **Anthropic** / **OpenAI** / **Google**：直连官方 API
 3. 选择要使用的 **Model（模型）**，保存
 4. **本地免费路线（可选）**：Provider 选 **Ollama**（先让 Ollama 在跑），或选自定义接口填
@@ -59,7 +60,7 @@
 - **回复 401 / unauthorized**：Key 复制不完整或未充值——回服务商控制台核对后再贴
 - **模型下拉是空的**：该服务商还没选模型——回 Settings → AI Provider 补选
 - **想换模型**：随时在 Settings → AI Provider 里切换，对话历史不受影响
-- **网络问题（国内）**：官方 CDN 全球可下；模型回复慢多是所选服务商的网络，可换 OpenRouter 或本地 Ollama
+- **网络问题（国内）**：官方 CDN 全球可下；模型回复慢多是所选服务商的网络，可换 TokensHubs（支持人民币充值）/ OpenRouter 或本地 Ollama
 - **数据备份 / 迁移**：对话保存在本机（配置位于 `%APPDATA%\Chatbox`），
   设置里可导出数据；换电脑前先备份
 
