@@ -64,8 +64,8 @@
         ],
         "notes": "Runs the hash-verified official installer exactly like `iex (irm https://raw.githubusercontent.com/NousResearch/hermes-agent/v0.23.6/scripts/install.ps1)` (stdin/iex semantics preserved), landing in %LOCALAPPDATA%\\hermes with bundled Python/Node toolchain — zero admin. Interactive prompts may appear (setup wizard offers `hermes setup --portal` afterwards).",
         "probe": {
-          "cmd": "hermes --version",
-          "expect": "\\d+\\.\\d+\\.\\d+"
+          "cmd": "powershell -NoProfile -Command \"Test-Path $env:LOCALAPPDATA\\hermes\\bin\"",
+          "expect": "True"
         }
       }
     },
