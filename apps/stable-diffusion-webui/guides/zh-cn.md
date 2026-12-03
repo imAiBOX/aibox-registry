@@ -23,7 +23,7 @@
 ### 路线 A：用 AiBOX 安装（推荐）
 
 1. 打开 AiBOX → 应用目录 → **Stable Diffusion WebUI** → 点「安装」
-2. 下载官方 tag 源码包（哈希校验，国内自动走代理通道）→ 克隆到 `~/sd-webui`
+2. 下载官方 tag 源码包（哈希校验，国内自动走代理通道）→ 解包到 `~/sd-webui`
 3. 自动创建**用户级 venv 虚拟环境**并装依赖——不污染系统 Python、不需要管理员
 4. 首次启动会拉 PyTorch 等大依赖（慢可先设 `PIP_INDEX_URL` 换国内镜像）
 

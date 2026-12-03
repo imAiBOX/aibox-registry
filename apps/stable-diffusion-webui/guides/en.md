@@ -23,7 +23,7 @@ One line: **A1111 is the classic Stable Diffusion web interface** — txt2img, i
 ### Route A: install with AiBOX (recommended)
 
 1. Open AiBOX → app directory → **Stable Diffusion WebUI** → **Install**
-2. It downloads the official tag archive (hash-verified, CN traffic switches gateway automatically) and clones it to `~/sd-webui`
+2. It downloads the official tag archive (hash-verified, CN traffic switches gateway automatically) and unpacks it into `~/sd-webui`
 3. A **user-level venv** is created and dependencies installed — your system Python stays untouched, no admin rights
 4. The first launch pulls PyTorch and friends (set `PIP_INDEX_URL` to a domestic mirror if it's slow)
 

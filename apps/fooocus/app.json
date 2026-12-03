@@ -70,9 +70,9 @@
         "args": [
           "bash",
           "-lc",
-          "git clone --depth 1 -b v2.5.5 https://github.com/lllyasviel/Fooocus.git \"$HOME/Fooocus\" && cd \"$HOME/Fooocus\" && python -m venv venv && ./venv/bin/pip install -r requirements_versions.txt"
+          "set -e; mkdir -p \"$HOME/Fooocus\"; tar -xzf \"$HOME/.aibox/cache/downloads/a5f05c4888178428e250e07fd1163f7c372deeed057482c5da9cd75de36ad89d.gz\" -C \"$HOME/Fooocus\" --strip-components=1; cd \"$HOME/Fooocus\"; python -m venv venv && ./venv/bin/pip install -r requirements_versions.txt"
         ],
-        "notes": "Clones into the user home, builds a user-level venv (zero admin). Prerequisites: git + Python 3.10+. First run fetches large ML deps — set PIP_INDEX_URL to a CN mirror if slow.",
+        "notes": "Unpacks the download step's hash-verified tarball (content-addressed `<sha256>.gz`, no git needed) into `~/Fooocus`, then builds a user-level venv (zero admin). Prerequisites: Python 3.10+. First run fetches large ML deps — set PIP_INDEX_URL to a CN mirror if slow.",
         "probe": {
           "cmd": "bash -lc \"grep -m1 '^version' $HOME/Fooocus/fooocus_version.py || echo no-version-file\"",
           "expect": "version\\s*=\\s*['\"]?\\d+\\.\\d+\\.\\d+"
@@ -264,7 +264,7 @@
     },
     "uninstall": {
       "steps": [
-        "Delete the clone folder (~Fooocus) including venv and generated outputs"
+        "Delete the install folder (~Fooocus) including venv and generated outputs"
       ],
       "residualPaths": [
         "~/Fooocus",

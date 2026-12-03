@@ -30,7 +30,7 @@ One line: **Fooocus is one-click AI image generation** — Midjourney's ease of 
 ### Route A: install with AiBOX (recommended)
 
 1. Open AiBOX → app directory → **Fooocus** → **Install**
-2. It downloads the official tag archive (hash-verified, CN traffic switches gateway automatically) and clones into `~/Fooocus`
+2. It downloads the official tag archive (hash-verified, CN traffic switches gateway automatically) and unpacks it into `~/Fooocus`
 3. A user-level venv is created and `requirements_versions.txt` is installed — no admin rights, system Python untouched
 
 ### Route B: manual install (official commands)

@@ -70,12 +70,12 @@
         "args": [
           "bash",
           "-lc",
-          "git clone --depth 1 -b v1.10.1 https://github.com/AUTOMATIC1111/stable-diffusion-webui.git \"$HOME/sd-webui\" && cd \"$HOME/sd-webui\" && python -m venv venv && ./venv/bin/pip install -r requirements.txt"
+          "set -e; mkdir -p \"$HOME/sd-webui\"; tar -xzf \"$HOME/.aibox/cache/downloads/8c8584a5566098f64e92b4e42061dfe0fb2fb4746aa7a47fce6cf569acda84b8.gz\" -C \"$HOME/sd-webui\" --strip-components=1; cd \"$HOME/sd-webui\"; python -m venv venv && ./venv/bin/pip install -r requirements.txt"
         ],
-        "notes": "Clones into the user home, builds a user-level venv (zero admin). Prerequisites: git + Python 3.10+. First run fetches large ML deps — set PIP_INDEX_URL to a CN mirror if slow.",
+        "notes": "Unpacks the download step's hash-verified tarball (content-addressed `<sha256>.gz`, no git needed) into `~/sd-webui`, then builds a user-level venv (zero admin). Prerequisites: Python 3.10+ (git only needed at first launch: upstream pulls its bundled sub-repositories then). First run fetches large ML deps — set PIP_INDEX_URL to a CN mirror if slow.",
         "probe": {
-          "cmd": "bash -lc \"cd $HOME/sd-webui && git describe --tags 2>/dev/null || echo no-git-tag\"",
-          "expect": "v?\\d+\\.\\d+\\.\\d+"
+          "cmd": "bash -lc \"grep -m1 '^## ' $HOME/sd-webui/CHANGELOG.md || echo no-version-line\"",
+          "expect": "^##\\s+v?\\d+\\.\\d+\\.\\d+"
         }
       }
     }
@@ -257,14 +257,14 @@
     "upgrade": {
       "type": "rerun-dag",
       "probe": {
-        "cmd": "bash -lc \"cd $HOME/sd-webui && git describe --tags 2>/dev/null || echo no-git-tag\"",
-        "expect": "v?\\d+\\.\\d+\\.\\d+"
+        "cmd": "bash -lc \"grep -m1 '^## ' $HOME/sd-webui/CHANGELOG.md || echo no-version-line\"",
+        "expect": "^##\\s+v?\\d+\\.\\d+\\.\\d+"
       },
       "notes": "Re-pull the tag archive and refresh the venv (generated outputs are preserved)."
     },
     "uninstall": {
       "steps": [
-        "Delete the clone folder (~sd-webui) including venv and generated outputs"
+        "Delete the install folder (~sd-webui) including venv and generated outputs"
       ],
       "residualPaths": [
         "~/sd-webui",

@@ -30,7 +30,7 @@
 ### 路线 A：用 AiBOX 安装（推荐）
 
 1. 打开 AiBOX → 应用目录 → **Fooocus** → 点「安装」
-2. 下载官方 tag 源码包（哈希校验，国内自动走代理通道）→ 克隆到 `~/Fooocus`
+2. 下载官方 tag 源码包（哈希校验，国内自动走代理通道）→ 解包到 `~/Fooocus`
 3. 自动创建用户级 venv 并安装 `requirements_versions.txt` 依赖——不需要管理员、不碰系统 Python
 
 ### 路线 B：手动安装（官方命令）
