@@ -1,12 +1,12 @@
 {
   "id": "codex",
   "name": "Codex",
-  "version": "0.170.0",
+  "version": "0.173.0",
   "description": {
     "zh-CN": "Codex 是 OpenAI 开源的编码智能体（Apache-2.0）。自包含单文件，下载即用：在终端里交给它任务，它会自己改代码、执行命令并汇报。需 ChatGPT 账号或 OpenAI API key。",
     "en": "Codex is OpenAI’s open-source coding agent (Apache-2.0). One self-contained executable — download and run: hand it a task and it edits code, executes commands and reports back. Needs a ChatGPT account or OpenAI API key."
   },
-  "updatedAt": "2026-12-02T06:02:03Z",
+  "updatedAt": "2026-12-03T11:15:59Z",
   "upstream": {
     "github": [
       {

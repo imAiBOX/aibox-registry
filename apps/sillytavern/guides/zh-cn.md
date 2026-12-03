@@ -28,7 +28,7 @@
 ### 路线 B：手动安装（官方命令）
 
 ```bash
-git clone --depth 1 -b 1.19.0 https://github.com/SillyTavern/SillyTavern.git ~/SillyTavern
+git clone --depth 1 -b 1.19.1 https://github.com/SillyTavern/SillyTavern.git ~/SillyTavern
 cd ~/SillyTavern && ./start.sh        # Windows 双击 Start.bat 或在 Git Bash 里执行
 ```
 
@@ -37,7 +37,7 @@ cd ~/SillyTavern && ./start.sh        # Windows 双击 Start.bat 或在 Git Bash
 ### 版本与更新（release / staging 双分支）
 
 - 官方维护两个分支：**`release`（推荐，约每月随大版本更新，最稳）** 和 `staging`（每天多次更新，可能随时弄坏，仅供爱折腾者）
-- AiBOX 装的是 `release` 分支的固定 tag（如 1.19.0），要**升级**：在 `~/SillyTavern` 里 `git fetch && git checkout 1.x.y`（或直接 `git pull`）后重跑 `./start.sh`，依赖会自动补齐
+- AiBOX 装的是 `release` 分支的固定 tag（如 1.19.1），要**升级**：在 `~/SillyTavern` 里 `git fetch && git checkout 1.x.y`（或直接 `git pull`）后重跑 `./start.sh`，依赖会自动补齐
 - 想尝鲜新功能：`git checkout staging && ./start.sh`；出问题再切回 `git checkout release`
 
 ## 配置与验证

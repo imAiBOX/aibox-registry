@@ -2,8 +2,8 @@
   "id": "sillytavern",
   "name": "SillyTavern",
   "category": "chat",
-  "version": "1.19.0",
-  "updatedAt": "2026-11-15T18:01:57Z",
+  "version": "1.19.1",
+  "updatedAt": "2026-12-03T11:09:19Z",
   "tagline": {
     "zh-CN": "角色扮演 AI 聊天前端（本地运行，自带浏览器访问）",
     "en": "Roleplay AI chat frontend that runs locally in your browser"
@@ -13,7 +13,7 @@
     "github": [
       {
         "repo": "SillyTavern/SillyTavern",
-        "tag": "1.19.0"
+        "tag": "1.19.1"
       }
     ]
   },
@@ -37,34 +37,34 @@
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/SillyTavern/SillyTavern/archive/refs/tags/1.19.0.tar.gz",
+          "url": "https://github.com/SillyTavern/SillyTavern/archive/refs/tags/1.19.1.tar.gz",
           "region": "global",
           "note": "",
           "operator": "github"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/SillyTavern/SillyTavern/archive/refs/tags/1.19.0.tar.gz",
+          "url": "https://ghfast.top/https://github.com/SillyTavern/SillyTavern/archive/refs/tags/1.19.1.tar.gz",
           "region": "cn",
           "note": "",
           "operator": "github"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/SillyTavern/SillyTavern/archive/refs/tags/1.19.0.tar.gz",
+          "url": "https://gh-proxy.com/https://github.com/SillyTavern/SillyTavern/archive/refs/tags/1.19.1.tar.gz",
           "region": "cn",
           "note": "",
           "operator": "github"
         }
       ],
-      "sha256": "80fcf77ff76c064cff950582fea70dd38c9acb0ef253fcba552676593edcbfee",
-      "sizeBytes": 38080517,
+      "sha256": "ea6f8a324055f787eeb6f9dfb5e7b012489ebb6905fb70f9dbf6e5cdfb0e04e4",
+      "sizeBytes": 38082710,
       "install": {
         "type": "script",
         "args": [
           "bash",
           "-lc",
-          "set -e; rm -rf \"$HOME/SillyTavern\"; mkdir -p \"$HOME/SillyTavern\"; tar -xzf \"$HOME/.aibox/cache/downloads/80fcf77ff76c064cff950582fea70dd38c9acb0ef253fcba552676593edcbfee.gz\" -C \"$HOME/SillyTavern\" --strip-components=1; cd \"$HOME/SillyTavern\"; npm install --no-audit --no-fund"
+          "set -e; rm -rf \"$HOME/SillyTavern\"; mkdir -p \"$HOME/SillyTavern\"; tar -xzf \"$HOME/.aibox/cache/downloads/ea6f8a324055f787eeb6f9dfb5e7b012489ebb6905fb70f9dbf6e5cdfb0e04e4.gz\" -C \"$HOME/SillyTavern\" --strip-components=1; cd \"$HOME/SillyTavern\"; npm install --no-audit --no-fund"
         ],
         "probe": {
           "cmd": "bash -lc \"cat $HOME/SillyTavern/package.json\"",
@@ -75,11 +75,11 @@
       "requires": {
         "node": ">=18,<25"
       },
-      "name": "SillyTavern (source, tag 1.19.0)",
+      "name": "SillyTavern (source, tag 1.19.1)",
       "kind": "app",
-      "version": "1.19.0",
+      "version": "1.19.1",
       "arch": "x64",
-      "hashSource": "Open VSX download fully hashed locally; Content-Length on the download URL matches (2026-11-14 measured)"
+      "hashSource": "GitHub tag source archive 1.19.1 downloaded and sha256'd locally (2026-12-03); Content-Length on the download URL matches."
     }
   ],
   "routes": {

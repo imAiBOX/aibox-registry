@@ -1,17 +1,17 @@
 {
   "id": "hermes-agent",
   "name": "Hermes Agent",
-  "version": "0.23.5",
+  "version": "0.23.6",
   "description": {
     "zh-CN": "Nous Research 出品的开源个人 Agent：一条命令装好，终端里聊天、连 Telegram/Discord 等消息渠道、装技能、跑定时任务；自带 Python/Node 工具链，装在你自己的用户目录，不用管理员权限。",
     "en": "Open-source personal agent from Nous Research — one-command install, chat in the terminal or wire it to Telegram/Discord and other channels, skills and scheduled tasks; bundles its own Python/Node toolchain into your user directory, no admin rights."
   },
-  "updatedAt": "2026-11-12T12:30:00Z",
+  "updatedAt": "2026-12-03T11:06:17Z",
   "upstream": {
     "github": [
       {
         "repo": "NousResearch/hermes-agent",
-        "tag": "v0.23.2"
+        "tag": "v0.23.6"
       }
     ]
   },
@@ -28,21 +28,28 @@
       "id": "hermes-win",
       "name": "Hermes official Windows installer (install.ps1)",
       "kind": "app",
-      "version": "0.23.1",
+      "version": "0.23.6",
       "platforms": [
         "windows"
       ],
       "arch": "x64",
-      "sha256": "9bd2c1402427414a2ac9a3c3f33c66d78073ba81bb2d15634c13a52e9615d2d7",
-      "sizeBytes": 94623,
-      "hashSource": "Official endpoint https://hermes-agent.nousresearch.com/install.ps1 full download sha256 measured locally (2026-11-12); installer script re-verified unchanged on 2026-11-17 (auto-tracks latest release)",
+      "sha256": "956ffc4d1268ea470bfbbd610666fa3190caaeb7ccd1395a05ee33832775dca5",
+      "sizeBytes": 95044,
+      "hashSource": "Official installer script pinned to v0.23.6 (raw.githubusercontent.com/NousResearch/hermes-agent/v0.23.6/scripts/install.ps1), full download sha256 measured locally (2026-12-03); byte-identical to the vendor endpoint at measurement time. Version-pinned raw content is immutable → the daily probe can no longer drift on upstream script edits.",
       "channels": [
         {
           "type": "direct",
-          "url": "https://hermes-agent.nousresearch.com/install.ps1",
+          "url": "https://raw.githubusercontent.com/NousResearch/hermes-agent/v0.23.6/scripts/install.ps1",
           "region": "global",
-          "operator": "Nous Research",
-          "note": "The exact script the official PowerShell one-liner downloads (iex (irm …)). Daily probe re-downloads and re-hashes (package < 5 MB) — a hash drift means upstream changed the installer script and this profile must be re-verified."
+          "operator": "GitHub raw",
+          "note": "Immutable script at tag v0.23.6. The official one-liner serves the same bytes from hermes-agent.nousresearch.com but rewrites them on every upstream edit — pinning the tag keeps the probe hash stable."
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/NousResearch/hermes-agent/v0.23.6/scripts/install.ps1",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "CN acceleration for raw.githubusercontent.com (direct raw is unreachable from CN); same bytes, daily probe re-hashes both channels."
         }
       ],
       "install": {
@@ -53,9 +60,9 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "Invoke-Expression (Get-Content -Raw \"$env:USERPROFILE\\.aibox\\cache\\downloads\\9bd2c1402427414a2ac9a3c3f33c66d78073ba81bb2d15634c13a52e9615d2d7.ps1\")"
+          "Invoke-Expression (Get-Content -Raw \"$env:USERPROFILE\\.aibox\\cache\\downloads\\956ffc4d1268ea470bfbbd610666fa3190caaeb7ccd1395a05ee33832775dca5.ps1\")"
         ],
-        "notes": "Runs the hash-verified official installer exactly like `iex (irm https://hermes-agent.nousresearch.com/install.ps1)` (stdin/iex semantics preserved), landing in %LOCALAPPDATA%\\hermes with bundled Python/Node toolchain — zero admin. Interactive prompts may appear (setup wizard offers `hermes setup --portal` afterwards).",
+        "notes": "Runs the hash-verified official installer exactly like `iex (irm https://raw.githubusercontent.com/NousResearch/hermes-agent/v0.23.6/scripts/install.ps1)` (stdin/iex semantics preserved), landing in %LOCALAPPDATA%\\hermes with bundled Python/Node toolchain — zero admin. Interactive prompts may appear (setup wizard offers `hermes setup --portal` afterwards).",
         "probe": {
           "cmd": "hermes --version",
           "expect": "\\d+\\.\\d+\\.\\d+"
@@ -66,21 +73,28 @@
       "id": "hermes-mac",
       "name": "Hermes official Unix installer (install.sh)",
       "kind": "app",
-      "version": "0.23.5",
+      "version": "0.23.6",
       "platforms": [
         "macos"
       ],
       "arch": "any",
-      "sha256": "c73dad4dcf7c9ecadb98578e28cc763d23d7be3fa1b513545319038795493214",
-      "sizeBytes": 68015,
-      "hashSource": "Official endpoint https://hermes-agent.nousresearch.com/install.sh full download sha256 measured locally (2026-11-12); installer script re-verified unchanged on 2026-11-17 (auto-tracks latest release)",
+      "sha256": "8d965a522cc93defb2690c3928591fb0a2a8b85e8ed727efe385cf868a89068a",
+      "sizeBytes": 69661,
+      "hashSource": "Official installer script pinned to v0.23.6 (raw.githubusercontent.com/NousResearch/hermes-agent/v0.23.6/scripts/install.sh), full download sha256 measured locally (2026-12-03); byte-identical to the vendor endpoint at measurement time. Version-pinned raw content is immutable → the daily probe can no longer drift on upstream script edits.",
       "channels": [
         {
           "type": "direct",
-          "url": "https://hermes-agent.nousresearch.com/install.sh",
+          "url": "https://raw.githubusercontent.com/NousResearch/hermes-agent/v0.23.6/scripts/install.sh",
           "region": "global",
-          "operator": "Nous Research",
-          "note": "The exact script the official `curl -fsSL … | bash` one-liner downloads. Daily probe re-downloads and re-hashes (package < 5 MB); a hash drift = upstream edited the installer → re-verify and bump."
+          "operator": "GitHub raw",
+          "note": "Immutable script at tag v0.23.6. The official one-liner serves the same bytes from hermes-agent.nousresearch.com but rewrites them on every upstream edit — pinning the tag keeps the probe hash stable."
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/NousResearch/hermes-agent/v0.23.6/scripts/install.sh",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "CN acceleration for raw.githubusercontent.com (direct raw is unreachable from CN); same bytes, daily probe re-hashes both channels."
         }
       ],
       "install": {
@@ -88,9 +102,9 @@
         "args": [
           "sh",
           "-c",
-          "set -e; cat \"$HOME/.aibox/cache/downloads/c73dad4dcf7c9ecadb98578e28cc763d23d7be3fa1b513545319038795493214.sh\" | bash"
+          "set -e; cat \"$HOME/.aibox/cache/downloads/8d965a522cc93defb2690c3928591fb0a2a8b85e8ed727efe385cf868a89068a.sh\" | bash"
         ],
-        "notes": "Feeds the hash-verified official installer into bash exactly like `curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash`; installs into ~/.hermes (bundled toolchain, no admin). Interactive prompts possible.",
+        "notes": "Feeds the hash-verified official installer into bash exactly like `curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/v0.23.6/scripts/install.sh | bash`; installs into ~/.hermes (bundled toolchain, no admin). Interactive prompts possible.",
         "probe": {
           "cmd": "bash -lc \"test -x $HOME/.local/bin/hermes\"",
           "expect": "present"
@@ -114,7 +128,7 @@
         "hermes-win",
         "hermes-mac"
       ],
-      "note": "Hermes publishes no GitHub release assets (releases/latest v0.23.1 has 0 assets, measured 2026-11-12) — distribution is the official installer script, so there is no GitHub URL for the gateway list to accelerate. CN region uses the same direct route to hermes-agent.nousresearch.com."
+      "note": "Hermes publishes no GitHub release assets (releases/latest v0.23.6 has 0 assets, measured 2026-12-03) — distribution is the installer script, pinned here at tag v0.23.6 via raw.githubusercontent.com; the gh-proxy gateway accelerates the CN route. CN region uses the same direct route to hermes-agent.nousresearch.com."
     }
   },
   "netConfig": {
@@ -129,13 +143,13 @@
         "prefix": "https://gh-proxy.com/",
         "status": "active",
         "checkedAt": "2026-11-12T12:30:00Z",
-        "note": "Repo-wide gateway list (S3); probed daily against a GitHub release-asset URL. This app's channels are non-GitHub and do not route through it."
+        "note": "Repo-wide gateway list (S3); probed daily against a GitHub release-asset URL. This app routes its CN channel through gh-proxy (raw.githubusercontent.com)."
       },
       {
         "prefix": "https://ghfast.top/",
         "status": "active",
         "checkedAt": "2026-11-12T12:30:00Z",
-        "note": "Repo-wide gateway list (S3); probed daily against a GitHub release-asset URL. This app's channels are non-GitHub and do not route through it."
+        "note": "Repo-wide gateway list (S3); probed daily against a GitHub release-asset URL. This app routes its CN channel through gh-proxy (raw.githubusercontent.com)."
       }
     ]
   },

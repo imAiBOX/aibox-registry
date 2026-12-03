@@ -176,7 +176,7 @@
         "openrouter",
         "openai-compatible"
       ],
-      "updatedAt": "2026-11-16T21:29:10Z"
+      "updatedAt": "2026-12-03T11:04:00Z"
     },
     {
       "id": "hermes-agent",
@@ -206,7 +206,7 @@
         "openai",
         "anthropic"
       ],
-      "updatedAt": "2026-11-12T12:30:00Z"
+      "updatedAt": "2026-12-03T11:06:17Z"
     },
     {
       "id": "nanobot",

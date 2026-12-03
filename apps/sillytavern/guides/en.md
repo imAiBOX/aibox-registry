@@ -28,7 +28,7 @@ One line: **SillyTavern is a roleplay-focused AI chat frontend that runs on your
 ### Route B: manual install (official commands)
 
 ```bash
-git clone --depth 1 -b 1.19.0 https://github.com/SillyTavern/SillyTavern.git ~/SillyTavern
+git clone --depth 1 -b 1.19.1 https://github.com/SillyTavern/SillyTavern.git ~/SillyTavern
 cd ~/SillyTavern && ./start.sh        # Windows: double-click Start.bat, or run in Git Bash
 ```
 
@@ -37,7 +37,7 @@ cd ~/SillyTavern && ./start.sh        # Windows: double-click Start.bat, or run 
 ### Versions & updating (release vs staging)
 
 - Upstream keeps two branches: **`release` (recommended, cut roughly monthly, stable)** and `staging` (multiple daily updates, can break any moment — enthusiasts only)
-- AiBOX pins a `release` tag (e.g. 1.19.0). To **upgrade**: run `git fetch && git checkout 1.x.y` (or `git pull`) inside `~/SillyTavern`, then `./start.sh` — dependencies refresh automatically
+- AiBOX pins a `release` tag (e.g. 1.19.1). To **upgrade**: run `git fetch && git checkout 1.x.y` (or `git pull`) inside `~/SillyTavern`, then `./start.sh` — dependencies refresh automatically
 - Want the newest features: `git checkout staging && ./start.sh`; roll back the same way with `git checkout release`
 
 ## Configuration & verification

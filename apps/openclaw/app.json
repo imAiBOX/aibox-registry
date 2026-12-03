@@ -1,29 +1,29 @@
 {
   "id": "openclaw",
   "name": "OpenClaw",
-  "version": "2026.11.13",
+  "version": "2026.12.1",
   "description": {
     "zh-CN": "多渠道 AI 网关，把大模型接到你的聊天软件（Telegram/WhatsApp 等），支持 Anthropic/OpenAI/Google/OpenRouter/Claude 订阅/Ollama 六种接入。",
     "en": "Multi-channel AI gateway that connects LLMs to your messengers (Telegram/WhatsApp, etc.), with six provider paths: Anthropic / OpenAI / Google / OpenRouter / Claude subscription / Ollama."
   },
-  "updatedAt": "2026-12-01T18:36:31Z",
+  "updatedAt": "2026-12-03T11:13:49Z",
   "upstream": {
     "npm": {
       "name": "openclaw",
-      "version": "2026.11.13"
+      "version": "2026.12.1"
     },
     "github": [
       {
         "repo": "openclaw/openclaw",
-        "tag": "v2026.11.13"
+        "tag": "v2026.12.1"
       },
       {
         "repo": "openclaw/openclaw-windows-node",
-        "tag": "v2026.11.3"
+        "tag": "v2026.12.1"
       },
       {
         "repo": "git-for-windows/git",
-        "tag": "v2.56.1.windows.1"
+        "tag": "v2.56.1.windows.2"
       }
     ]
   },
@@ -165,26 +165,26 @@
       "id": "openclaw-cli",
       "name": "OpenClaw CLI (npm package)",
       "kind": "app",
-      "version": "2026.11.13",
+      "version": "2026.12.1",
       "platforms": [
         "windows",
         "macos"
       ],
       "arch": "any",
-      "sha256": "2fae5b891a0bafa93fcd9b293d1ea09eaf282b099a44c2cfdbf0587ac169ce84",
-      "sizeBytes": 111143345,
-      "hashSource": "Full download sha256 measured 2026-12-01 UTC (source registry.npmjs.org; npm dist.integrity sha512 cross-check passed)",
+      "sha256": "0a3c9da6b743068b590cbc7dab96bd9f17630da7a4c1cf0d1b7ee71101624e92",
+      "sizeBytes": 114253812,
+      "hashSource": "Full download sha256 measured 2026-12-03 UTC (source registry.npmjs.org openclaw-2026.12.1.tgz; npmmirror HEAD 200)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://registry.npmjs.org/openclaw/-/openclaw-2026.11.13.tgz",
+          "url": "https://registry.npmjs.org/openclaw/-/openclaw-2026.12.1.tgz",
           "region": "global",
           "operator": "npm",
           "note": "npm 官方 registry（5.9.4 矩阵 openclaw CLI GLOBAL 主）"
         },
         {
           "type": "mirror",
-          "url": "https://registry.npmmirror.com/openclaw/-/openclaw-2026.11.13.tgz",
+          "url": "https://registry.npmmirror.com/openclaw/-/openclaw-2026.12.1.tgz",
           "region": "cn",
           "operator": "alibaba",
           "note": "阿里 npmmirror（5.9.4 矩阵 CN 主；EXECUTE 经 packageManagerOverrides 注入 --registry，不改用户 npmrc）"
@@ -195,7 +195,7 @@
         "args": [
           "install",
           "-g",
-          "openclaw@2026.11.13"
+          "openclaw@2026.12.1"
         ],
         "notes": "CN 序时 EXECUTE 自动追加 --registry=https://registry.npmmirror.com 与本地 prefix（~/.aibox/prefix），退出即还原，不污染用户全局 npmrc。",
         "probe": {
@@ -208,32 +208,32 @@
       "id": "openclaw-hub-win-x64",
       "name": "OpenClaw Windows Hub (x64)",
       "kind": "app",
-      "version": "v2026.11.3",
+      "version": "v2026.12.1",
       "platforms": [
         "windows"
       ],
       "arch": "x64",
-      "sha256": "42d73eedf62dfe03228c0573f84ac353d21a08e6495e3f3485aaad60a9b123ef",
-      "sizeBytes": 167779288,
-      "hashSource": "GitHub release asset digest (2026-11-17, upstream published sha256)",
+      "sha256": "aed0244c217945a354586161e6d349fe53da2acff4507a57820cfe335a4f19a8",
+      "sizeBytes": 174176736,
+      "hashSource": "GitHub API release v2026.12.1 asset digest 字段（2026-12-03 实测；上游 2026-12-03T07:42Z 发布，audit 后新增）",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/openclaw/openclaw-windows-node/releases/download/v2026.11.3/OpenClawCompanion-Setup-x64.exe",
+          "url": "https://github.com/openclaw/openclaw-windows-node/releases/download/v2026.12.1/OpenClawCompanion-Setup-x64.exe",
           "region": "global",
           "operator": "openclaw",
           "note": "GitHub Releases 直连（5.9.4 矩阵 NSIS/Hub GLOBAL 主）"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/openclaw/openclaw-windows-node/releases/download/v2026.11.3/OpenClawCompanion-Setup-x64.exe",
+          "url": "https://ghfast.top/https://github.com/openclaw/openclaw-windows-node/releases/download/v2026.12.1/OpenClawCompanion-Setup-x64.exe",
           "region": "cn",
           "operator": "ghfast.top",
           "note": "社区 GitHub 加速网关（内容经哈希校验，可整体关闭；2026-11-09 实测 200/同大小）"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/openclaw/openclaw-windows-node/releases/download/v2026.11.3/OpenClawCompanion-Setup-x64.exe",
+          "url": "https://gh-proxy.com/https://github.com/openclaw/openclaw-windows-node/releases/download/v2026.12.1/OpenClawCompanion-Setup-x64.exe",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "社区 GitHub 加速网关（2026-11-09 实测 200/同大小）"
@@ -255,32 +255,32 @@
       "id": "openclaw-hub-win-arm64",
       "name": "OpenClaw Windows Hub (ARM64)",
       "kind": "app",
-      "version": "v2026.11.3",
+      "version": "v2026.12.1",
       "platforms": [
         "windows"
       ],
       "arch": "arm64",
-      "sha256": "7e780a84cf186ffd4e60ba9868ada9cde1ab3e5534898fd68ce25a7fe381f98a",
-      "sizeBytes": 151877664,
-      "hashSource": "GitHub release asset digest (2026-11-17, upstream published sha256)",
+      "sha256": "3f64037fc3a13bf8545d6081ae5ad2298a7d65b1cc7587c27ac7d919f1ed2815",
+      "sizeBytes": 158052496,
+      "hashSource": "GitHub API release v2026.12.1 asset digest 字段（2026-12-03 实测；上游 2026-12-03T07:42Z 发布，audit 后新增）",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/openclaw/openclaw-windows-node/releases/download/v2026.11.3/OpenClawCompanion-Setup-arm64.exe",
+          "url": "https://github.com/openclaw/openclaw-windows-node/releases/download/v2026.12.1/OpenClawCompanion-Setup-arm64.exe",
           "region": "global",
           "operator": "openclaw",
           "note": "GitHub Releases 直连"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/openclaw/openclaw-windows-node/releases/download/v2026.11.3/OpenClawCompanion-Setup-arm64.exe",
+          "url": "https://ghfast.top/https://github.com/openclaw/openclaw-windows-node/releases/download/v2026.12.1/OpenClawCompanion-Setup-arm64.exe",
           "region": "cn",
           "operator": "ghfast.top",
           "note": "社区 GitHub 加速网关"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/openclaw/openclaw-windows-node/releases/download/v2026.11.3/OpenClawCompanion-Setup-arm64.exe",
+          "url": "https://gh-proxy.com/https://github.com/openclaw/openclaw-windows-node/releases/download/v2026.12.1/OpenClawCompanion-Setup-arm64.exe",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "社区 GitHub 加速网关"
@@ -302,32 +302,32 @@
       "id": "git-win-x64",
       "name": "Git for Windows 2.56.1 (x64)",
       "kind": "dependency",
-      "version": "2.56.1",
+      "version": "2.56.1.2",
       "platforms": [
         "windows"
       ],
       "arch": "x64",
-      "sha256": "c330c72e10b408cc39994bfefdb63542b0d93d21699325c3e0bd874af8a5a559",
-      "sizeBytes": 66870448,
-      "hashSource": "GitHub API releases/latest 资产 digest 字段（2026-11-11 实测）",
+      "sha256": "4666c08263a3d9e2b2631cc27a4b4b4fac67ce9815470b8fe10219dc09bd8b1f",
+      "sizeBytes": 75244576,
+      "hashSource": "GitHub API release v2.56.1.windows.2 asset digest 字段（2026-12-03 实测；上游文件名随 windows.2 改为 Git-2.56.1.2-*.exe）",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/Git-2.56.1-64-bit.exe",
+          "url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/Git-2.56.1.2-64-bit.exe",
           "region": "global",
           "operator": "git-for-windows",
           "note": "GitHub Releases 直连（5.9.4 矩阵 Git GLOBAL 主）"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/Git-2.56.1-64-bit.exe",
+          "url": "https://ghfast.top/https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/Git-2.56.1.2-64-bit.exe",
           "region": "cn",
           "operator": "ghfast.top",
           "note": "社区 GitHub 加速网关（CN 备选；winget 为 PLAN 层降级项）"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/Git-2.56.1-64-bit.exe",
+          "url": "https://gh-proxy.com/https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/Git-2.56.1.2-64-bit.exe",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "社区 GitHub 加速网关"
@@ -351,32 +351,32 @@
       "id": "git-win-arm64",
       "name": "Git for Windows 2.56.1 (ARM64)",
       "kind": "dependency",
-      "version": "2.56.1",
+      "version": "2.56.1.2",
       "platforms": [
         "windows"
       ],
       "arch": "arm64",
-      "sha256": "6fe770b534a459d1158011e6ec0cd8390a3bcf44e542bee9e9a650310e111234",
-      "sizeBytes": 64405736,
-      "hashSource": "GitHub API releases/latest 资产 digest 字段（2026-11-11 实测）",
+      "sha256": "5ff5bb442ad5cfead030b4a3e490dc7e7d74b83f3a6b1ed85c8e66529c36cbff",
+      "sizeBytes": 72881112,
+      "hashSource": "GitHub API release v2.56.1.windows.2 asset digest 字段（2026-12-03 实测；上游文件名随 windows.2 改为 Git-2.56.1.2-*.exe）",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/Git-2.56.1-arm64.exe",
+          "url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/Git-2.56.1.2-arm64.exe",
           "region": "global",
           "operator": "git-for-windows",
           "note": "GitHub Releases 直连"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/Git-2.56.1-arm64.exe",
+          "url": "https://ghfast.top/https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/Git-2.56.1.2-arm64.exe",
           "region": "cn",
           "operator": "ghfast.top",
           "note": "社区 GitHub 加速网关"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/Git-2.56.1-arm64.exe",
+          "url": "https://gh-proxy.com/https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/Git-2.56.1.2-arm64.exe",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "社区 GitHub 加速网关"
@@ -399,32 +399,32 @@
       "id": "openclaw-mac-x64",
       "name": "OpenClaw macOS dmg (x86_64)",
       "kind": "app",
-      "version": "2026.11.13",
+      "version": "2026.12.1",
       "platforms": [
         "macos"
       ],
       "arch": "x64",
-      "sha256": "f3eba34c0f4f3d33f091e2d7310acc98ac2b907a060b6873e0d7d4b41e05b7c3",
-      "sizeBytes": 267060093,
-      "hashSource": "GitHub API release v2026.11.13 资产 digest 字段（2026-12-01 实测）",
+      "sha256": "a97f942cb501d5d44333425a31bbcbbad387fe692ef3e0e5d2c38d82ff7789ef",
+      "sizeBytes": 270823925,
+      "hashSource": "GitHub API release v2026.12.1 asset digest 字段（2026-12-03 实测）",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/openclaw/openclaw/releases/download/v2026.11.13/OpenClaw-2026.11.13-x86_64.dmg",
+          "url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.1/OpenClaw-2026.12.1-x86_64.dmg",
           "region": "global",
           "operator": "openclaw",
           "note": "GitHub Releases 直连。"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/openclaw/openclaw/releases/download/v2026.11.13/OpenClaw-2026.11.13-x86_64.dmg",
+          "url": "https://ghfast.top/https://github.com/openclaw/openclaw/releases/download/v2026.12.1/OpenClaw-2026.12.1-x86_64.dmg",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/openclaw/openclaw/releases/download/v2026.11.13/OpenClaw-2026.11.13-x86_64.dmg",
+          "url": "https://gh-proxy.com/https://github.com/openclaw/openclaw/releases/download/v2026.12.1/OpenClaw-2026.12.1-x86_64.dmg",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
@@ -435,7 +435,7 @@
         "args": [
           "bash",
           "-lc",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/f3eba34c0f4f3d33f091e2d7310acc98ac2b907a060b6873e0d7d4b41e05b7c3.dmg\"; rm -rf /Applications/OpenClaw*.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/a97f942cb501d5d44333425a31bbcbbad387fe692ef3e0e5d2c38d82ff7789ef.dmg\"; rm -rf /Applications/OpenClaw*.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "dmg 挂载到临时目录，把内含 .app 拷贝到 /Applications（用户可写），随后卸载并清理挂载点。",
         "probe": {
@@ -448,32 +448,32 @@
       "id": "openclaw-mac-arm64",
       "name": "OpenClaw macOS dmg (ARM64)",
       "kind": "app",
-      "version": "2026.11.13",
+      "version": "2026.12.1",
       "platforms": [
         "macos"
       ],
       "arch": "arm64",
-      "sha256": "2380afe8acac85f8796c342ef1b7988bd7438ed5b17b6c3a946151802ccac3c2",
-      "sizeBytes": 248279480,
-      "hashSource": "GitHub API release v2026.11.13 资产 digest 字段（2026-12-01 实测）",
+      "sha256": "c2ecb72b5a314358cb97a778fe5ae0ca04289e6c790622990c9cc3789f29b15b",
+      "sizeBytes": 252307728,
+      "hashSource": "GitHub API release v2026.12.1 asset digest 字段（2026-12-03 实测）",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/openclaw/openclaw/releases/download/v2026.11.13/OpenClaw-2026.11.13-arm64.dmg",
+          "url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.1/OpenClaw-2026.12.1-arm64.dmg",
           "region": "global",
           "operator": "openclaw",
           "note": "GitHub Releases 直连。"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/openclaw/openclaw/releases/download/v2026.11.13/OpenClaw-2026.11.13-arm64.dmg",
+          "url": "https://ghfast.top/https://github.com/openclaw/openclaw/releases/download/v2026.12.1/OpenClaw-2026.12.1-arm64.dmg",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/openclaw/openclaw/releases/download/v2026.11.13/OpenClaw-2026.11.13-arm64.dmg",
+          "url": "https://gh-proxy.com/https://github.com/openclaw/openclaw/releases/download/v2026.12.1/OpenClaw-2026.12.1-arm64.dmg",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
@@ -484,7 +484,7 @@
         "args": [
           "bash",
           "-lc",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/2380afe8acac85f8796c342ef1b7988bd7438ed5b17b6c3a946151802ccac3c2.dmg\"; rm -rf /Applications/OpenClaw*.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/c2ecb72b5a314358cb97a778fe5ae0ca04289e6c790622990c9cc3789f29b15b.dmg\"; rm -rf /Applications/OpenClaw*.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "同 x64。",
         "probe": {
