@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import {
   stripV, semverTriple, tokenPairs, applyTokens, classifyDrift,
   selectAffectedPackages, planBump, applyBump, branchName, buildPrBody,
-  applyTextPatch,
+  applyTextPatch, measureAll, deferPlan,
 } from '../scripts/auto-bump.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -384,4 +384,139 @@ test('planBump still refuses content-mode packages that DO carry tokens (existin
   const drift = ghDrift({ app: 'aidog', repo: 'AiDog-im/AiDog', currentTag: 'v0.5.88', latestTag: 'v0.5.89' });
   Object.assign(app.packages[0], { hashMode: 'content', contentSha256: 'b'.repeat(64) });
   assert.throws(() => planBump(app, [drift]), /content-mode package requires manual review/);
+});
+
+// ---------------------------------------------------------------- per-package isolation (#279)
+
+/** One entry, two packages — to show deferral granularity inside a source. */
+function twoPkgApp() {
+  return {
+    id: 'demo', name: 'Demo', version: '2.2.0', updatedAt: '2026-11-01T00:00:00Z',
+    upstream: { github: [{ repo: 'acme/demo', tag: 'v2.2.0' }] },
+    packages: [
+      { id: 'demo-win', kind: 'app', version: '2.2.0', sha256: 'a'.repeat(64), sizeBytes: 100,
+        channels: [{ type: 'direct', url: 'https://github.com/acme/demo/releases/download/v2.2.0/Demo-2.2.0-setup.exe' }],
+        install: { type: 'nsis-silent', args: ['/S'] } },
+      { id: 'demo-mac', kind: 'app', version: '2.2.0', sha256: 'b'.repeat(64), sizeBytes: 200,
+        channels: [{ type: 'direct', url: 'https://github.com/acme/demo/releases/download/v2.2.0/Demo-2.2.0.dmg' }],
+        install: { type: 'script', args: ['hdiutil'] } },
+    ],
+  };
+}
+
+test('measureAll isolates per-package failures — one 404 does not block the rest', async () => {
+  const app = openclawLike();
+  const plan = planBump(app, [
+    ghDrift({ app: 'openclaw', repo: 'openclaw/openclaw', latestTag: 'v2026.11.4' }),
+    ghDrift({ app: 'openclaw', source: 'npm', package: 'openclaw', currentTag: '2026.11.3', latestTag: '2026.11.4' }),
+  ]);
+  assert.deepEqual(plan.affected, ['openclaw-mac-arm64', 'openclaw-cli']);
+  const { evidence, failed } = await measureAll(app, plan, async (_a, _p, id) => {
+    if (id === 'openclaw-cli') throw new Error('Expected complete GET 200, got 404');
+    return evidenceFor([id])[id];
+  });
+  assert.deepEqual(Object.keys(evidence), ['openclaw-mac-arm64']); //其余包照常有证据
+  assert.deepEqual(failed.map((f) => f.id), ['openclaw-cli']);
+  assert.match(failed[0].reason, /404/);
+});
+
+test('measureAll throws only when NOTHING of the group could be measured', async () => {
+  const app = githubApp();
+  const plan = planBump(app, [ghDrift()]);
+  await assert.rejects(
+    () => measureAll(app, plan, async () => { throw new Error('HTTP 404'); }),
+    /no package of this group could be measured/);
+});
+
+test('deferPlan: failing package skipped, its source tag deferred, rest of the group bumps', async () => {
+  const app = openclawLike();
+  const gh = ghDrift({ app: 'openclaw', repo: 'openclaw/openclaw', latestTag: 'v2026.11.4' });
+  const npm = ghDrift({ app: 'openclaw', source: 'npm', package: 'openclaw', currentTag: '2026.11.3', latestTag: '2026.11.4' });
+  const plan = planBump(app, [gh, npm]);
+  const { evidence, failed } = await measureAll(app, plan, async (_a, _p, id) => {
+    if (id === 'openclaw-cli') throw new Error('Expected complete GET 200, got 404');
+    return evidenceFor([id])[id];
+  });
+  const { effPlan, deferred, keptDrifts } = deferPlan(plan, evidence, failed);
+  // 被挡的源：tag 不写、包级粒度记录、原 drift 对象保留给下次探测重试
+  assert.equal(effPlan.entries.length, 2); // 两个源都在（其中 npm 源标 deferred）
+  assert.equal(effPlan.entries[1].deferred, true);
+  assert.equal(effPlan.entries[0].deferred, undefined);
+  assert.deepEqual(effPlan.affected, ['openclaw-mac-arm64']); // 无证据的失败包被排除
+  assert.equal(deferred.length, 1);
+  assert.match(deferred[0].source, /npm `openclaw`/);
+  assert.deepEqual(deferred[0].packages.map((p) => p.id), ['openclaw-cli']);
+  assert.match(deferred[0].packages[0].reason, /404/);
+  assert.equal(keptDrifts[0], npm); // 同一对象 → main() 可保留进 drifts.json
+  // 应用后：健康源 bump，被挡源 tag/包完全不动
+  const out = applyBump(app, effPlan, evidence, '2026-12-04T00:00:00Z');
+  assert.equal(out.upstream.github[0].tag, 'v2026.11.4');
+  assert.equal(out.upstream.npm.version, '2026.11.3'); // 被挡源 tag 不动
+  const cli = out.packages.find((p) => p.id === 'openclaw-cli');
+  assert.equal(cli.version, '2026.11.3'); // 被挡包版本/渠道/Sha 全不动
+  assert.ok(cli.channels[0].url.includes('openclaw-2026.11.3.tgz'));
+  assert.equal(cli.sha256, 'd'.repeat(64));
+  const mac = out.packages.find((p) => p.id === 'openclaw-mac-arm64');
+  assert.equal(mac.version, 'v2026.11.4');
+  assert.equal(mac.sha256, '9'.repeat(64));
+});
+
+test('one 404 does not block the sibling package of the same source from the PR', () => {
+  // 核心回归（#279）：同源两包，一包 404 → 另一包照常 bump 进 PR，
+  // 只有失败包与其源的 tag 被推迟（下次探测重试）。
+  const app = twoPkgApp();
+  const drift = ghDrift({ app: 'demo' });
+  const plan = planBump(app, [drift]);
+  assert.deepEqual(plan.affected, ['demo-win', 'demo-mac']);
+  const failed = [{ id: 'demo-win', reason: 'Expected complete GET 200, got 404' }];
+  const evidence = evidenceFor(['demo-mac']);
+  const { effPlan, deferred, keptDrifts } = deferPlan(plan, evidence, failed);
+  assert.deepEqual(effPlan.affected, ['demo-mac']); // 兄弟包仍在 PR 范围内
+  assert.equal(effPlan.entries[0].deferred, true); // 但该源的 tag 推迟
+  assert.deepEqual(deferred[0].packages.map((p) => p.id), ['demo-win']);
+  assert.equal(keptDrifts[0], drift);
+  const out = applyBump(app, effPlan, evidence, '2026-12-04T00:00:00Z');
+  assert.equal(out.upstream.github[0].tag, 'v2.2.0'); // tag 不动 → 明天重试
+  const win = out.packages.find((p) => p.id === 'demo-win');
+  assert.equal(win.version, '2.2.0'); // 失败包完全不动
+  assert.equal(win.sha256, 'a'.repeat(64));
+  assert.ok(win.channels[0].url.includes('/v2.2.0/'));
+  const mac = out.packages.find((p) => p.id === 'demo-mac');
+  assert.equal(mac.version, '2.2.1'); // 兄弟包照常 bump
+  assert.ok(mac.channels[0].url.includes('/v2.2.1/'));
+  assert.equal(mac.sha256, '9'.repeat(64));
+});
+
+test('retry day: a package already rewritten to the new version does not trip the no-token guard', () => {
+  // 推迟的源次日重试：昨天已 bump 的兄弟包 URL 只带新版本 token，
+  // 不得被「references the repo but carries no version token」误杀；
+  // 真正不可重写的（commit-pinned）仍然拒绝（见上方 aidog 用例）。
+  const app = twoPkgApp();
+  app.packages[1].version = '2.2.1';
+  app.packages[1].channels[0].url = 'https://github.com/acme/demo/releases/download/v2.2.1/Demo-2.2.1.dmg';
+  const plan = planBump(app, [ghDrift({ app: 'demo' })]);
+  assert.deepEqual(plan.affected, ['demo-win']); // 已到新版的不再入选
+  assert.equal(plan.entries[0].deferred, undefined);
+  const out = applyBump(app, plan, evidenceFor(plan.affected), '2026-12-04T00:00:00Z');
+  assert.equal(out.upstream.github[0].tag, 'v2.2.1'); // tag 终于可 bump
+  assert.equal(out.packages[1].version, '2.2.1'); // 已新版的包保持不动
+});
+
+test('buildPrBody lists deferred sources with package-level reasons', () => {
+  const app = githubApp();
+  const plan = planBump(app, [ghDrift()]);
+  const ev = evidenceFor(plan.affected);
+  const body = buildPrBody(app, plan, ev, { ok: 1, total: 1, newVersion: '2.2.1' },
+    '2026-12-04T00:00:00Z',
+    [{ source: 'github `acme/demo`', packages: [{ id: 'demo-win', reason: 'Expected complete GET 200, got 404' }] }]);
+  assert.match(body, /Deferred source\(s\)/);
+  assert.match(body, /\| github `acme\/demo` \| `demo-win` \| Expected complete GET 200, got 404 \|/);
+  assert.match(body, /tag is kept on the recorded value/);
+  assert.match(body, /deferred source\(s\): 1/);
+  assert.match(body, /excluded from this re-HEAD/);
+  // 未传 deferred 时输出与旧版一致（默认参数不改既有形状）
+  const plain = buildPrBody(app, plan, ev, { ok: 1, total: 1, newVersion: '2.2.1' }, '2026-12-04T00:00:00Z');
+  assert.doesNotMatch(plain, /Deferred source/);
+  // public-surface sanitization（同 buildPrBody 既有断言）
+  assert.doesNotMatch(body, /批\s*次|方\s*案\s*书|C\s*总|PH\s*ASE|PRODUC\s*T[-]PL\s*AN|AD\s*R-0/i);
 });

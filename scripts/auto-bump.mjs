@@ -14,6 +14,14 @@
 // Idempotency: if an open PR already exists for chore/upstream-<app>-, the
 // group is skipped (the PR is the reminder; the run still fails until merge).
 //
+// Per-package isolation (#279): a package whose new asset cannot be measured
+// (404 / renamed asset / network) is skipped — version, channels and sha stay
+// untouched — and its source's tag is deferred: the drift is kept in
+// drifts.json with a package-granular note (the workflow files it as an
+// issue) so a later probe run retries it (once the group has no open bump
+// PR), while every other package of the group still ships as a PR. Only a group where NOTHING could be measured
+// fails as a whole (drift kept, "Manual PR needed" note, retried tomorrow).
+//
 // Usage:
 //   node scripts/auto-bump.mjs [--dry-run] [--drifts <path>]
 //     --dry-run   measure + edit + validate + re-HEAD, then restore the file;
@@ -49,6 +57,17 @@ export function semverTriple(v) {
   // app.version stale after a bump, as happened to codex 0.170.0 → 0.173.0).
   const m = /(\d+)\.(\d+)\.(\d+)/.exec(stripV(String(v)));
   return m ? `${m[1]}.${m[2]}.${m[3]}` : null;
+}
+
+/** Version tokens of ONE tag: the tag itself, stripped, and its semver triple. */
+export function versionTokens(tag) {
+  const raw = String(tag);
+  const out = [raw];
+  const s = stripV(raw);
+  if (s !== raw) out.push(s);
+  const t = semverTriple(raw);
+  if (t) out.push(t);
+  return [...new Set(out)].filter((x) => x.length >= 4);
 }
 
 /** Version-token replacements for a drift: longest tokens first, deduped. */
@@ -149,13 +168,13 @@ export function planBump(app, drifts) {
       if (!ref || ref.tag === d.latestTag) continue; // already current
       const norm = { ...d, currentTag: ref.tag };
       const pairs = tokenPairs(norm);
-      entries.push({ drift: norm, pairs, affected: selectAffectedPackages(app, norm, pairs) });
+      entries.push({ drift: norm, pairs, affected: selectAffectedPackages(app, norm, pairs), orig: d });
     } else if (d.source === 'npm') {
       const ref = app.upstream?.npm;
       if (!ref || ref.version === d.latestTag) continue;
       const norm = { ...d, currentTag: ref.version };
       const pairs = tokenPairs(norm);
-      entries.push({ drift: norm, pairs, affected: selectAffectedPackages(app, norm, pairs) });
+      entries.push({ drift: norm, pairs, affected: selectAffectedPackages(app, norm, pairs), orig: d });
     }
     // unknown source → not bumpable here, treated as stale/skip
   }
@@ -173,8 +192,16 @@ export function planBump(app, drifts) {
       ? `github.com/${e.drift.repo}/`
       : `/${e.drift.package}/-/`;
     for (const pkg of app.packages || []) {
-      const refs = (pkg.channels || []).some((c) => String(c.url || '').includes(mark));
+      const urls = (pkg.channels || []).map((c) => String(c.url || ''));
+      const refs = urls.some((u) => u.includes(mark));
       if (refs && !affected.includes(pkg.id)) {
+        // A URL already carrying the NEW version token was rewritten by an
+        // earlier run of this flow (deferred source, retried) — it ships the
+        // new version, so refusing would be wrong. Everything else that
+        // references the source without a rewritable token (commit-pinned
+        // archive, renamed asset) still refuses below.
+        const newToks = versionTokens(e.drift.latestTag);
+        if (urls.some((u) => newToks.some((t) => u.includes(t)))) continue;
         throw new Error(
           `${pkg.id}: channel references ${mark} but carries no version token ` +
           `(commit-pinned archive or renamed asset?) — manual review required`);
@@ -193,6 +220,47 @@ export function planBump(app, drifts) {
   };
 }
 
+/**
+ * Split a measured plan around per-package measurement failures (#279):
+ * - the FAILED packages are skipped (no evidence → excluded from `affected`,
+ *   so their version/channels/sha stay untouched);
+ * - their SOURCE (upstream entry) is marked deferred: its tag is not written
+ *   either, so the next probe run re-detects the drift and retries (a
+ *   transient 404 — e.g. an npm tarball not yet propagated — self-heals);
+ * - every other package of the group still ships in this PR.
+ *
+ * Returns { effPlan, deferred, keptDrifts } (deferred/keptDrifts parallel;
+ * keptDrifts holds the ORIGINAL drift objects so main() can keep them in
+ * drifts.json with a package-granular note → the workflow files an issue).
+ *
+ * Deferral is per-source only for the TAG: packages are skipped strictly
+ * per package. A half-bumped source is retry-safe because planBump's no-token
+ * guard accepts URLs already carrying the new version token (they were
+ * rewritten by a previous run of this very flow).
+ */
+export function deferPlan(plan, evidence, failed) {
+  if (!failed || failed.length === 0) {
+    return { effPlan: plan, deferred: [], keptDrifts: [] };
+  }
+  const failedIds = new Set(failed.map((f) => f.id));
+  const deferredEntries = plan.entries.filter((e) => e.affected.some((id) => failedIds.has(id)));
+  const deferred = deferredEntries.map((e) => ({
+    source: e.drift.source === 'github'
+      ? `github \`${e.drift.repo}\``
+      : `npm \`${e.drift.package}\``,
+    packages: e.affected
+      .filter((id) => failedIds.has(id))
+      .map((id) => ({ id, reason: failed.find((f) => f.id === id).reason })),
+  }));
+  const effPlan = {
+    ...plan,
+    entries: plan.entries.map((e) =>
+      deferredEntries.includes(e) ? { ...e, deferred: true } : e),
+    affected: plan.affected.filter((id) => evidence[id]),
+  };
+  return { effPlan, deferred, keptDrifts: deferredEntries.map((e) => e.orig) };
+}
+
 export function branchName(appId, rawVersion) {
   return `${BRANCH_PREFIX}${appId}-${String(rawVersion).replace(/[^A-Za-z0-9._-]/g, '-')}`;
 }
@@ -202,6 +270,7 @@ export function applyBump(app, plan, evidence, stamp) {
   requireByteMode(app, plan.affected);
   const out = JSON.parse(JSON.stringify(app));
   for (const e of plan.entries) {
+    if (e.deferred) continue; // deferred source: tag stays put (probe retries it)
     if (e.drift.source === 'github') {
       const ref = (out.upstream?.github || []).find((g) => g.repo === e.drift.repo);
       if (ref) ref.tag = e.drift.latestTag;
@@ -350,7 +419,7 @@ export function applyTextPatch(origText, before, after) {
   return text;
 }
 
-export function buildPrBody(app, plan, evidence, verification, stamp) {
+export function buildPrBody(app, plan, evidence, verification, stamp, deferred = []) {
   const L = [];
   L.push(`Automated bump of \`${app.id}\`: ${plan.oldVersion} → ${verification.newVersion}.`);
   L.push('');
@@ -358,10 +427,11 @@ export function buildPrBody(app, plan, evidence, verification, stamp) {
   L.push('| source | recorded | upstream |');
   L.push('|---|---|---|');
   for (const e of plan.entries) {
+    const deferredMark = e.deferred ? ' _(deferred — package measurement failed, tag kept for retry)_' : '';
     if (e.drift.source === 'github') {
-      L.push(`| github \`${e.drift.repo}\` | \`${e.drift.currentTag}\` | \`${e.drift.latestTag}\`${e.drift.publishedAt ? ` (published ${e.drift.publishedAt})` : ''} |`);
+      L.push(`| github \`${e.drift.repo}\` | \`${e.drift.currentTag}\` | \`${e.drift.latestTag}\`${e.drift.publishedAt ? ` (published ${e.drift.publishedAt})` : ''}${deferredMark} |`);
     } else {
-      L.push(`| npm \`${e.drift.package}\` | \`${e.drift.currentTag}\` | \`${e.drift.latestTag}\` |`);
+      L.push(`| npm \`${e.drift.package}\` | \`${e.drift.currentTag}\` | \`${e.drift.latestTag}\`${deferredMark} |`);
     }
   }
   L.push('');
@@ -380,9 +450,27 @@ export function buildPrBody(app, plan, evidence, verification, stamp) {
     if (ev) L.push(`- ${id}: ${ev.url}`);
   }
   L.push('');
+  if (deferred.length) {
+    L.push('### Deferred source(s) — NOT bumped in this PR (package measurement failed)');
+    L.push('| source | package | reason |');
+    L.push('|---|---|---|');
+    for (const d of deferred) {
+      for (const p of d.packages) L.push(`| ${d.source} | \`${p.id}\` | ${p.reason} |`);
+    }
+    L.push('');
+    L.push('Only the package(s) listed above stay at their current version in this PR; ' +
+      "their source's tag is kept on the recorded value so the next probe run " +
+      're-detects and retries it — a transient failure (e.g. a not-yet-propagated ' +
+      'tarball) heals itself. Other packages of the same source are bumped normally. ' +
+      'If it keeps failing, bump that source manually in `apps/<id>/app.json`.');
+    L.push('');
+  }
   L.push('### Verification');
   L.push('- `scripts/validate.mjs`: passed');
   L.push(`- channel re-HEAD after bump: ${verification.ok}/${verification.total} OK (Content-Length == sizeBytes where reported), 0 failures`);
+  if (deferred.length) {
+    L.push(`- deferred source(s): ${deferred.length} — the failed package(s) above are excluded from this re-HEAD (untouched)`);
+  }
   L.push(`- measured at ${stamp}`);
   L.push('');
   L.push('Opened automatically by the daily liveness probe; please review the evidence table before merging.');
@@ -497,42 +585,65 @@ function sh(cmd, args, opts = {}) {
 }
 const git = (args) => sh('git', args);
 
-async function measureAll(app, plan) {
-  const evidence = {};
-  for (const id of plan.affected) {
-    const pkg = (app.packages || []).find((p) => p.id === id);
-    if (!pkg || !(pkg.channels || []).length) continue;
-    const direct = pkg.channels.find((c) => c.type === 'direct') || pkg.channels[0];
-    const entry = plan.entries.find((e) => e.affected.includes(id));
-    const newUrl = applyTokens(direct.url, entry.pairs);
-    let ev = null;
-    if (entry.drift.source === 'github' &&
-        newUrl.includes(`github.com/${entry.drift.repo}/releases/download/`)) {
-      const rel = await releaseFor(entry.drift.repo, entry.drift.latestTag);
-      const assetName = newUrl.split('/').pop().split('?')[0];
-      const asset = (rel?.assets || []).find((a) => a.name === assetName);
-      const m = asset && /^sha256:([0-9a-f]{64})$/.exec(asset.digest || '');
-      if (m && Number.isInteger(asset.size) && asset.size > 0) {
-        ev = {
-          sha256: m[1], sizeBytes: asset.size, url: newUrl,
-          method: 'GitHub API release asset digest',
-        };
-      }
-    }
-    if (!ev) {
-      const dl = await downloadSha(newUrl);
+/** Measure ONE affected package; throws when its new asset cannot be acquired. */
+async function measurePackage(app, plan, id) {
+  const pkg = (app.packages || []).find((p) => p.id === id);
+  if (!pkg || !(pkg.channels || []).length) return null;
+  const direct = pkg.channels.find((c) => c.type === 'direct') || pkg.channels[0];
+  const entry = plan.entries.find((e) => e.affected.includes(id));
+  const newUrl = applyTokens(direct.url, entry.pairs);
+  let ev = null;
+  if (entry.drift.source === 'github' &&
+      newUrl.includes(`github.com/${entry.drift.repo}/releases/download/`)) {
+    const rel = await releaseFor(entry.drift.repo, entry.drift.latestTag);
+    const assetName = newUrl.split('/').pop().split('?')[0];
+    const asset = (rel?.assets || []).find((a) => a.name === assetName);
+    const m = asset && /^sha256:([0-9a-f]{64})$/.exec(asset.digest || '');
+    if (m && Number.isInteger(asset.size) && asset.size > 0) {
       ev = {
-        sha256: dl.sha256, sizeBytes: dl.bytes, url: newUrl,
-        method: `full download sha256 (${new URL(newUrl).host})`,
+        sha256: m[1], sizeBytes: asset.size, url: newUrl,
+        method: 'GitHub API release asset digest',
       };
     }
-    ev.old = { sha256: pkg.sha256, sizeBytes: pkg.sizeBytes };
-    ev.hashSource = ev.method.startsWith('GitHub')
-      ? `GitHub API release asset digest (measured ${nowIso().slice(0, 10)} UTC by auto-bump CI)`
-      : `Full download sha256 measured ${nowIso().slice(0, 10)} UTC by auto-bump CI (source ${new URL(newUrl).host})`;
-    evidence[id] = ev;
   }
-  return evidence;
+  if (!ev) {
+    const dl = await downloadSha(newUrl);
+    ev = {
+      sha256: dl.sha256, sizeBytes: dl.bytes, url: newUrl,
+      method: `full download sha256 (${new URL(newUrl).host})`,
+    };
+  }
+  ev.old = { sha256: pkg.sha256, sizeBytes: pkg.sizeBytes };
+  ev.hashSource = ev.method.startsWith('GitHub')
+    ? `GitHub API release asset digest (measured ${nowIso().slice(0, 10)} UTC by auto-bump CI)`
+    : `Full download sha256 measured ${nowIso().slice(0, 10)} UTC by auto-bump CI (source ${new URL(newUrl).host})`;
+  return ev;
+}
+
+/**
+ * Per-package isolated measurement (#279): one package's asset failure
+ * (404 / renamed asset / network) must not drag down the rest of the app
+ * group — that coupling kept whole groups (openclaw) without a PR for weeks.
+ * Returns { evidence, failed } with failed = [{ id, reason }]; throws only
+ * when NOTHING of the group could be measured (whole-group failure).
+ * `measure` is injectable for offline tests.
+ */
+export async function measureAll(app, plan, measure = measurePackage) {
+  const evidence = {};
+  const failed = [];
+  for (const id of plan.affected) {
+    try {
+      const ev = await measure(app, plan, id);
+      if (ev) evidence[id] = ev;
+    } catch (e) {
+      failed.push({ id, reason: String(e.message || e).slice(0, 200) });
+    }
+  }
+  if (failed.length && Object.keys(evidence).length === 0) {
+    throw new Error(`no package of this group could be measured — ` +
+      failed.map((f) => `${f.id}: ${f.reason}`).join('; '));
+  }
+  return { evidence, failed };
 }
 
 async function verifyChannels(edited, plan) {
@@ -580,7 +691,6 @@ async function processGroup(appId, groupDrifts, ctx) {
     console.log(`auto-bump: ${appId} — drift already current in app.json, nothing to do`);
     return { status: 'stale' };
   }
-  const branch = branchName(appId, plan.rawVersion);
   if (!ctx.dryRun) {
     const existing = findOpenBumpPr(appId);
     if (existing) {
@@ -590,9 +700,21 @@ async function processGroup(appId, groupDrifts, ctx) {
   }
 
   console.log(`auto-bump: ${appId} — measuring ${plan.affected.length} package(s) for ${plan.rawVersion} …`);
-  const evidence = await measureAll(app, plan);
+  const { evidence, failed: measureFailed } = await measureAll(app, plan);
+  // Per-package isolation (#279): packages that could not be measured are
+  // skipped (untouched) and their source's tag is deferred — the next probe
+  // run re-detects and retries it (transient 404s self-heal) while every
+  // other package of the group still ships as a PR. Only a group where
+  // NOTHING could be measured fails (measureAll throws above).
+  const { effPlan, deferred, keptDrifts } = deferPlan(plan, evidence, measureFailed);
+  if (deferred.length) {
+    console.warn(`auto-bump: ${appId} — deferring ${deferred.length} source(s): ` +
+      deferred.map((d) => `${d.source} (${d.packages.map((p) => p.id).join(', ')})`).join('; ') +
+      ` — bumping ${effPlan.affected.length} package(s) instead`);
+  }
+  const branch = branchName(appId, effPlan.rawVersion);
   const stamp = nowIso();
-  const edited = applyBump(app, plan, evidence, stamp);
+  const edited = applyBump(app, effPlan, evidence, stamp);
   const text = applyTextPatch(orig, app, edited);
 
   if (!ctx.dryRun) {
@@ -608,33 +730,40 @@ async function processGroup(appId, groupDrifts, ctx) {
     restore();
     throw new Error(`validate.mjs failed: ${(v.err || v.out).slice(0, 300)}`);
   }
-  const verification = await verifyChannels(edited, plan);
+  const verification = await verifyChannels(edited, effPlan);
   if (verification.failures.length) {
     restore();
     throw new Error(`channel re-HEAD failed: ${verification.failures.slice(0, 3).join('; ')}`);
   }
 
-  const title = `chore: bump ${appId} to ${plan.rawVersion}`;
-  const body = buildPrBody(edited, plan, evidence,
-    { ...verification, newVersion: edited.version }, stamp);
+  const title = `chore: bump ${appId} to ${effPlan.rawVersion}`;
+  const body = buildPrBody(edited, effPlan, evidence,
+    { ...verification, newVersion: edited.version }, stamp, deferred);
 
   if (ctx.dryRun) {
     restore();
     const summary = {
       dryRun: true, app: appId, branch, title,
       version: `${plan.oldVersion} → ${edited.version}`,
-      packages: plan.affected.map((id) => ({
+      packages: effPlan.affected.map((id) => ({
         id,
         sha256: `${evidence[id].old.sha256.slice(0, 12)}… → ${evidence[id].sha256.slice(0, 12)}…`,
         sizeBytes: `${evidence[id].old.sizeBytes} → ${evidence[id].sizeBytes}`,
         method: evidence[id].method,
         url: evidence[id].url,
       })),
+      ...(deferred.length ? {
+        deferred: deferred.map((d) => ({
+          source: d.source,
+          packages: d.packages,
+          action: 'failed package(s) skipped; source tag kept so the next probe run retries it; drift retained',
+        })),
+      } : {}),
       verification: `${verification.ok}/${verification.total} OK, 0 failures`,
       prBody: body,
     };
     console.log(JSON.stringify(summary, null, 2));
-    return { status: 'dry-run' };
+    return { status: 'dry-run', deferred, keptDrifts };
   }
 
   const add = git(['add', '--', relPath]);
@@ -658,7 +787,7 @@ async function processGroup(appId, groupDrifts, ctx) {
   }
   const prUrl = create.out.trim().split('\n').pop();
   console.log(`auto-bump: ${appId} — opened ${prUrl}`);
-  return { status: 'created', branch, pr: prUrl };
+  return { status: 'created', branch, pr: prUrl, deferred, keptDrifts };
 }
 
 async function main() {
@@ -717,11 +846,26 @@ async function main() {
   for (const [appId, ds] of groups) {
     try {
       const res = await processGroup(appId, ds, ctx);
-      remaining = remaining.filter((d) => !ds.includes(d));
+      // Deferred sources keep their drift (package-granular note below) so the
+      // next probe run retries them; everything else in the group resolves.
+      const kept = new Set(res.keptDrifts || []);
+      remaining = remaining.filter((d) => !ds.includes(d) || kept.has(d));
+      // keptDrifts[i] pairs with deferred[i] (same source, same order)
+      (res.keptDrifts || []).forEach((d, i) => {
+        const note = (res.deferred || [])[i];
+        const src = note ? `${note.source}: ` : '';
+        const pkgs = note ? note.packages.map((p) => `\`${p.id}\` (${p.reason})`).join(', ') : '';
+        d.body = `${d.body}\n\nAuto-bump deferred this source — package measurement failed: ` +
+          `${src}${pkgs}\nThe rest of the group was bumped in ${res.pr || '(dry-run)'}. ` +
+          `This source keeps its recorded tag; auto-bump retries it on a later probe run ` +
+          `(once this group has no open bump PR). If it keeps failing, ` +
+          `update apps/${appId}/app.json manually.`;
+      });
       if (res.status === 'created' || res.status === 'existing') {
         bumps.push({
           app: appId, status: res.status, branch: res.branch, pr: res.pr || null,
           version: planRawFor(ds),
+          ...(res.deferred?.length ? { deferred: res.deferred } : {}),
         });
       }
       persist();
@@ -750,7 +894,7 @@ function planRawFor(ds) {
   return stripV(primary.latestTag);
 }
 
-export { measureAll, verifyChannels }; // exported for debugging/introspection
+export { verifyChannels }; // exported for debugging/introspection
 
 // ============================================================ entry guard
 
