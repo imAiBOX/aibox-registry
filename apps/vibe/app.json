@@ -1,0 +1,350 @@
+{
+  "id": "vibe",
+  "name": "Vibe",
+  "version": "3.4.0",
+  "description": {
+    "zh-CN": "完全离线的音视频转录桌面应用：把音频/视频拖进去就地转成文字（Whisper、Parakeet 等模型），支持字幕导出、批量转录、网页链接转录与语音识别总结，数据不出本机。",
+    "en": "Fully offline audio/video transcription desktop app: drop a file and transcribe it locally (Whisper, Parakeet and more), with subtitle export, batch mode, URL transcription and AI summaries — your media never leaves your machine."
+  },
+  "updatedAt": "2026-12-04T00:30:00Z",
+  "upstream": {
+    "github": [
+      {
+        "repo": "thewh1teagle/vibe",
+        "tag": "v3.4.0"
+      }
+    ]
+  },
+  "runtime": {
+    "bundled": true,
+    "node": {
+      "recommended": "not required (desktop bundle ships its own runtime)",
+      "supported": "not required (desktop bundle ships its own runtime)"
+    },
+    "disallowed": [],
+    "note": "Tauri（Rust + 系统 WebView）桌面应用，自带 whisper.cpp 引擎，无需系统 Python/Node。首次转录需在应用内下载模型（几 MB 到几 GB，视模型而选）；GPU 加速（Vulkan/CoreML）可选。"
+  },
+  "packages": [
+    {
+      "id": "vibe-win-x64",
+      "name": "Vibe Windows installer (x64)",
+      "kind": "app",
+      "version": "3.4.0",
+      "arch": "any",
+      "platforms": [
+        "windows"
+      ],
+      "sha256": "f8930c332a27b7d5fcb159b0795462861915f931b68b99f5dc218550fd2bfd27",
+      "sizeBytes": 45026768,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-04 UTC by registry onboarding, zero download)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/thewh1teagle/vibe/releases/download/v3.4.0/vibe_3.4.0_x64-setup.exe",
+          "region": "global",
+          "operator": "thewh1teagle",
+          "note": "GitHub Releases 直连（探活 CI 每日 HEAD；2026-12-04 实测 200 / 45026768 字节）"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/thewh1teagle/vibe/releases/download/v3.4.0/vibe_3.4.0_x64-setup.exe",
+          "region": "cn",
+          "operator": "ghfast.top",
+          "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/thewh1teagle/vibe/releases/download/v3.4.0/vibe_3.4.0_x64-setup.exe",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）"
+        }
+      ],
+      "install": {
+        "type": "nsis-silent",
+        "args": [
+          "/S"
+        ],
+        "notes": "Tauri v2 NSIS 安装器（tauri.conf.json 未覆盖 nsis 配置 → 默认 installMode=currentUser），tauri-bundler installer.nsi 实证 currentUser → $LOCALAPPDATA\\${PRODUCTNAME}，即装到 %LOCALAPPDATA%\\vibe\\vibe.exe（当前用户，零提权）；/S 为 NSIS 标准静默参数。arch 标 any：上游只发布 x64 安装包，Windows on ARM 可经 x64 模拟运行（与 aider-win / cline-win 同一惯例）。probe 用存在性探测，不跑会拉起 GUI 的 --version（gpt4all 教训）。",
+        "probe": {
+          "cmd": "powershell -NoProfile -Command \"Test-Path $env:LOCALAPPDATA\\vibe\\vibe.exe\"",
+          "expect": "True"
+        }
+      }
+    },
+    {
+      "id": "vibe-mac-x64",
+      "name": "Vibe macOS dmg (Intel)",
+      "kind": "app",
+      "version": "3.4.0",
+      "arch": "x64",
+      "platforms": [
+        "macos"
+      ],
+      "sha256": "f2765e24fea9166ee552196bff58d5b357242e76d4451682db772de99e325791",
+      "sizeBytes": 45087136,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-04 UTC by registry onboarding, zero download)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/thewh1teagle/vibe/releases/download/v3.4.0/vibe_3.4.0_x64.dmg",
+          "region": "global",
+          "operator": "thewh1teagle",
+          "note": "GitHub Releases 直连（2026-12-04 实测 200 / 同大小）"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/thewh1teagle/vibe/releases/download/v3.4.0/vibe_3.4.0_x64.dmg",
+          "region": "cn",
+          "operator": "ghfast.top",
+          "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/thewh1teagle/vibe/releases/download/v3.4.0/vibe_3.4.0_x64.dmg",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）"
+        }
+      ],
+      "install": {
+        "type": "script",
+        "args": [
+          "sh",
+          "-c",
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/f2765e24fea9166ee552196bff58d5b357242e76d4451682db772de99e325791.dmg\"; rm -rf /Applications/vibe.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+        ],
+        "notes": "dmg 挂载 → 删除旧的 vibe.app → 拷贝 dmg 内 .app（Tauri productName=vibe → vibe.app）到 /Applications（用户可写，零提权）→ 卸载挂载点；缓存文件名 = 内容寻址 <sha256>.dmg（destName=URL 末段）。",
+        "probe": {
+          "cmd": "defaults read \"/Applications/vibe.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    },
+    {
+      "id": "vibe-mac-arm64",
+      "name": "Vibe macOS dmg (Apple Silicon)",
+      "kind": "app",
+      "version": "3.4.0",
+      "arch": "arm64",
+      "platforms": [
+        "macos"
+      ],
+      "sha256": "30b999997c4a0fc430f474d9119d3f8dd10e79f4e04f7b7265d514a84c092f30",
+      "sizeBytes": 38830881,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-04 UTC by registry onboarding, zero download)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/thewh1teagle/vibe/releases/download/v3.4.0/vibe_3.4.0_aarch64.dmg",
+          "region": "global",
+          "operator": "thewh1teagle",
+          "note": "GitHub Releases 直连（上游资产名用 aarch64，2026-12-04 实测 200 / 同大小）"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/thewh1teagle/vibe/releases/download/v3.4.0/vibe_3.4.0_aarch64.dmg",
+          "region": "cn",
+          "operator": "ghfast.top",
+          "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/thewh1teagle/vibe/releases/download/v3.4.0/vibe_3.4.0_aarch64.dmg",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）"
+        }
+      ],
+      "install": {
+        "type": "script",
+        "args": [
+          "sh",
+          "-c",
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/30b999997c4a0fc430f474d9119d3f8dd10e79f4e04f7b7265d514a84c092f30.dmg\"; rm -rf /Applications/vibe.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+        ],
+        "notes": "同 x64 变体（dmg 挂载 + 拷贝 vibe.app），缓存名 = 内容寻址 <sha256>.dmg。",
+        "probe": {
+          "cmd": "defaults read \"/Applications/vibe.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    }
+  ],
+  "packageManagerOverrides": {},
+  "routes": {
+    "global": [
+      "direct-install"
+    ],
+    "cn": [
+      "proxy-install"
+    ]
+  },
+  "routePlans": {
+    "direct-install": {
+      "label": "官方直连安装（GitHub Releases）",
+      "steps": [
+        "vibe-win-x64",
+        "vibe-mac-x64"
+      ],
+      "note": "安装器路线：Windows 走 NSIS 静默安装，macOS 走 dmg 挂载拷贝；步骤含双平台包，按机型过滤，arm64 机型自动换成 -arm64 变体（Windows 只有 x64 包，arch=any 兼容 ARM64 模拟运行）。"
+    },
+    "proxy-install": {
+      "label": "国内加速安装（ghfast/gh-proxy 通道）",
+      "steps": [
+        "vibe-win-x64",
+        "vibe-mac-x64"
+      ],
+      "note": "与 direct-install 同包；下载层按区域优先 proxy 通道，失败自动降级直连。"
+    }
+  },
+  "netConfig": {
+    "registrySources": [
+      "github-api",
+      "raw",
+      "jsdelivr"
+    ],
+    "registrySourcesNote": "registry JSON 多源交叉校验（任二一致即通过，含 registryVersion 比对）；哈希获取仅走这些源 + GitHub API release 元数据。",
+    "proxyGateways": [
+      {
+        "prefix": "https://ghfast.top/",
+        "status": "active",
+        "checkedAt": "2026-12-04T00:20:00Z",
+        "note": "社区 GitHub 加速网关（2026-12-04 对本应用 3 个资产实测 200 / 同大小）"
+      },
+      {
+        "prefix": "https://gh-proxy.com/",
+        "status": "active",
+        "checkedAt": "2026-12-04T00:20:00Z",
+        "note": "社区 GitHub 加速网关（2026-12-04 对本应用 3 个资产实测 200 / 同大小）"
+      }
+    ]
+  },
+  "modelProviders": {
+    "openrouter": {
+      "label": "OpenRouter（主推 TokensHubs；一个 key 通吃所有模型；Vibe 里走「OpenAI 兼容」连接，可自填 base_url）",
+      "authType": "api-key",
+      "keyFormat": "^sk-or-v1-[A-Za-z0-9]{64}$",
+      "configTarget": "~/.config/vibe/vibe.json5",
+      "configFormat": "json5",
+      "configWritable": false,
+      "getKeyUrl": "https://openrouter.ai/keys",
+      "recommendedModels": [
+        {
+          "id": "anthropic/claude-sonnet-4",
+          "name": "Claude Sonnet 4",
+          "note": "总结/听写质量好",
+          "priceHint": "中等"
+        },
+        {
+          "id": "google/gemini-2.5-flash",
+          "name": "Gemini 2.5 Flash",
+          "note": "长转录总结更省",
+          "priceHint": "低"
+        }
+      ],
+      "notes": "configTarget 为 AiBOX CONFIG 写入位（默认 ~/.config/<appId>/<appId>.json5）；密钥在 Vibe 设置里粘贴（configWritable=false）。源码实证（desktop/src/lib/ai/client.ts OpenAICompatible）：Settings → AI 的连接平台选 OpenAI 后 openaiBaseUrl 可自定义 → 填 https://openrouter.ai/api/v1 或 OpenAI 兼容中继（TokensHubs base_url https://api.tokenshubs.com/v1）。"
+    },
+    "anthropic": {
+      "label": "Anthropic 官方 API（Claude，用于总结/听写）",
+      "authType": "api-key",
+      "keyFormat": "^sk-ant-[A-Za-z0-9_-]{40,}$",
+      "configTarget": "~/.config/vibe/vibe.json5",
+      "configFormat": "json5",
+      "configWritable": false,
+      "getKeyUrl": "https://console.anthropic.com/settings/keys",
+      "recommendedModels": [
+        {
+          "id": "claude-sonnet-4-5",
+          "name": "Claude Sonnet 4.5",
+          "note": "总结质量均衡",
+          "priceHint": "中等"
+        },
+        {
+          "id": "claude-haiku-4-5",
+          "name": "Claude Haiku 4.5",
+          "note": "快而便宜",
+          "priceHint": "低"
+        }
+      ],
+      "notes": "源码实证：claude 平台固定请求 api.anthropic.com（不支持自定义 base_url），只接受 Anthropic 官方 key；configTarget 同 openrouter。"
+    },
+    "ollama": {
+      "label": "本地 Ollama 模型（免费、离线、无需 key）",
+      "authType": "local",
+      "configTarget": "~/.config/vibe/vibe.json5",
+      "configFormat": "json5",
+      "configWritable": false,
+      "recommendedModels": [
+        {
+          "id": "qwen3:8b",
+          "name": "Qwen3 8B",
+          "note": "中文总结好，8GB 内存可用",
+          "priceHint": "free"
+        },
+        {
+          "id": "llama3.2:3b",
+          "name": "Llama 3.2 3B",
+          "note": "低配机器起步",
+          "priceHint": "free"
+        }
+      ],
+      "notes": "README 实证支持 Ollama 做本地 AI 分析与批量总结（ollamaBaseUrl 默认 http://localhost:11434）；AiBOX 目录里另有 Ollama 一键安装。configTarget 同 openrouter。"
+    }
+  },
+  "deepLinks": {
+    "console": "https://thewh1teagle.github.io/vibe/",
+    "docs": "https://github.com/thewh1teagle/vibe/tree/main/docs",
+    "tutorial": "https://aibox.im/en/apps/vibe/"
+  },
+  "maintenance": {
+    "upgrade": {
+      "type": "rerun-dag",
+      "probe": {
+        "cmd": "powershell -NoProfile -Command \"Test-Path $env:LOCALAPPDATA\\vibe\\vibe.exe\"",
+        "expect": "True"
+      },
+      "notes": "检查更新 = 本地 probe 与探活 CI 记录的上游 latest 比对（同一数据源）；升级 = 按路线重跑下载与静默安装（覆盖安装，转录历史与 AI 设置在用户数据目录保留）。平台说明：upgrade probe 与 install probe 同源（gpt4all 教训：不得另写一条会拉起 GUI 的探测）。"
+    },
+    "uninstall": {
+      "steps": [
+        "Windows：设置 → 应用 → vibe → 卸载（NSIS 卸载器）",
+        "macOS：退出 Vibe 后把 vibe.app 移到废纸篓（或 rm -rf \"/Applications/vibe.app\"）",
+        "按 dataPaths 删除转录记录、AI 设置与已下载模型（建议先导出/备份）"
+      ],
+      "residualPaths": [
+        "~/AppData/Roaming/github.com.thewh1teagle.vibe",
+        "~/AppData/Local/github.com.thewh1teagle.vibe",
+        "~/Library/Application Support/github.com.thewh1teagle.vibe"
+      ],
+      "notes": "默认按当前用户安装，卸载无需管理员权限；下载的模型可能有几个 GB，重装前可留着。数据目录按 Tauri 惯例用 bundle identifier（github.com.thewh1teagle.vibe）命名，具体子目录以真机复核为准（待窗口）。"
+    },
+    "dataPaths": [
+      "~/AppData/Roaming/github.com.thewh1teagle.vibe",
+      "~/AppData/Local/github.com.thewh1teagle.vibe",
+      "~/Library/Application Support/github.com.thewh1teagle.vibe"
+    ],
+    "risk": {
+      "onUninstall": "转录记录、AI 设置与已下载模型都在数据目录里，删除即丢失，建议先备份 / Transcripts, AI settings and downloaded models live in the data folder — back up first.",
+      "backupFirst": true
+    }
+  },
+  "locales": {
+    "base": "en",
+    "fallback": "en",
+    "packs": {
+      "en": "locales/en.json",
+      "zh-CN": "locales/zh-CN.json"
+    }
+  },
+  "guides": {
+    "en": "guides/en.md",
+    "zh-CN": "guides/zh-cn.md"
+  },
+  "category": "media",
+  "tagline": {
+    "zh-CN": "离线音视频转文字：拖进去就转，字幕/纪要一步出，数据不出本机",
+    "en": "Offline audio-to-text: drop a file, get a transcript or subtitles — nothing leaves your machine"
+  },
+  "icon": "icons/vibe.png"
+}

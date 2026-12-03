@@ -1,0 +1,387 @@
+{
+  "id": "siyuan",
+  "name": "SiYuan",
+  "version": "3.8.12",
+  "description": {
+    "zh-CN": "本地优先的块存储笔记与知识库：Markdown 双向链、大纲、数据库与看板，内置 AI 助手（可接 OpenAI 兼容接口、OpenRouter 或本地 Ollama/LM Studio），数据全部在自己电脑。",
+    "en": "Local-first block-storage notes and knowledge base: Markdown backlinks, outliner, databases and kanban, with a built-in AI assistant (OpenAI-compatible endpoint, OpenRouter or local Ollama/LM Studio). Everything stays on your machine."
+  },
+  "updatedAt": "2026-12-04T00:30:00Z",
+  "upstream": {
+    "github": [
+      {
+        "repo": "siyuan-note/siyuan",
+        "tag": "v3.8.12"
+      }
+    ]
+  },
+  "runtime": {
+    "bundled": true,
+    "node": {
+      "recommended": "not required (desktop bundle ships its own runtime)",
+      "supported": "not required (desktop bundle ships its own runtime)"
+    },
+    "disallowed": [],
+    "note": "Electron 桌面应用 + 内置 Go 内核（SiYuan-Kernel），无需系统 Node/Python。上游实证：默认工作区在「文档/SiYuan」（changelog v2.9.2「Documents/SiYuan/ is no longer created if a configured workspace exists」，首启可改路径）；README 实证部分功能（云同步等）为付费会员功能，笔记编辑与本地 AI 不受影响。"
+  },
+  "packages": [
+    {
+      "id": "siyuan-win-x64",
+      "name": "SiYuan Windows installer (x64)",
+      "kind": "app",
+      "version": "3.8.12",
+      "arch": "x64",
+      "platforms": [
+        "windows"
+      ],
+      "sha256": "1cc059f6543cb5ea52b84545fe01736b60408a647c8d0c440b6a1997bc5e598a",
+      "sizeBytes": 243737040,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-04 UTC by registry onboarding, zero download)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/siyuan-note/siyuan/releases/download/v3.8.12/siyuan-3.8.12-win.exe",
+          "region": "global",
+          "operator": "siyuan-note",
+          "note": "GitHub Releases 直连（探活 CI 每日 HEAD；2026-12-04 实测 200 / 243737040 字节）"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/siyuan-note/siyuan/releases/download/v3.8.12/siyuan-3.8.12-win.exe",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）；ghfast.top 对本仓库资产实测 403，故不发 ghfast 通道"
+        }
+      ],
+      "install": {
+        "type": "nsis-silent",
+        "args": [
+          "/S"
+        ],
+        "notes": "electron-builder NSIS 辅助安装模式（app/electron-builder.yml 实证 oneClick:false、perMachine:false、productName=SiYuan），默认装到 %LOCALAPPDATA%\\Programs\\SiYuan（当前用户，零提权）；/S 为 electron-builder NSIS 官方静默参数。自定义 app/nsis/installer.nsh 会在目标目录里检测到工作区 data 目录时拒绝安装（默认目录不含，不受影响）。probe 用存在性探测，不跑会拉起 GUI 的 --version（gpt4all 教训）。",
+        "probe": {
+          "cmd": "powershell -NoProfile -Command \"Test-Path $env:LOCALAPPDATA\\Programs\\SiYuan\\SiYuan.exe\"",
+          "expect": "True"
+        }
+      }
+    },
+    {
+      "id": "siyuan-win-arm64",
+      "name": "SiYuan Windows installer (ARM64)",
+      "kind": "app",
+      "version": "3.8.12",
+      "arch": "arm64",
+      "platforms": [
+        "windows"
+      ],
+      "sha256": "0fe4181a0750bca6f012155426de3534e4ab8bb16c91c670207c57cbffaa1342",
+      "sizeBytes": 207199520,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-04 UTC by registry onboarding, zero download)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/siyuan-note/siyuan/releases/download/v3.8.12/siyuan-3.8.12-win-arm64.exe",
+          "region": "global",
+          "operator": "siyuan-note",
+          "note": "GitHub Releases 直连（2026-12-04 实测 200 / 同大小）"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/siyuan-note/siyuan/releases/download/v3.8.12/siyuan-3.8.12-win-arm64.exe",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）"
+        }
+      ],
+      "install": {
+        "type": "nsis-silent",
+        "args": [
+          "/S"
+        ],
+        "notes": "同 x64（electron-builder NSIS oneClick:false、per-machine 未开）。",
+        "probe": {
+          "cmd": "powershell -NoProfile -Command \"Test-Path $env:LOCALAPPDATA\\Programs\\SiYuan\\SiYuan.exe\"",
+          "expect": "True"
+        }
+      }
+    },
+    {
+      "id": "siyuan-mac-x64",
+      "name": "SiYuan macOS dmg (Intel)",
+      "kind": "app",
+      "version": "3.8.12",
+      "arch": "x64",
+      "platforms": [
+        "macos"
+      ],
+      "sha256": "b7a41c47cf09c7cd1b47d26b2eaa4264e0308a75e1b55603932e847a7529f94a",
+      "sizeBytes": 287181431,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-04 UTC by registry onboarding, zero download)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/siyuan-note/siyuan/releases/download/v3.8.12/siyuan-3.8.12-mac.dmg",
+          "region": "global",
+          "operator": "siyuan-note",
+          "note": "GitHub Releases 直连（2026-12-04 实测 200 / 同大小）"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/siyuan-note/siyuan/releases/download/v3.8.12/siyuan-3.8.12-mac.dmg",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）；ghfast.top 对本仓库资产实测 403，故不发 ghfast 通道"
+        }
+      ],
+      "install": {
+        "type": "script",
+        "args": [
+          "sh",
+          "-c",
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/b7a41c47cf09c7cd1b47d26b2eaa4264e0308a75e1b55603932e847a7529f94a.dmg\"; rm -rf /Applications/SiYuan.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+        ],
+        "notes": "dmg 挂载 → 删除旧的 SiYuan.app → 拷贝 dmg 内 .app（electron-builder productName=SiYuan → SiYuan.app）到 /Applications（用户可写，零提权）→ 卸载挂载点；缓存文件名 = 内容寻址 <sha256>.dmg（destName=URL 末段）。上游要求 macOS 12.0+（electron-builder-darwin.yml minimumSystemVersion）。",
+        "probe": {
+          "cmd": "defaults read \"/Applications/SiYuan.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    },
+    {
+      "id": "siyuan-mac-arm64",
+      "name": "SiYuan macOS dmg (Apple Silicon)",
+      "kind": "app",
+      "version": "3.8.12",
+      "arch": "arm64",
+      "platforms": [
+        "macos"
+      ],
+      "sha256": "ad8f00c1df985d3079c6e8425c34b6eb3fff7a41f5c36fc900bc429586ea90af",
+      "sizeBytes": 288887820,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-04 UTC by registry onboarding, zero download)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/siyuan-note/siyuan/releases/download/v3.8.12/siyuan-3.8.12-mac-arm64.dmg",
+          "region": "global",
+          "operator": "siyuan-note",
+          "note": "GitHub Releases 直连（2026-12-04 实测 200 / 同大小）"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/siyuan-note/siyuan/releases/download/v3.8.12/siyuan-3.8.12-mac-arm64.dmg",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）；ghfast.top 对本仓库资产实测 403，故不发 ghfast 通道"
+        }
+      ],
+      "install": {
+        "type": "script",
+        "args": [
+          "sh",
+          "-c",
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/ad8f00c1df985d3079c6e8425c34b6eb3fff7a41f5c36fc900bc429586ea90af.dmg\"; rm -rf /Applications/SiYuan.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+        ],
+        "notes": "同 x64 变体（dmg 挂载 + 拷贝 SiYuan.app），缓存名 = 内容寻址 <sha256>.dmg。",
+        "probe": {
+          "cmd": "defaults read \"/Applications/SiYuan.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    }
+  ],
+  "packageManagerOverrides": {},
+  "routes": {
+    "global": [
+      "direct-install"
+    ],
+    "cn": [
+      "proxy-install"
+    ]
+  },
+  "routePlans": {
+    "direct-install": {
+      "label": "官方直连安装（GitHub Releases）",
+      "steps": [
+        "siyuan-win-x64",
+        "siyuan-mac-x64"
+      ],
+      "note": "安装器路线：Windows 走 NSIS 静默安装，macOS 走 dmg 挂载拷贝；步骤含双平台包，按机型过滤，arm64 机型自动换成 -arm64 变体。"
+    },
+    "proxy-install": {
+      "label": "国内加速安装（gh-proxy 通道）",
+      "steps": [
+        "siyuan-win-x64",
+        "siyuan-mac-x64"
+      ],
+      "note": "与 direct-install 同包；下载层按区域优先 proxy 通道，失败自动降级直连。本仓库资产 ghfast.top 实测 403（2026-12-04），CN 路线只发 gh-proxy。"
+    }
+  },
+  "netConfig": {
+    "registrySources": [
+      "github-api",
+      "raw",
+      "jsdelivr"
+    ],
+    "registrySourcesNote": "registry JSON 多源交叉校验（任二一致即通过，含 registryVersion 比对）；哈希获取仅走这些源 + GitHub API release 元数据。",
+    "proxyGateways": [
+      {
+        "prefix": "https://ghfast.top/",
+        "status": "active",
+        "checkedAt": "2026-12-04T00:20:00Z",
+        "note": "社区 GitHub 加速网关（网关本身对 deepchat/vibe 资产实测 200）；但对 siyuan-note/siyuan 仓库资产实测 403（2026-12-04）→ 本应用通道未使用 ghfast。"
+      },
+      {
+        "prefix": "https://gh-proxy.com/",
+        "status": "active",
+        "checkedAt": "2026-12-04T00:20:00Z",
+        "note": "社区 GitHub 加速网关（2026-12-04 对本应用 4 个资产实测 200 / 同大小）"
+      }
+    ]
+  },
+  "modelProviders": {
+    "openrouter": {
+      "label": "OpenRouter（主推 TokensHubs；一个 key 通吃所有模型；SiYuan 设置里有现成预设）",
+      "authType": "api-key",
+      "keyFormat": "^sk-or-v1-[A-Za-z0-9]{64}$",
+      "configTarget": "~/.config/siyuan/siyuan.json5",
+      "configFormat": "json5",
+      "configWritable": false,
+      "getKeyUrl": "https://openrouter.ai/keys",
+      "recommendedModels": [
+        {
+          "id": "anthropic/claude-sonnet-4",
+          "name": "Claude Sonnet 4",
+          "note": "总结与润色均衡",
+          "priceHint": "中等"
+        },
+        {
+          "id": "google/gemini-2.5-flash",
+          "name": "Gemini 2.5 Flash",
+          "note": "批量处理更省",
+          "priceHint": "低"
+        }
+      ],
+      "notes": "configTarget 为 AiBOX CONFIG 写入位（默认 ~/.config/<appId>/<appId>.json5）；密钥在 SiYuan 设置 → AI 里粘贴（configWritable=false）。源码实证（app/src/config/tabs/ai/aiProviderPresets.ts）：预设含 OpenRouter / Ollama / LM Studio / custom（自定义 base_url）→ OpenAI 兼容中继 TokensHubs（base_url https://api.tokenshubs.com/v1）可作为自定义服务商接入。"
+    },
+    "anthropic": {
+      "label": "Anthropic 官方 API（Claude）",
+      "authType": "api-key",
+      "keyFormat": "^sk-ant-[A-Za-z0-9_-]{40,}$",
+      "configTarget": "~/.config/siyuan/siyuan.json5",
+      "configFormat": "json5",
+      "configWritable": false,
+      "getKeyUrl": "https://console.anthropic.com/settings/keys",
+      "recommendedModels": [
+        {
+          "id": "claude-sonnet-4-5",
+          "name": "Claude Sonnet 4.5",
+          "note": "长文理解与润色",
+          "priceHint": "中等"
+        }
+      ],
+      "notes": "configTarget 同 openrouter；SiYuan AI 预设含 Anthropic（base_url https://api.anthropic.com/v1）。"
+    },
+    "openai": {
+      "label": "OpenAI 官方 API",
+      "authType": "api-key",
+      "keyFormat": "^sk-(proj-)?[A-Za-z0-9_-]{20,}$",
+      "configTarget": "~/.config/siyuan/siyuan.json5",
+      "configFormat": "json5",
+      "configWritable": false,
+      "getKeyUrl": "https://platform.openai.com/api-keys",
+      "recommendedModels": [
+        {
+          "id": "gpt-5.1",
+          "name": "GPT-5.1",
+          "note": "默认推荐",
+          "priceHint": "中等"
+        },
+        {
+          "id": "gpt-5-mini",
+          "name": "GPT-5 mini",
+          "note": "省预算",
+          "priceHint": "低"
+        }
+      ],
+      "notes": "configTarget 同 openrouter；SiYuan AI 预设含 OpenAI。"
+    },
+    "ollama": {
+      "label": "本地 Ollama / LM Studio 模型（免费、离线、无需 key）",
+      "authType": "local",
+      "configTarget": "~/.config/siyuan/siyuan.json5",
+      "configFormat": "json5",
+      "configWritable": false,
+      "recommendedModels": [
+        {
+          "id": "qwen3:8b",
+          "name": "Qwen3 8B",
+          "note": "中文摘要好，8GB 内存可用",
+          "priceHint": "free"
+        },
+        {
+          "id": "llama3.2:3b",
+          "name": "Llama 3.2 3B",
+          "note": "低配机器起步",
+          "priceHint": "free"
+        }
+      ],
+      "notes": "SiYuan AI 预设内置 Ollama（http://localhost:11434/v1）与 LM Studio（http://localhost:1234/v1）；AiBOX 目录里另有 Ollama 一键安装。configTarget 同 openrouter。"
+    }
+  },
+  "deepLinks": {
+    "console": "https://b3log.org/siyuan/",
+    "docs": "https://siyuan-en.b3log.org/",
+    "tutorial": "https://aibox.im/en/apps/siyuan/"
+  },
+  "maintenance": {
+    "upgrade": {
+      "type": "rerun-dag",
+      "probe": {
+        "cmd": "powershell -NoProfile -Command \"Test-Path $env:LOCALAPPDATA\\Programs\\SiYuan\\SiYuan.exe\"",
+        "expect": "True"
+      },
+      "notes": "检查更新 = 本地 probe 与探活 CI 记录的上游 latest 比对（同一数据源）；升级 = 按路线重跑下载与静默安装（覆盖安装；工作区在 文档/SiYuan，升级不动数据）。平台说明：upgrade probe 与 install probe 同源（gpt4all 教训：不得另写一条会拉起 GUI 的探测）。"
+    },
+    "uninstall": {
+      "steps": [
+        "Windows：设置 → 应用 → SiYuan → 卸载（NSIS 卸载器，可勾选删除应用数据）",
+        "macOS：退出 SiYuan 后把 SiYuan.app 移到废纸篓（或 rm -rf \"/Applications/SiYuan.app\"）",
+        "按 dataPaths 删除工作区与应用数据（建议先导出/备份）"
+      ],
+      "residualPaths": [
+        "~/Documents/SiYuan",
+        "~/AppData/Roaming/SiYuan",
+        "~/Library/Application Support/SiYuan"
+      ],
+      "notes": "默认按当前用户安装，卸载无需管理员权限；工作区（笔记正文、资源文件）默认在 文档/SiYuan，卸载程序不会自动删它。"
+    },
+    "dataPaths": [
+      "~/Documents/SiYuan",
+      "~/AppData/Roaming/SiYuan",
+      "~/Library/Application Support/SiYuan"
+    ],
+    "risk": {
+      "onUninstall": "笔记正文、资源与数据库都在工作区目录里，删除即丢失，建议先备份 / Notes, assets and databases live in the workspace folder — back up first.",
+      "backupFirst": true
+    }
+  },
+  "locales": {
+    "base": "en",
+    "fallback": "en",
+    "packs": {
+      "en": "locales/en.json",
+      "zh-CN": "locales/zh-CN.json"
+    }
+  },
+  "guides": {
+    "en": "guides/en.md",
+    "zh-CN": "guides/zh-cn.md"
+  },
+  "category": "knowledge",
+  "tagline": {
+    "zh-CN": "本地优先的块存储笔记：双向链、大纲、数据库，内置 AI 助手",
+    "en": "Local-first block-based notes with backlinks, outliner, databases and a built-in AI assistant"
+  },
+  "icon": "icons/siyuan.png"
+}

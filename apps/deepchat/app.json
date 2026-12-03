@@ -1,0 +1,449 @@
+{
+  "id": "deepchat",
+  "name": "DeepChat",
+  "version": "1.1.4",
+  "description": {
+    "zh-CN": "开源「本地优先」的 AI 智能体桌面客户端：一个应用同时接 OpenAI / Anthropic / 谷歌与本地 Ollama 模型，带 MCP、技能（Skills）与可回溯会话，密钥只留在本机。",
+    "en": "Open-source local-first AI agent desktop client: one app for OpenAI / Anthropic / Google and local Ollama models, with MCP, Skills and recoverable sessions; keys stay on your machine."
+  },
+  "updatedAt": "2026-12-04T00:30:00Z",
+  "upstream": {
+    "github": [
+      {
+        "repo": "ThinkInAIXYZ/deepchat",
+        "tag": "v1.1.4"
+      }
+    ]
+  },
+  "runtime": {
+    "bundled": true,
+    "node": {
+      "recommended": "not required (desktop bundle ships its own runtime)",
+      "supported": "not required (desktop bundle ships its own runtime)"
+    },
+    "disallowed": [],
+    "note": "Electron 桌面应用（electron-builder 打包），无需系统 Node/Python。上游 README 实证：Windows 需要 Microsoft Visual C++ Redistributable（x64/arm64），缺了安装器会提示下载；模型接入需要你自己的 key 或本地 Ollama。"
+  },
+  "packages": [
+    {
+      "id": "deepchat-win-x64",
+      "name": "DeepChat Windows installer (x64)",
+      "kind": "app",
+      "version": "1.1.4",
+      "arch": "x64",
+      "platforms": [
+        "windows"
+      ],
+      "sha256": "b14fc715e8c496a78fde22b2b3520b0935681ef124f43a4346a6716812d8ab59",
+      "sizeBytes": 327209695,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-04 UTC by registry onboarding, zero download)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.4/DeepChat-1.1.4-windows-x64.exe",
+          "region": "global",
+          "operator": "thinkinaixyz",
+          "note": "GitHub Releases 直连（探活 CI 每日 HEAD；2026-12-04 实测 302→200 / 327209695 字节）"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.4/DeepChat-1.1.4-windows-x64.exe",
+          "region": "cn",
+          "operator": "ghfast.top",
+          "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.4/DeepChat-1.1.4-windows-x64.exe",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）"
+        }
+      ],
+      "install": {
+        "type": "nsis-silent",
+        "args": [
+          "/S"
+        ],
+        "notes": "electron-builder NSIS 辅助安装模式（electron-builder.yml 实证 oneClick:false、win.executableName=DeepChat、未开 perMachine），默认装到 %LOCALAPPDATA%\\Programs\\DeepChat（当前用户，零提权）；/S 为 electron-builder NSIS 官方静默参数。注意：自定义 build/nsis-installer.nsh 在缺 VC++ Redistributable 时会弹一次「下载并安装」确认（静默模式下 /SD 默认选「是」，会拉取 aka.ms 的 vc_redist 并执行），已带 VC++ 运行库的机器（多数 Win10/11）可完全静默。probe 用存在性探测，不跑会拉起 GUI 的 --version（gpt4all 教训）。",
+        "probe": {
+          "cmd": "powershell -NoProfile -Command \"Test-Path $env:LOCALAPPDATA\\Programs\\DeepChat\\DeepChat.exe\"",
+          "expect": "True"
+        }
+      }
+    },
+    {
+      "id": "deepchat-win-arm64",
+      "name": "DeepChat Windows installer (ARM64)",
+      "kind": "app",
+      "version": "1.1.4",
+      "arch": "arm64",
+      "platforms": [
+        "windows"
+      ],
+      "sha256": "33638daad01a4f552427d7bcf3c6f413291018c504d770e1ae7aa0ef51aa3c72",
+      "sizeBytes": 279023243,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-04 UTC by registry onboarding, zero download)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.4/DeepChat-1.1.4-windows-arm64.exe",
+          "region": "global",
+          "operator": "thinkinaixyz",
+          "note": "GitHub Releases 直连（2026-12-04 实测 200 / 同大小）"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.4/DeepChat-1.1.4-windows-arm64.exe",
+          "region": "cn",
+          "operator": "ghfast.top",
+          "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.4/DeepChat-1.1.4-windows-arm64.exe",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）"
+        }
+      ],
+      "install": {
+        "type": "nsis-silent",
+        "args": [
+          "/S"
+        ],
+        "notes": "同 x64（electron-builder NSIS oneClick:false、per-user 默认目录）；上游 nsh 的架构自检会校验系统与安装包架构一致，本变体只装到 ARM64 机器。",
+        "probe": {
+          "cmd": "powershell -NoProfile -Command \"Test-Path $env:LOCALAPPDATA\\Programs\\DeepChat\\DeepChat.exe\"",
+          "expect": "True"
+        }
+      }
+    },
+    {
+      "id": "deepchat-mac-x64",
+      "name": "DeepChat macOS dmg (Intel)",
+      "kind": "app",
+      "version": "1.1.4",
+      "arch": "x64",
+      "platforms": [
+        "macos"
+      ],
+      "sha256": "1b50fa8f288f550b0dbdfca40f5f6d6cf611d9b96fc3af22b3eb9418c7541fc2",
+      "sizeBytes": 438651781,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-04 UTC by registry onboarding, zero download)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.4/DeepChat-1.1.4-mac-x64.dmg",
+          "region": "global",
+          "operator": "thinkinaixyz",
+          "note": "GitHub Releases 直连（2026-12-04 实测 200 / 同大小）"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.4/DeepChat-1.1.4-mac-x64.dmg",
+          "region": "cn",
+          "operator": "ghfast.top",
+          "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.4/DeepChat-1.1.4-mac-x64.dmg",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）"
+        }
+      ],
+      "install": {
+        "type": "script",
+        "args": [
+          "sh",
+          "-c",
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/1b50fa8f288f550b0dbdfca40f5f6d6cf611d9b96fc3af22b3eb9418c7541fc2.dmg\"; rm -rf /Applications/DeepChat.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+        ],
+        "notes": "dmg 挂载 → 删除旧的 DeepChat.app → 拷贝 dmg 内 .app 到 /Applications（用户可写，零提权）→ 卸载挂载点；缓存文件名 = 内容寻址 <sha256>.dmg（destName=URL 末段）。",
+        "probe": {
+          "cmd": "defaults read \"/Applications/DeepChat.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    },
+    {
+      "id": "deepchat-mac-arm64",
+      "name": "DeepChat macOS dmg (Apple Silicon)",
+      "kind": "app",
+      "version": "1.1.4",
+      "arch": "arm64",
+      "platforms": [
+        "macos"
+      ],
+      "sha256": "e63b0d18e7cf0a26e9d80084cc2e3b50df1aa87d82cff3494e28e001ad766055",
+      "sizeBytes": 421016003,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-04 UTC by registry onboarding, zero download)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.4/DeepChat-1.1.4-mac-arm64.dmg",
+          "region": "global",
+          "operator": "thinkinaixyz",
+          "note": "GitHub Releases 直连（2026-12-04 实测 200 / 同大小）"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.4/DeepChat-1.1.4-mac-arm64.dmg",
+          "region": "cn",
+          "operator": "ghfast.top",
+          "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.4/DeepChat-1.1.4-mac-arm64.dmg",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）"
+        }
+      ],
+      "install": {
+        "type": "script",
+        "args": [
+          "sh",
+          "-c",
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/e63b0d18e7cf0a26e9d80084cc2e3b50df1aa87d82cff3494e28e001ad766055.dmg\"; rm -rf /Applications/DeepChat.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+        ],
+        "notes": "同 x64 变体（dmg 挂载 + 拷贝 DeepChat.app），缓存名 = 内容寻址 <sha256>.dmg。",
+        "probe": {
+          "cmd": "defaults read \"/Applications/DeepChat.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    }
+  ],
+  "packageManagerOverrides": {},
+  "routes": {
+    "global": [
+      "direct-install"
+    ],
+    "cn": [
+      "proxy-install"
+    ]
+  },
+  "routePlans": {
+    "direct-install": {
+      "label": "官方直连安装（GitHub Releases）",
+      "steps": [
+        "deepchat-win-x64",
+        "deepchat-mac-x64"
+      ],
+      "note": "安装器路线：Windows 走 NSIS 静默安装，macOS 走 dmg 挂载拷贝；步骤含双平台包，按机型过滤，arm64 机型自动换成 -arm64 变体。"
+    },
+    "proxy-install": {
+      "label": "国内加速安装（ghfast/gh-proxy 通道）",
+      "steps": [
+        "deepchat-win-x64",
+        "deepchat-mac-x64"
+      ],
+      "note": "与 direct-install 同包；下载层按区域优先 proxy 通道，失败自动降级直连。"
+    }
+  },
+  "netConfig": {
+    "registrySources": [
+      "github-api",
+      "raw",
+      "jsdelivr"
+    ],
+    "registrySourcesNote": "registry JSON 多源交叉校验（任二一致即通过，含 registryVersion 比对）；哈希获取仅走这些源 + GitHub API release 元数据。",
+    "proxyGateways": [
+      {
+        "prefix": "https://ghfast.top/",
+        "status": "active",
+        "checkedAt": "2026-12-04T00:20:00Z",
+        "note": "社区 GitHub 加速网关（2026-12-04 对本应用 4 个资产实测 200 / 同大小）"
+      },
+      {
+        "prefix": "https://gh-proxy.com/",
+        "status": "active",
+        "checkedAt": "2026-12-04T00:20:00Z",
+        "note": "社区 GitHub 加速网关（2026-12-04 对本应用 4 个资产实测 200 / 同大小）"
+      }
+    ]
+  },
+  "modelProviders": {
+    "openrouter": {
+      "label": "OpenRouter（主推 TokensHubs；一个 key 通吃所有模型；DeepChat 里以 OpenAI 兼容自定义服务商接入）",
+      "authType": "api-key",
+      "keyFormat": "^sk-or-v1-[A-Za-z0-9]{64}$",
+      "configTarget": "~/.config/deepchat/deepchat.json5",
+      "configFormat": "json5",
+      "configWritable": false,
+      "getKeyUrl": "https://openrouter.ai/keys",
+      "recommendedModels": [
+        {
+          "id": "anthropic/claude-sonnet-4",
+          "name": "Claude Sonnet 4",
+          "note": "聪明均衡，日常首选",
+          "priceHint": "中等"
+        },
+        {
+          "id": "openai/gpt-5",
+          "name": "GPT-5",
+          "note": "复杂任务更强",
+          "priceHint": "偏高"
+        },
+        {
+          "id": "google/gemini-2.5-flash",
+          "name": "Gemini 2.5 Flash",
+          "note": "便宜快速",
+          "priceHint": "低"
+        }
+      ],
+      "notes": "configTarget 为 AiBOX CONFIG 写入位（默认 ~/.config/<appId>/<appId>.json5）；上游把密钥存在自己的用户数据目录，只能在应用设置页粘贴（configWritable=false）。上游 README 实证「兼容任意 OpenAI/Gemini/Anthropic 格式的服务商」，OpenAI 兼容中继（TokensHubs base_url https://api.tokenshubs.com/v1）可直接作为自定义服务商接入。"
+    },
+    "anthropic": {
+      "label": "Anthropic 官方 API（Claude）",
+      "authType": "api-key",
+      "keyFormat": "^sk-ant-[A-Za-z0-9_-]{40,}$",
+      "configTarget": "~/.config/deepchat/deepchat.json5",
+      "configFormat": "json5",
+      "configWritable": false,
+      "getKeyUrl": "https://console.anthropic.com/settings/keys",
+      "recommendedModels": [
+        {
+          "id": "claude-sonnet-4-5",
+          "name": "Claude Sonnet 4.5",
+          "note": "性价比均衡",
+          "priceHint": "中等"
+        },
+        {
+          "id": "claude-haiku-4-5",
+          "name": "Claude Haiku 4.5",
+          "note": "快而便宜",
+          "priceHint": "低"
+        }
+      ],
+      "notes": "configTarget 同 openrouter；在应用设置 → Model Providers 里粘贴 key。"
+    },
+    "openai": {
+      "label": "OpenAI 官方 API",
+      "authType": "api-key",
+      "keyFormat": "^sk-(proj-)?[A-Za-z0-9_-]{20,}$",
+      "configTarget": "~/.config/deepchat/deepchat.json5",
+      "configFormat": "json5",
+      "configWritable": false,
+      "getKeyUrl": "https://platform.openai.com/api-keys",
+      "recommendedModels": [
+        {
+          "id": "gpt-5.1",
+          "name": "GPT-5.1",
+          "note": "默认推荐",
+          "priceHint": "中等"
+        },
+        {
+          "id": "gpt-5-mini",
+          "name": "GPT-5 mini",
+          "note": "省预算",
+          "priceHint": "低"
+        }
+      ],
+      "notes": "configTarget 同 openrouter。"
+    },
+    "google": {
+      "label": "Google AI Studio（Gemini）",
+      "authType": "api-key",
+      "keyFormat": "^AIza[0-9A-Za-z_-]{35}$",
+      "configTarget": "~/.config/deepchat/deepchat.json5",
+      "configFormat": "json5",
+      "configWritable": false,
+      "getKeyUrl": "https://aistudio.google.com/apikey",
+      "recommendedModels": [
+        {
+          "id": "gemini-2.5-flash",
+          "name": "Gemini 2.5 Flash",
+          "note": "便宜快速",
+          "priceHint": "低"
+        },
+        {
+          "id": "gemini-2.5-pro",
+          "name": "Gemini 2.5 Pro",
+          "note": "更聪明",
+          "priceHint": "中等"
+        }
+      ],
+      "notes": "configTarget 同 openrouter。"
+    },
+    "ollama": {
+      "label": "本地 Ollama 模型（免费、离线、无需 key）",
+      "authType": "local",
+      "configTarget": "~/.config/deepchat/deepchat.json5",
+      "configFormat": "json5",
+      "configWritable": false,
+      "recommendedModels": [
+        {
+          "id": "qwen3:8b",
+          "name": "Qwen3 8B",
+          "note": "中文好，8GB 内存可用",
+          "priceHint": "free"
+        },
+        {
+          "id": "llama3.2:3b",
+          "name": "Llama 3.2 3B",
+          "note": "低配机器起步",
+          "priceHint": "free"
+        }
+      ],
+      "notes": "上游 README 实证支持本地 Ollama（Model Providers 里配置）；AiBOX 目录里另有 Ollama 一键安装。configTarget 同 openrouter。"
+    }
+  },
+  "deepLinks": {
+    "console": "https://deepchatai.cn/",
+    "docs": "https://github.com/ThinkInAIXYZ/deepchat#readme",
+    "tutorial": "https://aibox.im/en/apps/deepchat/"
+  },
+  "maintenance": {
+    "upgrade": {
+      "type": "rerun-dag",
+      "probe": {
+        "cmd": "powershell -NoProfile -Command \"Test-Path $env:LOCALAPPDATA\\Programs\\DeepChat\\DeepChat.exe\"",
+        "expect": "True"
+      },
+      "notes": "检查更新 = 本地 probe 与探活 CI 记录的上游 latest 比对（同一数据源）；升级 = 按路线重跑下载与静默安装（覆盖安装，会话与设置在用户数据目录保留）。平台说明：upgrade probe 与 install probe 同源（gpt4all 教训：不得另写一条会拉起 GUI 的探测）。"
+    },
+    "uninstall": {
+      "steps": [
+        "Windows：设置 → 应用 → DeepChat → 卸载（NSIS 卸载器）",
+        "macOS：退出 DeepChat 后把 DeepChat.app 移到废纸篓（或 rm -rf \"/Applications/DeepChat.app\"）",
+        "按 dataPaths 删除会话与设置（建议先导出/备份）"
+      ],
+      "residualPaths": [
+        "~/AppData/Roaming/DeepChat",
+        "~/Library/Application Support/DeepChat"
+      ],
+      "notes": "默认按当前用户安装，卸载无需管理员权限；数据目录里是会话历史与已配置的模型服务商，删除即丢。"
+    },
+    "dataPaths": [
+      "~/AppData/Roaming/DeepChat",
+      "~/Library/Application Support/DeepChat"
+    ],
+    "risk": {
+      "onUninstall": "会话历史、技能与模型配置都在数据目录里，删除即丢失，建议先备份 / Sessions, Skills and model settings live in the data folder — back up first.",
+      "backupFirst": true
+    }
+  },
+  "locales": {
+    "base": "en",
+    "fallback": "en",
+    "packs": {
+      "en": "locales/en.json",
+      "zh-CN": "locales/zh-CN.json"
+    }
+  },
+  "guides": {
+    "en": "guides/en.md",
+    "zh-CN": "guides/zh-cn.md"
+  },
+  "category": "chat",
+  "tagline": {
+    "zh-CN": "开源本地优先 AI 智能体客户端：一家家模型 + 本地 Ollama 都装进一个应用",
+    "en": "Open-source local-first AI agent client — cloud models and local Ollama in one app"
+  },
+  "icon": "icons/deepchat.png"
+}
