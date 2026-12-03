@@ -279,10 +279,10 @@
     "upgrade": {
       "type": "rerun-dag",
       "probe": {
-        "cmd": "\"%USERPROFILE%\\gpt4all\\bin\\chat.exe\" --version",
-        "expect": "(\\d+\\.\\d+\\.\\d+)"
+        "cmd": "type \"%USERPROFILE%\\gpt4all\\components.xml\"",
+        "expect": "<Version>(\\d+\\.\\d+\\.\\d+)</Version>"
       },
-      "notes": "Check = local --version against the tag the daily probe records; upgrade = run the newer official installer over the existing install (same target directory), models and chats persist."
+      "notes": "Check = local version against the tag the daily probe records; upgrade = run the newer official installer over the existing install (same target directory), models and chats persist. Platform note: runtime verification uses each package's install.probe (Windows: type %USERPROFILE%\\gpt4all\\components.xml; macOS: defaults read /Applications/GPT4All.app/Contents/Info.plist CFBundleShortVersionString) — this single shared probe mirrors the Windows form; chat.exe --version was removed because it launches the GUI and never exits."
     },
     "uninstall": {
       "steps": [
