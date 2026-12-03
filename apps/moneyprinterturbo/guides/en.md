@@ -1,6 +1,6 @@
 # MoneyPrinterTurbo install & setup guide
 
-One line: **MoneyPrinterTurbo turns a single topic into a finished short video** — AI writes the script, grabs stock footage, narrates it, burns in subtitles and renders the final cut. The Windows portable build is double-click to run.
+One line: **MoneyPrinterTurbo turns a single topic into a finished short video** — AI writes the script, grabs stock footage, narrates it, burns in subtitles and renders the final cut. The Windows Desktop build is double-click to run.
 
 ## What you get
 
@@ -12,9 +12,9 @@ One line: **MoneyPrinterTurbo turns a single topic into a finished short video**
 
 | Need | Notes |
 |---|---|
-| **Windows 10/11 x64** | The portable bundle ships its own runtime — **no Python install needed** (macOS goes the source route, Python 3.11+) |
-| **7-Zip** | The bundle is a `.7z`; grab the free build from [7-zip.org](https://www.7-zip.org/) (extracting needs **no** admin rights) |
-| Disk | ~2GB (555MB download plus the extracted runtime and caches) |
+| **Windows 10/11 x64** | The Desktop bundle ships its own runtime — **no Python install needed** (macOS goes the source route, Python 3.11+) |
+| **Built-in zip support** | The bundle is a `.zip` — Windows Explorer's **Extract All** handles it (no 7-Zip needed; extracting needs **no** admin) |
+| Disk | ~2GB (455MB download plus the extracted runtime and caches) |
 | API key | At least one LLM key for script writing; footage and narration can stay free |
 | Permissions | **Zero admin** — it unpacks into a user folder |
 
@@ -25,14 +25,14 @@ One line: **MoneyPrinterTurbo turns a single topic into a finished short video**
 ### Route A: install with AiBOX (recommended)
 
 1. Open AiBOX → app directory → **MoneyPrinterTurbo** → **Install**
-2. It downloads the 555MB official portable build (CN traffic switches gateway automatically), verifies the hash and **extracts into `%LOCALAPPDATA%\MoneyPrinterTurbo`**
+2. It downloads the 455MB official Desktop build (CN traffic switches gateway automatically), verifies the hash and **extracts into `%LOCALAPPDATA%\MoneyPrinterTurbo`**
 3. Launch from AiBOX or the extracted folder — if your user name contains non-ASCII characters, move it to a plain-ASCII path as noted above
 
 ### Route B: manual install (official portable build)
 
-1. Open the [Releases page](https://github.com/harry0703/MoneyPrinterTurbo/releases/latest) and download `MoneyPrinterTurbo-Portable-Windows-1.3.10.7z` from the **Assets** section
+1. Open the [Releases page](https://github.com/harry0703/MoneyPrinterTurbo/releases/latest) and download `MoneyPrinterTurbo-Desktop-windows-x64.zip` from the **Assets** section
    (**Don't** grab GitHub's auto-generated `Source code (zip/tar.gz)` — that's just the source tree, with no launcher in it)
-2. Right-click the `.7z` → 7-Zip → **Extract Here**, or extract to a plain-ASCII folder (e.g. `D:\Apps\MoneyPrinterTurbo`)
+2. Right-click the `.zip` → **Extract All…**, or extract to a plain-ASCII folder (e.g. `D:\Apps\MoneyPrinterTurbo`)
 3. Run `MoneyPrinterTurbo.exe`; if the archive instead contains `start.bat`, double-click `update.bat` first to pull the latest code, then `start.bat`
 
 ## First-time configuration, step by step
@@ -75,7 +75,7 @@ There's also an API server: `python main.py`, with docs at `http://127.0.0.1:808
 
 ## FAQ
 
-- **Extraction fails / `.7z` won't open**: install 7-Zip first; extraction needs no admin, but the **destination must be free of Chinese characters and spaces**
+- **Extraction fails**: use Explorer's built-in **Extract All**; extraction needs no admin, but the **destination must be free of Chinese characters and spaces**
 - **`RuntimeError: No ffmpeg exe could be found`**: ffmpeg is normally downloaded automatically; if that fails, grab it from [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) and point `ffmpeg_path` in `config.toml` at it
 - **Whisper model won't download**: fetch `whisper-large-v3` manually from Hugging Face and unpack it to `.\MoneyPrinterTurbo\models\whisper-large-v3`
 - **Blank page after launch**: open the URL printed in the terminal with Chrome or Edge

@@ -1,17 +1,17 @@
 {
   "id": "moneyprinterturbo",
   "name": "MoneyPrinterTurbo",
-  "version": "1.3.10",
+  "version": "1.3.11",
   "description": {
     "zh-CN": "AI 短视频自动生成（中文热榜，输入主题出片）",
     "en": "AI short-video generator from a topic (trending Chinese tool)"
   },
-  "updatedAt": "2026-11-16T01:13:12Z",
+  "updatedAt": "2026-12-03T14:57:18Z",
   "upstream": {
     "github": [
       {
         "repo": "harry0703/MoneyPrinterTurbo",
-        "tag": "v1.3.10"
+        "tag": "v1.3.11"
       }
     ]
   },
@@ -22,56 +22,58 @@
       "supported": "not required (portable bundle ships its own runtime)"
     },
     "disallowed": [],
-    "note": "Portable 7z build ships its own runtime (Windows x64 only). No system Python required; extracts to a user folder."
+    "note": "Desktop zip build ships its own runtime (Windows x64 only). No system Python required; extracts to a user folder."
   },
   "packages": [
     {
       "id": "mpt-win-portable",
-      "name": "MoneyPrinterTurbo portable (7z, win32-x64)",
+      "name": "MoneyPrinterTurbo Desktop (zip, win32-x64)",
       "kind": "app",
-      "version": "1.3.10",
+      "version": "1.3.11",
       "arch": "x64",
       "platforms": [
         "windows"
       ],
-      "hashSource": "GitHub release asset digest (2026-11-15 measured, 555234896 bytes)",
+      "hashSource": "GitHub release asset digest (2026-12-03 measured, full download sha256 verified, 455451457 bytes)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/harry0703/MoneyPrinterTurbo/releases/download/v1.3.10/MoneyPrinterTurbo-Portable-Windows-1.3.10.7z",
+          "url": "https://github.com/harry0703/MoneyPrinterTurbo/releases/download/v1.3.11/MoneyPrinterTurbo-Desktop-windows-x64.zip",
           "region": "global",
           "operator": "github",
           "note": "Official release asset"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/harry0703/MoneyPrinterTurbo/releases/download/v1.3.10/MoneyPrinterTurbo-Portable-Windows-1.3.10.7z",
+          "url": "https://ghfast.top/https://github.com/harry0703/MoneyPrinterTurbo/releases/download/v1.3.11/MoneyPrinterTurbo-Desktop-windows-x64.zip",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/harry0703/MoneyPrinterTurbo/releases/download/v1.3.10/MoneyPrinterTurbo-Portable-Windows-1.3.10.7z",
+          "url": "https://gh-proxy.com/https://github.com/harry0703/MoneyPrinterTurbo/releases/download/v1.3.11/MoneyPrinterTurbo-Desktop-windows-x64.zip",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
         }
       ],
-      "sha256": "364be23bb4ca3bd9cf72b52101dac1e3f145581602f5dd56f744d39e5138927c",
-      "sizeBytes": 555234896,
+      "sha256": "60ed2aebe31f6c983794285d978db273fa8f4b44e61fcc8411b5ff7fecf798dd",
+      "sizeBytes": 455451457,
       "install": {
         "type": "script",
         "args": [
           "powershell",
           "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
           "-Command",
-          "Expand-7zOrFallback(); # see notes: extract MoneyPrinterTurbo-Portable-Windows-1.3.10.7z to %LOCALAPPDATA%\\MoneyPrinterTurbo and run MoneyPrinterTurbo.exe"
+          "$ErrorActionPreference='Stop'; $d=\"$env:LOCALAPPDATA\\MoneyPrinterTurbo\"; $z=\"$env:USERPROFILE\\.aibox\\cache\\downloads\\60ed2aebe31f6c983794285d978db273fa8f4b44e61fcc8411b5ff7fecf798dd.zip\"; $t=\"$env:TEMP\\aibox-mpt\"; if(Test-Path $t){Remove-Item -Recurse -Force $t}; Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory($z,$t); if(Test-Path $d){Remove-Item -Recurse -Force $d}; Move-Item \"$t\\MoneyPrinterTurbo\" $d; Remove-Item -Recurse -Force $t"
         ],
-        "notes": "Extract the 7z into ~/AppData/Local/MoneyPrinterTurbo (user folder, zero admin) and run the bundled exe.",
+        "notes": "Extract the zip into ~/AppData/Local/MoneyPrinterTurbo (user folder, zero admin) and run the bundled exe.",
         "probe": {
-          "cmd": "powershell -NoProfile -Command \"Test-Path $env:LOCALAPPDATA\\MoneyPrinterTurbo\\MoneyPrinterTurbo.exe\"",
-          "expect": "True"
+          "cmd": "type \"%LOCALAPPDATA%\\MoneyPrinterTurbo\\python\\Lib\\site-packages\\app\\__init__.py\"",
+          "expect": "__version__\\s*=\\s*['\"]?\\d+\\.\\d+\\.\\d+"
         }
       }
     }
@@ -259,10 +261,10 @@
     "upgrade": {
       "type": "rerun-dag",
       "probe": {
-        "cmd": "powershell -NoProfile -Command \"Test-Path $env:LOCALAPPDATA\\MoneyPrinterTurbo\\MoneyPrinterTurbo.exe\"",
-        "expect": "True"
+        "cmd": "type \"%LOCALAPPDATA%\\MoneyPrinterTurbo\\python\\Lib\\site-packages\\app\\__init__.py\"",
+        "expect": "__version__\\s*=\\s*['\"]?\\d+\\.\\d+\\.\\d+"
       },
-      "notes": "Portable app: replace the extracted folder with the new release build."
+      "notes": "Desktop zip build: re-run install to replace the extracted folder."
     },
     "uninstall": {
       "steps": [

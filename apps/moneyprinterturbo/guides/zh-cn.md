@@ -1,6 +1,6 @@
 # MoneyPrinterTurbo 安装与使用教程
 
-一句话：**MoneyPrinterTurbo 是输入一个主题就自动出片的 AI 短视频工具**——AI 写脚本、抓素材、配音、加字幕、合成一条龙，中文生态友好，Windows 便携包双击即用。
+一句话：**MoneyPrinterTurbo 是输入一个主题就自动出片的 AI 短视频工具**——AI 写脚本、抓素材、配音、加字幕、合成一条龙，中文生态友好，Windows 桌面包双击即用。
 
 ## 你将得到
 
@@ -12,9 +12,9 @@
 
 | 需要 | 说明 |
 |---|---|
-| **Windows 10/11 x64** | 便携包自带运行时，**无需安装 Python**（macOS 请走源码部署，需 Python 3.11+） |
-| **7-Zip** | 便携包是 `.7z` 格式，装 [7-zip.org](https://www.7-zip.org/) 免费版（解压**不需要**管理员） |
-| 磁盘 | 约 2GB（便携包 555MB + 解压后运行时与缓存） |
+| **Windows 10/11 x64** | 桌面包自带运行时，**无需安装 Python**（macOS 请走源码部署，需 Python 3.11+） |
+| **系统自带解压** | 便携包是 `.zip` 格式，资源管理器「全部解压缩」即可（**无需装 7-Zip**，解压**不需要**管理员） |
+| 磁盘 | 约 2GB（便携包 455MB + 解压后运行时与缓存） |
 | API key | 至少一个 LLM key（生成脚本用）；素材和配音可全程免费 |
 | 权限 | **全程免管理员**，解压到用户目录即可 |
 
@@ -25,14 +25,14 @@
 ### 路线 A：用 AiBOX 安装（推荐）
 
 1. 打开 AiBOX → 应用目录 → **MoneyPrinterTurbo** → 点「安装」
-2. 下载 555MB 官方便携包（国内自动走代理通道换源），哈希校验通过后**自动解压到 `%LOCALAPPDATA%\MoneyPrinterTurbo`**
+2. 下载 455MB 官方桌面包（国内自动走代理通道换源），哈希校验通过后**自动解压到 `%LOCALAPPDATA%\MoneyPrinterTurbo`**
 3. 完成后从 AiBOX 或解压目录启动主程序；若你的用户名含中文，按上文提示改到纯英文路径再启动
 
 ### 路线 B：手动安装（官方便携包）
 
-1. 打开 [Releases 页](https://github.com/harry0703/MoneyPrinterTurbo/releases/latest)，在 **Assets** 区下载 `MoneyPrinterTurbo-Portable-Windows-1.3.10.7z`
+1. 打开 [Releases 页](https://github.com/harry0703/MoneyPrinterTurbo/releases/latest)，在 **Assets** 区下载 `MoneyPrinterTurbo-Desktop-windows-x64.zip`
    （**别点** GitHub 自动生成的 `Source code (zip/tar.gz)`——那只是源码，解压出来没有启动器）
-2. 右键 `.7z` → 7-Zip → **Extract Here** / Extract to 纯英文目录（例：`D:\Apps\MoneyPrinterTurbo`）
+2. 右键 `.zip` → **「全部解压缩…」** / 解压到纯英文目录（例：`D:\Apps\MoneyPrinterTurbo`）
 3. 双击 `MoneyPrinterTurbo.exe` 启动；如果压缩包里是 `start.bat`，先双击 `update.bat` 更新到最新代码，再 `start.bat`
 
 ## 首次配置（逐项对照）
@@ -75,7 +75,7 @@ python cli.py --help        # 全部参数
 
 ## 常见问题
 
-- **解压失败 / 打不开 .7z**：先装 7-Zip；解压本身不需要管理员，但**目标路径别有中文空格**
+- **解压失败**：用资源管理器自带「全部解压缩」；解压本身不需要管理员，但**目标路径别有中文空格**
 - **`RuntimeError: No ffmpeg exe could be found`**：程序通常会自动下载 ffmpeg；失败就去 [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) 下载，把 `config.toml` 里 `ffmpeg_path` 指过去
 - **Whisper 模型下载失败**：从 Hugging Face 手动下载 `whisper-large-v3` 解压到 `.\MoneyPrinterTurbo\models\whisper-large-v3`
 - **启动后页面空白**：换 Chrome / Edge 打开终端显示的地址（默认 `http://127.0.0.1:8501`）
