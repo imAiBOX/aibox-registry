@@ -60,9 +60,9 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "Invoke-Expression (Get-Content -Raw \"$env:USERPROFILE\\.aibox\\cache\\downloads\\956ffc4d1268ea470bfbbd610666fa3190caaeb7ccd1395a05ee33832775dca5.ps1\")"
+          "$env:HERMES_REPO_URL='https://gh-proxy.com/https://github.com/NousResearch/hermes-agent.git'; $env:HERMES_INSTALL_CHANNEL='stable'; Invoke-Expression (Get-Content -Raw \"$env:USERPROFILE\\.aibox\\cache\\downloads\\956ffc4d1268ea470bfbbd610666fa3190caaeb7ccd1395a05ee33832775dca5.ps1\")"
         ],
-        "notes": "Runs the hash-verified official installer exactly like `iex (irm https://raw.githubusercontent.com/NousResearch/hermes-agent/v0.23.6/scripts/install.ps1)` (stdin/iex semantics preserved), landing in %LOCALAPPDATA%\\hermes with bundled Python/Node toolchain — zero admin. Interactive prompts may appear (setup wizard offers `hermes setup --portal` afterwards).",
+        "notes": "Runs the hash-verified official installer exactly like `iex (irm https://raw.githubusercontent.com/NousResearch/hermes-agent/v0.23.6/scripts/install.ps1)` (stdin/iex semantics preserved), landing in %LOCALAPPDATA%\\hermes with bundled Python/Node toolchain — zero admin. Interactive prompts may appear (setup wizard offers `hermes setup --portal` afterwards). [2026-12-04] Clone route: HERMES_REPO_URL injected to gh-proxy mirror (registry daily-probed channel; direct github clone was 60-150KB/s / mirror-less for CN users) and HERMES_INSTALL_CHANNEL=stable pinned — without explicit stable a mirror origin makes the installer follow main HEAD (Get-StableTarget returns empty for non-official origins). Stable tag lookup still resolves the official release; presence probe (Test-Path bin) is drift-tolerant.",
         "probe": {
           "cmd": "powershell -NoProfile -Command \"Test-Path $env:LOCALAPPDATA\\hermes\\bin\"",
           "expect": "True"
