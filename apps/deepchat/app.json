@@ -1,17 +1,17 @@
 {
   "id": "deepchat",
   "name": "DeepChat",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "description": {
     "zh-CN": "开源「本地优先」的 AI 智能体桌面客户端：一个应用同时接 OpenAI / Anthropic / 谷歌与本地 Ollama 模型，带 MCP、技能（Skills）与可回溯会话，密钥只留在本机。",
     "en": "Open-source local-first AI agent desktop client: one app for OpenAI / Anthropic / Google and local Ollama models, with MCP, Skills and recoverable sessions; keys stay on your machine."
   },
-  "updatedAt": "2026-12-04T00:30:00Z",
+  "updatedAt": "2026-12-05T04:57:39Z",
   "upstream": {
     "github": [
       {
         "repo": "ThinkInAIXYZ/deepchat",
-        "tag": "v1.1.4"
+        "tag": "v1.1.5"
       }
     ]
   },
@@ -29,32 +29,32 @@
       "id": "deepchat-win-x64",
       "name": "DeepChat Windows installer (x64)",
       "kind": "app",
-      "version": "1.1.4",
+      "version": "1.1.5",
       "arch": "x64",
       "platforms": [
         "windows"
       ],
-      "sha256": "b14fc715e8c496a78fde22b2b3520b0935681ef124f43a4346a6716812d8ab59",
-      "sizeBytes": 327209695,
-      "hashSource": "GitHub API release asset digest (measured 2026-12-04 UTC by registry onboarding, zero download)",
+      "sha256": "05b516d273cad3975e03fc005e53ef020748ea0adb852130d8c104e1c091838e",
+      "sizeBytes": 409787078,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-05 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.4/DeepChat-1.1.4-windows-x64.exe",
+          "url": "https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.5/DeepChat-1.1.5-windows-x64.exe",
           "region": "global",
           "operator": "thinkinaixyz",
           "note": "GitHub Releases 直连（探活 CI 每日 HEAD；2026-12-04 实测 302→200 / 327209695 字节）"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.4/DeepChat-1.1.4-windows-x64.exe",
+          "url": "https://ghfast.top/https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.5/DeepChat-1.1.5-windows-x64.exe",
           "region": "cn",
           "operator": "ghfast.top",
           "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.4/DeepChat-1.1.4-windows-x64.exe",
+          "url": "https://gh-proxy.com/https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.5/DeepChat-1.1.5-windows-x64.exe",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）"
@@ -76,32 +76,32 @@
       "id": "deepchat-win-arm64",
       "name": "DeepChat Windows installer (ARM64)",
       "kind": "app",
-      "version": "1.1.4",
+      "version": "1.1.5",
       "arch": "arm64",
       "platforms": [
         "windows"
       ],
-      "sha256": "33638daad01a4f552427d7bcf3c6f413291018c504d770e1ae7aa0ef51aa3c72",
-      "sizeBytes": 279023243,
-      "hashSource": "GitHub API release asset digest (measured 2026-12-04 UTC by registry onboarding, zero download)",
+      "sha256": "fbbdc3d6e7f1f905a00c8aa6fb7f7d3d4f3a3821ab13f39ca0959af3698d9c67",
+      "sizeBytes": 349362357,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-05 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.4/DeepChat-1.1.4-windows-arm64.exe",
+          "url": "https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.5/DeepChat-1.1.5-windows-arm64.exe",
           "region": "global",
           "operator": "thinkinaixyz",
           "note": "GitHub Releases 直连（2026-12-04 实测 200 / 同大小）"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.4/DeepChat-1.1.4-windows-arm64.exe",
+          "url": "https://ghfast.top/https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.5/DeepChat-1.1.5-windows-arm64.exe",
           "region": "cn",
           "operator": "ghfast.top",
           "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.4/DeepChat-1.1.4-windows-arm64.exe",
+          "url": "https://gh-proxy.com/https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.5/DeepChat-1.1.5-windows-arm64.exe",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）"
@@ -123,32 +123,32 @@
       "id": "deepchat-mac-x64",
       "name": "DeepChat macOS dmg (Intel)",
       "kind": "app",
-      "version": "1.1.4",
+      "version": "1.1.5",
       "arch": "x64",
       "platforms": [
         "macos"
       ],
-      "sha256": "1b50fa8f288f550b0dbdfca40f5f6d6cf611d9b96fc3af22b3eb9418c7541fc2",
-      "sizeBytes": 438651781,
-      "hashSource": "GitHub API release asset digest (measured 2026-12-04 UTC by registry onboarding, zero download)",
+      "sha256": "94965bb1f69b517855caba34806e026a722e26c655ae4dc1aa7f371c3d65cea9",
+      "sizeBytes": 527108868,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-05 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.4/DeepChat-1.1.4-mac-x64.dmg",
+          "url": "https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.5/DeepChat-1.1.5-mac-x64.dmg",
           "region": "global",
           "operator": "thinkinaixyz",
           "note": "GitHub Releases 直连（2026-12-04 实测 200 / 同大小）"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.4/DeepChat-1.1.4-mac-x64.dmg",
+          "url": "https://ghfast.top/https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.5/DeepChat-1.1.5-mac-x64.dmg",
           "region": "cn",
           "operator": "ghfast.top",
           "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.4/DeepChat-1.1.4-mac-x64.dmg",
+          "url": "https://gh-proxy.com/https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.5/DeepChat-1.1.5-mac-x64.dmg",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）"
@@ -159,7 +159,7 @@
         "args": [
           "sh",
           "-c",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/1b50fa8f288f550b0dbdfca40f5f6d6cf611d9b96fc3af22b3eb9418c7541fc2.dmg\"; rm -rf /Applications/DeepChat.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/94965bb1f69b517855caba34806e026a722e26c655ae4dc1aa7f371c3d65cea9.dmg\"; rm -rf /Applications/DeepChat.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "dmg 挂载 → 删除旧的 DeepChat.app → 拷贝 dmg 内 .app 到 /Applications（用户可写，零提权）→ 卸载挂载点；缓存文件名 = 内容寻址 <sha256>.dmg（destName=URL 末段）。",
         "probe": {
@@ -172,32 +172,32 @@
       "id": "deepchat-mac-arm64",
       "name": "DeepChat macOS dmg (Apple Silicon)",
       "kind": "app",
-      "version": "1.1.4",
+      "version": "1.1.5",
       "arch": "arm64",
       "platforms": [
         "macos"
       ],
-      "sha256": "e63b0d18e7cf0a26e9d80084cc2e3b50df1aa87d82cff3494e28e001ad766055",
-      "sizeBytes": 421016003,
-      "hashSource": "GitHub API release asset digest (measured 2026-12-04 UTC by registry onboarding, zero download)",
+      "sha256": "98562add1115e3aa8c20ab00399248272eda1ff2aa422eb3acb0142706c4e955",
+      "sizeBytes": 504368204,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-05 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.4/DeepChat-1.1.4-mac-arm64.dmg",
+          "url": "https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.5/DeepChat-1.1.5-mac-arm64.dmg",
           "region": "global",
           "operator": "thinkinaixyz",
           "note": "GitHub Releases 直连（2026-12-04 实测 200 / 同大小）"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.4/DeepChat-1.1.4-mac-arm64.dmg",
+          "url": "https://ghfast.top/https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.5/DeepChat-1.1.5-mac-arm64.dmg",
           "region": "cn",
           "operator": "ghfast.top",
           "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.4/DeepChat-1.1.4-mac-arm64.dmg",
+          "url": "https://gh-proxy.com/https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.5/DeepChat-1.1.5-mac-arm64.dmg",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）"
@@ -208,7 +208,7 @@
         "args": [
           "sh",
           "-c",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/e63b0d18e7cf0a26e9d80084cc2e3b50df1aa87d82cff3494e28e001ad766055.dmg\"; rm -rf /Applications/DeepChat.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/98562add1115e3aa8c20ab00399248272eda1ff2aa422eb3acb0142706c4e955.dmg\"; rm -rf /Applications/DeepChat.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "同 x64 变体（dmg 挂载 + 拷贝 DeepChat.app），缓存名 = 内容寻址 <sha256>.dmg。",
         "probe": {
