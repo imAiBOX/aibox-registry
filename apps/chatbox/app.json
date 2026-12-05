@@ -47,14 +47,19 @@
         }
       ],
       "install": {
-        "type": "nsis-silent",
+        "type": "script",
         "args": [
-          "/S"
+          "powershell",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-Command",
+          "$ErrorActionPreference='Stop'; $p=Start-Process -FilePath \"$env:USERPROFILE\\.aibox\\cache\\downloads\\7d67a0df61c9daf5d3aed57434fcd7d6b0bb98856ec69d16cd3c07bafef24187.exe\" -ArgumentList '/S',\"/D=$env:LOCALAPPDATA\\Programs\\Chatbox\" -Wait -PassThru; exit $p.ExitCode"
         ],
-        "notes": "electron-builder NSIS 辅助安装模式（electron-builder.yml 实证 oneClick:false、productName=Chatbox），默认安装到 %LOCALAPPDATA%\\Programs\\Chatbox。/S 为 electron-builder NSIS 官方静默参数。",
+        "notes": "原 nsis-silent /S 改为 script 型（2026-12-05 实测定案）：① NSIS 官方 exehead（Main.c）对 /D= 原样拷贝、不展开环境变量（文档亦要求绝对路径），AiBOX exec 层对 install.args 同样不展开 %VAR% → 直接传 /D=%LOCALAPPDATA%... 会变成字面量目录；且 electron-builder（oneClick:false 辅助安装模式，productName=Chatbox）会读 HKCU InstallLocation，旧自定义目录会让静默升级跑偏。故用 PowerShell Start-Process 显式展开 $env:LOCALAPPDATA，以 /D= 绝对路径钉死 %LOCALAPPDATA%\\Programs\\Chatbox（electron-builder GetDParameter 宏兼容带/不带引号两种传参）。② 必须 -Wait -PassThru + exit $p.ExitCode：NSIS 安装器是 GUI 子系统，PowerShell 的 & 调用符不等待（本机实测：700ms 自退的 GUI exe，& 形态 99ms 即返回且退出码丢失；Start-Process -Wait 形态 1089ms 返回、退出码 7 正确传播）。③ /S 为 NSIS 官方静默参数；/D= 必须位于末位。",
         "probe": {
-          "cmd": "\"%LOCALAPPDATA%\\Programs\\Chatbox\\Chatbox.exe\" --version",
-          "expect": "(\\d+\\.\\d+\\.\\d+)"
+          "cmd": "powershell -NoProfile -Command (Get-Item '%LOCALAPPDATA%\\Programs\\Chatbox\\Chatbox.exe').VersionInfo.ProductVersion -replace '\\.\\d+$',''",
+          "expect": "\\d+\\.\\d+\\.\\d+"
         }
       }
     },

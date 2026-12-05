@@ -29,9 +29,8 @@
   },
   "packages": [
     {
-      "id": "sillytavern-src",
+      "id": "sillytavern-mac",
       "platforms": [
-        "windows",
         "macos"
       ],
       "channels": [
@@ -75,7 +74,62 @@
       "requires": {
         "node": ">=18,<25"
       },
-      "name": "SillyTavern (source, tag 1.19.1)",
+      "name": "SillyTavern (source, tag 1.19.1, macOS)",
+      "kind": "app",
+      "version": "1.19.1",
+      "arch": "x64",
+      "hashSource": "GitHub tag source archive 1.19.1 downloaded and sha256'd locally (2026-12-03); Content-Length on the download URL matches."
+    },
+    {
+      "id": "sillytavern-win",
+      "platforms": [
+        "windows"
+      ],
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/SillyTavern/SillyTavern/archive/refs/tags/1.19.1.tar.gz",
+          "region": "global",
+          "note": "",
+          "operator": "github"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/SillyTavern/SillyTavern/archive/refs/tags/1.19.1.tar.gz",
+          "region": "cn",
+          "note": "",
+          "operator": "github"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/SillyTavern/SillyTavern/archive/refs/tags/1.19.1.tar.gz",
+          "region": "cn",
+          "note": "",
+          "operator": "github"
+        }
+      ],
+      "sha256": "ea6f8a324055f787eeb6f9dfb5e7b012489ebb6905fb70f9dbf6e5cdfb0e04e4",
+      "sizeBytes": 38082710,
+      "install": {
+        "type": "script",
+        "args": [
+          "powershell",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-Command",
+          "$ErrorActionPreference='Stop'; $dst=\"$env:USERPROFILE\\SillyTavern\"; if(Test-Path $dst){Remove-Item -Recurse -Force $dst}; New-Item -ItemType Directory -Force $dst | Out-Null; tar -xzf \"$env:USERPROFILE\\.aibox\\cache\\downloads\\ea6f8a324055f787eeb6f9dfb5e7b012489ebb6905fb70f9dbf6e5cdfb0e04e4.gz\" -C $dst --strip-components 1; Set-Location $dst; npm install --no-audit --no-fund; exit $LASTEXITCODE"
+        ],
+        "probe": {
+          "cmd": "powershell -NoProfile -Command (ConvertFrom-Json (Get-Content -Raw '%USERPROFILE%\\SillyTavern\\package.json')).version",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        },
+        "notes": "拆双包原因（2026-12-05 真机实锤）：单包 bash -lc + $HOME 在 Windows 上解析到 WSL 的 HOME=/root 必挂，故 win 走 PowerShell 原生链。安装 = 解包下载步的同源 tarball（<sha>.gz 内容寻址，下载步已校验）+ npm install；**不 git clone**（github.com 直连本网络 75s 超时必挂）、**不启服务**（start.sh 永不退出会让 AiBOX 15 分钟超时假失败）。tar 用 Win10+ 自带 bsdtar 3.8.9（本机实测 --strip-components 1 空格形式可用）；末尾 exit $LASTEXITCODE 让 npm/tar 失败传导为任务失败（PowerShell -Command 默认吞掉原生命令退出码）；tarball 顶层是 SillyTavern-<tag>/ → --strip-components 1。"
+      },
+      "requires": {
+        "node": ">=18,<25"
+      },
+      "name": "SillyTavern (source, tag 1.19.1, Windows)",
       "kind": "app",
       "version": "1.19.1",
       "arch": "x64",
@@ -94,13 +148,15 @@
     "direct-install": {
       "label": "Direct install",
       "steps": [
-        "sillytavern-src"
+        "sillytavern-win",
+        "sillytavern-mac"
       ]
     },
     "proxy-install": {
       "label": "Proxy install (CN)",
       "steps": [
-        "sillytavern-src"
+        "sillytavern-win",
+        "sillytavern-mac"
       ]
     }
   },
