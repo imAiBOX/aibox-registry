@@ -1,16 +1,16 @@
 {
   "id": "openclaw",
   "name": "OpenClaw",
-  "version": "2026.12.2",
+  "version": "2026.12.3",
   "description": {
     "zh-CN": "多渠道 AI 网关，把大模型接到你的聊天软件（Telegram/WhatsApp 等），支持 Anthropic/OpenAI/Google/OpenRouter/TokensHubs/Claude 订阅/Ollama 等多种接入。",
     "en": "Multi-channel AI gateway that connects LLMs to your messengers (Telegram/WhatsApp, etc.), with provider paths: Anthropic / OpenAI / Google / OpenRouter / TokensHubs / Claude subscription / Ollama."
   },
-  "updatedAt": "2026-12-04T05:07:50Z",
+  "updatedAt": "2026-12-05T04:58:39Z",
   "upstream": {
     "npm": {
       "name": "openclaw",
-      "version": "2026.12.2"
+      "version": "2026.12.3"
     },
     "github": [
       {
@@ -165,26 +165,26 @@
       "id": "openclaw-cli",
       "name": "OpenClaw CLI (npm package)",
       "kind": "app",
-      "version": "2026.12.2",
+      "version": "2026.12.3",
       "platforms": [
         "windows",
         "macos"
       ],
       "arch": "any",
-      "sha256": "bc8284d17c6121e481c0f496b7a6dfada19d0955a355058b748caad218562028",
-      "sizeBytes": 114266946,
-      "hashSource": "Full download sha256 measured 2026-12-04 UTC by auto-bump CI (source registry.npmjs.org)",
+      "sha256": "3022f659e396161056adf407fc8c7dea67491dbe804748744fee78b64ca9fcc9",
+      "sizeBytes": 114423877,
+      "hashSource": "Full download sha256 measured 2026-12-05 UTC by auto-bump CI (source registry.npmjs.org)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://registry.npmjs.org/openclaw/-/openclaw-2026.12.2.tgz",
+          "url": "https://registry.npmjs.org/openclaw/-/openclaw-2026.12.3.tgz",
           "region": "global",
           "operator": "npm",
           "note": "npm 官方 registry（5.9.4 矩阵 openclaw CLI GLOBAL 主）"
         },
         {
           "type": "mirror",
-          "url": "https://registry.npmmirror.com/openclaw/-/openclaw-2026.12.2.tgz",
+          "url": "https://registry.npmmirror.com/openclaw/-/openclaw-2026.12.3.tgz",
           "region": "cn",
           "operator": "alibaba",
           "note": "阿里 npmmirror（5.9.4 矩阵 CN 主；EXECUTE 经 packageManagerOverrides 注入 --registry，不改用户 npmrc）"
@@ -195,7 +195,7 @@
         "args": [
           "install",
           "-g",
-          "openclaw@2026.12.2"
+          "openclaw@2026.12.3"
         ],
         "notes": "CN 序时 EXECUTE 自动追加 --registry=https://registry.npmmirror.com 与本地 prefix（~/.aibox/prefix），退出即还原，不污染用户全局 npmrc。",
         "probe": {
