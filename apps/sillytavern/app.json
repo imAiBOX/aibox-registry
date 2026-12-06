@@ -77,7 +77,7 @@
       "name": "SillyTavern (source, tag 1.19.1, macOS)",
       "kind": "app",
       "version": "1.19.1",
-      "arch": "x64",
+      "arch": "any",
       "hashSource": "GitHub tag source archive 1.19.1; content mode since 2026-12-06 (aibox-app v0.1.36 raised aibox-net::digest::MAX_GZIP_BYTES to 64 MiB). contentSha256 measured 2026-12-06; bytes sha256 kept for reference only. Cache name uses the content digest.",
       "hashMode": "content",
       "contentSha256": "f63b2abb7943037d4e7e820ffc1e467ca042b1c5ac013bf59fd56c78bdb7a1b7"
