@@ -123,7 +123,7 @@ test('formatTable / formatMarkdown render the report', async () => {
   assert.match(table, /aidog\s+0\.5\.117\s+v0\.5\.121\s+\+3\s+archive\s+yes\s+github AiDog-im\/AiDog/);
 
   const md = formatMarkdown(rows);
-  assert.match(md, /### Version freshness \(1 apps, 1 behind upstream\)/);
+  assert.match(md, /### Version freshness \(1 apps \/ 1 upstream sources, 1 behind upstream\)/);
   assert.match(md, /\| aidog \| `0\.5\.117` \| `v0\.5\.121` \| \+3 \| archive \| yes \| github AiDog-im\/AiDog \|/);
 });
 

@@ -181,7 +181,8 @@ export function formatTable(rows) {
 export function formatMarkdown(rows) {
   const stale = staleRows(rows);
   const L = [];
-  L.push(`### Version freshness (${rows.length} apps, ${stale.length} behind upstream)`);
+  const apps = new Set(rows.map((r) => r.app)).size;
+  L.push(`### Version freshness (${apps} apps / ${rows.length} upstream sources, ${stale.length} behind upstream)`);
   L.push('');
   if (stale.length === 0) {
     L.push('Every app is on its upstream latest release.');
