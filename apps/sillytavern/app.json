@@ -78,7 +78,7 @@
       "kind": "app",
       "version": "1.19.1",
       "arch": "x64",
-      "hashSource": "GitHub tag source archive 1.19.1 downloaded and sha256'd locally (2026-12-03); Content-Length on the download URL matches."
+      "hashSource": "GitHub tag source archive 1.19.1 downloaded and sha256'd locally (2026-12-03); Content-Length on the download URL matches. Still bytes mode ON PURPOSE: the archive is 38082710 B (36.3 MiB) gzip / 62832640 B (59.9 MiB) inflated, and a content-mode archive above 32 MiB cannot be verified by a released client (aibox-net::digest::MAX_GZIP_BYTES hard cap — the download layer rejects it as \"gzip input limit exceeded\"). Measured 2026-12-06: contentSha256 would be f63b2abb7943037d4e7e820ffc1e467ca042b1c5ac013bf59fd56c78bdb7a1b7. Switch this package to hashMode \"content\" with that digest once the installer cap is raised — that also removes the \"archive regenerated\" report a re-gzip of the same tag would produce."
     },
     {
       "id": "sillytavern-win",
@@ -133,7 +133,7 @@
       "kind": "app",
       "version": "1.19.1",
       "arch": "x64",
-      "hashSource": "GitHub tag source archive 1.19.1 downloaded and sha256'd locally (2026-12-03); Content-Length on the download URL matches."
+      "hashSource": "GitHub tag source archive 1.19.1 downloaded and sha256'd locally (2026-12-03); Content-Length on the download URL matches. Still bytes mode ON PURPOSE: the archive is 38082710 B (36.3 MiB) gzip / 62832640 B (59.9 MiB) inflated, and a content-mode archive above 32 MiB cannot be verified by a released client (aibox-net::digest::MAX_GZIP_BYTES hard cap — the download layer rejects it as \"gzip input limit exceeded\"). Measured 2026-12-06: contentSha256 would be f63b2abb7943037d4e7e820ffc1e467ca042b1c5ac013bf59fd56c78bdb7a1b7. Switch this package to hashMode \"content\" with that digest once the installer cap is raised — that also removes the \"archive regenerated\" report a re-gzip of the same tag would produce."
     }
   ],
   "routes": {
