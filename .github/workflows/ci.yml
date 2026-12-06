@@ -8,6 +8,16 @@ on:
     - cron: '0 4 * * *'
   # manual probe runs (e.g. right after merging bump PRs, or to verify a fix)
   workflow_dispatch:
+    inputs:
+      auto_bump_only:
+        description: 'Restrict auto-bump to these apps (comma separated, empty = all A-class drifts)'
+        required: false
+        default: ''
+      skip_auto_bump:
+        description: 'Probe only (no bump PRs)'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -119,14 +129,15 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/probe.mjs
       - name: Open bump PRs for new upstream versions (A-class drifts)
-        if: always()
+        if: always() && inputs.skip_auto_bump != true
         env:
           # 用本项目 PAT（secrets.AIBOX_BUMP_TOKEN）而不是 GITHUB_TOKEN：
           # 仓库设置里「Allow GitHub Actions to create and approve pull requests」是关的，
           # GITHUB_TOKEN 建 PR 会被拒（GraphQL: not permitted to createPullRequest）
           # → 每个上游新版本都只能人工处理。PAT 有 pull_requests: write → 自动开 PR。
           GH_TOKEN: ${{ secrets.AIBOX_BUMP_TOKEN || secrets.GITHUB_TOKEN }}
-        run: node scripts/auto-bump.mjs
+          ONLY: ${{ inputs.auto_bump_only }}
+        run: node scripts/auto-bump.mjs ${ONLY:+--only "$ONLY"}
       - name: Upload probe report
         if: always()
         uses: actions/upload-artifact@v4
@@ -153,14 +164,33 @@ jobs:
               --color E5484D \
               --description "Daily probe detected upstream/mirror drift" \
               --force || true
-            gh issue list --state open --label upstream-drift --limit 200 --json title > open-issues.json || echo '[]' > open-issues.json
+            gh issue list --state open --label upstream-drift --limit 200 --json title,number > open-issues.json || echo '[]' > open-issues.json
             tmp=$(mktemp)
             while IFS= read -r item; do
               title=$(jq -r '.title' <<<"$item")
               jq -r '.body' <<<"$item" > "$tmp"
               exists=$(jq -r --arg t "$title" 'any(.[]; .title == $t)' open-issues.json)
               if [ "$exists" = "true" ]; then
-                echo "already open, skip: $title"
+                # Existing issue: don't spam, but never leave it as a bare
+                # "drift detected" line — post the auto-bump failure reason once
+                # (and again whenever it changes: renamed asset, empty release,
+                # too-large archive, …). That is the difference between an
+                # issue a human can act on and one that just sits there.
+                num=$(jq -r --arg t "$title" 'first(.[] | select(.title == $t) | .number)' open-issues.json)
+                reason=$(sed -n 's/.*Auto-bump attempt failed: //p' "$tmp" | head -1)
+                if [ -z "$reason" ]; then
+                  echo "already open, skip: $title"
+                  continue
+                fi
+                had=$(gh issue view "$num" --json comments --jq '[.comments[].body] | join(" | ")' 2>/dev/null || echo '')
+                case "$had" in
+                  *"$reason"*) echo "reason unchanged, skip comment: $title" ;;
+                  *)
+                    printf 'Auto-bump could not open a PR for this drift (recorded reason):\n\n```\n%s\n```\n\nThis is re-attempted on every probe run; it disappears once a PR appears in the bump queue or the drift is handled manually.\n' "$reason" > "$tmp.comment"
+                    gh issue comment "$num" --body-file "$tmp.comment" && echo "commented reason on #$num"
+                    rm -f "$tmp.comment"
+                    ;;
+                esac
                 continue
               fi
               echo "filing: $title"

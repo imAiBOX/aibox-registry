@@ -69,10 +69,21 @@ referenced `locales/*.json` and `guides/*.md` files exist; `scripts/check-locale
      if a bump PR is already open for the app, the run skips it instead of opening a duplicate. The
      run stays red until the PR merges, and no issue is filed for A-class drift (the PR is the
      reminder). If the automatic bump cannot complete, the drift falls back to the issue flow.
+     **Archive mode** (`hashMode: content`, or any channel URL under `/archive/`): source archives
+     are re-gzipped by GitHub at will and may be pinned to a raw commit, so the tag is resolved to
+     its **commit** (`git/ref/tags` → `git/tags` for annotated tags), the archive (≤200MB) is
+     downloaded on the runner, and **both digests** are recorded — the transport `sha256` plus
+     `contentSha256` = `sha256(decompressed tar bytes)`, the value the installer actually verifies
+     (`crates/aibox-core/src/content_digest.rs` ↔ `scripts/lib/package-digest.mjs`). The commit
+     literal in every channel URL / install arg and the content-addressed cache name
+     (`<contentSha256><ext>`) are rewritten together, so the bumped PR passes `validate.mjs`.
+     A bigger archive (>200MB) or one above the 32MB gzip digest cap is deferred with an explicit
+     "too large for auto" reason instead of a half-bump.
    - **B — same-version problem** (sha256/size mismatch, dead channel, dead gateway): filed as an
      Issue (label `upstream-drift`) + red run, unchanged from before. **B-class data is never edited
      automatically** — content changing while the version stays put is a possible tampering signal
      and always needs a human.
+
 
 Probe artifacts `probe-report.json` / `drifts.json` / `auto-bumps.json` are kept as workflow artifacts.
 The probe job runs with `contents: write` + `pull-requests: write` so same-repo bump PRs can be opened

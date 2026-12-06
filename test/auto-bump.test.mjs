@@ -185,16 +185,28 @@ test('planBump: stale drift (already current) yields stale plan', () => {
   assert.equal(planBump(app, [ghDrift({ repo: 'other/repo' })]).stale, true);
 });
 
-test('auto-bump refuses affected content-mode packages and leaves the app untouched', () => {
+test('archive mode: content-mode source archives are planned and bumped, never left untouched', () => {
   const app = staleArgsApp();
   const drift = ghDrift({ app: 'aidog', repo: 'AiDog-im/AiDog', latestTag: 'v0.5.89' });
-  const bytePlan = planBump(app, [drift]);
   Object.assign(app.packages[0], { hashMode: 'content', contentSha256: 'b'.repeat(64) });
   const original = structuredClone(app);
-  const manualReview = /aidog-win: content-mode package requires manual review.*contentSha256/;
-  assert.throws(() => planBump(app, [drift]), manualReview);
-  assert.throws(() => applyBump(app, bytePlan, evidenceFor(bytePlan.affected), '2026-11-13T10:00:00Z'), manualReview);
-  assert.deepEqual(app, original);
+  const plan = planBump(app, [drift]);
+  assert.deepEqual(plan.affected, ['aidog-win']);
+  const ev = evidenceFor(plan.affected, { contentSha256: 'c'.repeat(64) });
+  const out = applyBump(app, plan, ev, '2026-11-13T10:00:00Z');
+  assert.equal(out.packages[0].contentSha256, 'c'.repeat(64));
+  assert.deepEqual(app, original, 'applyBump must stay pure');
+});
+
+test('content mode without a GitHub source archive channel is refused (no digest source)', () => {
+  const app = staleArgsApp();
+  Object.assign(app.packages[0], {
+    hashMode: 'content', contentSha256: 'b'.repeat(64),
+    channels: [{ type: 'direct', url: 'https://example.com/AiDog-0.5.89.tar.gz' }],
+  });
+  assert.throws(
+    () => planBump(app, [ghDrift({ app: 'aidog', repo: 'AiDog-im/AiDog', latestTag: 'v0.5.89' })]),
+    /aidog-win: content-mode package without a GitHub source archive channel requires manual review/);
 });
 
 test('auto-bump permits byte-mode bumps when content-mode packages are unaffected', () => {
@@ -363,7 +375,7 @@ test('semverTriple parses non-v-prefixed tags (codex rust-v0.170.0 left app.vers
   assert.equal(pairs['0.170.0'], '0.173.0'); // bare triple now rewritten → app.version bumps too
 });
 
-test('planBump refuses channels that reference the repo without a version token (commit-pinned aidog)', () => {
+test('planBump plans commit-pinned archive channels (archive mode rewrites the commit)', () => {
   const app = {
     id: 'aidog', name: 'AiDog', version: '0.5.92', updatedAt: '2026-11-16T00:00:00Z',
     upstream: { github: [{ repo: 'AiDog-im/AiDog', tag: 'v0.5.92' }] },
@@ -375,15 +387,29 @@ test('planBump refuses channels that reference the repo without a version token 
     }],
   };
   const drift = ghDrift({ app: 'aidog', repo: 'AiDog-im/AiDog', currentTag: 'v0.5.92', latestTag: 'v0.5.117' });
-  // Without the guard: affected=[] → version/tag bumped while channels keep shipping 0.5.92 (lying bump).
-  assert.throws(() => planBump(app, [drift]), /aidog-win: channel references github\.com\/AiDog-im\/AiDog\/ but carries no version token/);
+  // A commit-pinned URL carries no version token: the package is only bumpable
+  // through archive mode, which resolves the tag to a commit and rewrites the
+  // literal (measureArchivePackage → evidence.urlPairs).
+  const plan = planBump(app, [drift]);
+  assert.deepEqual(plan.affected, ['aidog-win']);
+  assert.equal(plan.rawVersion, '0.5.117');
 });
 
-test('planBump still refuses content-mode packages that DO carry tokens (existing policy)', () => {
+test('planBump still refuses release assets without a version token (renamed/opaque asset)', () => {
+  const app = githubApp();
+  app.packages[0].channels = [
+    { type: 'direct', url: 'https://github.com/acme/demo/releases/download/nightly/Demo-setup.exe' },
+  ];
+  assert.throws(
+    () => planBump(app, [ghDrift({ latestTag: 'v2.2.1' })]),
+    /demo-win: channel references github\.com\/acme\/demo\/ but carries no version token/);
+});
+
+test('planBump plans content-mode tag archives (version tokens in the URL)', () => {
   const app = staleArgsApp();
   const drift = ghDrift({ app: 'aidog', repo: 'AiDog-im/AiDog', currentTag: 'v0.5.88', latestTag: 'v0.5.89' });
   Object.assign(app.packages[0], { hashMode: 'content', contentSha256: 'b'.repeat(64) });
-  assert.throws(() => planBump(app, [drift]), /content-mode package requires manual review/);
+  assert.deepEqual(planBump(app, [drift]).affected, ['aidog-win']);
 });
 
 // ---------------------------------------------------------------- per-package isolation (#279)

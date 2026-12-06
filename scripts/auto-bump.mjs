@@ -6,7 +6,10 @@
 //      This script measures the new artifacts, updates apps/<id>/app.json,
 //      validates + re-HEADs every channel (0 failures), then pushes branch
 //      chore/upstream-<app>-<version> and opens a PR for human review.
-//      Content-mode packages require a manual bump with verified content digests.
+//      Source-archive packages (hashMode: content, or an /archive/ channel) are
+//      measured in **archive mode**: the version tag is resolved to a commit,
+//      the archive is downloaded on the runner, and both digests are recorded
+//      (byte sha256 + contentSha256 = sha256 of the decompressed tar).
 //   B (everything else) — same-version content mismatch, dead channel, dead
 //      gateway. Never edited here: a same-version content change is a possible
 //      tampering signal and always stays an issue for a human.
@@ -23,9 +26,10 @@
 // fails as a whole (drift kept, "Manual PR needed" note, retried tomorrow).
 //
 // Usage:
-//   node scripts/auto-bump.mjs [--dry-run] [--drifts <path>]
+//   node scripts/auto-bump.mjs [--dry-run] [--drifts <path>] [--only <app,...>]
 //     --dry-run   measure + edit + validate + re-HEAD, then restore the file;
 //                 no git/gh operations, no writes to drifts.json / auto-bumps.json
+//     --only a,b  handle only these apps (the rest keeps its drift untouched)
 //
 // Exports below are pure helpers covered by test/auto-bump.test.mjs.
 
@@ -35,12 +39,15 @@ import crypto from 'node:crypto';
 import os from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { digestPolicy } from './lib/package-digest.mjs';
+import { digestPolicy, downloadFullPackage, gzipContentDigest, MAX_GZIP_BYTES } from './lib/package-digest.mjs';
+import { expectedCacheName } from './lib/cache-name.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TIMEOUT_MS = 10_000;
 const DOWNLOAD_TIMEOUT_MS = 600_000;
 const RETRIES = 3;
+/** Archive-mode ceiling: bigger artifacts are not auto-measured (issue instead). */
+export const ARCHIVE_MAX_BYTES = 200 * 1024 * 1024;
 const BRANCH_PREFIX = 'chore/upstream-';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const nowIso = () => new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
@@ -103,6 +110,63 @@ export function classifyDrift(d) {
   return d && d.driftClass === 'A' ? 'A' : 'B';
 }
 
+/** A 40-hex git object id (commit), as used by commit-pinned archive URLs. */
+export const isCommitSha = (s) => /^[0-9a-f]{40}$/i.test(String(s ?? ''));
+
+/**
+ * Parse a GitHub **source archive** URL, direct or behind a proxy prefix.
+ *   https://github.com/o/r/archive/refs/tags/v1.2.3.tar.gz
+ *   https://gh-proxy.com/https://github.com/o/r/archive/<40-hex>.tar.gz
+ * Returns { repo, ref, pinned, ext } or null when it is not an archive URL.
+ * `pinned` marks commit-addressed archives (aidog): they carry no version
+ * token, so a bump must rewrite the commit literal itself.
+ */
+export function archiveRefOf(url) {
+  const s = String(url || '').split('?')[0].split('#')[0];
+  const i = s.indexOf('github.com/');
+  if (i < 0) return null;
+  const m = /^([^/]+)\/([^/]+)\/archive\/(?:refs\/tags\/)?([^/]+?)(\.tar\.gz|\.tgz|\.tar|\.zip)?$/i
+    .exec(s.slice(i + 'github.com/'.length));
+  if (!m) return null;
+  const ref = m[3];
+  if (!ref) return null;
+  return { repo: `${m[1]}/${m[2]}`, ref, pinned: isCommitSha(ref), ext: m[4] || '' };
+}
+
+/**
+ * Packages distributed as a GitHub source archive: `hashMode: content`
+ * (gzip content digest) or any channel URL under `/archive/`. These are the
+ * ones the release-asset flow cannot bump — their archive bytes are not
+ * byte-stable and their URLs may be commit-pinned.
+ */
+export function isArchivePackage(pkg) {
+  if (!pkg) return false;
+  if (pkg.hashMode === 'content') return true;
+  return (pkg.channels || []).some((c) => String(c?.url || '').includes('/archive/'));
+}
+
+/**
+ * Resolve a tag to the **commit** it points at (annotated tags are dereferenced
+ * through the tags API). `request` is injectable for offline tests.
+ */
+export async function resolveTagCommit(repo, tag, request = null) {
+  const req = request || ((url, opts) => withRetry(() => timedFetch(url, opts)));
+  const get = async (url) => {
+    const res = await req(url, { headers: ghHeaders() });
+    if (!res.ok) throw Object.assign(new Error(`GET ${url} → HTTP ${res.status}`), { status: res.status });
+    return res.json();
+  };
+  const ref = await get(`https://api.github.com/repos/${repo}/git/ref/tags/${encodeURIComponent(tag)}`);
+  let { sha, type } = ref?.object || {};
+  for (let depth = 0; type === 'tag' && depth < 3; depth++) {
+    ({ sha, type } = (await get(`https://api.github.com/repos/${repo}/git/tags/${sha}`))?.object || {});
+  }
+  if (type !== 'commit' || !isCommitSha(sha)) {
+    throw new Error(`tag ${tag} of ${repo} resolves to ${type || 'nothing'}, not a commit`);
+  }
+  return sha;
+}
+
 function dedupePairs(pairs) {
   const seen = new Set();
   const out = [];
@@ -136,12 +200,16 @@ export function selectAffectedPackages(app, drift, pairs) {
     const urls = (pkg.channels || []).map((c) => c.url);
     if (urls.length === 0) continue;
     if (urls.some((u) => u.includes(mark) && hasToken(u))) { affected.push(pkg.id); continue; }
+    // Source archives are addressed by tag OR by commit — a commit-pinned URL
+    // carries no version token at all, so the archive branch rewrites it by
+    // resolving the new tag to a commit (see measureArchivePackage).
+    if (urls.some((u) => u.includes(mark) && archiveRefOf(u))) { affected.push(pkg.id); continue; }
     if (pkg.kind === 'app' && urls.every(isCustomChannel)) affected.push(pkg.id);
   }
   return affected;
 }
 
-function requireByteMode(app, affected) {
+function requireMeasurableMode(app, affected) {
   for (const pkg of app.packages || []) {
     if (!affected.includes(pkg.id)) continue;
     let mode;
@@ -150,8 +218,11 @@ function requireByteMode(app, affected) {
     } catch (e) {
       throw new Error(`${pkg.id}: ${e.message}; manual review required`);
     }
-    if (mode === 'content') {
-      throw new Error(`${pkg.id}: content-mode package requires manual review and verified contentSha256 for the new version`);
+    // content mode (decompressed-gzip digest) is valid exactly for GitHub
+    // source archives — the archive branch downloads and measures those.
+    // Anything else would need a contentSha256 nobody can compute here.
+    if (mode === 'content' && !(pkg.channels || []).some((c) => archiveRefOf(c?.url))) {
+      throw new Error(`${pkg.id}: content-mode package without a GitHub source archive channel requires manual review`);
     }
   }
 }
@@ -208,7 +279,7 @@ export function planBump(app, drifts) {
       }
     }
   }
-  requireByteMode(app, affected);
+  requireMeasurableMode(app, affected);
   const primary = (entries.find((e) => e.drift.source === 'github') || entries[0]).drift;
   return {
     stale: false,
@@ -267,7 +338,7 @@ export function branchName(appId, rawVersion) {
 
 /** Apply a plan to an app object. Pure: clones, never mutates the input. */
 export function applyBump(app, plan, evidence, stamp) {
-  requireByteMode(app, plan.affected);
+  requireMeasurableMode(app, plan.affected);
   const out = JSON.parse(JSON.stringify(app));
   for (const e of plan.entries) {
     if (e.deferred) continue; // deferred source: tag stays put (probe retries it)
@@ -283,30 +354,53 @@ export function applyBump(app, plan, evidence, stamp) {
   for (const pkg of out.packages || []) {
     if (!plan.affected.includes(pkg.id)) continue;
     const entry = plan.entries.find((e) => e.affected.includes(pkg.id));
+    const ev = evidence[pkg.id] || null;
     // package version: token-replace first; stale values (older than the
     // recorded tag) fall back to the new raw version of the drifting source
     let nv = applyTokens(pkg.version, plan.pairs);
     if (nv === pkg.version) nv = stripV(entry.drift.latestTag);
     const argPairs = nv !== pkg.version ? [...plan.pairs, [pkg.version, nv]] : plan.pairs;
-    for (const ch of pkg.channels || []) ch.url = applyTokens(ch.url, plan.pairs);
+    // archive mode: commit literals (URL + tarball top dir) come from evidence
+    const urlPairs = ev?.urlPairs || [];
+    const oldRef = expectedCacheName(pkg);
+    for (const ch of pkg.channels || []) {
+      let u = applyTokens(ch.url, plan.pairs);
+      for (const [o, n] of urlPairs) u = u.split(o).join(n);
+      ch.url = u;
+    }
     if (Array.isArray(pkg.install?.args)) {
-      pkg.install.args = pkg.install.args.map((a) =>
+      let args = pkg.install.args.map((a) =>
         typeof a === 'string' ? applyTokens(a, argPairs) : a);
+      for (const [o, n] of urlPairs) {
+        args = args.map((a) => (typeof a === 'string' ? a.split(o).join(n) : a));
+      }
+      // 同步 install script 里的内容寻址缓存名（`<sha256|contentSha256><ext>`）：
+      // 下载产物落盘用的是**新**摘要，但脚本里写死的仍是旧名字 → 执行阶段找不到文件。
+      // 比较**整名**而不只比较 sha：无扩展名资产（llamafile-0.10.6）的“扩展名”
+      // 就是 `.6`，版本一变缓存名尾缀也变（.6 → .7），只换 sha 会留下错名。
+      const newRef = ev ? expectedCacheName({
+        ...pkg,
+        ...(ev.sha256 ? { sha256: ev.sha256 } : {}),
+        ...(ev.contentSha256 ? { contentSha256: ev.contentSha256 } : {}),
+      }) : null;
+      if (oldRef && newRef && oldRef !== newRef) {
+        args = args.map((a) => (typeof a === 'string' ? a.split(oldRef).join(newRef) : a));
+      }
+      // Second pass: scripts whose file name does not come from the channel URL
+      // (or a `.dmg`-shaped name for an `.exe` URL) still get the new digest.
+      if (ev?.old?.sha256 && ev.sha256 && ev.old.sha256 !== ev.sha256) {
+        args = args.map((a) => (typeof a === 'string' ? a.split(ev.old.sha256).join(ev.sha256) : a));
+      }
+      pkg.install.args = args;
     }
     pkg.version = nv;
-    const ev = evidence[pkg.id];
     if (ev) {
       pkg.sha256 = ev.sha256;
       pkg.sizeBytes = ev.sizeBytes;
       pkg.hashSource = ev.hashSource;
-      // 同步 install script 里的内容寻址缓存名（`<sha256><ext>`）：
-      // 下载产物落盘用的是**新** sha，但脚本里写死的仍是旧 sha → 执行阶段找不到文件。
-      // exec 时没有占位符替换（args 原样执行），所以必须在这里一并改。
-      const oldSha = ev.old?.sha256;
-      if (oldSha && oldSha !== ev.sha256 && Array.isArray(pkg.install?.args)) {
-        pkg.install.args = pkg.install.args.map((a) =>
-          typeof a === 'string' ? a.split(oldSha).join(ev.sha256) : a);
-      }
+      // content digest only applies to packages that already carry one
+      // (schema: `hashMode: content`), never as an added field.
+      if (ev.contentSha256 && pkg.contentSha256 !== undefined) pkg.contentSha256 = ev.contentSha256;
     }
   }
   return out;
@@ -448,6 +542,25 @@ export function buildPrBody(app, plan, evidence, verification, stamp, deferred =
   for (const id of plan.affected) {
     const ev = evidence[id];
     if (ev) L.push(`- ${id}: ${ev.url}`);
+  }
+  L.push('');
+  // Archive packages carry two digests: the transport byte sha256 (not stable —
+  // GitHub re-gzips source archives) and the content digest the installer
+  // actually verifies (sha256 of the decompressed tar bytes).
+  const archiveIds = plan.affected.filter((id) => evidence[id]?.contentSha256 || evidence[id]?.commit);
+  if (archiveIds.length) {
+    L.push('### Source archive evidence (content digest + pinned commit)');
+    L.push('| package | contentSha256 (decompressed tar) | byte sha256 | commit | bytes |');
+    L.push('|---|---|---|---|---|');
+    for (const id of archiveIds) {
+      const ev = evidence[id];
+      const old = ev.old?.contentSha256 ? `\`${ev.old.contentSha256.slice(0, 16)}…\`` : '_n/a_';
+      const cur = ev.contentSha256 ? `\`${ev.contentSha256}\`` : '_n/a (byte mode)_';
+      L.push(`| ${id} | ${old} → ${cur} | \`${ev.sha256.slice(0, 16)}…\` | ${ev.commit ? `\`${ev.commit}\`` : '_n/a_'} | ${ev.sizeBytes} |`);
+    }
+    L.push('');
+    L.push('`contentSha256` is `sha256(decompressed tar bytes)` — the value the installer ' +
+      'verifies; it survives upstream re-gzipping of the same commit.');
   }
   L.push('');
   if (deferred.length) {
@@ -593,10 +706,14 @@ async function measurePackage(app, plan, id) {
   const entry = plan.entries.find((e) => e.affected.includes(id));
   const newUrl = applyTokens(direct.url, entry.pairs);
   let ev = null;
+  // Release metadata is fetched once: a missing/renamed asset there is the
+  // usual reason a group loses its PR, so keep it for the error message.
+  let rel = null;
+  let assetName = null;
   if (entry.drift.source === 'github' &&
       newUrl.includes(`github.com/${entry.drift.repo}/releases/download/`)) {
-    const rel = await releaseFor(entry.drift.repo, entry.drift.latestTag);
-    const assetName = newUrl.split('/').pop().split('?')[0];
+    rel = await releaseFor(entry.drift.repo, entry.drift.latestTag);
+    assetName = newUrl.split('/').pop().split('?')[0];
     const asset = (rel?.assets || []).find((a) => a.name === assetName);
     const m = asset && /^sha256:([0-9a-f]{64})$/.exec(asset.digest || '');
     if (m && Number.isInteger(asset.size) && asset.size > 0) {
@@ -607,11 +724,23 @@ async function measurePackage(app, plan, id) {
     }
   }
   if (!ev) {
-    const dl = await downloadSha(newUrl);
-    ev = {
-      sha256: dl.sha256, sizeBytes: dl.bytes, url: newUrl,
-      method: `full download sha256 (${new URL(newUrl).host})`,
-    };
+    try {
+      const dl = await downloadSha(newUrl);
+      ev = {
+        sha256: dl.sha256, sizeBytes: dl.bytes, url: newUrl,
+        method: `full download sha256 (${new URL(newUrl).host})`,
+      };
+    } catch (e) {
+      // Explain WHY: the release exists but the recorded file name is not in
+      // it (renamed asset, or a release whose assets are still uploading).
+      const names = (rel?.assets || []).map((a) => a.name);
+      const hint = !rel
+        ? ''
+        : names.length === 0
+          ? ` — release ${entry.drift.latestTag} has 0 published assets`
+          : ` — release ${entry.drift.latestTag} publishes: ${names.slice(0, 6).join(', ')}${names.length > 6 ? `, … (${names.length} total)` : ''}; registry expects ${assetName}`;
+      throw new Error(`${String(e.message || e)}${hint}`);
+    }
   }
   ev.old = { sha256: pkg.sha256, sizeBytes: pkg.sizeBytes };
   ev.hashSource = ev.method.startsWith('GitHub')
@@ -621,19 +750,103 @@ async function measurePackage(app, plan, id) {
 }
 
 /**
+ * Measure a GitHub **source archive** package (archive mode).
+ *
+ * Difference to measurePackage: source archives are addressed by tag *or* by a
+ * pinned commit, and their byte sha256 is not stable (GitHub re-gzips), so the
+ * content digest (sha256 of the decompressed tar) is the value the installer
+ * actually verifies. Both are measured here from a real download on the CI
+ * runner, with a hard size ceiling.
+ *
+ * `opts.resolveCommit` / `opts.download` are injectable for offline tests.
+ */
+export async function measureArchivePackage(app, plan, id, opts = {}) {
+  const {
+    resolveCommit = resolveTagCommit,
+    download = downloadFullPackage,
+    maxBytes = ARCHIVE_MAX_BYTES,
+  } = opts;
+  const pkg = (app.packages || []).find((p) => p.id === id);
+  if (!pkg) return null;
+  const direct = (pkg.channels || []).find((c) => c.type === 'direct') || (pkg.channels || [])[0];
+  if (!direct) return null;
+  const entry = plan.entries.find((e) => e.affected.includes(id));
+  const ref = archiveRefOf(direct.url);
+  if (!ref) throw new Error('no GitHub source-archive channel — manual bump required');
+  if (entry?.drift.source === 'github' && entry.drift.repo &&
+      ref.repo.toLowerCase() !== String(entry.drift.repo).toLowerCase()) {
+    throw new Error(`archive repo ${ref.repo} does not match the drifting repo ${entry.drift.repo}`);
+  }
+  const { mode } = digestPolicy(pkg);
+  const urlPairs = [];
+  let commit = null;
+  let newUrl = applyTokens(direct.url, entry ? entry.pairs : []);
+  if (ref.pinned) {
+    if (!entry || entry.drift.source !== 'github') {
+      throw new Error('commit-pinned archive without a GitHub tag to resolve — manual bump required');
+    }
+    commit = await resolveCommit(ref.repo, entry.drift.latestTag);
+    urlPairs.push([ref.ref, commit]);
+    newUrl = direct.url.split(ref.ref).join(commit);
+  } else if (entry?.drift.source === 'github' && entry.drift.repo) {
+    // tag-addressed archive: the URL change comes from token replacement;
+    // still record the source commit for the PR evidence.
+    try { commit = await resolveCommit(ref.repo, entry.drift.latestTag); } catch { commit = null; }
+  }
+  let buf;
+  try {
+    buf = await download(newUrl, {
+      timeoutMs: DOWNLOAD_TIMEOUT_MS, maxInput: maxBytes, userAgent: 'aibox-registry-auto-bump',
+    });
+  } catch (e) {
+    const msg = String(e.message || e);
+    throw new Error(/limit/.test(msg)
+      ? `archive exceeds the ${Math.round(maxBytes / (1024 * 1024))}MB auto-measurement limit — too large for auto, manual bump required`
+      : `archive download failed: ${msg}`);
+  }
+  if (mode === 'content' && buf.length > MAX_GZIP_BYTES) {
+    throw new Error(`archive is ${buf.length} bytes, above the ${MAX_GZIP_BYTES}-byte gzip content-digest limit — manual bump required`);
+  }
+  const sha256 = crypto.createHash('sha256').update(buf).digest('hex');
+  const contentSha256 = mode === 'content' ? gzipContentDigest(buf) : null;
+  const day = nowIso().slice(0, 10);
+  return {
+    sha256,
+    sizeBytes: buf.length,
+    ...(contentSha256 ? { contentSha256 } : {}),
+    url: newUrl,
+    urlPairs,
+    commit,
+    mode,
+    old: {
+      sha256: pkg.sha256, sizeBytes: pkg.sizeBytes,
+      ...(pkg.contentSha256 ? { contentSha256: pkg.contentSha256 } : {}),
+    },
+    method: contentSha256
+      ? 'GitHub source archive: byte sha256 + decompressed-tar content sha256'
+      : 'GitHub source archive: byte sha256 (tag-addressed)',
+    hashSource: contentSha256
+      ? `GitHub source archive pinned to commit ${commit || ref.ref} (measured ${day} UTC by auto-bump CI); contentSha256 = sha256 of the decompressed tar bytes, so gzip re-packaging upstream cannot break installed copies.`
+      : `GitHub tag source archive measured ${day} UTC by auto-bump CI; source archives are NOT byte-stable across GitHub regenerations`,
+  };
+}
+
+/**
  * Per-package isolated measurement (#279): one package's asset failure
  * (404 / renamed asset / network) must not drag down the rest of the app
  * group — that coupling kept whole groups (openclaw) without a PR for weeks.
  * Returns { evidence, failed } with failed = [{ id, reason }]; throws only
  * when NOTHING of the group could be measured (whole-group failure).
- * `measure` is injectable for offline tests.
+ * Archive packages go through measureArchivePackage, everything else through
+ * measurePackage; both are injectable for offline tests.
  */
-export async function measureAll(app, plan, measure = measurePackage) {
+export async function measureAll(app, plan, measure = measurePackage, measureArchive = measureArchivePackage) {
   const evidence = {};
   const failed = [];
   for (const id of plan.affected) {
+    const pkg = (app.packages || []).find((p) => p.id === id);
     try {
-      const ev = await measure(app, plan, id);
+      const ev = await (isArchivePackage(pkg) ? measureArchive : measure)(app, plan, id);
       if (ev) evidence[id] = ev;
     } catch (e) {
       failed.push({ id, reason: String(e.message || e).slice(0, 200) });
@@ -651,11 +864,14 @@ async function verifyChannels(edited, plan) {
   let total = 0;
   for (const id of plan.affected) {
     const pkg = (edited.packages || []).find((p) => p.id === id);
+    // Source archives answer HEAD without a Content-Length (GitHub redirects to
+    // codeload) and are re-gzipped at will — only reachability is meaningful.
+    const contentMode = pkg?.hashMode === 'content';
     for (const ch of pkg?.channels || []) {
       total++;
       try {
         const h = await head(ch.url);
-        if (h.contentLength && Number(h.contentLength) !== pkg.sizeBytes) {
+        if (!contentMode && h.contentLength && Number(h.contentLength) !== pkg.sizeBytes) {
           failures.push(`${id}/${ch.type}: Content-Length ${h.contentLength} != ${pkg.sizeBytes}`);
         }
       } catch (e) {
@@ -797,6 +1013,12 @@ async function main() {
   const driftsPath = di >= 0 && args[di + 1]
     ? path.resolve(args[di + 1])
     : path.join(root, 'drifts.json');
+  // --only <app>[,<app>…] — restrict a run to specific apps (verified one
+  // archive app at a time before letting the whole queue through).
+  const oi = args.indexOf('--only');
+  const only = oi >= 0 && args[oi + 1]
+    ? new Set(String(args[oi + 1]).split(',').map((s) => s.trim()).filter(Boolean))
+    : null;
 
   if (!fs.existsSync(driftsPath)) {
     console.log('auto-bump: no drifts.json — nothing to do');
@@ -815,8 +1037,15 @@ async function main() {
   const groups = new Map();
   for (const d of aDrifts) {
     if (!d.app) continue;
+    if (only && !only.has(d.app)) continue;
     if (!groups.has(d.app)) groups.set(d.app, []);
     groups.get(d.app).push(d);
+  }
+  if (only) {
+    const skipped = [...new Set(aDrifts.map((d) => d.app))].filter((a) => !groups.has(a));
+    console.log(`auto-bump: --only ${[...only].join(',')} — ${groups.size} app(s) in scope` +
+      (skipped.length ? ` (skipping ${skipped.join(', ')})` : ''));
+    if (groups.size === 0) return 0;
   }
 
   const ctx = { dryRun };
