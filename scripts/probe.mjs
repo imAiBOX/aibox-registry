@@ -15,7 +15,13 @@
 //                        turned into a PR by scripts/auto-bump.mjs; 'B'
 //                        (content/liveness/gateway problems) is filed as an
 //                        issue (label upstream-drift)
-// Exit code is always 0 on completed runs; the workflow turns drifts into issues + red run.
+// Exit codes (2026-12-06, semantic fix):
+//   0 — the probe ran and produced a verdict. Drift is normal operating signal:
+//       the workflow files/updates an issue per item and lets the bump queue
+//       drain it. A red run here used to mean "we are behind upstream", which
+//       is the steady state of a healthy registry → alert fatigue.
+//   1 — the probe could NOT determine state (network/parse/API errors). Only
+//       this is a real failure; the workflow turns it into an ops issue.
 import fs from 'node:fs';
 import path from 'node:path';
 import { digestPolicy, probePackage } from './lib/package-digest.mjs';
@@ -316,5 +322,10 @@ if (report.errors.length) {
 }
 if (drifts.length) {
   for (const d of drifts) console.log('  ✗ ' + d.title);
+  console.log(`  → ${drifts.length} drift(s) filed as issues/bump PRs (not a failure)`);
+}
+if (report.errors.length) {
+  console.log(`  → exit 1: ${report.errors.length} error(s) — upstream state could not be determined`);
+  process.exit(1);
 }
 process.exit(0);

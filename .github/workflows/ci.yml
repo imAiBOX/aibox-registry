@@ -6,6 +6,8 @@ on:
   schedule:
     # daily upstream probe: 04:00 UTC
     - cron: '0 4 * * *'
+    # weekly ops digest: Mondays 06:00 UTC (summary issue, never fails the repo)
+    - cron: '0 6 * * 1'
   # manual probe runs (e.g. right after merging bump PRs, or to verify a fix)
   workflow_dispatch:
     inputs:
@@ -15,6 +17,11 @@ on:
         default: ''
       skip_auto_bump:
         description: 'Probe only (no bump PRs)'
+        type: boolean
+        required: false
+        default: false
+      ops_digest:
+        description: 'Also build the weekly ops digest'
         type: boolean
         required: false
         default: false
@@ -106,7 +113,9 @@ jobs:
     # probes (one per merged PR) to race each other into duplicate drift
     # issues while main was in a transient mid-merge state (2026-11-27).
     # Merges are instead verified by the daily probe + manual dispatch.
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    # Daily cron + manual dispatch only: the weekly digest cron must not start a
+    # second probe in parallel with the daily one.
+    if: (github.event_name == 'schedule' && github.event.schedule == '0 4 * * *') || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     # auto-bump pushes chore/upstream-* branches and opens same-repo PRs with
     # the default GITHUB_TOKEN (no PAT); issues: write keeps the fallback flow
@@ -124,6 +133,9 @@ jobs:
       # A-class drift — without deps here every bump attempt dies on ajv.
       - name: Install dev deps
         run: npm ci
+      # Exit code meaning (see scripts/probe.mjs header):
+      #   0 = verdict produced (drift included — it is tracked by issues/PRs)
+      #   1 = upstream state could not be determined (network/API/parse) → real red
       - name: Probe channels / versions / gateways (HEAD 10s, sha256 for <5MB, releases/latest)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -164,7 +176,10 @@ jobs:
             drifts.json
             auto-bumps.json
           if-no-files-found: ignore
-      - name: "File issues on drift (label upstream-drift) and fail the run"
+      - name: "File issues on drift (label upstream-drift)"
+        # Never red for drift: one issue per item is the actionable signal, the
+        # bump/issue queue drains it. Red is reserved for "probe could not tell"
+        # (the probe step above exits 1) so the run colour stays meaningful.
         if: always()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -215,15 +230,100 @@ jobs:
                 || echo "issue create failed (continuing)"
             done < <(jq -c '.[]' drifts.json)
           fi
-          # Red only when automation cannot self-heal: a drift item with no
-          # auto-fix (B-class liveness/integrity, or an A-class bump that failed
-          # to open a PR). Bump PRs awaiting review are the normal rolling-
-          # upgrade queue — report them as a notice instead of failing, so a
-          # permanently queued PR cannot mask real failures with alert fatigue.
-          if [ "$drift_count" -gt 0 ]; then
-            exit 1
-          fi
+          # Drift is a normal operating signal (steady state of a healthy
+          # registry): it is fully represented by the issues filed above, so it
+          # must not colour the run red. Only an unreadable upstream (probe exit
+          # 1) does.
           if [ "$bump_count" -gt 0 ]; then
             echo "::notice::$bump_count bump PR(s) awaiting review — verify each package's direct URL returns 200 before merging"
           fi
+          if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+            {
+              echo ""
+              echo "### Probe outcome"
+              echo ""
+              echo "- ${drift_count} drift(s) → issues filed / updated (label \`upstream-drift\`)"
+              echo "- ${bump_count} bump PR(s) opened for new upstream versions"
+              echo "- exit semantics: drift = green (tracked by issues), unreadable upstream = red"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
           exit 0
+
+      # Self-heal signal: a red probe run (exit 1 = upstream state unknown) must
+      # not die quietly inside the Actions tab. One open issue, commented per
+      # new run; it stays open until a run succeeds again.
+      - name: "[ops] report a real probe failure as an issue"
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          TITLE='[ops] scheduled probe failed'
+          gh label create ops --color 0E8A16 \
+            --description "Operational automation alerts" --force >/dev/null 2>&1 || true
+          num=$(gh issue list --state open --limit 200 --json number,title \
+            --jq "first(.[] | select(.title == \"$TITLE\") | .number) // \"\"")
+          body=$(mktemp)
+          printf 'The upstream probe could not complete on a scheduled run.\n\n- run: %s\n- event: %s\n- meaning: the registry state could not be determined (network/API/parse error), NOT "we are behind upstream" (drift is filed as `upstream-drift` issues and keeps the run green).\n- next step: open the run log, check the `probe:` error lines, then re-run via `workflow_dispatch` once the cause is gone. This issue is closed automatically when a probe run succeeds again.\n' "$RUN_URL" "$EVENT_NAME" > "$body"
+          if [ -z "$num" ]; then
+            gh issue create --title "$TITLE" --body-file "$body" --label ops \
+              || gh issue create --title "$TITLE" --body-file "$body" || true
+          else
+            had=$(gh issue view "$num" --json comments --jq '[.comments[].body] | join(" | ")' 2>/dev/null || echo '')
+            case "$had" in
+              *"$RUN_URL"*) echo "already reported for this run, skip: #$num" ;;
+              *) gh issue comment "$num" --body-file "$body" || true ;;
+            esac
+          fi
+          rm -f "$body"
+
+      # Close the ops issue as soon as a probe run is healthy again.
+      - name: "[ops] close the probe-failure issue when the run is green"
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          num=$(gh issue list --state open --limit 200 --json number,title \
+            --jq 'first(.[] | select(.title == "[ops] scheduled probe failed") | .number) // ""')
+          if [ -n "$num" ]; then
+            gh issue close "$num" --comment "A later probe run completed normally; closing." || true
+          fi
+
+  # Weekly ops digest — the single page that answers "is the platform fine?".
+  # Pure GitHub + Cloudflare: it reads public endpoints and the GitHub API only,
+  # so it keeps reporting even when no operator machine is online. It never
+  # fails the run (being behind upstream is reported, not red) and it rewrites
+  # one issue instead of filing a new one every week.
+  ops-digest:
+    name: Weekly ops digest
+    if: (github.event_name == 'schedule' && github.event.schedule == '0 6 * * 1') || (github.event_name == 'workflow_dispatch' && inputs.ops_digest == true)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dev deps
+        run: npm ci
+      # The digest spawns scripts/freshness.mjs; GH_TOKEN lifts the anonymous
+      # API rate limit (35 upstream sources) instead of failing the section.
+      - name: Build and publish the ops digest (job summary + one weekly issue)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/ops-digest.mjs
+      # Canary: if the daily cron stopped firing, warn loudly here — GitHub
+      # disables schedule: workflows after 60 days without repository activity.
+      - name: Schedule liveness canary (48h)
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/ops-digest.mjs --check-schedule
