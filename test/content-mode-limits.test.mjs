@@ -2,7 +2,7 @@
 //
 // Two independent scales live in scripts/lib and must stay honest together:
 //   * content-mode gzip input (source archives, hashMode: "content")
-//       - INSTALLER_MAX_GZIP_BYTES  = what a released client can verify (32 MiB)
+//       - INSTALLER_MAX_GZIP_BYTES  = what a released client can verify (64 MiB since aibox-app v0.1.36)
 //       - MAX_GZIP_BYTES            = what CI will stream to measure (64 MiB)
 //   * non-archive assets (release assets / vendor CDN / npm tarballs)
 //       - MAX_ASSET_BYTES           = 1.5 GiB; above it auto-bump opens no PR
@@ -106,9 +106,9 @@ test('content-mode caps: installer ceiling is pinned to aibox-net, measurement c
   // Parity pin: aibox-app/crates/aibox-net/src/digest.rs :: MAX_GZIP_BYTES.
   // If the installer raises it, this assertion must be updated in the same
   // change — publishing a content package above it breaks installs.
-  assert.equal(INSTALLER_MAX_GZIP_BYTES, 32 * 1024 * 1024);
+  assert.equal(INSTALLER_MAX_GZIP_BYTES, 64 * 1024 * 1024);
   assert.equal(INSTALLER_ALIAS, INSTALLER_MAX_GZIP_BYTES); // one constant, two names
-  assert.equal(DEFAULT_CONTENT_MEASURE_MAX_BYTES, 64 * 1024 * 1024);
+  assert.equal(DEFAULT_CONTENT_MEASURE_MAX_BYTES, 128 * 1024 * 1024);
   // measurement cap strictly above the installer cap, so an oversized archive
   // can still be *diagnosed* instead of failing with a raw download error
   assert.ok(DEFAULT_CONTENT_MEASURE_MAX_BYTES > INSTALLER_MAX_GZIP_BYTES);
@@ -122,7 +122,7 @@ test('contentSizeProblem: exact boundary passes, one byte over is refused with t
   assert.equal(contentSizeProblem(INSTALLER_MAX_GZIP_BYTES), null, 'exactly at the ceiling is installable');
   assert.equal(contentSizeProblem(13 * 1024 * 1024), null);
   const msg = contentSizeProblem(INSTALLER_MAX_GZIP_BYTES + 1);
-  assert.match(msg, /32 MiB installer content-digest limit/);
+  assert.match(msg, /64 MiB installer content-digest limit/);
   assert.match(msg, /Manual PR needed/);
   assert.match(msg, /aibox-net::digest::MAX_GZIP_BYTES/);
 });
@@ -143,7 +143,7 @@ test('measureArchivePackage refuses a content archive the installer could not ve
 test('measureArchivePackage measure ceiling is the configurable one, not the installer one', async () => {
   const app = tagArchiveApp();
   const plan = planBump(app, [drift()]);
-  assert.equal(MAX_GZIP_BYTES, INSTALLER_MAX_GZIP_BYTES * 2, 'default: 64 MiB = 2 × 32 MiB');
+  assert.equal(MAX_GZIP_BYTES, INSTALLER_MAX_GZIP_BYTES * 2, 'default: 128 MiB = 2 × 64 MiB');
   await assert.rejects(
     measureArchivePackage(app, plan, 'fooocus-src', {
       resolveCommit: async () => 'b'.repeat(40),

@@ -13,6 +13,10 @@ import { crc32, inflateRawSync } from 'node:zlib';
 //    archive is bigger than this CANNOT be verified by a released client, so
 //    the value must move in lockstep with the installer. Raise it there first;
 //    only then should a registry package rely on a bigger archive.
+//    2026-12-06: installer raised to 64 MiB (aibox-app v0.1.36 `1f8246d`,
+//    `MAX_GZIP_BYTES`), so this constant mirrors 64 MiB from that release on.
+//    Clients older than 0.1.36 still enforce 32 MiB → any package flipped to a
+//    32–64 MiB content archive must wait until old clients are effectively gone.
 // 2. CONTENT_MEASURE_MAX_BYTES — the CI/local measurement ceiling (default
 //    64 MiB, override with AIBOX_CONTENT_MAX_BYTES). This one exists only for
 //    runner memory/time: measuring streams the gzip through a bounded inflate,
@@ -24,8 +28,8 @@ import { crc32, inflateRawSync } from 'node:zlib';
 // Both the bump flow (scripts/auto-bump.mjs) and the probe path
 // (scripts/probe.mjs → probePackage → downloadFullPackage/packageDigest) read
 // the SAME constants from here, so the two can never disagree.
-export const INSTALLER_MAX_GZIP_BYTES = 32 * 1024 * 1024;
-export const DEFAULT_CONTENT_MEASURE_MAX_BYTES = 64 * 1024 * 1024;
+export const INSTALLER_MAX_GZIP_BYTES = 64 * 1024 * 1024;
+export const DEFAULT_CONTENT_MEASURE_MAX_BYTES = 128 * 1024 * 1024;
 export const MAX_CONTENT_BYTES = 128 * 1024 * 1024;
 
 /** Resolve the measurement ceiling (invalid values fall back to the default). */
