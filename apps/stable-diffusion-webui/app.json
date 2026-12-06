@@ -36,7 +36,9 @@
         "windows",
         "macos"
       ],
-      "hashSource": "GitHub tag source archive full download sha256 (2026-11-16 measured, 1841263 bytes)",
+      "hashSource": "GitHub tag source archive v1.10.1 (measured 2026-12-06): byte sha256 + contentSha256 = sha256 of the decompressed tar bytes. Content mode because GitHub re-gzips source archives at will — a re-gzip changes the byte sha256 without any content change.",
+      "hashMode": "content",
+      "contentSha256": "11aeea1f54a7400623df49ac08c6f5dd7b4ae70bd85694181f827005bbcf31ce",
       "requires": {
         "python": ">=3.10"
       },
@@ -70,9 +72,9 @@
         "args": [
           "bash",
           "-lc",
-          "set -e; mkdir -p \"$HOME/sd-webui\"; tar -xzf \"$HOME/.aibox/cache/downloads/8c8584a5566098f64e92b4e42061dfe0fb2fb4746aa7a47fce6cf569acda84b8.gz\" -C \"$HOME/sd-webui\" --strip-components=1; cd \"$HOME/sd-webui\"; python -m venv venv && ./venv/bin/pip install -r requirements.txt"
+          "set -e; mkdir -p \"$HOME/sd-webui\"; tar -xzf \"$HOME/.aibox/cache/downloads/11aeea1f54a7400623df49ac08c6f5dd7b4ae70bd85694181f827005bbcf31ce.gz\" -C \"$HOME/sd-webui\" --strip-components=1; cd \"$HOME/sd-webui\"; python -m venv venv && ./venv/bin/pip install -r requirements.txt"
         ],
-        "notes": "Unpacks the download step's hash-verified tarball (content-addressed `<sha256>.gz`, no git needed) into `~/sd-webui`, then builds a user-level venv (zero admin). Prerequisites: Python 3.10+ (git only needed at first launch: upstream pulls its bundled sub-repositories then). First run fetches large ML deps — set PIP_INDEX_URL to a CN mirror if slow.",
+        "notes": "Unpacks the download step's hash-verified tarball (content-addressed `<contentSha256>.gz`, no git needed) into `~/sd-webui`, then builds a user-level venv (zero admin). Prerequisites: Python 3.10+ (git only needed at first launch: upstream pulls its bundled sub-repositories then). First run fetches large ML deps — set PIP_INDEX_URL to a CN mirror if slow.",
         "probe": {
           "cmd": "bash -lc \"grep -m1 '^## ' $HOME/sd-webui/CHANGELOG.md || echo no-version-line\"",
           "expect": "^##\\s+v?\\d+\\.\\d+\\.\\d+"

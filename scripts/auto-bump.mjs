@@ -25,6 +25,18 @@
 // PR), while every other package of the group still ships as a PR. Only a group where NOTHING could be measured
 // fails as a whole (drift kept, "Manual PR needed" note, retried tomorrow).
 //
+// Size ceilings (all three live in scripts/lib/, so probe and bump can never
+// disagree about them — the ratios are documented there):
+//   * ARCHIVE_MAX_BYTES — source archives are downloaded, so a 200 MiB ceiling;
+//     above it the package is deferred with "Manual PR needed".
+//   * MAX_ASSET_BYTES — non-archive release assets (GitHub asset digest, vendor
+//     CDN, npm tarball): 1.5 GiB. Above it no PR is opened at all — the drift
+//     keeps its recorded tag and the issue carries the measured size.
+//   * INSTALLER_MAX_GZIP_BYTES — a content-mode archive above 32 MiB cannot be
+//     verified by a released client (aibox-net::digest::MAX_GZIP_BYTES), so it
+//     is never *published* in content mode; converting such a package needs the
+//     installer limit raised first.
+//
 // Usage:
 //   node scripts/auto-bump.mjs [--dry-run] [--drifts <path>] [--only <app,...>]
 //     --dry-run   measure + edit + validate + re-HEAD, then restore the file;
@@ -39,7 +51,9 @@ import crypto from 'node:crypto';
 import os from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { digestPolicy, downloadFullPackage, gzipContentDigest, MAX_GZIP_BYTES } from './lib/package-digest.mjs';
+import { digestPolicy, downloadFullPackage, gzipContentDigest, MAX_GZIP_BYTES,
+  INSTALLER_MAX_GZIP_BYTES, contentSizeProblem } from './lib/package-digest.mjs';
+import { MAX_ASSET_BYTES, assetSizeProblem } from './lib/asset-limits.mjs';
 import { expectedCacheName } from './lib/cache-name.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -48,6 +62,7 @@ const DOWNLOAD_TIMEOUT_MS = 600_000;
 const RETRIES = 3;
 /** Archive-mode ceiling: bigger artifacts are not auto-measured (issue instead). */
 export const ARCHIVE_MAX_BYTES = 200 * 1024 * 1024;
+export { MAX_ASSET_BYTES, INSTALLER_MAX_GZIP_BYTES, MAX_GZIP_BYTES };
 const BRANCH_PREFIX = 'chore/upstream-';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const nowIso = () => new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
@@ -635,7 +650,23 @@ async function head(url) {
   return { status: res.status, contentLength: res.headers.get('content-length') };
 }
 
-async function downloadSha(url) {
+/**
+ * Declared Content-Length of a URL, or null when it cannot be learned
+ * (redirect without length, gateway omitting it, network hiccup). Never throws:
+ * a size pre-check must not be the reason a measurement fails — the streaming
+ * ceiling in downloadSha still protects the runner.
+ */
+async function headBytes(url) {
+  try {
+    const h = await head(url);
+    const n = Number(h.contentLength);
+    return Number.isSafeInteger(n) && n > 0 ? n : null;
+  } catch {
+    return null;
+  }
+}
+
+async function downloadSha(url, { maxBytes = MAX_ASSET_BYTES } = {}) {
   let lastErr;
   for (let i = 0; i <= RETRIES; i++) {
     try {
@@ -644,19 +675,36 @@ async function downloadSha(url) {
         throw Object.assign(new Error(`Expected complete GET 200, got ${res.status}`), { status: res.status });
       }
       if (!res.body) throw new Error('empty response body');
+      const declared = Number(res.headers.get('content-length'));
+      if (Number.isFinite(declared) && declared > maxBytes) {
+        // Bail out before pulling a single byte of an over-ceiling artifact.
+        await res.body.cancel().catch(() => {});
+        throw Object.assign(
+          new Error(assetSizeProblem('asset', declared, { max: maxBytes }) || 'asset too large'),
+          { sizeGate: true });
+      }
       const hash = crypto.createHash('sha256');
       let bytes = 0;
       const reader = res.body.getReader();
       for (;;) {
         const { done, value } = await reader.read();
         if (done) break;
-        hash.update(value);
         bytes += value.length;
+        if (bytes > maxBytes) {
+          // No/lying Content-Length: stop mid-stream instead of measuring an
+          // arbitrarily large artifact (the ceiling is the point of the gate).
+          await reader.cancel().catch(() => {});
+          throw Object.assign(
+            new Error(assetSizeProblem('asset', bytes, { max: maxBytes }) || 'asset too large'),
+            { sizeGate: true });
+        }
+        hash.update(value);
       }
       if (bytes === 0) throw new Error('zero-byte download');
       return { sha256: hash.digest('hex'), bytes };
     } catch (e) {
       lastErr = e;
+      if (e.sizeGate) throw e; // deterministic: retrying cannot change the size
       if (i === RETRIES) throw e;
       await sleep(1500 * (i + 1));
     }
@@ -717,6 +765,12 @@ async function measurePackage(app, plan, id) {
     const asset = (rel?.assets || []).find((a) => a.name === assetName);
     const m = asset && /^sha256:([0-9a-f]{64})$/.exec(asset.digest || '');
     if (m && Number.isInteger(asset.size) && asset.size > 0) {
+      // Size gate on the API-digest path too: this is exactly the path that
+      // never downloads anything (comfyui-win is a 2 GB 7z), so an upstream
+      // that silently doubles an artifact must stop here — the package is
+      // deferred (issue with the measured size) instead of entering a PR.
+      const problem = assetSizeProblem(id, asset.size, { max: MAX_ASSET_BYTES });
+      if (problem) throw new Error(problem);
       ev = {
         sha256: m[1], sizeBytes: asset.size, url: newUrl,
         method: 'GitHub API release asset digest',
@@ -724,8 +778,16 @@ async function measurePackage(app, plan, id) {
     }
   }
   if (!ev) {
+    // No API digest (vendor CDN / npm / renamed asset): the only way to measure
+    // is a full download, so check the declared length BEFORE streaming and
+    // keep a streaming ceiling as well (see downloadSha).
+    const declared = await headBytes(newUrl);
+    if (declared !== null) {
+      const problem = assetSizeProblem(id, declared, { max: MAX_ASSET_BYTES });
+      if (problem) throw new Error(problem);
+    }
     try {
-      const dl = await downloadSha(newUrl);
+      const dl = await downloadSha(newUrl, { maxBytes: MAX_ASSET_BYTES });
       ev = {
         sha256: dl.sha256, sizeBytes: dl.bytes, url: newUrl,
         method: `full download sha256 (${new URL(newUrl).host})`,
@@ -804,8 +866,17 @@ export async function measureArchivePackage(app, plan, id, opts = {}) {
       ? `archive exceeds the ${Math.round(maxBytes / (1024 * 1024))}MB auto-measurement limit — too large for auto, manual bump required`
       : `archive download failed: ${msg}`);
   }
-  if (mode === 'content' && buf.length > MAX_GZIP_BYTES) {
-    throw new Error(`archive is ${buf.length} bytes, above the ${MAX_GZIP_BYTES}-byte gzip content-digest limit — manual bump required`);
+  if (mode === 'content') {
+    // Measurement ceiling (runner memory/time) first, then the installer's own
+    // ceiling: a content-mode archive bigger than INSTALLER_MAX_GZIP_BYTES
+    // would be rejected at install time ("gzip input limit exceeded"), so it
+    // must never be published — refuse and keep the package on bytes mode.
+    if (buf.length > MAX_GZIP_BYTES) {
+      throw new Error(`archive is ${buf.length} bytes, above the ${MAX_GZIP_BYTES}-byte ` +
+        `gzip content-digest measurement limit (AIBOX_CONTENT_MAX_BYTES) — manual bump required`);
+    }
+    const problem = contentSizeProblem(buf.length, { installerMax: INSTALLER_MAX_GZIP_BYTES });
+    if (problem) throw new Error(problem);
   }
   const sha256 = crypto.createHash('sha256').update(buf).digest('hex');
   const contentSha256 = mode === 'content' ? gzipContentDigest(buf) : null;

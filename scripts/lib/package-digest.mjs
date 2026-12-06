@@ -1,8 +1,54 @@
 // Same bounds/policy as aibox-net::digest. Content mode hashes ALL gzip members.
 import crypto from 'node:crypto';
 import { crc32, inflateRawSync } from 'node:zlib';
-export const MAX_GZIP_BYTES = 32 * 1024 * 1024;
+
+// --------------------------------------------------------------------------
+// Content-mode (source archive) size limits — two DIFFERENT limits on purpose.
+//
+// 1. INSTALLER_MAX_GZIP_BYTES — NOT a measurement limit, a *publishability*
+//    limit: it mirrors `aibox-net::digest::MAX_GZIP_BYTES`
+//    (aibox-app/crates/aibox-net/src/digest.rs) and the matching guard in the
+//    download layer (download.rs: `digest_mode == Content && total > MAX_GZIP_BYTES`
+//    → "gzip input limit exceeded"). A `hashMode: "content"` package whose
+//    archive is bigger than this CANNOT be verified by a released client, so
+//    the value must move in lockstep with the installer. Raise it there first;
+//    only then should a registry package rely on a bigger archive.
+// 2. CONTENT_MEASURE_MAX_BYTES — the CI/local measurement ceiling (default
+//    64 MiB, override with AIBOX_CONTENT_MAX_BYTES). This one exists only for
+//    runner memory/time: measuring streams the gzip through a bounded inflate,
+//    so a runaway archive must not be able to exhaust the runner. It is
+//    deliberately larger than the installer limit so the tooling can still
+//    *diagnose* an oversized archive ("38 MiB, installer allows 32 MiB")
+//    instead of failing with an unexplained download error.
+//
+// Both the bump flow (scripts/auto-bump.mjs) and the probe path
+// (scripts/probe.mjs → probePackage → downloadFullPackage/packageDigest) read
+// the SAME constants from here, so the two can never disagree.
+export const INSTALLER_MAX_GZIP_BYTES = 32 * 1024 * 1024;
+export const DEFAULT_CONTENT_MEASURE_MAX_BYTES = 64 * 1024 * 1024;
 export const MAX_CONTENT_BYTES = 128 * 1024 * 1024;
+
+/** Resolve the measurement ceiling (invalid values fall back to the default). */
+export function resolveContentMeasureMaxBytes(raw = process.env.AIBOX_CONTENT_MAX_BYTES) {
+  const n = Number(raw);
+  return Number.isSafeInteger(n) && n > 0 ? n : DEFAULT_CONTENT_MEASURE_MAX_BYTES;
+}
+
+/** Measurement ceiling (env-overridable). */
+export const MAX_GZIP_BYTES = resolveContentMeasureMaxBytes();
+
+/**
+ * Publishability gate for a content-mode archive: refuse sizes the installer
+ * cannot verify (see INSTALLER_MAX_GZIP_BYTES above). Returns the error string
+ * or null, so callers can decide between "skip this package" and "throw".
+ */
+export function contentSizeProblem(bytes, { installerMax = INSTALLER_MAX_GZIP_BYTES } = {}) {
+  if (!Number.isFinite(bytes) || bytes <= installerMax) return null;
+  return `archive is ${bytes} bytes (${(bytes / 1024 / 1024).toFixed(1)} MiB), above the ` +
+    `${(installerMax / 1024 / 1024).toFixed(0)} MiB installer content-digest limit ` +
+    `(aibox-net::digest::MAX_GZIP_BYTES; the download layer rejects it as "gzip input limit exceeded") — ` +
+    `Manual PR needed: raise that installer limit first, or keep the package in bytes mode`;
+}
 const MAX_GZIP_HEADER_FIELD_BYTES = 65_535; // flate2's maximum, excluding the terminating NUL
 
 export function digestPolicy(pkg) {
@@ -15,8 +61,8 @@ export function digestPolicy(pkg) {
 
 // Node's gunzip accepts zero padding and can silently ignore data after it.
 // Parse member boundaries explicitly to reject unauthenticated trailing bytes.
-export function gzipContentDigest(buf, maxOutput = MAX_CONTENT_BYTES) {
-  if (buf.length > MAX_GZIP_BYTES) throw new Error('gzip input limit exceeded');
+export function gzipContentDigest(buf, maxOutput = MAX_CONTENT_BYTES, maxInput = MAX_GZIP_BYTES) {
+  if (buf.length > maxInput) throw new Error('gzip input limit exceeded');
   const hash = crypto.createHash('sha256');
   let pos = 0, total = 0, members = 0;
   const need = (n) => { if (pos + n > buf.length) throw new Error('truncated gzip'); };

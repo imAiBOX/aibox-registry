@@ -80,7 +80,9 @@
       "arch": "any",
       "sha256": "4c72dd254efdb3c831c17401662b54937c079aef6021fa13260093cdfd0401a9",
       "sizeBytes": 13028211,
-      "hashSource": "Full download sha256 measured 2026-12-02 UTC by auto-bump CI (source github.com)",
+      "hashSource": "GitHub tag source archive v0.47.0 (measured 2026-12-06): byte sha256 + contentSha256 = sha256 of the decompressed tar bytes. Content mode because GitHub re-gzips source archives at will — the byte sha256 of a tag archive changes without any content change, which is what produced repeated false 'content mismatch' reports.",
+      "hashMode": "content",
+      "contentSha256": "87a7368c51dffc6d28873f629786f7ff270615fb3392babf6b138996d8eb52b5",
       "requires": {
         "python": ">=3.10"
       },
@@ -90,7 +92,7 @@
           "url": "https://github.com/Comfy-Org/ComfyUI/archive/refs/tags/v0.47.0.tar.gz",
           "region": "global",
           "operator": "comfyorg",
-          "note": "GitHub tag source archive (2026-11-14 measured: full download sha256 recorded; codeload answers HEAD without Content-Length, so the size check is digest-based). ghfast.top answered 403 for Comfy-Org archives (measured 2026-11-14) — only the gh-proxy channel is shipped."
+          "note": "GitHub tag source archive (2026-12-06 measured: contentSha256 pinned over the decompressed tar, so a re-gzip of the same tag still verifies; codeload answers HEAD without Content-Length, so the size check is digest-based). ghfast.top answered 403 for Comfy-Org archives (measured 2026-11-14) — only the gh-proxy channel is shipped."
         },
         {
           "type": "proxy",
@@ -105,7 +107,7 @@
         "args": [
           "sh",
           "-c",
-          "set -e; S=$(mktemp -d); tar -xzf \"$HOME/.aibox/cache/downloads/4c72dd254efdb3c831c17401662b54937c079aef6021fa13260093cdfd0401a9.gz\" -C \"$S\"; rm -rf \"$HOME/ComfyUI\"; mv \"$S/ComfyUI-0.47.0\" \"$HOME/ComfyUI\"; rmdir \"$S\"; cd \"$HOME/ComfyUI\"; python3 -m venv .venv; .venv/bin/pip install -r requirements.txt"
+          "set -e; S=$(mktemp -d); tar -xzf \"$HOME/.aibox/cache/downloads/87a7368c51dffc6d28873f629786f7ff270615fb3392babf6b138996d8eb52b5.gz\" -C \"$S\"; rm -rf \"$HOME/ComfyUI\"; mv \"$S/ComfyUI-0.47.0\" \"$HOME/ComfyUI\"; rmdir \"$S\"; cd \"$HOME/ComfyUI\"; python3 -m venv .venv; .venv/bin/pip install -r requirements.txt"
         ],
         "notes": "Unpacks the hash-verified source archive to ~/ComfyUI (official manual-install layout), creates a venv inside it and installs requirements — everything under the user home, zero admin. Prerequisites: Python 3.10–3.13 (`python3 --version`) and several GB of disk; the dependency pull includes PyTorch (~1–2 GB, PyPI default index — CN: PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple). First run: `cd ~/ComfyUI && .venv/bin/python main.py` → http://127.0.0.1:8188 (port measured in main.py).",
         "probe": {
