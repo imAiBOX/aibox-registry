@@ -3,7 +3,7 @@
   "name": "SillyTavern",
   "category": "chat",
   "version": "1.19.1",
-  "updatedAt": "2026-12-03T11:09:19Z",
+  "updatedAt": "2026-12-06T15:00:00Z",
   "tagline": {
     "zh-CN": "角色扮演 AI 聊天前端（本地运行，自带浏览器访问）",
     "en": "Roleplay AI chat frontend that runs locally in your browser"
@@ -63,7 +63,7 @@
         "args": [
           "bash",
           "-lc",
-          "set -e; rm -rf \"$HOME/SillyTavern\"; mkdir -p \"$HOME/SillyTavern\"; tar -xzf \"$HOME/.aibox/cache/downloads/ea6f8a324055f787eeb6f9dfb5e7b012489ebb6905fb70f9dbf6e5cdfb0e04e4.gz\" -C \"$HOME/SillyTavern\" --strip-components=1; cd \"$HOME/SillyTavern\"; npm install --no-audit --no-fund"
+          "set -e; rm -rf \"$HOME/SillyTavern\"; mkdir -p \"$HOME/SillyTavern\"; tar -xzf \"$HOME/.aibox/cache/downloads/f63b2abb7943037d4e7e820ffc1e467ca042b1c5ac013bf59fd56c78bdb7a1b7.gz\" -C \"$HOME/SillyTavern\" --strip-components=1; cd \"$HOME/SillyTavern\"; npm install --no-audit --no-fund"
         ],
         "probe": {
           "cmd": "bash -lc \"cat $HOME/SillyTavern/package.json\"",
@@ -78,7 +78,9 @@
       "kind": "app",
       "version": "1.19.1",
       "arch": "x64",
-      "hashSource": "GitHub tag source archive 1.19.1 downloaded and sha256'd locally (2026-12-03); Content-Length on the download URL matches. Still bytes mode ON PURPOSE: the archive is 38082710 B (36.3 MiB) gzip / 62832640 B (59.9 MiB) inflated, and a content-mode archive above 32 MiB cannot be verified by a released client (aibox-net::digest::MAX_GZIP_BYTES hard cap — the download layer rejects it as \"gzip input limit exceeded\"). Measured 2026-12-06: contentSha256 would be f63b2abb7943037d4e7e820ffc1e467ca042b1c5ac013bf59fd56c78bdb7a1b7. Switch this package to hashMode \"content\" with that digest once the installer cap is raised — that also removes the \"archive regenerated\" report a re-gzip of the same tag would produce."
+      "hashSource": "GitHub tag source archive 1.19.1; content mode since 2026-12-06 (aibox-app v0.1.36 raised aibox-net::digest::MAX_GZIP_BYTES to 64 MiB). contentSha256 measured 2026-12-06; bytes sha256 kept for reference only. Cache name uses the content digest.",
+      "hashMode": "content",
+      "contentSha256": "f63b2abb7943037d4e7e820ffc1e467ca042b1c5ac013bf59fd56c78bdb7a1b7"
     },
     {
       "id": "sillytavern-win",
@@ -118,7 +120,7 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "$ErrorActionPreference='Stop'; $dst=\"$env:USERPROFILE\\SillyTavern\"; if(Test-Path $dst){Remove-Item -Recurse -Force $dst}; New-Item -ItemType Directory -Force $dst | Out-Null; tar -xzf \"$env:USERPROFILE\\.aibox\\cache\\downloads\\ea6f8a324055f787eeb6f9dfb5e7b012489ebb6905fb70f9dbf6e5cdfb0e04e4.gz\" -C $dst --strip-components 1; Set-Location $dst; npm install --no-audit --no-fund; exit $LASTEXITCODE"
+          "$ErrorActionPreference='Stop'; $dst=\"$env:USERPROFILE\\SillyTavern\"; if(Test-Path $dst){Remove-Item -Recurse -Force $dst}; New-Item -ItemType Directory -Force $dst | Out-Null; tar -xzf \"$env:USERPROFILE\\.aibox\\cache\\downloads\\f63b2abb7943037d4e7e820ffc1e467ca042b1c5ac013bf59fd56c78bdb7a1b7.gz\" -C $dst --strip-components 1; Set-Location $dst; npm install --no-audit --no-fund; exit $LASTEXITCODE"
         ],
         "probe": {
           "cmd": "powershell -NoProfile -Command (ConvertFrom-Json (Get-Content -Raw '%USERPROFILE%\\SillyTavern\\package.json')).version",
@@ -133,7 +135,9 @@
       "kind": "app",
       "version": "1.19.1",
       "arch": "x64",
-      "hashSource": "GitHub tag source archive 1.19.1 downloaded and sha256'd locally (2026-12-03); Content-Length on the download URL matches. Still bytes mode ON PURPOSE: the archive is 38082710 B (36.3 MiB) gzip / 62832640 B (59.9 MiB) inflated, and a content-mode archive above 32 MiB cannot be verified by a released client (aibox-net::digest::MAX_GZIP_BYTES hard cap — the download layer rejects it as \"gzip input limit exceeded\"). Measured 2026-12-06: contentSha256 would be f63b2abb7943037d4e7e820ffc1e467ca042b1c5ac013bf59fd56c78bdb7a1b7. Switch this package to hashMode \"content\" with that digest once the installer cap is raised — that also removes the \"archive regenerated\" report a re-gzip of the same tag would produce."
+      "hashSource": "GitHub tag source archive 1.19.1; content mode since 2026-12-06 (aibox-app v0.1.36 raised aibox-net::digest::MAX_GZIP_BYTES to 64 MiB). contentSha256 measured 2026-12-06; bytes sha256 kept for reference only. Cache name uses the content digest.",
+      "hashMode": "content",
+      "contentSha256": "f63b2abb7943037d4e7e820ffc1e467ca042b1c5ac013bf59fd56c78bdb7a1b7"
     }
   ],
   "routes": {

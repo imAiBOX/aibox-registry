@@ -36,7 +36,10 @@ for (const pkg of [mac, win]) {
   const script = pkg.install.args.join(' ');
 
   test(`[${pkg.id}] 脚本用内容寻址缓存 tarball（<sha>.gz），不 git clone`, () => {
-    const expected = `${pkg.sha256}.gz`;
+    // Cache name follows the digest mode: content mode addresses by contentSha256
+    // (matches aibox-app plan.ts cacheFileName + scripts/lib/cache-name.mjs).
+    const digest = pkg.hashMode === 'content' ? pkg.contentSha256 : pkg.sha256;
+    const expected = `${digest}.gz`;
     assert.ok(
       script.includes(expected),
       `脚本必须引用缓存名 ${expected}（下载步已 sha 校验）`,

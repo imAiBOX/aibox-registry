@@ -204,10 +204,9 @@ test('every archive package is content mode, except the documented installer-blo
   // installer's 32 MiB gzip ceiling (sillytavern is a 38 MiB archive), which is
   // an aibox-app change, not a registry one. Delete an entry here only after
   // the package is converted (and aibox-net::digest::MAX_GZIP_BYTES raised).
-  const blocked = new Map([
-    ['sillytavern-mac', '38.1 MiB archive > 32 MiB installer content-digest ceiling'],
-    ['sillytavern-win', '38.1 MiB archive > 32 MiB installer content-digest ceiling'],
-  ]);
+  // 2026-12-06: sillytavern flipped to content mode after aibox-app v0.1.36
+  // raised the installer ceiling to 64 MiB — no blocked entries remain.
+  const blocked = new Map();
   const appsDir = path.join(root, 'apps');
   const offenders = [];
   for (const dir of fs.readdirSync(appsDir)) {
