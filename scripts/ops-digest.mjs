@@ -235,6 +235,9 @@ export function renderDigest(d) {
     L.push(`> **Warning:** the newest scheduled run of \`${REGISTRY}\` is ${d.schedule.hoursAgo}h old ` +
       `(threshold ${SCHEDULE_STALE_HOURS}h). GitHub disables scheduled workflows after 60 days without ` +
       'repository activity — re-enable the workflow in the Actions tab and push a normal commit if needed.');
+  } else if (d.schedule.conclusion && d.schedule.conclusion !== 'success') {
+    L.push(`The schedule is still firing (last run ${d.schedule.hoursAgo}h ago) but that run ended in ` +
+      `\`${d.schedule.conclusion}\` — the run log is the source of truth.`);
   } else {
     L.push(`Newest scheduled run of \`${REGISTRY}\`: ${d.schedule.hoursAgo}h ago (${d.schedule.conclusion || 'running'}).`);
   }
@@ -446,6 +449,9 @@ async function main() {
       lines.push(`- **warning:** newest scheduled run is ${sched.hoursAgo}h old (threshold ${SCHEDULE_STALE_HOURS}h)`);
       lines.push('- GitHub disables `schedule:` workflows after 60 days without repository activity — ' +
         're-enable the workflow in the Actions tab if it went quiet');
+    } else if (sched.conclusion && sched.conclusion !== 'success') {
+      lines.push(`- schedule is firing (last run ${sched.hoursAgo}h ago) but that run ended in \`${sched.conclusion}\``);
+      lines.push('- the probe job log of that run carries the reason; a red probe run also opens `[ops] scheduled probe failed`');
     } else lines.push(`- schedule healthy: last run ${sched.hoursAgo}h ago (${sched.conclusion || 'running'})`);
     const md = ['### Schedule liveness', ...lines].join('\n');
     console.log(md);
