@@ -83,6 +83,10 @@ referenced `locales/*.json` and `guides/*.md` files exist; `scripts/check-locale
      Issue (label `upstream-drift`) + red run, unchanged from before. **B-class data is never edited
      automatically** — content changing while the version stays put is a possible tampering signal
      and always needs a human.
+   A **version freshness report** (`scripts/freshness.mjs`, `npm run freshness`) runs after the probe:
+   for every app it prints registry vs upstream latest, how many releases behind, the distribution
+   kind (archive / release-asset / npm / custom) and whether automation can fix it; the markdown
+   form is appended to the job summary. It is a report, never a gate.
 
 
 Probe artifacts `probe-report.json` / `drifts.json` / `auto-bumps.json` are kept as workflow artifacts.

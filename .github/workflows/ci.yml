@@ -138,6 +138,22 @@ jobs:
           GH_TOKEN: ${{ secrets.AIBOX_BUMP_TOKEN || secrets.GITHUB_TOKEN }}
           ONLY: ${{ inputs.auto_bump_only }}
         run: node scripts/auto-bump.mjs ${ONLY:+--only "$ONLY"}
+      - name: Version freshness report (registry vs upstream, all apps)
+        # Report only: a stale app must never fail the probe job (the drift
+        # issue/PR queue carries the actionable signal; this is the overview).
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          # one run, one API pass: render markdown, show it, then append it
+          node scripts/freshness.mjs --md > freshness.md \
+            || echo "_freshness report unavailable this run_" > freshness.md
+          cat freshness.md
+          if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+            { echo ""; cat freshness.md; } >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Upload probe report
         if: always()
         uses: actions/upload-artifact@v4

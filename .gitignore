@@ -1,3 +1,4 @@
 node_modules/
 probe-report.json
 drifts.json
+freshness.md
