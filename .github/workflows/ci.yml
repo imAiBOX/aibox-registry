@@ -128,16 +128,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/probe.mjs
-      - name: Open bump PRs for new upstream versions (A-class drifts)
-        if: always() && inputs.skip_auto_bump != true
-        env:
-          # 用本项目 PAT（secrets.AIBOX_BUMP_TOKEN）而不是 GITHUB_TOKEN：
-          # 仓库设置里「Allow GitHub Actions to create and approve pull requests」是关的，
-          # GITHUB_TOKEN 建 PR 会被拒（GraphQL: not permitted to createPullRequest）
-          # → 每个上游新版本都只能人工处理。PAT 有 pull_requests: write → 自动开 PR。
-          GH_TOKEN: ${{ secrets.AIBOX_BUMP_TOKEN || secrets.GITHUB_TOKEN }}
-          ONLY: ${{ inputs.auto_bump_only }}
-        run: node scripts/auto-bump.mjs ${ONLY:+--only "$ONLY"}
       - name: Version freshness report (registry vs upstream, all apps)
         # Report only: a stale app must never fail the probe job (the drift
         # issue/PR queue carries the actionable signal; this is the overview).
@@ -154,6 +144,16 @@ jobs:
           if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
             { echo ""; cat freshness.md; } >> "$GITHUB_STEP_SUMMARY"
           fi
+      - name: Open bump PRs for new upstream versions (A-class drifts)
+        if: always() && inputs.skip_auto_bump != true
+        env:
+          # 用本项目 PAT（secrets.AIBOX_BUMP_TOKEN）而不是 GITHUB_TOKEN：
+          # 仓库设置里「Allow GitHub Actions to create and approve pull requests」是关的，
+          # GITHUB_TOKEN 建 PR 会被拒（GraphQL: not permitted to createPullRequest）
+          # → 每个上游新版本都只能人工处理。PAT 有 pull_requests: write → 自动开 PR。
+          GH_TOKEN: ${{ secrets.AIBOX_BUMP_TOKEN || secrets.GITHUB_TOKEN }}
+          ONLY: ${{ inputs.auto_bump_only }}
+        run: node scripts/auto-bump.mjs ${ONLY:+--only "$ONLY"}
       - name: Upload probe report
         if: always()
         uses: actions/upload-artifact@v4
