@@ -13,7 +13,7 @@ One line: **A1111 is the classic Stable Diffusion web interface** — txt2img, i
 | Need | Notes |
 |---|---|
 | **Python 3.10.6 (recommended)** | **Official instruction: install 3.10.6 and tick "Add Python to PATH"** — newer Python versions don't work with torch (3.11+ requires setting `python_cmd` manually; not beginner-friendly) |
-| **Git** | Free from [git-scm.com](https://git-scm.com/download/win) |
+| **Git** | Windows: free from [git-scm.com](https://git-scm.com/download/win); macOS: `xcode-select --install` (or `brew install git`) |
 | GPU | NVIDIA discrete GPU preferred (4GB VRAM floor); iGPU/CPU works but is slow |
 | Disk | ~1GB for the program, **plus ~2.5GB of PyTorch on first launch** and a model (SDXL checkpoints are 6–7GB) |
 | Permissions | **Zero admin** — installs into your user folder |
@@ -37,13 +37,13 @@ python -m venv venv                                  # isolated environment
 ./venv/bin/python launch.py                          # first run finishes the setup
 ```
 
-On Windows you can also use the official script: with Python 3.10.6 and Git installed, double-click `webui-user.bat` in the cloned folder **as a normal user** (never "Run as administrator"). Linux needs system packages first: `sudo apt install wget git python3 python3-venv libgl1 libglib2.0-0`.
+On Windows you can also use the official script: with Python 3.10.6 and Git installed, double-click `webui-user.bat` in the cloned folder **as a normal user** (never "Run as administrator"). On macOS the bash block above **is** the route: install Python 3.10.6 from python.org and run `xcode-select --install` once so `git` exists. Linux needs system packages first: `sudo apt install wget git python3 python3-venv libgl1 libglib2.0-0`.
 
 ## Configuration & verification
 
 ### Launch flags (the four that matter)
 
-Put flags in `COMMANDLINE_ARGS=` inside `webui-user.bat` (Windows) or `webui-user.sh` (Linux):
+Put flags in `COMMANDLINE_ARGS=` inside `webui-user.bat` (Windows) or `webui-user.sh` (macOS / Linux):
 
 | Flag | What it does |
 |---|---|

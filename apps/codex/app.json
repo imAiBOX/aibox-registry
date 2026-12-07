@@ -22,7 +22,7 @@
       "supported": "not required (self-contained executable)"
     },
     "disallowed": [],
-    "note": "Rust static CLI. Terminal-first: launch from PowerShell / Windows Terminal. Upstream macOS builds exist but are not shipped here until their dmg layout is verified."
+    "note": "Rust static CLI. Terminal-first: launch from PowerShell / Windows Terminal on Windows, or from Terminal via /Applications/Codex/codex on macOS. Both platform builds ship separate binaries (win32-x64 / macOS arm64 + x64 dmgs)."
   },
   "packages": [
     {
@@ -261,7 +261,7 @@
         "cmd": "powershell -NoProfile -Command \"& \\\"$env:LOCALAPPDATA\\Programs\\Codex\\codex.exe\\\" --version\"",
         "expect": "[cC]odex"
       },
-      "notes": "Re-copy the new release binary over %LOCALAPPDATA%\\Programs\\Codex\\codex.exe; ~/.codex config survives."
+      "notes": "Re-copy the new release binary over the install folder (Windows %LOCALAPPDATA%\\Programs\\Codex\\codex.exe; macOS /Applications/Codex); ~/.codex config survives."
     },
     "uninstall": {
       "steps": [

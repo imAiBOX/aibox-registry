@@ -68,7 +68,7 @@ Not needed: Node.js, Python, Docker.
   settings and check it
 - **Local Ollama not detected**: make sure `ollama serve` is running (`ollama list` works in a
   terminal), then refresh in Cherry Studio
-- **Migrating data**: everything lives in `%APPDATA%\CherryStudio` (Windows); the app also has
+- **Migrating data**: everything lives in `%APPDATA%\CherryStudio` (Windows) or `~/Library/Application Support/CherryStudio` (macOS); the app also has
   local backup and WebDAV backup in settings
 - **Network in CN**: direct connections to provider APIs generally work; model-list loading may
   be slow — just retry

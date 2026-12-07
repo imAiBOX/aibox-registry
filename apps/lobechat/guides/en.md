@@ -45,12 +45,19 @@ One line: **LobeHub (84k+ stars on GitHub) is an open-source AI chat workspace**
 1. The window opens and you are signed in (or in local mode)
 2. In **Settings → AI Providers** your provider's switch is green
 3. Send a test chat ("hello") from the main window → a streaming reply comes back
-4. Optional terminal check (Windows):
+4. Optional terminal check — Windows:
 
 ```powershell
 "%LOCALAPPDATA%\Programs\LobeHub\LobeHub.exe" --version
-# should print x.y.z (matches the release AiBOX installed)
 ```
+
+   macOS:
+
+```bash
+defaults read "/Applications/LobeHub.app/Contents/Info.plist" CFBundleShortVersionString
+```
+
+Both should print x.y.z (matches the release AiBOX installed).
 
 ## FAQ
 

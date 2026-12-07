@@ -30,4 +30,4 @@
 
 ## 卸载
 Windows：开始菜单 → Goose → Uninstall；macOS：删除应用程序里的 Goose.app。
-模型 key、会话记录与扩展配置在数据目录（`%APPDATA%\Goose`、`~/.config/goose`），**删除即丢失，建议先备份**——AiBOX「管理 → 卸载」会自动帮你备份。
+模型 key、会话记录与扩展配置在数据目录（Windows `%APPDATA%\Goose`、macOS `~/Library/Application Support/Goose`，CLI 配置在 `~/.config/goose`），**删除即丢失，建议先备份**——AiBOX「管理 → 卸载」会自动帮你备份。

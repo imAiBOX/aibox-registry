@@ -8,7 +8,7 @@ AiBOX 会先检查你的电脑：Node 版本是否受支持（推荐 ≥26.12.1�
 **22/23/25 不支持**，我们会另装新版本，不动你现有的）。
 
 ## 2. 选路线（自动）
-- **国际网络**：走官方 Windows Hub 安装包（GitHub 直连）。
+- **国际网络**：走官方桌面安装包（GitHub 直连）——Windows 用 Hub 安装包，macOS 用 dmg。
 - **中国大陆**：走 npm 加速路线（Node + OpenClaw 全走 npmmirror，避开 GitHub 大文件）。
 
 ## 3. 安装（一键）

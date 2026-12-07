@@ -62,7 +62,7 @@
 - **回复 401 / invalid key**：Key 复制错或余额不足——回服务商页面核对，注意区分"余额"与"额度"
 - **模型下拉里没有刚加的模型**：服务商设置里还没"添加模型"——回到设置补勾选
 - **检测不到本地 Ollama**：先确认 `ollama serve` 在跑（终端 `ollama list` 不报错），再回 Cherry 刷新
-- **界面 / 配置想迁移**：数据在 `%APPDATA%\CherryStudio`（Windows），
+- **界面 / 配置想迁移**：数据在 `%APPDATA%\CherryStudio`（Windows）或 `~/Library/Application Support/CherryStudio`（macOS），
   设置里也有本地备份与 WebDAV 备份功能
 - **国内网络**：云端 Key 各家直连一般可用；模型列表加载慢属正常，可重试
 

@@ -25,7 +25,7 @@
 在项目目录运行 `pi`，让它"写一个 hello world 并运行"，看到它自己读写文件、执行命令并汇报结果，即安装配置成功。
 
 ## 常见问题
-- **`pi` 不是内部或外部命令**：用完整路径运行（Windows: `%LOCALAPPDATA%\Programs\Pi\pi.exe`）
+- **`pi` 不是内部或外部命令**：用完整路径运行（Windows：`%LOCALAPPDATA%\Programs\Pi\pi.exe`；macOS：`/Applications/Pi/pi`）
 - **连接模型失败**：检查 key 是否完整、账户是否有余额
 - **升级**：运行 `pi update`（或在 AiBOX 目录里重新安装新版本）
 

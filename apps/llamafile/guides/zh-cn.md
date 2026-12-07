@@ -45,7 +45,7 @@ Windows：下载后把文件重命名加 `.exe` 再运行（官方 README 要求
 2. **自由搭配**：下载任意 GGUF（如 gpt-oss、Qwen、Llama 系列），用运行器加载：
 
 ```bash
-# macOS/Linux
+# macOS
 /Applications/Llamafile/llamafile -m /path/to/model.gguf
 # Windows
 %LOCALAPPDATA%\Programs\Llamafile\llamafile.exe -m C:\path\to\model.gguf

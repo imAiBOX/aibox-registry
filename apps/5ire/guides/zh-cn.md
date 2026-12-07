@@ -18,7 +18,7 @@
 ## 配置（让它真正干活）
 1. 首次启动会引导选择模型供应商 —— 内置 OpenAI、Anthropic、Gemini、DeepSeek、智谱、豆包、Kimi、Mistral、Grok、Perplexity 等，也能用本机 Ollama / LMStudio
 2. 粘贴 API key（在对应供应商官网创建）
-3. **key 只留在你自己电脑上**（Windows 在 `%APPDATA%\5ire`，macOS 在 `~/.5ire/config.json`）—— AiBOX 和 5ire 都不会上传
+3. **key 只留在你自己电脑上**（Windows 在 `%APPDATA%\5ire`，macOS 在 `~/Library/Application Support/5ire`）—— AiBOX 和 5ire 都不会上传
 
 ## 不只是聊天
 - **MCP 客户端**：在 MCP 设置里接入各种 MCP 服务器（工具、数据源）

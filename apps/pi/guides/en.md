@@ -25,7 +25,7 @@
 Run `pi` in a project folder and ask it to "write a hello world and run it". If it edits files, executes commands and reports back, you're done.
 
 ## Troubleshooting
-- **'pi' is not recognized**: use the full path (Windows: `%LOCALAPPDATA%\Programs\Pi\pi.exe`)
+- **'pi' is not recognized**: use the full path (Windows: `%LOCALAPPDATA%\Programs\Pi\pi.exe`; macOS: `/Applications/Pi/pi`)
 - **Model connection fails**: check the key is complete and your account has balance
 - **Upgrade**: run `pi update` (or reinstall the new version from AiBOX)
 

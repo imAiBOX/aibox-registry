@@ -29,5 +29,5 @@
 - **任务执行到一半停了**：可能是模型输出超限，换更强的模型再试
 
 ## 卸载
-Windows：系统设置 → 应用 → 卸载；macOS：删除应用程序里的 OpenHands.app。
-对话历史与工作区文件在数据目录（`%APPDATA%/Roaming/OpenHands` 或 `~/Library/Application Support/OpenHands`），**删除即丢失，建议先备份**——AiBOX「管理 → 卸载」会自动帮你备份。
+Windows：系统设置 → 应用 → 卸载；macOS：退出应用后，把应用包从「应用程序」拖进废纸篓（包名随版本变化，例如「OpenHands Agent Canvas.app」）。
+对话历史与工作区文件在数据目录（Windows `%APPDATA%\OpenHands`、macOS `~/Library/Application Support/OpenHands`），**删除即丢失，建议先备份**——AiBOX「管理 → 卸载」会自动帮你备份。

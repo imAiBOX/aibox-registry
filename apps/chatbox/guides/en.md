@@ -64,7 +64,7 @@ Not needed: Node.js, Python, Docker, a GPU.
 - **Changing models**: switch anytime in Settings → AI Provider; history is unaffected
 - **Network in CN**: the official CDN downloads worldwide; slow replies usually come from the
   chosen provider — try TokensHubs (RMB top-ups) / OpenRouter or a local Ollama instead
-- **Backup / migration**: chats live on-device (config at `%APPDATA%\Chatbox`); export data
+- **Backup / migration**: chats live on-device (config at `%APPDATA%\Chatbox` on Windows, `~/Library/Application Support/Chatbox` on macOS); export data
   from settings before moving machines
 
 ## Uninstall

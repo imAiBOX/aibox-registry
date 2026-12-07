@@ -63,7 +63,7 @@ hermes setup --portal   # or use Nous Portal: one OAuth login covers models + to
 
 ## FAQ
 
-- **`hermes` command not found after install**: open a new terminal (the installer updated PATH); on PowerShell also check that `$env:LOCALAPPDATA\hermes\bin` is on PATH
+- **`hermes` command not found after install**: open a new terminal (the installer updated PATH); Windows — in PowerShell also check that `$env:LOCALAPPDATA\hermes\bin` is on PATH
 - **uv.exe quarantined by antivirus**: false positive — whitelist the `bin` folder as described above
 - **Upgrading**: just run `hermes update` (official self-updater)
 - **Switching models**: anytime with `hermes model` — no lock-in

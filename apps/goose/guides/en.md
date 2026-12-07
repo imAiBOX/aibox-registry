@@ -30,4 +30,4 @@ Ask Goose to do something small ("create a hello-world project and run it"). If 
 
 ## Uninstall
 Windows: Start menu → Goose → Uninstall. macOS: delete Goose.app from Applications.
-Provider keys, conversation history and extension config live in the data folders (`%APPDATA%\Goose`, `~/.config/goose`) — **deleting loses them; back up first**. AiBOX → Manage → Uninstall backs up automatically.
+Provider keys, conversation history and extension config live in the data folders (`%APPDATA%\Goose` on Windows, `~/Library/Application Support/Goose` on macOS, `~/.config/goose` for the CLI config) — **deleting loses them; back up first**. AiBOX → Manage → Uninstall backs up automatically.

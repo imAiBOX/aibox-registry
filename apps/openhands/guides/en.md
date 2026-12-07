@@ -29,5 +29,5 @@ Give it a small task ("write a hello-world Python script and run it"). If it cre
 - **Task stops mid-way**: likely model output limit — try a stronger model
 
 ## Uninstall
-Windows: Settings → Apps → Uninstall. macOS: delete OpenHands.app from Applications.
-Conversation history and workspace files live in the data folder (`%APPDATA%/Roaming/OpenHands` or `~/Library/Application Support/OpenHands`) — **deleting loses them; back up first**. AiBOX → Manage → Uninstall backs up automatically.
+Windows: Settings → Apps → Uninstall. macOS: quit the app, then drag its app bundle (the name varies by release, e.g. "OpenHands Agent Canvas.app") from Applications to the Trash.
+Conversation history and workspace files live in the data folder (`%APPDATA%\OpenHands` on Windows, `~/Library/Application Support/OpenHands` on macOS) — **deleting loses them; back up first**. AiBOX → Manage → Uninstall backs up automatically.

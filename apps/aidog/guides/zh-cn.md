@@ -15,7 +15,7 @@
 | **Windows** | 需要 **WSL2**（Ubuntu 等发行版）。AiDog 的正式运行环境在 WSL 里；Windows 原生只有 attach-only 的小外壳 |
 | **macOS** | **已在 macOS 26 (arm64) 端到端实测（2026-11-12）**——Miniconda 提供 Python 3.10+ 与 tmux（不用 sudo，不用 Homebrew） |
 | Python 3.10+ | WSL/Ubuntu 一般自带：`python3 --version` 检查 |
-| tmux | **安装器自动配好**（用户态副本，无需管理员权限）——兜底：`sudo apt-get install tmux` |
+| tmux | **安装器自动配好**（用户态副本，无需管理员权限）——兜底：Linux/WSL `sudo apt-get install tmux`，macOS `conda install -y -c conda-forge tmux` |
 | 模型端点 | 任意 OpenAI 兼容端点（也支持零配置本地网关试用） |
 | Telegram 等 | 可选：想用聊天渠道就准备一个 bot token |
 

@@ -18,7 +18,7 @@
 ## Configure (make it actually work)
 1. First launch walks you through picking a model provider — OpenAI, Anthropic, Gemini, DeepSeek, Zhipu, Doubao, Moonshot, Mistral, Grok, Perplexity and more are built in, plus local Ollama / LMStudio
 2. Paste your API key (create one at the provider's own console)
-3. **The key stays on this machine** (`~/.5ire/config.json` on macOS, `%APPDATA%\5ire` on Windows) — neither AiBOX nor 5ire uploads it
+3. **The key stays on this machine** (Windows `%APPDATA%\5ire`, macOS `~/Library/Application Support/5ire`) — neither AiBOX nor 5ire uploads it
 
 ## Beyond chat
 - **MCP client**: connect MCP servers (tools, data sources) from the MCP settings screen

@@ -44,7 +44,7 @@ runner, grab `llamafile-0.10.6` from [Releases](https://github.com/mozilla-ai/ll
 2. **Mix and match**: download any GGUF (gpt-oss, Qwen, Llama families…) and load it with the runner:
 
 ```bash
-# macOS/Linux
+# macOS
 /Applications/Llamafile/llamafile -m /path/to/model.gguf
 # Windows
 %LOCALAPPDATA%\Programs\Llamafile\llamafile.exe -m C:\path\to\model.gguf

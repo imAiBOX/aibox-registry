@@ -63,7 +63,7 @@ hermes setup --portal   # 或者用 Nous Portal：OAuth 登录即包办模型与
 
 ## 常见问题
 
-- **装完找不到 `hermes` 命令**：重开一个终端（安装器更新了 PATH）；PowerShell 里仍找不到就检查 `$env:LOCALAPPDATA\hermes\bin` 是否在 PATH
+- **装完找不到 `hermes` 命令**：重开一个终端（安装器更新了 PATH）；Windows 的 PowerShell 里仍找不到就检查 `$env:LOCALAPPDATA\hermes\bin` 是否在 PATH
 - **uv.exe 被杀软隔离**：误报，按上文把 `bin` 目录加白名单
 - **升级**：直接 `hermes update`（官方自更新命令）
 - **想换模型随时**：`hermes model`，无需改代码、无锁定

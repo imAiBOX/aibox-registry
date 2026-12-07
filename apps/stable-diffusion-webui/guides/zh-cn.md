@@ -13,7 +13,7 @@
 | 需要 | 说明 |
 |---|---|
 | **Python 3.10.6（推荐）** | **官方明确：装 3.10.6，勾选 "Add Python to PATH"**；更新的 Python 版本 torch 装不上（3.11+ 需自行设 `python_cmd`，不建议新手） |
-| **Git** | [git-scm.com](https://git-scm.com/download/win) 免费安装 |
+| **Git** | Windows：[git-scm.com](https://git-scm.com/download/win) 免费安装；macOS：`xcode-select --install`（或 `brew install git`） |
 | 显卡 | NVIDIA 独显最佳（4GB 显存起步）；核显/CPU 也能跑，很慢 |
 | 磁盘 | 程序约 1GB；**首次启动还要下载 PyTorch 约 2.5GB** + 模型文件（SDXL 模型 6~7GB） |
 | 权限 | **全程免管理员**，装在用户目录 |
@@ -37,13 +37,13 @@ python -m venv venv                                  # 建独立虚拟环境
 ./venv/bin/python launch.py                          # 首次启动自动补环境
 ```
 
-Windows 也可用官方脚本：装好 Python 3.10.6 + Git 后，在克隆目录里**普通双击** `webui-user.bat`（不要右键管理员运行）。Linux 需先装系统依赖：`sudo apt install wget git python3 python3-venv libgl1 libglib2.0-0`。
+Windows 也可用官方脚本：装好 Python 3.10.6 + Git 后，在克隆目录里**普通双击** `webui-user.bat`（不要右键管理员运行）。macOS 走上边的 bash 命令即可：从 python.org 装 Python 3.10.6，并先跑一次 `xcode-select --install` 让系统带上 `git`。Linux 需先装系统依赖：`sudo apt install wget git python3 python3-venv libgl1 libglib2.0-0`。
 
 ## 配置与验证
 
 ### 启动参数（常用这几个）
 
-把参数写进 `webui-user.bat` 的 `COMMANDLINE_ARGS=`（Linux 写 `webui-user.sh` 的 `COMMANDLINE_ARGS`）：
+把参数写进 `webui-user.bat` 的 `COMMANDLINE_ARGS=`（Windows），或 `webui-user.sh` 的 `COMMANDLINE_ARGS`（macOS / Linux）：
 
 | 参数 | 作用 |
 |---|---|

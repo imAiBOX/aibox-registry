@@ -15,7 +15,7 @@ One line: **AiDog (aidog.im) is a personal AI companion that runs entirely on yo
 | **Windows** | Requires **WSL2** (e.g. Ubuntu). The AiDog runtime officially lives inside WSL; the native Windows shell is attach-only |
 | **macOS** | **Verified end to end on macOS 26 (arm64), 2026-11-12** — Miniconda supplies Python 3.10+ and tmux (no sudo, no Homebrew) |
 | Python 3.10+ | Usually preinstalled in WSL/Ubuntu: check with `python3 --version` |
-| tmux | **Provisioned automatically by the installer** (user-space copy, no administrator rights) — fallback: `sudo apt-get install tmux` |
+| tmux | **Provisioned automatically by the installer** (user-space copy, no administrator rights) — fallback: Linux/WSL `sudo apt-get install tmux`, macOS `conda install -y -c conda-forge tmux` |
 | Model endpoint | Any OpenAI-compatible endpoint (there is also a zero-config local gateway for trying out) |
 | Telegram etc. | Optional: a bot token if you want messenger channels |
 

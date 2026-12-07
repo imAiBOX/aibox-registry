@@ -61,7 +61,7 @@
 - **模型下拉是空的**：该服务商还没选模型——回 Settings → AI Provider 补选
 - **想换模型**：随时在 Settings → AI Provider 里切换，对话历史不受影响
 - **网络问题（国内）**：官方 CDN 全球可下；模型回复慢多是所选服务商的网络，可换 TokensHubs（支持人民币充值）/ OpenRouter 或本地 Ollama
-- **数据备份 / 迁移**：对话保存在本机（配置位于 `%APPDATA%\Chatbox`），
+- **数据备份 / 迁移**：对话保存在本机（Windows 配置在 `%APPDATA%\Chatbox`，macOS 在 `~/Library/Application Support/Chatbox`），
   设置里可导出数据；换电脑前先备份
 
 ## 卸载

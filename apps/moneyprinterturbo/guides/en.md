@@ -26,7 +26,7 @@ One line: **MoneyPrinterTurbo turns a single topic into a finished short video**
 ### Route A: install with AiBOX (recommended)
 
 1. Open AiBOX → app directory → **MoneyPrinterTurbo** → **Install**
-2. It downloads the 455MB official Desktop build (CN traffic switches gateway automatically), verifies the hash and **extracts into `%LOCALAPPDATA%\MoneyPrinterTurbo`**
+2. It downloads the 455MB official Desktop build (CN traffic switches gateway automatically), verifies the hash and **extracts into `%LOCALAPPDATA%\MoneyPrinterTurbo` on Windows, copies `MoneyPrinterTurbo.app` into `/Applications` on macOS**
 3. Launch from AiBOX or the extracted folder — if your user name contains non-ASCII characters, move it to a plain-ASCII path as noted above
 
 ### Route B: manual install (official portable build)
@@ -86,10 +86,13 @@ There's also an API server: `python main.py`, with docs at `http://127.0.0.1:808
 
 ## Uninstall
 
+**Windows** — quit the app first, then delete the folder (drafts, config and task history all live there — back it up!):
+
 ```powershell
-# Exit the app first, then delete the folder (drafts, config and task history all live there — back it up!)
 Remove-Item -Recurse "$env:LOCALAPPDATA\MoneyPrinterTurbo"
 ```
+
+**macOS** — quit the app and drag `/Applications/MoneyPrinterTurbo.app` to the Trash (the zip build ships no uninstaller); delete `~/Library/Application Support/MoneyPrinterTurbo` as well if you want generated videos, projects and settings gone too (back up first).
 
 AiBOX's **Manage → Uninstall** does it for you.
 

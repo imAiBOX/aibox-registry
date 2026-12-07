@@ -46,12 +46,19 @@
 1. 窗口正常打开，已登录（或处于本地模式）
 2. **Settings → AI Providers** 里你的服务商开关是绿色
 3. 主窗口发一条测试消息（"你好"）→ 能流式收到回复
-4. 终端验证（Windows，可选）：
+4. 终端验证（可选）——Windows：
 
 ```powershell
 "%LOCALAPPDATA%\Programs\LobeHub\LobeHub.exe" --version
-# 输出 x.y.z，与 AiBOX 安装的版本一致
 ```
+
+   macOS：
+
+```bash
+defaults read "/Applications/LobeHub.app/Contents/Info.plist" CFBundleShortVersionString
+```
+
+两边都应输出 x.y.z，与 AiBOX 安装的版本一致。
 
 ## 常见问题
 

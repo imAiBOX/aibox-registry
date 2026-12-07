@@ -376,7 +376,7 @@
         "~/AppData/Local/Programs/AnythingLLM",
         "~/Library/Application Support/anythingllm-desktop"
       ],
-      "notes": "Uninstalling the app does NOT delete the data directory by default (official uninstall docs); /DELETE_DATA=yes or manual deletion of %APPDATA%\\anythingllm-desktop is irreversible."
+      "notes": "Uninstalling the app does NOT delete the data directory by default (official uninstall docs); /DELETE_DATA=yes or manual deletion of the data directory (Windows %APPDATA%\\anythingllm-desktop; macOS ~/Library/Application Support/anythingllm-desktop) is irreversible."
     },
     "dataPaths": [
       "~/AppData/Roaming/anythingllm-desktop",

@@ -26,7 +26,7 @@
 ### 路线 A：用 AiBOX 安装（推荐）
 
 1. 打开 AiBOX → 应用目录 → **MoneyPrinterTurbo** → 点「安装」
-2. 下载 455MB 官方桌面包（国内自动走代理通道换源），哈希校验通过后**自动解压到 `%LOCALAPPDATA%\MoneyPrinterTurbo`**
+2. 下载 455MB 官方桌面包（国内自动走代理通道换源），哈希校验通过后**Windows 自动解压到 `%LOCALAPPDATA%\MoneyPrinterTurbo`，macOS 把 `MoneyPrinterTurbo.app` 拷进 `/Applications`**
 3. 完成后从 AiBOX 或解压目录启动主程序；若你的用户名含中文，按上文提示改到纯英文路径再启动
 
 ### 路线 B：手动安装（官方便携包）
@@ -86,10 +86,13 @@ python cli.py --help        # 全部参数
 
 ## 卸载
 
+**Windows**：先退出程序，再删除整个目录（成片草稿、配置、任务历史都在里面，务必先备份）
+
 ```powershell
-# 先退出程序，再删除整个目录（成片草稿、配置、任务历史都在里面，务必先备份）
 Remove-Item -Recurse "$env:LOCALAPPDATA\MoneyPrinterTurbo"
 ```
+
+**macOS**：退出程序后，把 `/Applications/MoneyPrinterTurbo.app` 拖进废纸篓（zip 包没有卸载器）；想连生成的视频、工程与设置一起清，再删 `~/Library/Application Support/MoneyPrinterTurbo`（先备份）。
 
 AiBOX「管理 → 卸载」可代劳。
 

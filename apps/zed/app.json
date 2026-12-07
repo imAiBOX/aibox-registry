@@ -22,7 +22,7 @@
       "supported": "not required (native Rust binary; statically linked CRT)"
     },
     "disallowed": [],
-    "note": "Native Rust build — no Node, Python, .NET or VC++ redistributable needed. Requires a DirectX 11 GPU. Ships its own ConPTY (no Windows Terminal needed). Extensions run on an embedded WASM runtime; language servers are downloaded by Zed itself."
+    "note": "Native Rust build — no Node, Python, .NET or VC++ redistributable needed. Windows builds need a DirectX 11 GPU and ship their own ConPTY (no Windows Terminal needed); macOS builds ship as separate x64 / arm64 dmgs. Extensions run on an embedded WASM runtime; language servers are downloaded by Zed itself."
   },
   "packages": [
     {
