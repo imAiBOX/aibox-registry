@@ -11,7 +11,7 @@ Slogan: **Installed until it works.**
 
 ```
 [GitHub aibox-registry]  ← the only SSOT: apps/*.json, locales/*.json, netConfig, maintenance
-      │  push → Actions (schema validation + liveness probe); daily probe cron at 04:00 UTC
+      │  push → Actions (schema validation + liveness probe); probe cron every 6h (00:17/06:17/12:17/18:17 UTC)
       ▼
 [aibox.im website]       build-time pull of the registry → static pages (directory/tutorials/downloads)
       ▲
@@ -33,7 +33,7 @@ apps/<id>/guides/{zh-cn,en}.md # install guides (DONE page and website share thi
 locales/{en,zh-CN}.json        # installer UI language packs (en is the baseline)
 schemas/{index,app}.schema.json# JSON Schema (draft-07, enforced in CI)
 scripts/                       # validate / check-locales / probe / auto-bump / prepush-scan
-.github/workflows/ci.yml       # validation + daily probe + auto-bump PRs
+.github/workflows/ci.yml       # validation + 6-hourly probe + auto-bump PRs
 ```
 
 ## Schema and invariants (validation chain)
@@ -52,7 +52,7 @@ Additional cross-checks in `scripts/validate.mjs`: `routes` ↔ `routePlans` ↔
 referenced `locales/*.json` and `guides/*.md` files exist; `scripts/check-locales.mjs` guarantees
 **zh-CN never misses any key of the en baseline**.
 
-## Daily liveness probe (push + cron `0 4 * * *`)
+## Liveness probe (push + cron `17 */6 * * *` — every 6 hours)
 
 1. HEAD every channel of every package (10s timeout per attempt, up to 3 retries — absorbs network flakiness so no issues are opened by mistake);
 2. packages smaller than 5MB are re-downloaded and their `sha256` re-compared (V1: no channel is exempt);

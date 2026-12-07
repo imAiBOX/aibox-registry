@@ -4,8 +4,16 @@ on:
   push:
   pull_request:
   schedule:
-    # daily upstream probe: 04:00 UTC
-    - cron: '0 4 * * *'
+    # Upstream probe, every 6 hours: 00:17 / 06:17 / 12:17 / 18:17 UTC.
+    #
+    # Why 6-hourly: page version numbers come from the build-time registry and
+    # only move after (probe → auto-bump PR → merge → site rebuild). At a daily
+    # cadence a release published just after the probe stayed invisible on
+    # aibox.im for up to ~24h. Six hours cuts that to ~6h worst case.
+    # Cost: the repo is public, so Actions minutes are free; one run is ~3 min.
+    # The :17 minute offset avoids the top-of-the-hour runner congestion that
+    # delays `* * 0` schedules.
+    - cron: '17 */6 * * *'
     # weekly ops digest: Mondays 06:00 UTC (summary issue, never fails the repo)
     - cron: '0 6 * * 1'
   # manual probe runs (e.g. right after merging bump PRs, or to verify a fix)
@@ -112,10 +120,10 @@ jobs:
     # Schedule/dispatch only. Running this on every push caused 8 parallel
     # probes (one per merged PR) to race each other into duplicate drift
     # issues while main was in a transient mid-merge state (2026-11-27).
-    # Merges are instead verified by the daily probe + manual dispatch.
-    # Daily cron + manual dispatch only: the weekly digest cron must not start a
-    # second probe in parallel with the daily one.
-    if: (github.event_name == 'schedule' && github.event.schedule == '0 4 * * *') || github.event_name == 'workflow_dispatch'
+    # Merges are instead verified by the scheduled probe + manual dispatch.
+    # Probe cron + manual dispatch only: the weekly digest cron must not start a
+    # second probe in parallel with a probe one.
+    if: (github.event_name == 'schedule' && github.event.schedule == '17 */6 * * *') || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     # auto-bump pushes chore/upstream-* branches and opens same-repo PRs with
     # the default GITHUB_TOKEN (no PAT); issues: write keeps the fallback flow
@@ -345,7 +353,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/ops-digest.mjs
-      # Canary: if the daily cron stopped firing, warn loudly here — GitHub
+      # Canary: if the probe cron stopped firing, warn loudly here — GitHub
       # disables schedule: workflows after 60 days without repository activity.
       - name: Schedule liveness canary (48h)
         if: always()

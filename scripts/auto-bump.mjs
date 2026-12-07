@@ -679,7 +679,7 @@ export function buildPrBody(app, plan, evidence, verification, stamp, deferred =
   }
   L.push(`- measured at ${stamp}`);
   L.push('');
-  L.push('Opened automatically by the daily liveness probe; please review the evidence table before merging.');
+  L.push('Opened automatically by the scheduled liveness probe; please review the evidence table before merging.');
   return L.join('\n');
 }
 

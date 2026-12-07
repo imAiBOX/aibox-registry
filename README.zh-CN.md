@@ -50,7 +50,7 @@ scripts/                      # validate / check-locales / probe / auto-bump / p
 引用的 `locales/*.json` 与 `guides/*.md` 文件存在；`scripts/check-locales.mjs` 强制
 **zh-CN 不得缺 en 基线的任何 key**。
 
-## 每日探活 CI（push + cron `0 4 * * *`）
+## 探活 CI（push + cron `17 */6 * * *`，每 6 小时一次）
 
 1. 逐包逐通道 `HEAD`（单次超时 10s，失败最多 3 次重试——抗网络抖动，防误开 Issue）；
 2. `sizeBytes < 5MB` 的包重新下载比对 `sha256`（V1 全通道零豁免）；

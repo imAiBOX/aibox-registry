@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// aibox-registry daily probe (minimal version, push + 04:00 UTC cron)
+// aibox-registry liveness probe (minimal version, push + cron every 6 hours)
 //
 // Checks, for every apps/*/app.json:
 //   1. every package channel: HEAD (10s timeout, 2 attempts)          → URL liveness
