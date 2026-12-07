@@ -2,17 +2,17 @@
   "id": "dyad",
   "name": "Dyad",
   "category": "coding",
-  "version": "1.24.0",
+  "version": "1.25.0",
   "description": {
     "zh-CN": "开源本地 AI 应用生成器：像搭积木一样用自然语言做出可运行的 Web 应用，数据与代码都在你自己电脑上，可自由切换云端或本地模型。",
     "en": "Open-source local AI app builder: describe what you want in plain language and get a working web app you own — code and data stay on your machine, with cloud or local models."
   },
-  "updatedAt": "2026-11-24T05:01:17Z",
+  "updatedAt": "2026-12-07T19:47:37Z",
   "upstream": {
     "github": [
       {
         "repo": "dyad-sh/dyad",
-        "tag": "v1.24.0"
+        "tag": "v1.25.0"
       }
     ]
   },
@@ -30,37 +30,37 @@
       "id": "dyad-win-x64",
       "name": "Dyad Desktop (Squirrel setup, win32-x64)",
       "kind": "app",
-      "version": "1.24.0",
+      "version": "1.25.0",
       "arch": "x64",
       "platforms": [
         "windows"
       ],
-      "hashSource": "GitHub API release asset digest (measured 2026-11-24 UTC by auto-bump CI)",
+      "hashSource": "GitHub API release asset digest (measured 2026-12-07 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/dyad-sh/dyad/releases/download/v1.24.0/dyad-1.24.0.Setup.exe",
+          "url": "https://github.com/dyad-sh/dyad/releases/download/v1.25.0/dyad-1.25.0.Setup.exe",
           "region": "global",
           "operator": "github",
           "note": "Official Electron Forge MakerSquirrel setup (per-user install)"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/dyad-sh/dyad/releases/download/v1.24.0/dyad-1.24.0.Setup.exe",
+          "url": "https://ghfast.top/https://github.com/dyad-sh/dyad/releases/download/v1.25.0/dyad-1.25.0.Setup.exe",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/dyad-sh/dyad/releases/download/v1.24.0/dyad-1.24.0.Setup.exe",
+          "url": "https://gh-proxy.com/https://github.com/dyad-sh/dyad/releases/download/v1.25.0/dyad-1.25.0.Setup.exe",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
         }
       ],
-      "sha256": "05d10498bd487c36b46c47ca137974d7af909b04d1a90f905da7d5720dae0c43",
-      "sizeBytes": 177969440,
+      "sha256": "cdf54730c1899f93af6c732bb7d79de23c341cb9c1fecdb2d114ea4638a82331",
+      "sizeBytes": 178006824,
       "install": {
         "type": "nsis-silent",
         "args": [
@@ -77,43 +77,43 @@
       "id": "dyad-mac-x64",
       "name": "Dyad Desktop (zip, x64)",
       "kind": "app",
-      "version": "1.24.0",
+      "version": "1.25.0",
       "arch": "x64",
       "platforms": [
         "macos"
       ],
-      "hashSource": "GitHub API release asset digest (measured 2026-11-24 UTC by auto-bump CI)",
+      "hashSource": "GitHub API release asset digest (measured 2026-12-07 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/dyad-sh/dyad/releases/download/v1.24.0/dyad-darwin-x64-1.24.0.zip",
+          "url": "https://github.com/dyad-sh/dyad/releases/download/v1.25.0/dyad-darwin-x64-1.25.0.zip",
           "region": "global",
           "operator": "github",
           "note": "Official Electron Forge MakerZIP (contains dyad.app) — Intel Mac build"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/dyad-sh/dyad/releases/download/v1.24.0/dyad-darwin-x64-1.24.0.zip",
+          "url": "https://ghfast.top/https://github.com/dyad-sh/dyad/releases/download/v1.25.0/dyad-darwin-x64-1.25.0.zip",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/dyad-sh/dyad/releases/download/v1.24.0/dyad-darwin-x64-1.24.0.zip",
+          "url": "https://gh-proxy.com/https://github.com/dyad-sh/dyad/releases/download/v1.25.0/dyad-darwin-x64-1.25.0.zip",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
         }
       ],
-      "sha256": "4087c2a23a370297a8c2606f54e0658319c80c8510e87ff5110b99ff4c839575",
-      "sizeBytes": 140173409,
+      "sha256": "2728401df659ec998b4d840c0b9430fc0453f0c847ae1286b30eb840d50b2d1b",
+      "sizeBytes": 140216779,
       "install": {
         "type": "script",
         "args": [
           "bash",
           "-lc",
-          "set -e; T=$(mktemp -d); ditto -x -k \"$HOME/.aibox/cache/downloads/4087c2a23a370297a8c2606f54e0658319c80c8510e87ff5110b99ff4c839575.zip\" \"$T\"; cp -R \"$T\"/dyad.app /Applications/; rm -rf \"$T\""
+          "set -e; T=$(mktemp -d); ditto -x -k \"$HOME/.aibox/cache/downloads/2728401df659ec998b4d840c0b9430fc0453f0c847ae1286b30eb840d50b2d1b.zip\" \"$T\"; cp -R \"$T\"/dyad.app /Applications/; rm -rf \"$T\""
         ],
         "notes": "Electron Forge MakerZIP ships dyad.app at the archive root; unzip and copy into /Applications.",
         "probe": {
@@ -126,43 +126,43 @@
       "id": "dyad-mac-arm64",
       "name": "Dyad Desktop (zip, arm64)",
       "kind": "app",
-      "version": "1.24.0",
+      "version": "1.25.0",
       "arch": "arm64",
       "platforms": [
         "macos"
       ],
-      "hashSource": "GitHub API release asset digest (measured 2026-11-24 UTC by auto-bump CI)",
+      "hashSource": "GitHub API release asset digest (measured 2026-12-07 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/dyad-sh/dyad/releases/download/v1.24.0/dyad-darwin-arm64-1.24.0.zip",
+          "url": "https://github.com/dyad-sh/dyad/releases/download/v1.25.0/dyad-darwin-arm64-1.25.0.zip",
           "region": "global",
           "operator": "github",
           "note": "Official Electron Forge MakerZIP (contains dyad.app) — Apple silicon build"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/dyad-sh/dyad/releases/download/v1.24.0/dyad-darwin-arm64-1.24.0.zip",
+          "url": "https://ghfast.top/https://github.com/dyad-sh/dyad/releases/download/v1.25.0/dyad-darwin-arm64-1.25.0.zip",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/dyad-sh/dyad/releases/download/v1.24.0/dyad-darwin-arm64-1.24.0.zip",
+          "url": "https://gh-proxy.com/https://github.com/dyad-sh/dyad/releases/download/v1.25.0/dyad-darwin-arm64-1.25.0.zip",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
         }
       ],
-      "sha256": "edd4dd227fd00d33350f5a25b8c1ca7ff7d67c2b44f637d03e8eef1e8785dbcb",
-      "sizeBytes": 130496464,
+      "sha256": "29fa45518b74ec27ee1232cb259729d416a46069d9b64240df958e4b5831a815",
+      "sizeBytes": 130538930,
       "install": {
         "type": "script",
         "args": [
           "bash",
           "-lc",
-          "set -e; T=$(mktemp -d); ditto -x -k \"$HOME/.aibox/cache/downloads/edd4dd227fd00d33350f5a25b8c1ca7ff7d67c2b44f637d03e8eef1e8785dbcb.zip\" \"$T\"; cp -R \"$T\"/dyad.app /Applications/; rm -rf \"$T\""
+          "set -e; T=$(mktemp -d); ditto -x -k \"$HOME/.aibox/cache/downloads/29fa45518b74ec27ee1232cb259729d416a46069d9b64240df958e4b5831a815.zip\" \"$T\"; cp -R \"$T\"/dyad.app /Applications/; rm -rf \"$T\""
         ],
         "notes": "Electron Forge MakerZIP ships dyad.app at the archive root; unzip and copy into /Applications.",
         "probe": {
