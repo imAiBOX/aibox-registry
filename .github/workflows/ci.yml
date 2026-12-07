@@ -174,6 +174,7 @@ jobs:
           path: |
             probe-report.json
             drifts.json
+            probe-warnings.json
             auto-bumps.json
           if-no-files-found: ignore
       - name: "File issues on drift (label upstream-drift)"
@@ -187,9 +188,14 @@ jobs:
           set -euo pipefail
           drift_count=0
           if [ -s drifts.json ]; then drift_count=$(jq length drifts.json); fi
+          # Channel failures that keep a working redundant route (direct ✓ and
+          # ≥1 proxy ✓). Reported, never filed: scripts/probe.mjs writes them to
+          # probe-warnings.json precisely so they cannot enter the issue loop.
+          warn_count=0
+          if [ -s probe-warnings.json ]; then warn_count=$(jq length probe-warnings.json); fi
           bump_count=0
           if [ -s auto-bumps.json ]; then bump_count=$(jq length auto-bumps.json); fi
-          echo "drift items: $drift_count, bump PRs: $bump_count"
+          echo "drift items: $drift_count, channel warnings: $warn_count, bump PRs: $bump_count"
           if [ "$drift_count" -gt 0 ]; then
             gh label create upstream-drift \
               --color E5484D \
@@ -241,14 +247,29 @@ jobs:
           if [ "$bump_count" -gt 0 ]; then
             echo "::notice::$bump_count bump PR(s) awaiting review — verify each package's direct URL returns 200 before merging"
           fi
+          if [ "$warn_count" -gt 0 ]; then
+            # Not actionable, but not hidden either: a route that keeps failing
+            # is worth seeing before it turns into "every proxy is down" (that
+            # one IS filed). Printed as a notice + summary table.
+            echo "::notice::$warn_count channel warning(s) — a redundant route still serves the same package (not filed)"
+          fi
           if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
             {
               echo ""
               echo "### Probe outcome"
               echo ""
               echo "- ${drift_count} drift(s) → issues filed / updated (label \`upstream-drift\`)"
+              echo "- ${warn_count} channel warning(s) → NOT filed (redundant route still serves the package)"
               echo "- ${bump_count} bump PR(s) opened for new upstream versions"
-              echo "- exit semantics: drift = green (tracked by issues), upstream release without our artifact = green (manual item, explained in the issue), unreadable upstream = red"
+              echo "- exit semantics: drift = green (tracked by issues), single-channel failure with a working route = green (warning only), unreadable upstream = red"
+              if [ "$warn_count" -gt 0 ]; then
+                echo ""
+                echo "#### Channel warnings (deliberately not issues)"
+                echo ""
+                jq -r '.[] | "- `\(.app)/\(.package)` **\(.channel)** — \(.host): \(.status)" +
+                  (if .reason then " (`" + .reason + "`)" else "" end) +
+                  " — route check: " + .routes' probe-warnings.json
+              fi
             } >> "$GITHUB_STEP_SUMMARY"
           fi
           exit 0

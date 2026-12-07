@@ -113,8 +113,28 @@ export function packageDigest(buf, pkg) {
   return { sha256, bytes: buf.length, matches: sha256 === expected, mode, expected };
 }
 
+// --------------------------------------------------------------------------
+// Measurement budget for ONE channel attempt.
+//
+// 10 s was fine for a HEAD, but a full-archive GET (a content-mode source
+// archive is ~36 MiB) through a CN accelerator routinely needs much longer than
+// that. Aborting in the middle of the body then looked exactly like "this
+// channel is dead" (issue #310: ghfast aborted at 10 s while direct + gh-proxy
+// measured the same archive fine — the app was installable the whole time).
+// So: a per-attempt deadline wide enough for a slow-but-working route, plus a
+// small number of retries, so a single blip never condemns a channel.
+export const DEFAULT_MEASURE_TIMEOUT_MS = 60_000;
+export const DEFAULT_MEASURE_RETRIES = 2;
+
 // Full-package GET only. The deadline covers headers and body.
-export async function downloadFullPackage(url, { timeoutMs = 10_000, maxInput = MAX_GZIP_BYTES, userAgent } = {}) {
+//
+// A missing Content-Length is LEGAL and must not fail the measurement: gateways
+// stream archives with `Transfer-Encoding: chunked` (no length at all), and
+// some answer with a short/rounded length. We therefore read the body to EOF
+// and decide on what actually arrived — the digest is the authority, with a
+// size sanity check on top (see transportSizeProblem). Only a length that is
+// *present and contradictory* (short read / over-long body) is an error.
+export async function downloadFullPackage(url, { timeoutMs = 10_000, maxInput = MAX_GZIP_BYTES, userAgent, onTransport } = {}) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   const headers = { 'Accept-Encoding': 'identity' };
@@ -127,6 +147,8 @@ export async function downloadFullPackage(url, { timeoutMs = 10_000, maxInput = 
     const rawLength = res.headers.get('content-length');
     const length = rawLength === null ? null : Number(rawLength);
     if (length !== null && (!Number.isSafeInteger(length) || length < 0 || length > maxInput)) throw new Error('invalid/excessive transport length');
+    // Chunked / length-less transport: read to EOF, hash what arrived.
+    if (onTransport) onTransport({ contentLength: length, chunked: length === null });
     const chunks = [];
     let bytes = 0;
     for await (const chunk of res.body) {
@@ -142,7 +164,60 @@ export async function downloadFullPackage(url, { timeoutMs = 10_000, maxInput = 
   }
 }
 
-export async function probePackage(url, pkg, options) {
+export async function probePackage(url, pkg, options = {}) {
   digestPolicy(pkg);
-  return packageDigest(await downloadFullPackage(url, options), pkg);
+  const transport = { contentLength: null, chunked: false };
+  const buf = await downloadFullPackage(url, {
+    ...options,
+    onTransport: (t) => Object.assign(transport, t),
+  });
+  return { ...packageDigest(buf, pkg), ...transport };
+}
+
+/**
+ * Is a measured byte count "obviously not" the recorded sizeBytes?
+ * Returns null when acceptable, else an explanation. A chunked transport has no
+ * Content-Length to compare against, so this is the only cheap completeness
+ * guard left — hence a tolerance (1%, at least 4 KiB) instead of an exact
+ * compare: re-gzipped/re-framed transports may differ by a few bytes without
+ * meaning anything, while a truncated or padded body is off by far more.
+ */
+export function transportSizeProblem(bytes, sizeBytes, { toleranceRatio = 0.01, minToleranceBytes = 4096 } = {}) {
+  if (!Number.isSafeInteger(bytes) || !Number.isSafeInteger(sizeBytes) || sizeBytes <= 0) return null;
+  const delta = Math.abs(bytes - sizeBytes);
+  const allowed = Math.max(minToleranceBytes, Math.ceil(sizeBytes * toleranceRatio));
+  if (delta <= allowed) return null;
+  return `measured ${bytes} bytes vs recorded sizeBytes ${sizeBytes} (off by ${delta} > tolerance ${allowed})`;
+}
+
+/**
+ * Measure one channel with its OWN deadline and a bounded number of retries.
+ * The probe's HEAD budget (10 s / gateway 30 s) is not a download budget; this
+ * is the call the channel check uses so one slow response cannot be reported as
+ * "channel dead" (and, transitively, cannot file a drift issue on its own).
+ */
+export async function measurePackage(url, pkg, {
+  timeoutMs = DEFAULT_MEASURE_TIMEOUT_MS,
+  retries = DEFAULT_MEASURE_RETRIES,
+  retryDelayMs = 1000,
+  sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
+  ...options
+} = {}) {
+  digestPolicy(pkg);
+  let lastErr;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      const measured = await probePackage(url, pkg, { ...options, timeoutMs });
+      return {
+        ...measured,
+        attempts: attempt + 1,
+        sizeProblem: transportSizeProblem(measured.bytes, pkg.sizeBytes),
+      };
+    } catch (e) {
+      lastErr = e;
+      if (attempt === retries) break;
+      if (retryDelayMs > 0) await sleep(retryDelayMs * (attempt + 1));
+    }
+  }
+  throw lastErr;
 }

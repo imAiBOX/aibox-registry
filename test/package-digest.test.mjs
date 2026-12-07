@@ -6,7 +6,8 @@ import http from 'node:http';
 import fs from 'node:fs';
 import Ajv from 'ajv';
 import addFormats from 'ajv-formats';
-import { packageDigest, gzipContentDigest, probePackage } from '../scripts/lib/package-digest.mjs';
+import { packageDigest, gzipContentDigest, probePackage, measurePackage,
+  transportSizeProblem } from '../scripts/lib/package-digest.mjs';
 import { refreshArchive } from '../scripts/refresh-archive-sha.mjs';
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
 const payload = Buffer.from('source tar content '.repeat(100));
@@ -47,6 +48,66 @@ test('probe GET ignores pinned compressed size but enforces transport, deadline 
     await assert.rejects(probePackage(base + '/short', pkg));
     await assert.rejects(probePackage(base + '/hang', pkg, { timeoutMs: 80 }));
     await assert.rejects(probePackage(base, pkg, { maxInput: 1 }));
+  } finally { server.closeAllConnections(); await new Promise((resolve) => server.close(resolve)); }
+});
+
+test('chunked (no Content-Length) transport is read to EOF; a short read still fails', async () => {
+  // Some CN accelerators stream archives with Transfer-Encoding: chunked and no
+  // Content-Length at all. The measurement must accept that (read to EOF, hash
+  // what arrived) instead of calling the channel dead.
+  const server = http.createServer((req, res) => {
+    if (req.url === '/chunked') {
+      res.writeHead(200);                 // no Content-Length → chunked framing
+      res.write(b.subarray(0, 7));
+      setTimeout(() => { res.write(b.subarray(7)); res.end(); }, 5);
+    } else if (req.url === '/short') {
+      res.writeHead(200, { 'Content-Length': b.length + 10 });
+      res.write(b); res.socket.end();
+    } else { res.writeHead(200); res.end(b); }
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  try {
+    const chunked = await probePackage(base + '/chunked', pkg);
+    assert.equal(chunked.chunked, true);
+    assert.equal(chunked.contentLength, null);
+    assert.equal(chunked.matches, true);
+    assert.equal(chunked.bytes, b.length);
+    assert.equal(transportSizeProblem(chunked.bytes, b.length), null);
+    await assert.rejects(probePackage(base + "/short", pkg), /terminated|transport length mismatch/);
+  } finally { server.closeAllConnections(); await new Promise((resolve) => server.close(resolve)); }
+});
+
+test('measurePackage: own 60 s-class deadline, bounded retries, size sanity', async () => {
+  let hits = 0;
+  const server = http.createServer((req, res) => {
+    if (req.url === '/flaky') {
+      hits++;
+      if (hits === 1) { res.writeHead(503); res.end('busy'); return; }
+      res.writeHead(200); res.end(b);          // chunked on retry too
+    } else if (req.url === '/always503') {
+      res.writeHead(503); res.end('busy');
+    } else if (req.url === '/hang') {
+      res.writeHead(200); res.flushHeaders();
+    } else { res.writeHead(200); res.end(b); }
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  try {
+    // one blip is retried, not reported as a dead channel
+    const flaky = await measurePackage(base + '/flaky', pkg, { retries: 2, retryDelayMs: 0 });
+    assert.equal(flaky.matches, true);
+    assert.equal(flaky.attempts, 2);
+    assert.equal(flaky.sizeProblem, null);
+    // a genuinely dead endpoint still fails after the retry budget
+    await assert.rejects(measurePackage(base + '/always503', pkg, { retries: 2, retryDelayMs: 0 }), /GET 503/);
+    // the per-attempt deadline applies to every attempt
+    await assert.rejects(
+      measurePackage(base + '/hang', pkg, { timeoutMs: 60, retries: 1, retryDelayMs: 0 }),
+      (e) => /abort/i.test(String(e.message || e)) || e.name === 'AbortError');
+    // recorded sizeBytes is sanity-checked against what actually arrived
+    assert.match(transportSizeProblem(b.length + 20_000, b.length), /^measured /);
+    assert.equal(transportSizeProblem(b.length + 100, b.length, {}), null);
   } finally { server.closeAllConnections(); await new Promise((resolve) => server.close(resolve)); }
 });
 

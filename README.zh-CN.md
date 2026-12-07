@@ -65,10 +65,16 @@ scripts/                      # validate / check-locales / probe / auto-bump / p
      下载源、实测 UTC），**人工 review 合并**。幂等：同应用已有开放升级 PR 则跳过，不重复开；
      PR 合并前 run 一直红灯，且 A 类不再开 Issue（PR 即提醒）；自动升级失败时回退为开 Issue。
    - **B 类 · 同版本内容不符**（sha256/size 不符、通道挂了、网关挂了）：照旧开 Issue
-     （label `upstream-drift`）+ 红灯。**B 类数据绝不自动修改**——版本没变内容却变了 = 疑似投毒，
+     （label `upstream-drift`），run 保持绿（drift 由 issue 承载）。**B 类数据绝不自动修改**——版本没变内容却变了 = 疑似投毒，
      必须人工处置。
+   - **单通道故障降级为 warning**（`scripts/lib/channel-grade.mjs`）：同一个包在多个通道分发同一份产物，
+     客户端有换源 + 慢速熔断。所以当 **direct ✓ 且 ≥1 个 proxy ✓** 时，失败的那个通道只记 warning
+     （进 job summary + `probe-warnings.json`，**不开 Issue、不算 drift**）；只有
+     **direct ✓ 但所有 proxy ✗**（CN 用户无路可走）或 **direct ✗** 才照旧开 Issue。
+     内容不符（sha256/size）永远是 Issue，不降级。测量本身也放宽：每个通道独立 60s 预算 + 2 次重试，
+     且允许 chunked（无 `Content-Length`）响应——读到 EOF 再算摘要，只有字节数明显不符才算失败。
 
-探活产物 `probe-report.json` / `drifts.json` / `auto-bumps.json` 作为 workflow artifact 留证。
+探活产物 `probe-report.json` / `drifts.json` / `probe-warnings.json` / `auto-bumps.json` 作为 workflow artifact 留证。
 probe job 需要 `contents: write` + `pull-requests: write`（同仓默认 `GITHUB_TOKEN` 开 PR，不用 PAT）；
 `GITHUB_TOKEN` 开的 PR 不会再触发 workflow，CI 在合入 `main` 时校验。合并后 ≤12h 全网生效。
 

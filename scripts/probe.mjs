@@ -15,6 +15,14 @@
 //                        turned into a PR by scripts/auto-bump.mjs; 'B'
 //                        (content/liveness/gateway problems) is filed as an
 //                        issue (label upstream-drift)
+//   probe-warnings.json — channel failures that are NOT worth an issue: the
+//                        package has a working redundant route (direct ✓ and at
+//                        least one proxy ✓, see scripts/lib/channel-grade.mjs).
+//                        They are printed into the job summary and kept as an
+//                        artifact, and they never enter drifts.json — so a
+//                        flaky accelerator can never open an issue (it did:
+//                        #310 ghfast aborted while direct + gh-proxy served the
+//                        same archive).
 // Exit codes (2026-12-06, semantic fix):
 //   0 — the probe ran and produced a verdict. Drift is normal operating signal:
 //       the workflow files/updates an issue per item and lets the bump queue
@@ -24,14 +32,29 @@
 //       this is a real failure; the workflow turns it into an ops issue.
 import fs from 'node:fs';
 import path from 'node:path';
-import { digestPolicy, probePackage } from './lib/package-digest.mjs';
+import { digestPolicy, measurePackage, DEFAULT_MEASURE_TIMEOUT_MS,
+  DEFAULT_MEASURE_RETRIES } from './lib/package-digest.mjs';
+import { gradeChannelResults } from './lib/channel-grade.mjs';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TIMEOUT_MS = 10_000;
 /** 网关探活超时（国内加速网关冷启动慢；境外 runner 探活需更宽） */
 const GATEWAY_TIMEOUT_MS = 30_000;
-const RETRIES = 3;
+/**
+ * 单通道「下载 + 摘要」测量预算：HEAD 的 10 s 不够一个 36 MiB 源归档，
+ * 中途 abort 会被当成「通道挂了」（#310）。独立 60 s/次 + 2 次重试，
+ * 一次抖动不允许判死一个通道。
+ */
+const MEASURE_TIMEOUT_MS = DEFAULT_MEASURE_TIMEOUT_MS;
+const MEASURE_RETRIES = DEFAULT_MEASURE_RETRIES;
+/**
+ * HEAD 重试预算（4xx/5xx 与网络错误各重试）。默认 3；`AIBOX_PROBE_RETRIES=0`
+ * 供本地冒烟/单测把「死通道」快速判死，不必等退避。
+ */
+const RETRIES = Number.isInteger(Number(process.env.AIBOX_PROBE_RETRIES))
+  ? Number(process.env.AIBOX_PROBE_RETRIES)
+  : 3;
 const SMALL_FILE_BYTES = 5 * 1024 * 1024;
 const GH_TOKEN = process.env.GH_TOKEN || process.env.GITHUB_TOKEN || '';
 const now = () => new Date().toISOString();
@@ -40,6 +63,13 @@ const report = { startedAt: now(), checks: [], errors: [] };
 import { shouldReportVersionDrift } from './lib/release-drift.mjs';
 
 const drifts = [];
+/**
+ * Channel failures downgraded to warnings (redundant route still works).
+ * Deliberately a SEPARATE array from `drifts`: the workflow files one issue per
+ * drifts.json entry, so the only structural guarantee that a warning can never
+ * become an issue is that it never enters that file at all.
+ */
+const channelWarnings = [];
 
 function addDrift(kind, title, body, extra = {}) {
   drifts.push({ kind, ...extra, title: `[upstream-drift] ${title}`, body });
@@ -103,68 +133,129 @@ if (apps.length === 0) {
 }
 
 // ------------------------------------------------- 1+2: channel liveness / integrity
+//
+// Each channel is measured independently, then the PACKAGE is graded
+// (scripts/lib/channel-grade.mjs): with a redundant route intact, a single
+// failing channel is a warning (job summary), not an issue. Content verdicts
+// (digest/size mismatch) and "direct down" / "every proxy down" stay issues.
+function channelProblem({ dir, pkg, ch, phase, status, error, content, title, body }) {
+  return {
+    kind: phase === 'HEAD' ? 'liveness' : 'integrity',
+    content: Boolean(content),
+    status,
+    ...(error ? { error } : {}),
+    title: title ?? `${dir}: ${phase} failed — ${pkg.id} (${ch.type})`,
+    body,
+  };
+}
+
+async function checkChannel({ dir, pkg, ch, check, wantDownload }) {
+  let phase = 'metadata';
+  try {
+    const policy = digestPolicy(pkg);
+    check.hashMode = policy.mode;
+    phase = 'HEAD';
+    // proxy 通道走国内加速网关（冷启动慢）→ 用更宽的超时，避免误判「通道挂了」
+    const h = await head(ch.url, ch.type === 'proxy' ? GATEWAY_TIMEOUT_MS : TIMEOUT_MS);
+    check.status = h.status;
+    if (wantDownload) {
+      phase = 'GET/digest';
+      // 独立 60 s 预算 + 有限重试；chunked（无 Content-Length）响应读到 EOF 再算摘要
+      const { sha256, bytes, chunked, attempts, sizeProblem } =
+        await measurePackage(ch.url, pkg, { timeoutMs: MEASURE_TIMEOUT_MS, retries: MEASURE_RETRIES });
+      check.sha256Checked = true;
+      check.bytes = bytes;
+      if (chunked) check.chunked = true;
+      if (attempts > 1) check.attempts = attempts;
+      if (sha256 !== policy.expected) {
+        check.status = 'SHA256_MISMATCH';
+        const isArchive = policy.mode === 'bytes' && ch.url.includes('/archive/');
+        return channelProblem({
+          dir, pkg, ch, phase, content: true, status: 'SHA256_MISMATCH',
+          // 标题保持不变（内容不符类）——已有 open issue 靠标题去重
+          title: isArchive
+            ? `${dir}: archive regenerated ${pkg.id} (${ch.type}) — refresh sha`
+            : `${dir}: sha256 mismatch ${pkg.id} (${ch.type})`,
+          body: isArchive
+            ? (`GitHub source archive \`${ch.url}\` changed bytes without a version change. ` +
+               `Source archives are NOT byte-stable (GitHub regenerates gzip metadata/compression), ` +
+               `so this is expected platform behaviour — not tampering. Recalibrate with:\n\n` +
+               '```sh\n' +
+               `node scripts/refresh-archive-sha.mjs ${dir}\n` +
+               '```\n\n' +
+               `- expected: \`${policy.expected}\`\n- actual:   \`${sha256}\`\n- bytes: ${bytes} / ${pkg.sizeBytes}\n` +
+               `Checked at: ${check.checkedAt}`)
+            : (`Channel \`${ch.url}\` returned content whose sha256 does not match the registry record.\n\n` +
+               `- mode: ${policy.mode}\n- expected: \`${policy.expected}\`\n- actual:   \`${sha256}\`\n- bytes: ${bytes} / ${pkg.sizeBytes}\n\n` +
+               `Hash provenance: ${pkg.hashSource || 'n/a'}\nChecked at: ${check.checkedAt}`),
+        });
+      }
+      // 摘要在、但码流字节数和登记 sizeBytes 明显不符 = 登记尺寸过期（chunked 响应
+      // 没有 Content-Length 可比，这是唯一的完整性兜底）。
+      if (chunked && sizeProblem) {
+        check.status = 'SIZE_MISMATCH';
+        return channelProblem({
+          dir, pkg, ch, phase, content: true, status: 'SIZE_MISMATCH',
+          title: `${dir}: size mismatch ${pkg.id} (${ch.type})`,
+          body: `Channel \`${ch.url}\` streamed without Content-Length and the body size disagrees with the registry record.\n\n` +
+            `- ${sizeProblem}\n- mode: ${policy.mode}\n- sha256: \`${sha256}\` (matches)\n\n` +
+            `Checked at: ${check.checkedAt}`,
+        });
+      }
+    } else if (policy.mode === 'bytes' && h.contentLength && Number(h.contentLength) !== pkg.sizeBytes) {
+      check.status = 'SIZE_MISMATCH';
+      return channelProblem({
+        dir, pkg, ch, phase, content: true, status: 'SIZE_MISMATCH',
+        title: `${dir}: size mismatch ${pkg.id} (${ch.type})`,
+        body: `Channel \`${ch.url}\` Content-Length ${h.contentLength} != recorded sizeBytes ${pkg.sizeBytes}.\n` +
+          `Checked at: ${check.checkedAt}`,
+      });
+    }
+    return null;
+  } catch (e) {
+    check.status = e.status ? `HTTP_${e.status}` : (phase === 'HEAD' ? 'UNREACHABLE' : 'INTEGRITY_ERROR');
+    check.error = String(e.message || e).slice(0, 200);
+    return channelProblem({
+      dir, pkg, ch, phase, status: check.status, error: check.error,
+      body: `${phase} failed (no unverified content accepted).\n\n- package: \`${pkg.id}\`\n- channel: \`${ch.type}\`\n` +
+        `- url: ${ch.url}\n- error: \`${check.error}\`\n- recorded sha256: \`${pkg.sha256}\`\n\n` +
+        `Checked at: ${check.checkedAt}\nIf this endpoint is permanently gone, update app.json (or retire the channel) in a PR.`,
+    });
+  }
+}
+
 for (const { dir, app } of apps) {
   for (const pkg of app.packages || []) {
     const wantDownload = pkg.hashMode === 'content' || (Number.isInteger(pkg.sizeBytes) && pkg.sizeBytes < SMALL_FILE_BYTES);
+    const outcomes = [];
     for (const ch of pkg.channels || []) {
       const check = {
         type: 'channel', app: dir, package: pkg.id, channel: ch.type,
         url: ch.url, checkedAt: now(), sha256Checked: false,
       };
-      let phase = 'metadata';
-      try {
-        const policy = digestPolicy(pkg);
-        check.hashMode = policy.mode;
-        phase = 'HEAD';
-        // proxy 通道走国内加速网关（冷启动慢）→ 用更宽的超时，避免误判「通道挂了」
-        const h = await head(ch.url, ch.type === 'proxy' ? GATEWAY_TIMEOUT_MS : TIMEOUT_MS);
-        check.status = h.status;
-        if (wantDownload) {
-          phase = 'GET/digest';
-          const { sha256, bytes } = await probePackage(ch.url, pkg);
-          check.sha256Checked = true;
-          check.bytes = bytes;
-          if (sha256 !== policy.expected) {
-            check.status = 'SHA256_MISMATCH';
-            const isArchive = policy.mode === 'bytes' && ch.url.includes('/archive/');
-            addDrift('integrity',
-              isArchive
-                ? `${dir}: archive regenerated ${pkg.id} (${ch.type}) — refresh sha`
-                : `${dir}: sha256 mismatch ${pkg.id} (${ch.type})`,
-              isArchive
-                ? (`GitHub source archive \`${ch.url}\` changed bytes without a version change. ` +
-                   `Source archives are NOT byte-stable (GitHub regenerates gzip metadata/compression), ` +
-                   `so this is expected platform behaviour — not tampering. Recalibrate with:\n\n` +
-                   '```sh\n' +
-                   `node scripts/refresh-archive-sha.mjs ${dir}\n` +
-                   '```\n\n' +
-                   `- expected: \`${policy.expected}\`\n- actual:   \`${sha256}\`\n- bytes: ${bytes} / ${pkg.sizeBytes}\n` +
-                   `Checked at: ${check.checkedAt}`)
-                : (`Channel \`${ch.url}\` returned content whose sha256 does not match the registry record.\n\n` +
-                   `- mode: ${policy.mode}\n- expected: \`${policy.expected}\`\n- actual:   \`${sha256}\`\n- bytes: ${bytes} / ${pkg.sizeBytes}\n\n` +
-                   `Hash provenance: ${pkg.hashSource || 'n/a'}\nChecked at: ${check.checkedAt}`),
-              B(dir));
-          }
-        } else if (policy.mode === 'bytes' && h.contentLength && Number(h.contentLength) !== pkg.sizeBytes) {
-          check.status = 'SIZE_MISMATCH';
-          addDrift('integrity',
-            `${dir}: size mismatch ${pkg.id} (${ch.type})`,
-            `Channel \`${ch.url}\` Content-Length ${h.contentLength} != recorded sizeBytes ${pkg.sizeBytes}.\n` +
-            `Checked at: ${check.checkedAt}`,
-            B(dir));
-        }
-      } catch (e) {
-        check.status = e.status ? `HTTP_${e.status}` : (phase === 'HEAD' ? 'UNREACHABLE' : 'INTEGRITY_ERROR');
-        check.error = String(e.message || e).slice(0, 200);
-        addDrift(phase === 'HEAD' ? 'liveness' : 'integrity',
-          `${dir}: ${phase} failed — ${pkg.id} (${ch.type})`,
-          `${phase} failed (no unverified content accepted).\n\n- package: \`${pkg.id}\`\n- channel: \`${ch.type}\`\n` +
-          `- url: ${ch.url}\n- error: \`${check.error}\`\n- recorded sha256: \`${pkg.sha256}\`\n\n` +
-          `Checked at: ${check.checkedAt}\nIf this endpoint is permanently gone, update app.json (or retire the channel) in a PR.`,
-          B(dir));
-      }
+      const problem = await checkChannel({ dir, pkg, ch, check, wantDownload });
+      outcomes.push({
+        kind: ch.type, ok: !problem, content: Boolean(problem?.content),
+        channel: ch, check, problem,
+      });
       report.checks.push(check);
       process.stdout.write('.');
+    }
+    // 分级：冗余路由还在 → 失败通道降级为 warning（不建 issue、不算 drift）
+    const graded = gradeChannelResults(outcomes);
+    for (const o of graded.drifts) {
+      addDrift(o.problem.kind, o.problem.title, o.problem.body, B(dir));
+    }
+    for (const o of graded.warnings) {
+      channelWarnings.push({
+        severity: 'warning',
+        app: dir, package: pkg.id, channel: o.kind,
+        url: o.channel.url,
+        host: (() => { try { return new URL(o.channel.url).host; } catch { return o.channel.url; } })(),
+        kind: o.problem.kind, status: o.problem.status, reason: o.problem.error ?? null,
+        routes: graded.note, verdict: graded.verdict, checkedAt: o.check.checkedAt,
+      });
+      console.log(` [${dir}] ${pkg.id} ${o.kind} channel failed (${o.problem.status}) but ${graded.note} — warning only, no issue`);
     }
   }
 }
@@ -308,15 +399,25 @@ for (const gw of seenGateways.values()) {
 
 // ------------------------------------------------- write outputs
 report.finishedAt = now();
+report.warnings = channelWarnings;
 report.summary = {
   totalChecks: report.checks.length,
   drifts: drifts.length,
+  warnings: channelWarnings.length,
   errors: report.errors.length,
 };
 fs.writeFileSync(path.join(root, 'probe-report.json'), JSON.stringify(report, null, 2));
 fs.writeFileSync(path.join(root, 'drifts.json'), JSON.stringify(drifts, null, 2));
+fs.writeFileSync(path.join(root, 'probe-warnings.json'), JSON.stringify(channelWarnings, null, 2));
 
-console.log(`\nprobe: ${report.checks.length} checks, ${drifts.length} drift(s), ${report.errors.length} error(s)`);
+console.log(`\nprobe: ${report.checks.length} checks, ${drifts.length} drift(s), ` +
+  `${channelWarnings.length} warning(s), ${report.errors.length} error(s)`);
+if (channelWarnings.length) {
+  for (const w of channelWarnings) {
+    console.log(`  ~ ${w.app}/${w.package} ${w.channel} (${w.host}): ${w.status}` +
+      `${w.reason ? ` — ${w.reason}` : ''} [${w.routes}] → warning only`);
+  }
+}
 if (report.errors.length) {
   for (const e of report.errors) console.log('  ! ' + e);
 }

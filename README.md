@@ -81,16 +81,24 @@ referenced `locales/*.json` and `guides/*.md` files exist; `scripts/check-locale
      A bigger archive (>200MB) or one above the 32MB gzip digest cap is deferred with an explicit
      "too large for auto" reason instead of a half-bump.
    - **B — same-version problem** (sha256/size mismatch, dead channel, dead gateway): filed as an
-     Issue (label `upstream-drift`) + red run, unchanged from before. **B-class data is never edited
+     Issue (label `upstream-drift`); the run stays green (the issue carries the signal). **B-class data is never edited
      automatically** — content changing while the version stays put is a possible tampering signal
      and always needs a human.
+   - **A single failing channel is a warning, not an issue** (`scripts/lib/channel-grade.mjs`): one
+     package ships the same artifact on several routes and the client switches routes / breaks off
+     slow channels. So when **direct ✓ and ≥1 proxy ✓**, the failing channel is recorded as a warning
+     (job summary + `probe-warnings.json`, **no issue, not a drift**); an issue is filed only when
+     **direct ✓ but every proxy ✗** (CN users stranded) or **direct ✗**. Content verdicts
+     (sha256/size mismatch) always stay issues. Measurement is tolerant too: 60 s per attempt +
+     2 retries per channel, and chunked responses without `Content-Length` are read to EOF — only a
+     body size that clearly disagrees with the record fails.
    A **version freshness report** (`scripts/freshness.mjs`, `npm run freshness`) runs after the probe:
    for every app it prints registry vs upstream latest, how many releases behind, the distribution
    kind (archive / release-asset / npm / custom) and whether automation can fix it; the markdown
    form is appended to the job summary. It is a report, never a gate.
 
 
-Probe artifacts `probe-report.json` / `drifts.json` / `auto-bumps.json` are kept as workflow artifacts.
+Probe artifacts `probe-report.json` / `drifts.json` / `probe-warnings.json` / `auto-bumps.json` are kept as workflow artifacts.
 The probe job runs with `contents: write` + `pull-requests: write` so same-repo bump PRs can be opened
 with the default `GITHUB_TOKEN` (no PAT). Note: PRs created by `GITHUB_TOKEN` do not trigger further
 workflow runs — CI validates the bump on merge to `main`. Effective across site + installer within ≤12h

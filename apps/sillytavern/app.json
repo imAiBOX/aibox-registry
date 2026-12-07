@@ -45,7 +45,7 @@
           "type": "proxy",
           "url": "https://ghfast.top/https://github.com/SillyTavern/SillyTavern/archive/refs/tags/1.19.1.tar.gz",
           "region": "cn",
-          "note": "",
+          "note": "2026-12-07 实测：该网关对这个 36 MiB 源归档长期取不下来（GET 30s+ 无响应/超时，HEAD 能过），同网关对小型 release 资产的日检仍正常 → 属个别大文件路径问题，不是网关整体失效。通道保留（客户端有换源 + 慢速熔断），探活按单通道降级为 warning（不建 issue）。",
           "operator": "github"
         },
         {
@@ -99,7 +99,7 @@
           "type": "proxy",
           "url": "https://ghfast.top/https://github.com/SillyTavern/SillyTavern/archive/refs/tags/1.19.1.tar.gz",
           "region": "cn",
-          "note": "",
+          "note": "2026-12-07 实测：该网关对这个 36 MiB 源归档长期取不下来（GET 30s+ 无响应/超时，HEAD 能过），同网关对小型 release 资产的日检仍正常 → 属个别大文件路径问题，不是网关整体失效。通道保留（客户端有换源 + 慢速熔断），探活按单通道降级为 warning（不建 issue）。",
           "operator": "github"
         },
         {
