@@ -206,3 +206,14 @@ test('workflow files issues from drifts.json only — warnings stay summary mate
   assert.ok(fileStepBody.includes('probe-warnings.json'), 'warnings must be surfaced in the job summary');
   assert.ok(yml.includes('probe-warnings.json'), 'warnings must be uploaded as an artifact');
 });
+
+// auto-bump refuses to touch the tree when it is dirty (it commits app.json
+// edits), and the probe writes its artifacts into the checkout — so every new
+// artifact file MUST be gitignored, otherwise the bump step fails on a clean
+// checkout (observed: run 47764594547 failed with "working tree not clean").
+test('.gitignore covers every probe artifact so the bump step keeps a clean tree', () => {
+  const ignore = fs.readFileSync(path.join(repo, '.gitignore'), 'utf8');
+  for (const f of ['probe-report.json', 'drifts.json', 'probe-warnings.json']) {
+    assert.ok(ignore.split('\n').includes(f), `${f} must be gitignored`);
+  }
+});
