@@ -42,7 +42,8 @@ scripts/                      # validate / check-locales / probe / auto-bump / p
 |---|---|
 | **V1** | 每个有 `channels[].url` 的包**必带**包级 `sha256`（+`sizeBytes`）——所有通道共用同一哈希，无哈希的 URL 禁止合入 |
 | **V2** | 每个包 `install.probe` 必须存在（装完必须能探出版本；`probe.expect` 必须是可编译正则） |
-| **V3** | `configTarget` / `dataPaths` / `residualPaths` 必须是用户目录 `~/…` 路径，禁止系统目录与 `..` |
+| **V3** | `configTarget` / `dataPaths` / `residualPaths` 必须是用户目录 `~/…` 路径，禁止系统目录与 `..`。**应用级与包级都适用**（应用级 `maintenance.*`、`modelProviders.*.configTarget`；包级覆盖 `packages[].configTarget` / `packages[].dataPaths`） |
+| **V3b** | 包级 `configTarget` 是**按平台覆盖**：客户端优先用「已装平台的包」声明的目标，再回落应用级——Windows 专属的应用级路径永远不会被用来写 macOS 配置（反之亦然）。由 `test/package-config-target.test.mjs` 守住 |
 | **V4** | `netConfig.registrySources` ≥2 个声明源（jsDelivr/raw/GitHub API 交叉校验），哈希获取永不走 PROXY |
 
 另有脚本级交叉校验（`scripts/validate.mjs`）：`routes` ↔ `routePlans` ↔ `packages` 引用一致、

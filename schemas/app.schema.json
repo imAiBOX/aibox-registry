@@ -153,6 +153,18 @@
             "any"
           ]
         },
+        "configTarget": {
+          "$ref": "#/definitions/userPath",
+          "description": "Per-platform override: where THIS package's build actually reads its config (app-level modelProviders.*.configTarget is the shared fallback). Omit → the app-level value applies. Same V3 user-home rule. Use it when the platform-specific builds keep config in different places (e.g. Windows %LOCALAPPDATA%\\<app>\\config.toml vs macOS ~/Library/Application Support/<app>/config.toml) — a Windows path written on macOS lands in a file the app never reads."
+        },
+        "dataPaths": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/userPath"
+          },
+          "description": "Per-platform override: where THIS package's build keeps user data (config + storage). Omit → maintenance.dataPaths (app-level) applies. Same V3 user-home rule."
+        },
         "sha256": {
           "type": "string",
           "pattern": "^[a-f0-9]{64}$",

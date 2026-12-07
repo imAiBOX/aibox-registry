@@ -51,6 +51,11 @@ function compileRegex(source, label) {
   }
 }
 
+// V3 user-home rule (one implementation for every configTarget / dataPaths level:
+// app-level maintenance, provider-level configTarget, package-level overrides).
+const isUserHomePath = (p) => typeof p === 'string' && /^~[/\\]/.test(p) && !p.includes('..') &&
+  !/^~[/\\](etc|usr|bin|Windows|Program Files|ProgramData)/.test(p);
+
 // ---- index.json ----
 const index = load('index.json');
 validateAgainst('schemas/index.schema.json', index, 'index.json');
@@ -90,6 +95,16 @@ for (const dir of appDirs) {
     for (const { ref, expected } of badScriptRefs(pkg)) {
       fail(`${label}: package "${pkg.id}" script references "${ref}" but the cache name is "${expected}" (no placeholder substitution at exec time)`);
     }
+    // V3: package-level overrides follow the same user-home rule as the app level
+    // (a package may point at its own platform's real config/data location).
+    if (pkg.configTarget !== undefined && !isUserHomePath(pkg.configTarget)) {
+      fail(`${label}: package "${pkg.id}".configTarget "${pkg.configTarget}" is not a user-home path (V3)`);
+    }
+    for (const p of pkg.dataPaths || []) {
+      if (!isUserHomePath(p)) {
+        fail(`${label}: package "${pkg.id}".dataPaths "${p}" is not a user-home path (V3)`);
+      }
+    }
   }
 
   // routes ↔ routePlans ↔ packages cross-reference
@@ -111,8 +126,7 @@ for (const dir of appDirs) {
   // V3: configTargets
   for (const [name, prov] of Object.entries(app.modelProviders || {})) {
     const t = prov.configTarget || '';
-    if (!/^~[/\\]/.test(t) || t.includes('..') ||
-        /^~[/\\](etc|usr|bin|Windows|Program Files|ProgramData)/.test(t)) {
+    if (!isUserHomePath(t)) {
       fail(`${label}: modelProviders.${name}.configTarget "${t}" is not a user-home path (V3)`);
     }
     if (prov.authType === 'api-key') {
@@ -128,7 +142,7 @@ for (const dir of appDirs) {
   for (const p of Object.values(app.locales?.packs || {})) checkFile(p, 'locale pack');
   for (const p of Object.values(app.guides || {})) checkFile(p, 'guide', path.join(root, 'apps', dir));
   for (const p of app.maintenance?.dataPaths || []) {
-    if (!/^~[/\\]/.test(p) || p.includes('..')) {
+    if (!isUserHomePath(p)) {
       fail(`${label}: maintenance.dataPaths "${p}" is not a user-home path (V3)`);
     }
   }

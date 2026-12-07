@@ -44,7 +44,8 @@ scripts/                       # validate / check-locales / probe / auto-bump / 
 |---|---|
 | **V1** | every package exposing `channels[].url` must carry a package-level `sha256` (plus `sizeBytes`) — all channels of a package share one hash; hashless URLs may not merge |
 | **V2** | every package's `install.probe` must exist (an install task that cannot verify its version is a failed task; `probe.expect` must compile as a regular expression) |
-| **V3** | `configTarget` / `dataPaths` / `residualPaths` must be user-home (`~/…`) paths — no system directories, no `..` traversal |
+| **V3** | `configTarget` / `dataPaths` / `residualPaths` must be user-home (`~/…`) paths — no system directories, no `..` traversal. Applies at **both** levels: app-level (`maintenance.*`, `modelProviders.*.configTarget`) and package-level overrides (`packages[].configTarget` / `packages[].dataPaths`) |
+| **V3b** | package-level `configTarget` is a **per-platform override**: the client prefers the installed platform's package target over the app-level one, so a Windows-only app-level path can never be used to write a macOS config (and vice versa). Enforced by `test/package-config-target.test.mjs` |
 | **V4** | `netConfig.registrySources` declares ≥2 cross-checkable sources (jsDelivr / raw / GitHub API); hashes are never fetched through PROXY prefixes |
 
 Additional cross-checks in `scripts/validate.mjs`: `routes` ↔ `routePlans` ↔ `packages` references are consistent,
