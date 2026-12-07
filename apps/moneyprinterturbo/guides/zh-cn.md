@@ -12,7 +12,8 @@
 
 | 需要 | 说明 |
 |---|---|
-| **Windows 10/11 x64** | 桌面包自带运行时，**无需安装 Python**（macOS 请走源码部署，需 Python 3.11+） |
+| **Windows 10/11 x64** | 桌面包自带运行时，**无需安装 Python** |
+| **macOS 14+（Apple Silicon / arm64）** | 桌面包自带运行时与 ffmpeg，**无需安装 Python**；zip 解包后把 `MoneyPrinterTurbo.app` 放进 `/Applications`（Intel Mac 无官方构建，只能走源码部署，需 Python 3.11+） |
 | **系统自带解压** | 便携包是 `.zip` 格式，资源管理器「全部解压缩」即可（**无需装 7-Zip**，解压**不需要**管理员） |
 | 磁盘 | 约 2GB（便携包 455MB + 解压后运行时与缓存） |
 | API key | 至少一个 LLM key（生成脚本用）；素材和配音可全程免费 |

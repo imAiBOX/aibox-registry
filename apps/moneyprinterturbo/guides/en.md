@@ -12,7 +12,8 @@ One line: **MoneyPrinterTurbo turns a single topic into a finished short video**
 
 | Need | Notes |
 |---|---|
-| **Windows 10/11 x64** | The Desktop bundle ships its own runtime — **no Python install needed** (macOS goes the source route, Python 3.11+) |
+| **Windows 10/11 x64** | The Desktop bundle ships its own runtime — **no Python install needed** |
+| **macOS 14+ (Apple Silicon / arm64)** | The Desktop bundle ships its own runtime and ffmpeg — **no Python install needed**; unzip and move `MoneyPrinterTurbo.app` into `/Applications` (no official Intel build — Intel Macs go the source route, Python 3.11+) |
 | **Built-in zip support** | The bundle is a `.zip` — Windows Explorer's **Extract All** handles it (no 7-Zip needed; extracting needs **no** admin) |
 | Disk | ~2GB (455MB download plus the extracted runtime and caches) |
 | API key | At least one LLM key for script writing; footage and narration can stay free |

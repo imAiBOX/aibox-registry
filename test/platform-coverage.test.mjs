@@ -49,12 +49,7 @@ export const TARGETS = [
  * genuinely ships nothing for the target platform (documented, not guessed).
  * Everything not listed here must be installable on all TARGETS.
  */
-export const ALLOWLIST = {
-  // 上游 v1.3.11 桌面构建只发布 windows-x64 / macos-arm64 / ubuntu-x64；macOS 资产
-  // 在下一个提交里上架（结构已用 HTTP Range 读中央目录核实）。该条目随那个提交删除
-  // —— 若忘记删除，下面的「allowlist 不腐化」用例会失败。
-  moneyprinterturbo: 'macOS arm64 desktop zip not yet registered as a package (asset verified upstream, added in the follow-up commit)',
-};
+export const ALLOWLIST = {};
 
 // ---------------------------------------------------------------- checker
 // Mirrors aibox-app/src/state/plan.ts :: buildPlan (selection block only):
