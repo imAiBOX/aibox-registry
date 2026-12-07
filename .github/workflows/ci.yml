@@ -208,7 +208,11 @@ jobs:
                 # too-large archive, …). That is the difference between an
                 # issue a human can act on and one that just sits there.
                 num=$(jq -r --arg t "$title" 'first(.[] | select(.title == $t) | .number)' open-issues.json)
-                reason=$(sed -n 's/.*Auto-bump attempt failed: //p' "$tmp" | head -1)
+                # Two record kinds carry a machine action: a real failure
+                # (network/API/push) and a manual item (upstream release ships
+                # no artifact for us — issue-class, run stays green). Post the
+                # recorded reason once per distinct wording.
+                reason=$(sed -n 's/.*Auto-bump attempt failed: //p; s/.*Auto-bump manual item: //p' "$tmp" | head -1)
                 if [ -z "$reason" ]; then
                   echo "already open, skip: $title"
                   continue
@@ -244,7 +248,7 @@ jobs:
               echo ""
               echo "- ${drift_count} drift(s) → issues filed / updated (label \`upstream-drift\`)"
               echo "- ${bump_count} bump PR(s) opened for new upstream versions"
-              echo "- exit semantics: drift = green (tracked by issues), unreadable upstream = red"
+              echo "- exit semantics: drift = green (tracked by issues), upstream release without our artifact = green (manual item, explained in the issue), unreadable upstream = red"
             } >> "$GITHUB_STEP_SUMMARY"
           fi
           exit 0

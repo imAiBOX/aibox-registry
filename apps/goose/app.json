@@ -11,7 +11,8 @@
     "github": [
       {
         "repo": "block/goose",
-        "tag": "v1.61.1"
+        "tag": "v1.61.1",
+        "note": "Pinned on the last tag that shipped desktop installers. v1.62.0 (2026-12-04) is a broken upstream release: the Release run failed in the Linux desktop packaging step (47397731600) so the aggregate Release job was skipped and only 5 lean `goose-acp-*` assets were published — no `Goose-win32-x64-setup.exe`, no `Goose-darwin-*.zip`. Same shape happened at v1.59.1 (Package Desktop failed; v1.59.2 restored the missing assets), so the desktop app has NOT moved: it is published from this repo's Release job. Deliberately not rewired to the ACP tarballs (CLI protocol bundle, not an installer) and no separate desktop repo exists in the block org. auto-bump reports this as a manual (issue-class) item, not a failure, and the next upstream patch release bumps it automatically."
       }
     ]
   },

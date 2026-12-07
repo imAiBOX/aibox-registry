@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import {
   stripV, semverTriple, tokenPairs, applyTokens, classifyDrift,
   selectAffectedPackages, planBump, applyBump, branchName, buildPrBody,
-  applyTextPatch, measureAll, deferPlan,
+  applyTextPatch, measureAll, deferPlan, missingAssetReason, buildManualNote,
 } from '../scripts/auto-bump.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -545,4 +545,100 @@ test('buildPrBody lists deferred sources with package-level reasons', () => {
   assert.doesNotMatch(plain, /Deferred source/);
   // public-surface sanitization（同 buildPrBody 既有断言）
   assert.doesNotMatch(body, /批\s*次|方\s*案\s*书|C\s*总|PH\s*ASE|PRODUC\s*T[-]PL\s*AN|AD\s*R-0/i);
+});
+
+// ------------------------------------------- asset-missing = manual (issue-class)
+// Upstream publishing a release that does not contain our artifact (renamed
+// asset, dropped packaging, a release whose desktop build job failed and
+// shipped only lean CLI/ACP assets) is a manual item: no digest measurable, so
+// no PR — but it must NOT colour the run red (goose v1.62.0).
+
+test('missingAssetReason: readable release without our asset is explained', () => {
+  const rel = {
+    tag_name: 'v1.62.0',
+    assets: [
+      { name: 'goose-acp-x86_64-pc-windows-msvc.zip' },
+      { name: 'goose-acp-aarch64-apple-darwin.tar.gz' },
+    ],
+  };
+  const reason = missingAssetReason(rel, {
+    repo: 'block/goose', tag: 'v1.62.0', assetName: 'Goose-win32-x64-setup.exe', pkgId: 'goose-win-x64',
+  });
+  assert.match(reason, /block\/goose/);
+  assert.match(reason, /v1\.62\.0/);
+  assert.match(reason, /publishes 2 asset\(s\): goose-acp-x86_64-pc-windows-msvc\.zip/);
+  assert.match(reason, /no `Goose-win32-x64-setup\.exe` for `goose-win-x64`/);
+  // asset present → no verdict (normal measurement path)
+  assert.equal(missingAssetReason(rel, {
+    repo: 'block/goose', tag: 'v1.62.0', assetName: 'goose-acp-x86_64-pc-windows-msvc.zip', pkgId: 'x',
+  }), null);
+  // release unreadable (network/API/rate limit) → no verdict: a real failure
+  assert.equal(missingAssetReason(null, {
+    repo: 'block/goose', tag: 'v1.62.0', assetName: 'Goose-win32-x64-setup.exe', pkgId: 'x',
+  }), null);
+  // empty release still explains itself
+  assert.match(missingAssetReason({ assets: [] }, {
+    repo: 'acme/demo', tag: 'v9', assetName: 'demo.exe', pkgId: 'demo',
+  }), /has 0 published assets/);
+});
+
+test('measureAll: every failure asset-missing → err.assetMissing (manual, not red)', async () => {
+  const app = twoPkgApp();
+  const plan = planBump(app, [ghDrift({ app: 'demo' })]);
+  const missing = () => Object.assign(
+    new Error('upstream `acme/demo` release `v2.2.1` publishes 0 asset(s) — no `x.exe` for `demo`'),
+    { assetMissing: true });
+  await assert.rejects(() => measureAll(app, plan, async () => { throw missing(); }),
+    (e) => {
+      assert.match(e.message, /no package of this group could be measured/);
+      assert.equal(e.assetMissing, true); // → main() files an issue-class item, exit 0
+      assert.deepEqual(e.failures.map((f) => f.id), ['demo-win', 'demo-mac']);
+      assert.ok(e.failures.every((f) => f.assetMissing === true));
+      return true;
+    });
+});
+
+test('measureAll: network/API failure stays a real failure (not manual)', async () => {
+  const app = twoPkgApp();
+  const plan = planBump(app, [ghDrift({ app: 'demo' })]);
+  await assert.rejects(
+    () => measureAll(app, plan, async () => { throw new Error('TLS handshake timeout'); }),
+    (e) => {
+      assert.equal(e.assetMissing, false); // → exit 1, ops issue
+      assert.ok(e.failures.every((f) => f.assetMissing === false));
+      return true;
+    });
+});
+
+test('measureAll: mixed asset-missing + network failure stays a real failure', async () => {
+  const app = twoPkgApp();
+  const plan = planBump(app, [ghDrift({ app: 'demo' })]);
+  await assert.rejects(
+    () => measureAll(app, plan, async (_a, _p, id) => {
+      if (id === 'demo-win') throw Object.assign(new Error('no asset'), { assetMissing: true });
+      throw new Error('TLS handshake timeout');
+    }),
+    (e) => {
+      assert.equal(e.assetMissing, false); // 真实故障不能被「资产缺失」掩盖
+      return true;
+    });
+});
+
+test('buildManualNote: says what upstream published, what we expect, what to do next', () => {
+  const note = buildManualNote('goose', [{
+    id: 'goose-win-x64',
+    reason: 'upstream `block/goose` release `v1.62.0` publishes 5 asset(s): goose-acp-aarch64-apple-darwin.tar.gz, … — no `Goose-win32-x64-setup.exe` for `goose-win-x64`',
+    assetMissing: true,
+  }], [{ latestTag: 'v1.62.0', currentTag: 'v1.61.1' }]);
+  assert.match(note, /manual item, not a failure/);
+  assert.match(note, /goose-win-x64/);
+  assert.match(note, /goose-acp-aarch64-apple-darwin\.tar\.gz/); // 上游发布了什么
+  assert.match(note, /apps\/goose\/app\.json/); // 下一步去改哪里
+  assert.match(note, /keep the registry pinned on the last tag/);
+  assert.match(note, /`v1\.62\.0`/);
+  assert.match(note, /registry stays on `v1\.61\.1`/);
+  // the workflow extracts this single marker line for the issue comment
+  assert.match(note, /^Auto-bump manual item: /m);
+  // public-surface sanitization
+  assert.doesNotMatch(note, /批\s*次|方\s*案\s*书|C\s*总|PH\s*ASE|PRODUC\s*T[-]PL\s*AN|AD\s*R-0/i);
 });

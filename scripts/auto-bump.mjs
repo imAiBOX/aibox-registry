@@ -23,7 +23,13 @@
 // drifts.json with a package-granular note (the workflow files it as an
 // issue) so a later probe run retries it (once the group has no open bump
 // PR), while every other package of the group still ships as a PR. Only a group where NOTHING could be measured
-// fails as a whole (drift kept, "Manual PR needed" note, retried tomorrow).
+// is handled as a whole — and then the *reason* decides the colour:
+//   * upstream release readable but missing our artifacts (renamed asset,
+//     dropped packaging, a release whose desktop build job failed) → manual
+//     /issue-class: no PR, drift kept + explained in the issue, **exit 0**
+//     (missingAssetReason → err.assetMissing);
+//   * network/TLS error, unreadable release API, contradictory digest, failed
+//     push/PR → real failure, exit 1 (the workflow files the ops issue).
 //
 // Size ceilings (all three live in scripts/lib/, so probe and bump can never
 // disagree about them — the ratios are documented there):
@@ -528,6 +534,71 @@ export function applyTextPatch(origText, before, after) {
   return text;
 }
 
+/**
+ * Asset-missing verdict for a `releases/download/` package.
+ *
+ * Upstreams rename or drop packaged artifacts between releases, and a release
+ * whose desktop build job failed publishes only a subset (a lean CLI/ACP
+ * release). When the release itself is readable, that is a **manual**
+ * situation — which artifact to point at is a human decision — not a transport
+ * failure. Returns the explanation, or null when the asset is present.
+ *
+ * `rel == null` (release could not be read: network / API / rate limit) is NOT
+ * an asset-missing verdict: the caller must keep raising a real failure there.
+ */
+export function missingAssetReason(rel, { repo, tag, assetName, pkgId } = {}) {
+  if (!rel || !assetName) return null;
+  const names = (rel.assets || []).map((a) => a?.name).filter(Boolean);
+  if (names.includes(assetName)) return null;
+  const shown = names.length === 0
+    ? 'has 0 published assets'
+    : `publishes ${names.length} asset(s): ${names.slice(0, 6).join(', ')}` +
+      `${names.length > 6 ? `, … (${names.length} total)` : ''}`;
+  return `upstream \`${repo}\` release \`${tag}\` ${shown} — no \`${assetName}\` ` +
+    `for \`${pkgId}\``;
+}
+
+/**
+ * Human-readable note attached to a drift when the group turns out to be a
+ * manual item (see missingAssetReason): what upstream published, what the
+ * registry expects, and what a human should do next.
+ */
+export function buildManualNote(appId, failures, drifts = []) {
+  const L = [];
+  L.push('Auto-bump: **manual item, not a failure** — the run stays green on purpose.');
+  L.push('');
+  L.push('The upstream release is readable, but it does not contain the artifacts this ' +
+    'registry records, so nothing can be measured and no bump PR can be opened:');
+  L.push('');
+  for (const f of failures) L.push(`- \`${f.id}\`: ${f.reason}`);
+  L.push('');
+  L.push('Why this is not red: the upstream changed what it ships (asset renamed or ' +
+    'dropped, packaging moved, or the release build for that artifact failed). No ' +
+    'digest can be measured, so there is nothing to bump and nothing that a retry ' +
+    'could fix on our side.');
+  L.push('');
+  L.push('Next step (a human):');
+  L.push('1. open the upstream release page and read its asset list (names are in the ' +
+    'lines above);');
+  L.push(`2. if a replacement asset exists, update its channel URL + \`sha256\` + \`sizeBytes\` in \`apps/${appId}/app.json\`;`);
+  L.push('3. if it does not, keep the registry pinned on the last tag that ships the ' +
+    'artifact — that version still installs — and let a later upstream patch ' +
+    'release heal this automatically.');
+  L.push('');
+  L.push('This item is retried on every probe run and disappears once a release ships ' +
+    'the artifact again (then a normal bump PR appears).');
+  const first = failures[0]?.reason || 'upstream release has no artifact for this app';
+  const more = failures.length > 1 ? ` (+${failures.length - 1} more package(s) above)` : '';
+  L.push('');
+  L.push(`Auto-bump manual item: ${first}${more}`);
+  if (drifts.length) {
+    L.push('');
+    L.push(`Upstream tag(s): ${drifts.map((d) => `\`${d.latestTag}\``).join(', ')} — ` +
+      `registry stays on ${drifts.map((d) => `\`${d.currentTag}\``).join(', ')}.`);
+  }
+  return L.join('\n');
+}
+
 export function buildPrBody(app, plan, evidence, verification, stamp, deferred = []) {
   const L = [];
   L.push(`Automated bump of \`${app.id}\`: ${plan.oldVersion} → ${verification.newVersion}.`);
@@ -762,6 +833,13 @@ async function measurePackage(app, plan, id) {
       newUrl.includes(`github.com/${entry.drift.repo}/releases/download/`)) {
     rel = await releaseFor(entry.drift.repo, entry.drift.latestTag);
     assetName = newUrl.split('/').pop().split('?')[0];
+    // Readable release that does not carry the file we record → manual item, not
+    // a red run (see missingAssetReason). Stop here instead of downloading a URL
+    // we already know is 404.
+    const missing = missingAssetReason(rel, {
+      repo: entry.drift.repo, tag: entry.drift.latestTag, assetName, pkgId: id,
+    });
+    if (missing) throw Object.assign(new Error(missing), { assetMissing: true });
     const asset = (rel?.assets || []).find((a) => a.name === assetName);
     const m = asset && /^sha256:([0-9a-f]{64})$/.exec(asset.digest || '');
     if (m && Number.isInteger(asset.size) && asset.size > 0) {
@@ -906,8 +984,11 @@ export async function measureArchivePackage(app, plan, id, opts = {}) {
  * Per-package isolated measurement (#279): one package's asset failure
  * (404 / renamed asset / network) must not drag down the rest of the app
  * group — that coupling kept whole groups (openclaw) without a PR for weeks.
- * Returns { evidence, failed } with failed = [{ id, reason }]; throws only
- * when NOTHING of the group could be measured (whole-group failure).
+ * Returns { evidence, failed } with failed = [{ id, reason, assetMissing }];
+ * throws only when NOTHING of the group could be measured (whole-group
+ * failure). The thrown error carries `assetMissing` — true when every failure
+ * was "the readable upstream release does not contain our artifact" (manual
+ * item, exit 0) and false/absent for network/API/digest problems (real red).
  * Archive packages go through measureArchivePackage, everything else through
  * measurePackage; both are injectable for offline tests.
  */
@@ -920,12 +1001,22 @@ export async function measureAll(app, plan, measure = measurePackage, measureArc
       const ev = await (isArchivePackage(pkg) ? measureArchive : measure)(app, plan, id);
       if (ev) evidence[id] = ev;
     } catch (e) {
-      failed.push({ id, reason: String(e.message || e).slice(0, 200) });
+      // 400 chars: an asset-missing reason carries upstream's asset names, and
+      // those names are the only way a human can rewire the entry.
+      failed.push({
+        id,
+        reason: String(e.message || e).slice(0, 400),
+        assetMissing: e.assetMissing === true,
+      });
     }
   }
   if (failed.length && Object.keys(evidence).length === 0) {
-    throw new Error(`no package of this group could be measured — ` +
+    const allAssetMissing = failed.every((f) => f.assetMissing);
+    const err = new Error(`no package of this group could be measured — ` +
       failed.map((f) => `${f.id}: ${f.reason}`).join('; '));
+    err.assetMissing = allAssetMissing;
+    err.failures = failed;
+    throw err;
   }
   return { evidence, failed };
 }
@@ -1133,6 +1224,7 @@ async function main() {
 
   const bumps = [];
   const failed = [];
+  const manual = []; // issue-class: upstream ships no artifact for us (not red)
   let remaining = [...bDrifts, ...aDrifts]; // A stays until its group resolves
   const persist = () => {
     if (dryRun) return;
@@ -1171,6 +1263,22 @@ async function main() {
       persist();
     } catch (e) {
       const msg = String(e.message || e);
+      if (e.assetMissing === true) {
+        // Manual class: the upstream release exists and is readable, it just
+        // does not carry the artifacts we record (asset renamed/dropped, or a
+        // release whose desktop build failed and published only lean CLI/ACP
+        // assets). Nothing can be measured, so no PR is possible — but nothing
+        // is broken on our side either: the drift keeps its recorded tag and is
+        // retried every run. Report it as an issue-class item and keep the run
+        // green, otherwise a normal upstream packaging change would page us
+        // every single day (goose v1.62.0 shipped goose-acp-* only).
+        console.warn(`auto-bump: ${appId} — MANUAL (issue-class): ${msg}`);
+        const note = buildManualNote(appId, e.failures || [], ds);
+        for (const d of ds) d.body = `${d.body}\n\n${note}`;
+        manual.push({ app: appId, reason: msg, failures: e.failures || [] });
+        persist();
+        continue;
+      }
       console.error(`auto-bump: ${appId} FAILED — ${msg}`);
       for (const d of ds) {
         d.body = `${d.body}\n\nAuto-bump attempt failed: ${msg}\nManual PR needed.`;
@@ -1183,8 +1291,14 @@ async function main() {
   if (dryRun) {
     console.log('auto-bump: dry-run complete — no files, branches or PRs were written');
   } else {
-    console.log(`auto-bump: done — ${bumps.length} PR(s)/open PR(s), ${failed.length} failure(s); ` +
-      `drifts.json now holds ${remaining.length} issue-class item(s)`);
+    console.log(`auto-bump: done — ${bumps.length} PR(s)/open PR(s), ` +
+      `${manual.length} manual item(s) (issue-class, not a failure), ` +
+      `${failed.length} failure(s); drifts.json now holds ${remaining.length} issue-class item(s)`);
+    if (manual.length) {
+      console.log(`auto-bump: manual item(s) filed as issues — ` +
+        manual.map((m) => m.app).join(', ') +
+        ' (upstream release ships no artifact for the recorded package; retried every run)');
+    }
   }
   return failed.length ? 1 : 0;
 }
