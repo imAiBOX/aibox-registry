@@ -637,8 +637,19 @@ test('buildManualNote: says what upstream published, what we expect, what to do 
   assert.match(note, /keep the registry pinned on the last tag/);
   assert.match(note, /`v1\.62\.0`/);
   assert.match(note, /registry stays on `v1\.61\.1`/);
-  // the workflow extracts this single marker line for the issue comment
-  assert.match(note, /^Auto-bump manual item: /m);
+  // the workflow extracts this single marker line for the issue comment, so it
+  // must name the sibling packages itself (an existing issue body is never
+  // rewritten — only commented)
+  assert.match(note, /^Auto-bump manual item: `goose-win-x64`: upstream `block\/goose`/m);
+  const two = buildManualNote('goose', [
+    { id: 'goose-win-x64', reason: 'no `Goose-win32-x64-setup.exe` for `goose-win-x64`' },
+    { id: 'goose-mac-arm64', reason: 'no `Goose-darwin-arm64.zip`' },
+    { id: 'goose-mac-x64', reason: 'no `Goose-darwin-x64.zip`' },
+  ], [{ latestTag: 'v1.62.0', currentTag: 'v1.61.1' }]);
+  const marker = two.split('\n').find((l) => l.startsWith('Auto-bump manual item: '));
+  assert.match(marker, /goose-win-x64/);
+  assert.match(marker, /also `goose-mac-arm64`, `goose-mac-x64`/);
+  assert.doesNotMatch(marker, /above/);
   // public-surface sanitization
   assert.doesNotMatch(note, /批\s*次|方\s*案\s*书|C\s*总|PH\s*ASE|PRODUC\s*T[-]PL\s*AN|AD\s*R-0/i);
 });

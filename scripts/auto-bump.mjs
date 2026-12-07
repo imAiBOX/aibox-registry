@@ -587,8 +587,15 @@ export function buildManualNote(appId, failures, drifts = []) {
   L.push('');
   L.push('This item is retried on every probe run and disappears once a release ships ' +
     'the artifact again (then a normal bump PR appears).');
-  const first = failures[0]?.reason || 'upstream release has no artifact for this app';
-  const more = failures.length > 1 ? ` (+${failures.length - 1} more package(s) above)` : '';
+  // The marker line is what the workflow lifts into the issue comment when the
+  // issue already exists (its body is never rewritten), so it must be
+  // self-contained: the first failure's full explanation + the sibling ids.
+  const first = failures[0]
+    ? `\`${failures[0].id}\`: ${failures[0].reason}`
+    : 'upstream release has no artifact for this app';
+  const more = failures.length > 1
+    ? `; also ${failures.slice(1).map((f) => `\`${f.id}\``).join(', ')}`
+    : '';
   L.push('');
   L.push(`Auto-bump manual item: ${first}${more}`);
   if (drifts.length) {
