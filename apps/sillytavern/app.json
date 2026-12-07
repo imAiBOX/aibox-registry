@@ -45,7 +45,7 @@
           "type": "proxy",
           "url": "https://ghfast.top/https://github.com/SillyTavern/SillyTavern/archive/refs/tags/1.19.1.tar.gz",
           "region": "cn",
-          "note": "2026-12-07 实测：该网关对这个 36 MiB 源归档长期取不下来（GET 30s+ 无响应/超时，HEAD 能过），同网关对小型 release 资产的日检仍正常 → 属个别大文件路径问题，不是网关整体失效。通道保留（客户端有换源 + 慢速熔断），探活按单通道降级为 warning（不建 issue）。",
+          "note": "2026-12-07 实测：该网关以 chunked（无 Content-Length）方式下发这个 36 MiB 源归档，耗时超过旧的 10s 测量预算，中途 abort 曾被误判成「通道失效」（issue #310）。探活已改为每通道独立 60s + 2 次重试、chunked 读到 EOF 再算摘要——实测一次通过、38,082,710 字节与登记 sizeBytes 一致、摘要相符。通道保留（客户端有换源 + 慢速熔断）。",
           "operator": "github"
         },
         {
@@ -99,7 +99,7 @@
           "type": "proxy",
           "url": "https://ghfast.top/https://github.com/SillyTavern/SillyTavern/archive/refs/tags/1.19.1.tar.gz",
           "region": "cn",
-          "note": "2026-12-07 实测：该网关对这个 36 MiB 源归档长期取不下来（GET 30s+ 无响应/超时，HEAD 能过），同网关对小型 release 资产的日检仍正常 → 属个别大文件路径问题，不是网关整体失效。通道保留（客户端有换源 + 慢速熔断），探活按单通道降级为 warning（不建 issue）。",
+          "note": "2026-12-07 实测：该网关以 chunked（无 Content-Length）方式下发这个 36 MiB 源归档，耗时超过旧的 10s 测量预算，中途 abort 曾被误判成「通道失效」（issue #310）。探活已改为每通道独立 60s + 2 次重试、chunked 读到 EOF 再算摘要——实测一次通过、38,082,710 字节与登记 sizeBytes 一致、摘要相符。通道保留（客户端有换源 + 慢速熔断）。",
           "operator": "github"
         },
         {
@@ -368,13 +368,13 @@
         "prefix": "https://ghfast.top/",
         "status": "active",
         "checkedAt": "2026-11-14T08:30:00Z",
-        "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL. This app's channels are on open-vsx.org and do not route through it."
+        "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL. This app's proxy channels for the source archive do use these prefixes (see the per-channel notes)."
       },
       {
         "prefix": "https://gh-proxy.com/",
         "status": "active",
         "checkedAt": "2026-11-14T08:30:00Z",
-        "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL. This app's channels are on open-vsx.org and do not route through it."
+        "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL. This app's proxy channels for the source archive do use these prefixes (see the per-channel notes)."
       }
     ]
   }
