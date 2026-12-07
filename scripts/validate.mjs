@@ -170,6 +170,23 @@ for (const dir of appDirs) {
     }
   }
   checkResidualPaths(app.maintenance?.uninstall?.residualPaths, `${label}: maintenance.uninstall.residualPaths`);
+
+  // Manual uninstall guide: the shared list and the per-platform variants obey one rule — every
+  // entry is a real sentence. A blank entry renders as an empty numbered item in the guide, and
+  // a platform variant is only worth declaring if it can actually be shown.
+  const uninstall = app.maintenance?.uninstall;
+  const stepLists = [
+    ['maintenance.uninstall.steps', uninstall?.steps],
+    ...Object.entries(uninstall?.stepsByPlatform || {}).map(([platform, list]) => [
+      `maintenance.uninstall.stepsByPlatform.${platform}`,
+      list,
+    ]),
+  ];
+  for (const [where, list] of stepLists) {
+    for (const step of list || []) {
+      if (typeof step !== 'string' || !step.trim()) fail(`${label}: ${where} contains a blank step`);
+    }
+  }
 }
 
 if (errors.length) {

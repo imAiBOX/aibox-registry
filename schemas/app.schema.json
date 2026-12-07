@@ -807,9 +807,20 @@
         "uninstall": {
           "type": "object",
           "required": [
-            "steps",
             "residualPaths",
             "notes"
+          ],
+          "anyOf": [
+            {
+              "required": [
+                "steps"
+              ]
+            },
+            {
+              "required": [
+                "stepsByPlatform"
+              ]
+            }
           ],
           "properties": {
             "steps": {
@@ -818,6 +829,31 @@
               "items": {
                 "type": "string",
                 "minLength": 1
+              },
+              "description": "Manual uninstall steps shared by every platform. Used when stepsByPlatform has no entry for the host platform (or is absent)."
+            },
+            "stepsByPlatform": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": false,
+              "description": "Per-platform manual uninstall steps; an entry for the host platform WINS over the shared steps list (same idea as packages[].residualPaths). Only the two platforms AiBOX ships installers for are accepted, so a macOS user is never walked through a Windows-only folder.",
+              "properties": {
+                "windows": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "macos": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
               }
             },
             "residualPaths": {

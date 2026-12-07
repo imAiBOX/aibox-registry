@@ -333,8 +333,17 @@
     },
     "uninstall": {
       "steps": [
-        "Delete the extracted folder %LOCALAPPDATA%/MoneyPrinterTurbo (close the app first)"
+        "Quit MoneyPrinterTurbo first — the portable build ships no system uninstaller, so removing the app bundle/folder by hand is the whole uninstall"
       ],
+      "stepsByPlatform": {
+        "windows": [
+          "Close MoneyPrinterTurbo, then delete the extracted folder %LOCALAPPDATA%\\MoneyPrinterTurbo"
+        ],
+        "macos": [
+          "Quit MoneyPrinterTurbo, then drag /Applications/MoneyPrinterTurbo.app to the Trash (the zip build has no uninstaller)",
+          "Delete ~/Library/Application Support/MoneyPrinterTurbo if you want generated videos, projects and settings gone too (back up first)"
+        ]
+      },
       "residualPaths": [
         "~/AppData/Local/MoneyPrinterTurbo"
       ],

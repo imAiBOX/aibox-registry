@@ -265,9 +265,19 @@
     },
     "uninstall": {
       "steps": [
-        "Delete %LOCALAPPDATA%\\Programs\\Codex",
+        "Delete the Codex install folder (Windows: %LOCALAPPDATA%\\Programs\\Codex; macOS: /Applications/Codex)",
         "Delete ~/.codex (login and config)"
       ],
+      "stepsByPlatform": {
+        "windows": [
+          "Delete %LOCALAPPDATA%\\Programs\\Codex",
+          "Delete ~/.codex (login and config)"
+        ],
+        "macos": [
+          "Delete /Applications/Codex (the dmg install copies the app folder there)",
+          "Delete ~/.codex (login and config)"
+        ]
+      },
       "residualPaths": [
         "~/.codex"
       ],

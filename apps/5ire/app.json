@@ -328,9 +328,19 @@
     },
     "uninstall": {
       "steps": [
-        "Run the 5ire uninstaller (Start menu) or remove C:\\Program Files\\5ire",
+        "Quit 5ire, then remove the app (Windows: Start menu uninstaller; macOS: move 5ire.app from /Applications to the Trash)",
         "Delete user data folder (see data paths)"
       ],
+      "stepsByPlatform": {
+        "windows": [
+          "Run the 5ire uninstaller from the Start menu, or remove C:\\Program Files\\5ire (administrator rights required — it is a per-machine install)",
+          "Delete the user data folder (see data paths)"
+        ],
+        "macos": [
+          "Quit 5ire, then drag 5ire.app from /Applications to the Trash (the dmg build has no uninstaller)",
+          "Delete ~/Library/Application Support/5ire if you want provider keys, conversations and the local knowledge base gone too (back up first)"
+        ]
+      },
       "residualPaths": [
         "~/AppData/Roaming/5ire",
         "~/Library/Application Support/5ire"

@@ -275,9 +275,19 @@
     },
     "uninstall": {
       "steps": [
-        "Uninstall from Windows Apps settings (or run the NSIS uninstaller)",
+        "Quit OpenHands, then remove the app (Windows: Windows Apps settings; macOS: move the app bundle from /Applications to the Trash)",
         "Delete remaining user data folder (see data paths)"
       ],
+      "stepsByPlatform": {
+        "windows": [
+          "Uninstall from Windows Apps settings, or run the NSIS uninstaller under %LOCALAPPDATA%\\Programs\\OpenHands",
+          "Delete %APPDATA%\\OpenHands if you want conversation history and workspace files gone too (back up first)"
+        ],
+        "macos": [
+          "Quit OpenHands, then drag its app bundle (the name varies by release, e.g. \"OpenHands Agent Canvas.app\") from /Applications to the Trash",
+          "Delete ~/Library/Application Support/OpenHands if you want conversation history and workspace files gone too (back up first)"
+        ]
+      },
       "residualPaths": [
         "~/AppData/Roaming/OpenHands",
         "~/Library/Application Support/OpenHands"

@@ -325,9 +325,19 @@
     },
     "uninstall": {
       "steps": [
-        "Run the Goose uninstaller (Start Menu) or remove %LOCALAPPDATA%\\Programs\\Goose",
+        "Quit Goose, then remove the app (Windows: Start menu uninstaller; macOS: move Goose.app from /Applications to the Trash)",
         "Delete user data folders (see data paths)"
       ],
+      "stepsByPlatform": {
+        "windows": [
+          "Run the Goose uninstaller from the Start menu, or delete %LOCALAPPDATA%\\Programs\\Goose (per-user install, no admin)",
+          "Delete %APPDATA%\\Goose if you want provider keys and conversations gone too (back up first)"
+        ],
+        "macos": [
+          "Quit Goose, then drag Goose.app from /Applications to the Trash (the zip build has no uninstaller)",
+          "Delete ~/Library/Application Support/Goose and ~/.config/goose if you want provider keys and conversations gone too (back up first)"
+        ]
+      },
       "residualPaths": [
         "~/AppData/Roaming/Goose",
         "~/.config/goose",
