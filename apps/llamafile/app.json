@@ -1,6 +1,7 @@
 {
   "id": "llamafile",
   "name": "llamafile",
+  "category": "local-llm",
   "version": "0.10.7",
   "description": {
     "zh-CN": "Mozilla 出品的单文件 LLM 运行器：一个可执行文件直接跑本地大模型，零安装、免配置；配一个 GGUF 权重文件就是一个完整离线聊天服务。",

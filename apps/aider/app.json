@@ -1,6 +1,7 @@
 {
   "id": "aider",
   "name": "Aider",
+  "category": "coding",
   "version": "0.86.2",
   "description": {
     "zh-CN": "终端里的 AI 结对编程助手：在你的 git 仓库里直接对话改文件、自动提交，支持几乎所有主流云端模型和本地 Ollama；全局配置写在 ~/.aider.conf.yml。",

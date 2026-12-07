@@ -1,6 +1,7 @@
 {
   "id": "nanobot",
   "name": "nanobot",
+  "category": "agent",
   "version": "0.4.2",
   "description": {
     "zh-CN": "超轻量的开源个人 Agent（HKUDS）：浏览器 WebUI、终端 TUI、聊天渠道三种方式干活，会读写文件、记偏好、跑定时任务；Python 实现，配置与聊天记录都存在你自己电脑的 ~/.nanobot。",

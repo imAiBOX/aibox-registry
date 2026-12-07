@@ -1,6 +1,7 @@
 {
   "id": "aidog",
   "name": "AiDog",
+  "category": "agent",
   "version": "0.5.133",
   "description": {
     "zh-CN": "本地运行的私人具身 AI：一个命令装好，通过 Telegram、飞书、钉钉、网页控制台和你聊天，自带技能、定时任务与自我进化记忆，密钥只留在你自己电脑上。",

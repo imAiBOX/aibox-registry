@@ -1,6 +1,7 @@
 {
   "id": "cherry-studio",
   "name": "Cherry Studio",
+  "category": "chat",
   "version": "2.2.6",
   "description": {
     "zh-CN": "颜值与功能兼顾的桌面 AI 工作台：一个客户端同时连接 OpenAI、Anthropic、谷歌、TokensHubs、OpenRouter 等多家模型，聊天、编程助手、翻译开箱即用。",

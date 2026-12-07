@@ -80,6 +80,9 @@ const checkResidualPaths = (paths, where) => {
 const index = load('index.json');
 validateAgainst('schemas/index.schema.json', index, 'index.json');
 
+// Shared taxonomy, read from the schema so there is exactly one enum in this repo.
+const CATEGORIES = load('schemas/index.schema.json').properties.apps.items.properties.category.enum;
+
 // ---- apps/* ----
 const appsDir = path.join(root, 'apps');
 const appDirs = fs.existsSync(appsDir)
@@ -95,6 +98,17 @@ for (const dir of appDirs) {
   validateAgainst('schemas/app.schema.json', app, label);
 
   if (app.id !== dir) fail(`${label}: id "${app.id}" must match directory "${dir}"`);
+
+  // V5: category is required and must come from the shared taxonomy, otherwise the aibox.im
+  // directory silently drops the app into "other". Index and profile must agree — two sources
+  // saying different things is the same user-visible bug as no category at all.
+  if (!CATEGORIES.includes(app.category)) {
+    fail(`${label}: app "${app.id}" has ${app.category === undefined ? 'no category (required)' : `invalid category ${JSON.stringify(app.category)}`}; pick one of: ${CATEGORIES.join(', ')}`);
+  }
+  const indexEntry = (index.apps || []).find((a) => a.id === app.id);
+  if (indexEntry && app.category && indexEntry.category !== app.category) {
+    fail(`index.json: app "${app.id}" category "${indexEntry.category}" != apps/${dir}/app.json category "${app.category}"`);
+  }
 
   // index entry must exist for this app
   const inIndex = (index.apps || []).some((a) => a.id === app.id);

@@ -1,6 +1,7 @@
 {
   "id": "5ire",
   "name": "5ire",
+  "category": "chat",
   "version": "0.15.4",
   "description": {
     "zh-CN": "开源桌面 AI 助手兼 MCP 客户端：聊天、知识库、本地嵌入、18 家模型供应商，界面支持中英双语，数据全部留在本机。",

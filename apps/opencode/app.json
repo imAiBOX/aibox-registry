@@ -399,7 +399,7 @@
     "en": "guides/en.md",
     "zh-CN": "guides/zh-cn.md"
   },
-  "category": "agent",
+  "category": "coding",
   "tagline": {
     "zh-CN": "开源 AI 编程工作台（227k★）：桌面版 +终端，接任意模型写代码",
     "en": "Open-source AI coding workbench (227k★): desktop + terminal, bring any model"

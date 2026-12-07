@@ -1,6 +1,7 @@
 {
   "id": "cline",
   "name": "Cline",
+  "category": "coding",
   "version": "4.1.28",
   "description": {
     "zh-CN": "开源的 IDE 编码代理：在 VS Code 里改文件、跑命令、开浏览器，每一步都要你点头；支持自带 Key、Cline 云端模型或本地开源模型。",

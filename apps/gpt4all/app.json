@@ -1,6 +1,7 @@
 {
   "id": "gpt4all",
   "name": "GPT4All",
+  "category": "local-llm",
   "version": "3.10.0",
   "description": {
     "zh-CN": "Nomic 出品的本地大模型桌面客户端：完全离线跑开源模型，聊天、建知识库（LocalDocs）都不用联网，也不需要显卡（有显卡更快）。",

@@ -1,6 +1,7 @@
 {
   "id": "ollama",
   "name": "Ollama",
+  "category": "local-llm",
   "version": "0.40.21",
   "description": {
     "zh-CN": "本地大模型运行器：一条命令下载并运行上千个开源模型（Llama、Qwen、Gemma 等），完全离线免费，聊天/编程工具都能直连它。",

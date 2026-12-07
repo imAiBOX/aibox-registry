@@ -2,11 +2,12 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://aibox.im/schemas/app.schema.json",
   "title": "aibox-registry app profile",
-  "description": "Per-application profile. Enforces validation invariants V1-V4: V1 any package exposing channel URLs must carry a package-level sha256 (channel-invariant, S1); V2 every package install must declare a probe (V2); V3 every configTarget / data path must live under the user home, never a system directory; V4 hash acquisition only via declared registrySources + GitHub API (structural here: netConfig.registrySources must declare >= 2 cross-checkable sources).",
+  "description": "Per-application profile. Enforces validation invariants V1-V4: V1 any package exposing channel URLs must carry a package-level sha256 (channel-invariant, S1); V2 every package install must declare a probe (V2); V3 every configTarget / data path must live under the user home, never a system directory; V4 hash acquisition only via declared registrySources + GitHub API (structural here: netConfig.registrySources must declare >= 2 cross-checkable sources). V5 every app declares a category from the shared taxonomy (a missing category silently drops the app out of the aibox.im directory grouping).",
   "type": "object",
   "required": [
     "id",
     "name",
+    "category",
     "version",
     "description",
     "updatedAt",
@@ -477,6 +478,23 @@
     "name": {
       "type": "string",
       "minLength": 1
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "agent",
+        "chat",
+        "local-llm",
+        "coding",
+        "devtool",
+        "knowledge",
+        "media",
+        "automation",
+        "productivity",
+        "utility",
+        "other"
+      ],
+      "description": "V5: required, and the exact same taxonomy as index.json (schemas/index.schema.json). agent — autonomous AI assistants/agents that run tasks for you; chat — desktop chat clients that converse with one or more LLMs; local-llm — local model runtimes and inference servers; coding — coding assistants and code-generation tools; devtool — developer tooling and build/infra utilities; knowledge — knowledge-base and RAG tools; media — image, audio and video creation; automation — workflow and task automation; productivity — office and personal-productivity suites; utility — general-purpose system and everyday utilities; other — fallback when nothing else fits."
     },
     "version": {
       "type": "string",

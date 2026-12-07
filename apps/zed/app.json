@@ -1,6 +1,7 @@
 {
   "id": "zed",
   "name": "Zed",
+  "category": "coding",
   "version": "1.31.0",
   "description": {
     "zh-CN": "高性能开源代码编辑器（Rust 原生）：毫秒级启动，内置 AI 智能体面板，也能直接接入 Claude Code、Codex、Gemini CLI、OpenCode 等外部智能体。",

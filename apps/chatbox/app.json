@@ -1,6 +1,7 @@
 {
   "id": "chatbox",
   "name": "Chatbox",
+  "category": "chat",
   "version": "1.24.4",
   "description": {
     "zh-CN": "轻量跨平台 AI 聊天客户端：界面简单、上手即用，支持多家模型随时切换，对话数据保存在自己电脑。",

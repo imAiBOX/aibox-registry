@@ -1,6 +1,7 @@
 {
   "id": "lobechat",
   "name": "LobeHub",
+  "category": "chat",
   "version": "2.3.7",
   "description": {
     "zh-CN": "开源 AI 聊天工作台的官方桌面版：一个客户端接入 OpenAI / Anthropic / Google / TokensHubs / OpenRouter 等多家模型和本地 Ollama，多 Agent、记忆、MCP 连接器都在本地应用里，凭据加密存储。",

@@ -1,6 +1,7 @@
 {
   "id": "jan",
   "name": "Jan",
+  "category": "local-llm",
   "version": "0.8.8",
   "description": {
     "zh-CN": "离线优先的本地 AI 工作台：在自己电脑上运行开源模型，聊天、文档与助手数据全部留在本地，不联网也能用。",

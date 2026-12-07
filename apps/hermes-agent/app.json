@@ -1,6 +1,7 @@
 {
   "id": "hermes-agent",
   "name": "Hermes Agent",
+  "category": "agent",
   "version": "0.23.6",
   "description": {
     "zh-CN": "Nous Research 出品的开源个人 Agent：一条命令装好，终端里聊天、连 Telegram/Discord 等消息渠道、装技能、跑定时任务；自带 Python/Node 工具链，装在你自己的用户目录，不用管理员权限。",

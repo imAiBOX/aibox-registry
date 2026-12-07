@@ -1,6 +1,7 @@
 {
   "id": "anything-llm",
   "name": "AnythingLLM",
+  "category": "knowledge",
   "version": "1.20.0",
   "description": {
     "zh-CN": "把任意文档变成私人知识库的桌面 AI 工作台：本地拖入文件自动向量化，聊天引用原文出处；内置本地模型引擎，也能接 OpenAI/Claude/开源模型的 Key。",

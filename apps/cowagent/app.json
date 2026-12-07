@@ -1,6 +1,7 @@
 {
   "id": "cowagent",
   "name": "CowAgent",
+  "category": "agent",
   "version": "2.3.0",
   "description": {
     "zh-CN": "中文圈开源个人 AI 助手与 Agent 底座（前 chatgpt-on-wechat）：桌面客户端开箱即用，网页控制台一站式聊天、连接微信/Telegram/Discord 等渠道、一键安装技能；模型随便换（OpenAI、Claude、Gemini、DeepSeek、通义……）。",

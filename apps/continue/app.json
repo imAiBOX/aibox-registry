@@ -1,6 +1,7 @@
 {
   "id": "continue",
   "name": "Continue",
+  "category": "coding",
   "version": "2.1.0",
   "description": {
     "zh-CN": "开源 AI 编程副驾：在 VS Code / JetBrains 的侧边栏里对话改代码、补全与多文件编辑；配置是一个存放在本机的 YAML 文件，自带 Key 或接本地模型都行。",

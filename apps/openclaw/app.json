@@ -1,6 +1,7 @@
 {
   "id": "openclaw",
   "name": "OpenClaw",
+  "category": "agent",
   "version": "2026.12.4",
   "description": {
     "zh-CN": "多渠道 AI 网关，把大模型接到你的聊天软件（Telegram/WhatsApp 等），支持 Anthropic/OpenAI/Google/OpenRouter/TokensHubs/Claude 订阅/Ollama 等多种接入。",

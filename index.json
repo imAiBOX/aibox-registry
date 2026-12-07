@@ -1,6 +1,6 @@
 {
-  "registryVersion": "2026.12.04.1",
-  "generatedAt": "2026-12-04T00:45:00Z",
+  "registryVersion": "2026.12.07.1",
+  "generatedAt": "2026-12-07T15:18:00Z",
   "note": "SSOT for AiBOX.im (aibox-site + AiBOX installer both read this repo). Data baselines were live-verified on 2026-11-09/11/12/14 (see README).",
   "apps": [
     {
@@ -122,7 +122,7 @@
     {
       "id": "jan",
       "name": "Jan",
-      "category": "chat",
+      "category": "local-llm",
       "tagline": {
         "zh-CN": "离线优先的本地 AI 工作台，数据留在自己电脑",
         "en": "Offline-first local AI workspace that keeps your data on your own computer"
@@ -673,7 +673,7 @@
     {
       "id": "codex",
       "name": "Codex",
-      "category": "agent",
+      "category": "coding",
       "tagline": {
         "zh-CN": "OpenAI 编程智能体：终端里替你写代码跑命令",
         "en": "OpenAI coding agent: code and run commands from your terminal"
@@ -696,7 +696,7 @@
     {
       "id": "opencode",
       "name": "OpenCode",
-      "category": "agent",
+      "category": "coding",
       "tagline": {
         "zh-CN": "AI 编程工作台：桌面+终端，接任意模型写代码",
         "en": "AI coding workbench: desktop + terminal, any model"
@@ -749,7 +749,7 @@
     {
       "id": "5ire",
       "name": "5ire",
-      "category": "agent",
+      "category": "chat",
       "tagline": {
         "zh-CN": "开源桌面 AI 助手兼 MCP 客户端：聊天、知识库、本地嵌入，中英双语",
         "en": "Open-source desktop AI assistant and MCP client: chat, knowledge base, local embeddings, bilingual UI"
@@ -779,7 +779,7 @@
     {
       "id": "dyad",
       "name": "Dyad",
-      "category": "agent",
+      "category": "coding",
       "tagline": {
         "zh-CN": "开源本地 AI 应用生成器：说句话就能做出能跑的应用，代码归你",
         "en": "Open-source local AI app builder: describe it, get a working app, keep the code"
@@ -805,7 +805,7 @@
     {
       "id": "pi",
       "name": "Pi",
-      "category": "agent",
+      "category": "coding",
       "tagline": {
         "zh-CN": "AI 编码智能体：终端里读写文件、跑命令、管会话",
         "en": "AI coding agent: edit files, run commands, manage sessions"
