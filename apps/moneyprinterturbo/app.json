@@ -35,6 +35,9 @@
         "windows"
       ],
       "configTarget": "~/AppData/Local/MoneyPrinterTurbo/config.toml",
+      "dataPaths": [
+        "~/AppData/Local/MoneyPrinterTurbo"
+      ],
       "hashSource": "GitHub release asset digest (2026-12-03 measured, full download sha256 verified, 455451457 bytes)",
       "channels": [
         {
@@ -88,6 +91,9 @@
         "macos"
       ],
       "configTarget": "~/Library/Application Support/MoneyPrinterTurbo/config.toml",
+      "dataPaths": [
+        "~/Library/Application Support/MoneyPrinterTurbo"
+      ],
       "hashSource": "GitHub API release asset digest sha256 (2026-12-07); zip structure verified over HTTP Range (central directory = single top-level MoneyPrinterTurbo.app/, CFBundleShortVersionString 1.3.11, no full download)",
       "channels": [
         {
@@ -185,7 +191,7 @@
       "keyFormat": "^sk-ant-[A-Za-z0-9_-]{40,}$",
       "configTarget": "~/AppData/Local/MoneyPrinterTurbo/config.toml",
       "configFormat": "toml",
-      "configWritable": true,
+      "configWritable": false,
       "getKeyUrl": "https://console.anthropic.com/settings/keys",
       "recommendedModels": [
         {
@@ -201,7 +207,7 @@
           "priceHint": "low"
         }
       ],
-      "notes": "Config lives in config.toml under the app's runtime root, which is per-platform: Windows %LOCALAPPDATA%\\MoneyPrinterTurbo, macOS ~/Library/Application Support/MoneyPrinterTurbo (verified in the shipped bundle: app/paths.py runtime_root() + app/config/config.py config_file). AiBOX CONFIG writes [app].anthropic_api_key and prefers the package-level configTarget of the installed platform's package.",
+      "notes": "Manual setup. MoneyPrinterTurbo copies config.example.toml to config.toml only on its first run, so the file does not exist right after install: start MoneyPrinterTurbo once, then open config.toml and set [app].llm_provider = \"anthropic\" plus [app].anthropic_api_key, following the guide. AiBOX deliberately does not create the file (a key-only file would be missing the required defaults). Config locations are per platform and shown for reference only until merging into an existing config.toml is verified on a real machine: Windows %LOCALAPPDATA%\\MoneyPrinterTurbo\\config.toml, macOS ~/Library/Application Support/MoneyPrinterTurbo/config.toml (verified in the shipped bundle: app/paths.py runtime_root() + app/config/config.py config_file).",
       "configWrite": {
         "format": "toml",
         "fields": [
@@ -222,7 +228,7 @@
       "keyFormat": "^sk-(proj-)?[A-Za-z0-9_-]{20,}$",
       "configTarget": "~/AppData/Local/MoneyPrinterTurbo/config.toml",
       "configFormat": "toml",
-      "configWritable": true,
+      "configWritable": false,
       "getKeyUrl": "https://platform.openai.com/api-keys",
       "recommendedModels": [
         {
@@ -232,7 +238,7 @@
           "priceHint": "medium"
         }
       ],
-      "notes": "Same config.toml as anthropic, same per-platform runtime root ([app].openai_api_key).",
+      "notes": "Manual setup, same file as anthropic: start MoneyPrinterTurbo once to generate config.toml, then set [app].llm_provider = \"openai\" and [app].openai_api_key by hand. The per-platform config.toml location below is for reference only.",
       "configWrite": {
         "format": "toml",
         "fields": [
@@ -253,7 +259,7 @@
       "keyFormat": "^sk-or-v1-[A-Za-z0-9]{64}$",
       "configTarget": "~/AppData/Local/MoneyPrinterTurbo/config.toml",
       "configFormat": "toml",
-      "configWritable": true,
+      "configWritable": false,
       "getKeyUrl": "https://openrouter.ai/keys",
       "recommendedModels": [
         {
@@ -269,7 +275,7 @@
           "priceHint": "low"
         }
       ],
-      "notes": "Same config.toml as anthropic, same per-platform runtime root ([app].openrouter_api_key).",
+      "notes": "Manual setup, same file as anthropic: start MoneyPrinterTurbo once to generate config.toml, then set [app].llm_provider = \"openrouter\" and [app].openrouter_api_key by hand. The per-platform config.toml location below is for reference only.",
       "configWrite": {
         "format": "toml",
         "fields": [
@@ -304,7 +310,7 @@
           "priceHint": "free"
         }
       ],
-      "notes": "Upstream documents Ollama as a local LLM provider ([app].llm_provider = \"ollama\" in config.toml); no key involved, so AiBOX writes nothing. The config file sits in the same per-platform runtime root as the API-key providers."
+      "notes": "Upstream documents Ollama as a local LLM provider ([app].llm_provider = \"ollama\" in config.toml); no key involved, so AiBOX writes nothing. Start MoneyPrinterTurbo once to generate config.toml, then edit it by hand — the file does not exist right after install."
     }
   },
   "deepLinks": {

@@ -46,6 +46,8 @@
 4. **字幕**：默认 `edge`（用 TTS 时间戳生成，免 GPU 免下载）；要更精准时间轴可切 `whisper`（本地 `faster-whisper`，首次自动下 1.6~3GB 模型）
 5. **画幅与比例**：竖屏 `9:16`（抖音/TikTok/Shorts）、横屏 `16:9`、方形 `1:1`
 
+**配置写在哪**：设置页写的是应用运行目录里的 `config.toml`——Windows `%LOCALAPPDATA%\MoneyPrinterTurbo\config.toml`，macOS `~/Library/Application Support/MoneyPrinterTurbo/config.toml`。这个文件**首次启动**才从 `config.example.toml` 复制出来，所以刚装完并不存在：先启动一次 MoneyPrinterTurbo 再退出，想手填 key 就改这个 `config.toml`。
+
 ## 生成流程分步
 
 1. 在首页**输入视频主题**（一句话即可，也可直接粘贴自己的脚本）

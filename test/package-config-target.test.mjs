@@ -125,8 +125,13 @@ test('moneyprinterturbo resolves config per platform (Windows AppData vs macOS A
   // app/config/config.py → <runtime_root>/config.toml.
   assert.equal(mac.configTarget, '~/Library/Application Support/MoneyPrinterTurbo/config.toml');
   assert.equal(win.configTarget, '~/AppData/Local/MoneyPrinterTurbo/config.toml');
-  // Both providers and both packages must agree, otherwise one write path lies.
-  for (const { target } of writableTargets(app)) {
-    assert.equal(target, win.configTarget, 'app-level configTarget is the Windows location');
+  // Auto-write is downgraded to manual until the merge into an existing config.toml is verified:
+  // MPT only creates config.toml on its first run (copied from config.example.toml), so writing a
+  // key-only file ourselves would drop the required defaults.
+  for (const [name, provider] of Object.entries(app.doc.modelProviders)) {
+    assert.notEqual(provider.configWritable, true, `${name} must stay manual`);
+    assert.equal(provider.configTarget, win.configTarget, `${name}: app-level target is the Windows location`);
   }
+  // The manual path must tell the user to start the app once first.
+  assert.match(app.doc.modelProviders.anthropic.notes, /first run|first launch|start MoneyPrinterTurbo once/i);
 });

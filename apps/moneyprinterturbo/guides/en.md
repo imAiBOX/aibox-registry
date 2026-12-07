@@ -46,6 +46,8 @@ Fill the settings page in this order and you'll avoid most dead ends:
 4. **Subtitles**: default `edge` uses the TTS timestamps — fast, no GPU, no downloads. Switch to `whisper` (local `faster-whisper`, first use pulls a 1.6–3GB model) for tighter timing
 5. **Aspect ratio**: `9:16` vertical (TikTok/Shorts/Reels), `16:9` landscape, or `1:1` square
 
+**Where the settings live**: the settings page writes `config.toml` in the app's runtime folder — Windows `%LOCALAPPDATA%\MoneyPrinterTurbo\config.toml`, macOS `~/Library/Application Support/MoneyPrinterTurbo/config.toml`. The file is created on the **first launch** (copied from `config.example.toml`), so it does not exist right after install: start MoneyPrinterTurbo once, quit, then edit `config.toml` if you prefer setting keys by hand instead of the settings page.
+
 ## Generation flow, stage by stage
 
 1. Type a **topic** on the home screen (one line is enough — or paste your own script)
