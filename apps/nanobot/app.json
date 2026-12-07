@@ -2,17 +2,17 @@
   "id": "nanobot",
   "name": "nanobot",
   "category": "agent",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "description": {
     "zh-CN": "超轻量的开源个人 Agent（HKUDS）：浏览器 WebUI、终端 TUI、聊天渠道三种方式干活，会读写文件、记偏好、跑定时任务；Python 实现，配置与聊天记录都存在你自己电脑的 ~/.nanobot。",
     "en": "Ultra-lightweight open-source personal agent (HKUDS): works from a browser WebUI, a terminal TUI or chat channels — reads and writes files, remembers preferences, runs scheduled tasks; pure Python, config and history stay in ~/.nanobot on your machine."
   },
-  "updatedAt": "2026-11-21T13:37:39Z",
+  "updatedAt": "2026-12-07T19:47:53Z",
   "upstream": {
     "github": [
       {
         "repo": "HKUDS/nanobot",
-        "tag": "v0.4.2"
+        "tag": "v0.5.0"
       }
     ]
   },
@@ -29,35 +29,35 @@
       "id": "nanobot-win-x64",
       "name": "nanobot Windows wheel (x64)",
       "kind": "app",
-      "version": "0.4.2",
+      "version": "0.5.0",
       "platforms": [
         "windows"
       ],
       "arch": "x64",
-      "sha256": "bfe9488ec0703ea624cbcba9a916e09bdc63b98831e19a912c94a2be652dd3f0",
-      "sizeBytes": 59893537,
-      "hashSource": "GitHub API release asset digest (measured 2026-11-21 UTC by auto-bump CI)",
+      "sha256": "d43cd060f338d9fc317300dba91ffdcda1ee8a4f9de11241a23e852911a06a66",
+      "sizeBytes": 60424001,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-07 UTC by auto-bump CI)",
       "requires": {
         "python": ">=3.11"
       },
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/HKUDS/nanobot/releases/download/v0.4.2/nanobot_ai-0.4.2-py3-none-win_amd64.whl",
+          "url": "https://github.com/HKUDS/nanobot/releases/download/v0.5.0/nanobot_ai-0.5.0-py3-none-win_amd64.whl",
           "region": "global",
           "operator": "HKUDS",
           "note": "Official release asset (same bytes as the PyPI nanobot-ai wheel). Daily probe HEADs it and compares Content-Length."
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/HKUDS/nanobot/releases/download/v0.4.2/nanobot_ai-0.4.2-py3-none-win_amd64.whl",
+          "url": "https://gh-proxy.com/https://github.com/HKUDS/nanobot/releases/download/v0.5.0/nanobot_ai-0.5.0-py3-none-win_amd64.whl",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community GitHub accelerator (2026-11-12 measured 200, size 63251352 identical)"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/HKUDS/nanobot/releases/download/v0.4.2/nanobot_ai-0.4.2-py3-none-win_amd64.whl",
+          "url": "https://ghfast.top/https://github.com/HKUDS/nanobot/releases/download/v0.5.0/nanobot_ai-0.5.0-py3-none-win_amd64.whl",
           "region": "cn",
           "operator": "ghfast.top",
           "note": "Community GitHub accelerator (2026-11-12 measured 200, size 63251352 identical)"
@@ -71,7 +71,7 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "$v=\"$env:USERPROFILE\\.nanobot\\venv\"; if (!(Test-Path $v)) { py -3 -m venv $v }; & \"$v\\Scripts\\python\" -m pip install -q --upgrade pip; $c=\"$env:USERPROFILE\\.aibox\\cache\\downloads\\bfe9488ec0703ea624cbcba9a916e09bdc63b98831e19a912c94a2be652dd3f0.whl\"; $t=Join-Path $env:TEMP \"nanobot_ai-0.4.2-py3-none-win_amd64.whl\"; Copy-Item $c $t -Force; & \"$v\\Scripts\\python\" -m pip install -q $t"
+          "$v=\"$env:USERPROFILE\\.nanobot\\venv\"; if (!(Test-Path $v)) { py -3 -m venv $v }; & \"$v\\Scripts\\python\" -m pip install -q --upgrade pip; $c=\"$env:USERPROFILE\\.aibox\\cache\\downloads\\d43cd060f338d9fc317300dba91ffdcda1ee8a4f9de11241a23e852911a06a66.whl\"; $t=Join-Path $env:TEMP \"nanobot_ai-0.5.0-py3-none-win_amd64.whl\"; Copy-Item $c $t -Force; & \"$v\\Scripts\\python\" -m pip install -q $t"
         ],
         "notes": "Mirrors the official installer's layout: dedicated virtualenv at ~/.nanobot/venv, installed from the hash-verified release wheel — no admin, no system pip (avoids PEP 668 issues). Prerequisite: Python 3.11+ (`py -3`) installed manually first; if absent, use the official one-liner route from the guide. Dependencies resolve from PyPI (pip); on CN networks a pip mirror can be set manually.",
         "probe": {
@@ -84,35 +84,35 @@
       "id": "nanobot-mac-arm64",
       "name": "nanobot macOS wheel (Apple Silicon)",
       "kind": "app",
-      "version": "0.4.2",
+      "version": "0.5.0",
       "platforms": [
         "macos"
       ],
       "arch": "arm64",
-      "sha256": "e41ce2bb607485ee37c57716576929f15cf04d455d34b9480be8a30cd347bff9",
-      "sizeBytes": 40803993,
-      "hashSource": "GitHub API release asset digest (measured 2026-11-21 UTC by auto-bump CI)",
+      "sha256": "2f9d4036478cb53e6037525254a5fe008d5a5617ee0fda4c5c18333bb822091b",
+      "sizeBytes": 41338532,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-07 UTC by auto-bump CI)",
       "requires": {
         "python": ">=3.11"
       },
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/HKUDS/nanobot/releases/download/v0.4.2/nanobot_ai-0.4.2-py3-none-macosx_13_0_arm64.whl",
+          "url": "https://github.com/HKUDS/nanobot/releases/download/v0.5.0/nanobot_ai-0.5.0-py3-none-macosx_13_0_arm64.whl",
           "region": "global",
           "operator": "HKUDS",
           "note": "Official release asset for Apple Silicon (macOS 13+). Daily probe HEADs it and compares Content-Length."
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/HKUDS/nanobot/releases/download/v0.4.2/nanobot_ai-0.4.2-py3-none-macosx_13_0_arm64.whl",
+          "url": "https://gh-proxy.com/https://github.com/HKUDS/nanobot/releases/download/v0.5.0/nanobot_ai-0.5.0-py3-none-macosx_13_0_arm64.whl",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community GitHub accelerator (2026-11-12 measured 200, size 44161781 identical)"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/HKUDS/nanobot/releases/download/v0.4.2/nanobot_ai-0.4.2-py3-none-macosx_13_0_arm64.whl",
+          "url": "https://ghfast.top/https://github.com/HKUDS/nanobot/releases/download/v0.5.0/nanobot_ai-0.5.0-py3-none-macosx_13_0_arm64.whl",
           "region": "cn",
           "operator": "ghfast.top",
           "note": "Community GitHub accelerator (2026-11-12 measured 200, size 44161781 identical)"
@@ -123,7 +123,7 @@
         "args": [
           "sh",
           "-c",
-          "set -e; V=\"$HOME/.nanobot/venv\"; python3 -m venv \"$V\"; \"$V/bin/python\" -m pip install -q --upgrade pip; CACHE=\"$HOME/.aibox/cache/downloads/e41ce2bb607485ee37c57716576929f15cf04d455d34b9480be8a30cd347bff9.whl\"; T=\"$(mktemp -d)/nanobot_ai-0.4.2-py3-none-macosx_13_0_arm64.whl\"; cp \"$CACHE\" \"$T\"; \"$V/bin/python\" -m pip install -q \"$T\""
+          "set -e; V=\"$HOME/.nanobot/venv\"; python3 -m venv \"$V\"; \"$V/bin/python\" -m pip install -q --upgrade pip; CACHE=\"$HOME/.aibox/cache/downloads/2f9d4036478cb53e6037525254a5fe008d5a5617ee0fda4c5c18333bb822091b.whl\"; T=\"$(mktemp -d)/nanobot_ai-0.5.0-py3-none-macosx_13_0_arm64.whl\"; cp \"$CACHE\" \"$T\"; \"$V/bin/python\" -m pip install -q \"$T\""
         ],
         "notes": "Same layout as the official installer (~/.nanobot/venv) but installed from the hash-verified release wheel — user directory only, zero admin. Prerequisite: Python 3.11+ (`python3`) on the machine; otherwise use the official one-liner from the guide.",
         "probe": {
@@ -136,35 +136,35 @@
       "id": "nanobot-mac-x64",
       "name": "nanobot macOS wheel (Intel)",
       "kind": "app",
-      "version": "0.4.2",
+      "version": "0.5.0",
       "platforms": [
         "macos"
       ],
       "arch": "x64",
-      "sha256": "2e96e13662c835481387a2521824d53f12c94aded9d5460ea8a0cef7232a34f8",
-      "sizeBytes": 43407693,
-      "hashSource": "GitHub API release asset digest (measured 2026-11-21 UTC by auto-bump CI)",
+      "sha256": "b58459f62c4026bac3e140bf21b4de017319349251c2b2f065003c795aa94c03",
+      "sizeBytes": 43941220,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-07 UTC by auto-bump CI)",
       "requires": {
         "python": ">=3.11"
       },
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/HKUDS/nanobot/releases/download/v0.4.2/nanobot_ai-0.4.2-py3-none-macosx_13_0_x86_64.whl",
+          "url": "https://github.com/HKUDS/nanobot/releases/download/v0.5.0/nanobot_ai-0.5.0-py3-none-macosx_13_0_x86_64.whl",
           "region": "global",
           "operator": "HKUDS",
           "note": "Official release asset for Intel Macs (macOS 13+). Daily probe HEADs it and compares Content-Length."
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/HKUDS/nanobot/releases/download/v0.4.2/nanobot_ai-0.4.2-py3-none-macosx_13_0_x86_64.whl",
+          "url": "https://gh-proxy.com/https://github.com/HKUDS/nanobot/releases/download/v0.5.0/nanobot_ai-0.5.0-py3-none-macosx_13_0_x86_64.whl",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community GitHub accelerator (2026-11-12 measured 200, size 46765483 identical)"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/HKUDS/nanobot/releases/download/v0.4.2/nanobot_ai-0.4.2-py3-none-macosx_13_0_x86_64.whl",
+          "url": "https://ghfast.top/https://github.com/HKUDS/nanobot/releases/download/v0.5.0/nanobot_ai-0.5.0-py3-none-macosx_13_0_x86_64.whl",
           "region": "cn",
           "operator": "ghfast.top",
           "note": "Community GitHub accelerator (2026-11-12 measured 200, size 46765483 identical)"
@@ -175,7 +175,7 @@
         "args": [
           "sh",
           "-c",
-          "set -e; V=\"$HOME/.nanobot/venv\"; python3 -m venv \"$V\"; \"$V/bin/python\" -m pip install -q --upgrade pip; CACHE=\"$HOME/.aibox/cache/downloads/2e96e13662c835481387a2521824d53f12c94aded9d5460ea8a0cef7232a34f8.whl\"; T=\"$(mktemp -d)/nanobot_ai-0.4.2-py3-none-macosx_13_0_x86_64.whl\"; cp \"$CACHE\" \"$T\"; \"$V/bin/python\" -m pip install -q \"$T\""
+          "set -e; V=\"$HOME/.nanobot/venv\"; python3 -m venv \"$V\"; \"$V/bin/python\" -m pip install -q --upgrade pip; CACHE=\"$HOME/.aibox/cache/downloads/b58459f62c4026bac3e140bf21b4de017319349251c2b2f065003c795aa94c03.whl\"; T=\"$(mktemp -d)/nanobot_ai-0.5.0-py3-none-macosx_13_0_x86_64.whl\"; cp \"$CACHE\" \"$T\"; \"$V/bin/python\" -m pip install -q \"$T\""
         ],
         "notes": "Intel build of the same release; identical flow to the arm64 package (venv at ~/.nanobot/venv, hash-verified wheel, zero admin).",
         "probe": {
