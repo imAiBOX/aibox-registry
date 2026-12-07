@@ -56,6 +56,26 @@ function compileRegex(source, label) {
 const isUserHomePath = (p) => typeof p === 'string' && /^~[/\\]/.test(p) && !p.includes('..') &&
   !/^~[/\\](etc|usr|bin|Windows|Program Files|ProgramData)/.test(p);
 
+// Uninstall residual list: one implementation for the app level AND the package level
+// (`packages[].residualPaths` overrides it per platform — same rule the app and Rust resolve).
+const checkResidualPaths = (paths, where) => {
+  for (const p of paths || []) {
+    if (!isUserHomePath(p)) {
+      fail(`${where} "${p}" is not a user-home path (V3)`);
+    }
+    // Compare path components, including Windows case and separator aliases.
+    const normalized = p.toLowerCase().split(/[/\\]+/).filter(part => part && part !== '.').join('/');
+    const overlaps = (a, b) => a === b || a.startsWith(`${b}/`) || b.startsWith(`${a}/`);
+    const sharedRoots = [
+      '~/.aibox/backup', '~/.aibox/prefix', '~/.pi', '~/.vscode/extensions',
+      '~/.vscode-oss/extensions', '~/appdata/local/pip/cache', '~/.cache/pip', '~/library/caches/pip',
+    ];
+    if (sharedRoots.some(shared => overlaps(normalized, shared))) {
+      fail(`${where} overlaps shared AiBOX data: "${p}"`);
+    }
+  }
+};
+
 // ---- index.json ----
 const index = load('index.json');
 validateAgainst('schemas/index.schema.json', index, 'index.json');
@@ -105,6 +125,9 @@ for (const dir of appDirs) {
         fail(`${label}: package "${pkg.id}".dataPaths "${p}" is not a user-home path (V3)`);
       }
     }
+    // residualPaths override the app-level uninstall list per platform (an explicit empty
+    // list means "this platform leaves nothing behind" — still a user-home/vetting matter).
+    checkResidualPaths(pkg.residualPaths, `${label}: package "${pkg.id}".residualPaths`);
   }
 
   // routes ↔ routePlans ↔ packages cross-reference
@@ -146,21 +169,7 @@ for (const dir of appDirs) {
       fail(`${label}: maintenance.dataPaths "${p}" is not a user-home path (V3)`);
     }
   }
-  for (const p of app.maintenance?.uninstall?.residualPaths || []) {
-    if (!/^~[/\\]/.test(p) || p.includes('..')) {
-      fail(`${label}: maintenance.uninstall.residualPaths "${p}" is not a user-home path (V3)`);
-    }
-    // Compare path components, including Windows case and separator aliases.
-    const normalized = p.toLowerCase().split(/[/\\]+/).filter(part => part && part !== '.').join('/');
-    const overlaps = (a, b) => a === b || a.startsWith(`${b}/`) || b.startsWith(`${a}/`);
-    const sharedRoots = [
-      '~/.aibox/backup', '~/.aibox/prefix', '~/.pi', '~/.vscode/extensions',
-      '~/.vscode-oss/extensions', '~/appdata/local/pip/cache', '~/.cache/pip', '~/library/caches/pip',
-    ];
-    if (sharedRoots.some(shared => overlaps(normalized, shared))) {
-      fail(`${label}: uninstall residual path overlaps shared AiBOX data: "${p}"`);
-    }
-  }
+  checkResidualPaths(app.maintenance?.uninstall?.residualPaths, `${label}: maintenance.uninstall.residualPaths`);
 }
 
 if (errors.length) {

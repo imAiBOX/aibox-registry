@@ -165,6 +165,13 @@
           },
           "description": "Per-platform override: where THIS package's build keeps user data (config + storage). Omit → maintenance.dataPaths (app-level) applies. Same V3 user-home rule."
         },
+        "residualPaths": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/userPath"
+          },
+          "description": "Per-platform override: what THIS package's build leaves behind that is not user data (caches, logs, a portable install folder). Omit → maintenance.uninstall.residualPaths (app-level) applies. Declaring it — including an explicit empty list meaning 'this platform leaves nothing behind' — replaces the app-level list, so a macOS manifest never reports Windows paths. Same V3 user-home rule."
+        },
         "sha256": {
           "type": "string",
           "pattern": "^[a-f0-9]{64}$",

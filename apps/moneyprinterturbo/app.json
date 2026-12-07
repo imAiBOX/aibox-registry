@@ -79,7 +79,10 @@
           "cmd": "type \"%LOCALAPPDATA%\\MoneyPrinterTurbo\\python\\Lib\\site-packages\\app\\__init__.py\"",
           "expect": "__version__\\s*=\\s*['\"]?\\d+\\.\\d+\\.\\d+"
         }
-      }
+      },
+      "residualPaths": [
+        "~/AppData/Local/MoneyPrinterTurbo"
+      ]
     },
     {
       "id": "mpt-mac-arm64",
@@ -132,7 +135,8 @@
           "cmd": "defaults read \"/Applications/MoneyPrinterTurbo.app/Contents/Info.plist\" CFBundleShortVersionString",
           "expect": "\\d+\\.\\d+\\.\\d+"
         }
-      }
+      },
+      "residualPaths": []
     }
   ],
   "packageManagerOverrides": {},
