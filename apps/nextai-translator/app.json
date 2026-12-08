@@ -1,0 +1,297 @@
+{
+  "id": "nextai-translator",
+  "name": "NextAI Translator",
+  "category": "utility",
+  "version": "0.6.80",
+  "updatedAt": "2026-12-06T17:58:45Z",
+  "description": {
+    "zh-CN": "划词即译的桌面翻译器：选中文字或截图，按快捷键就出译文，还能润色、总结、生词本。支持 OpenAI 兼容接口，配 AiBOX 的一个 key 就能全平台通用。",
+    "en": "Desktop translator that works on whatever you select: pick text or a screenshot, hit the shortcut, get the translation — plus polish, summarise and a vocabulary book. Speaks the OpenAI-compatible protocol, so one AiBOX key covers it."
+  },
+  "tagline": {
+    "zh-CN": "划词/截图即译的桌面翻译器（OpenAI 兼容，一个 key 通吃）",
+    "en": "Select-and-translate desktop translator (OpenAI-compatible, one key)"
+  },
+  "icon": "icons/nextai-translator.png",
+  "upstream": {
+    "github": [
+      {
+        "repo": "nextai-translator/nextai-translator",
+        "tag": "v0.6.80"
+      }
+    ]
+  },
+  "runtime": {
+    "bundled": true,
+    "node": {
+      "recommended": "not required (Tauri bundle ships its own runtime)",
+      "supported": "not required (Tauri bundle ships its own runtime)"
+    },
+    "disallowed": [],
+    "note": "Self-contained Tauri desktop app (tauri.conf.json: productName \"NextAI Translator\", identifier xyz.yetone.apps.openai-translator). A model API key is required — the app itself opens and browses fine, but translation needs OpenAI / Azure OpenAI / MiniMax / any OpenAI-compatible endpoint (the built-in TeamoRouter is one such gateway). macOS builds are Apple silicon only: the v0.6.80 release ships no Intel dmg and no universal build."
+  },
+  "packages": [
+    {
+      "id": "nextai-translator-win-x64",
+      "name": "NextAI Translator (NSIS, win32-x64)",
+      "kind": "app",
+      "version": "0.6.80",
+      "arch": "x64",
+      "platforms": [
+        "windows"
+      ],
+      "hashSource": "GitHub API release asset digest (measured 2026-12-06 UTC by auto-bump CI)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/nextai-translator/nextai-translator/releases/download/v0.6.80/NextAI.Translator_0.6.80_x64-setup.exe",
+          "region": "global",
+          "operator": "github",
+          "note": "Official Tauri NSIS installer"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/nextai-translator/nextai-translator/releases/download/v0.6.80/NextAI.Translator_0.6.80_x64-setup.exe",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway (repo-wide list)"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/nextai-translator/nextai-translator/releases/download/v0.6.80/NextAI.Translator_0.6.80_x64-setup.exe",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway (repo-wide list)"
+        }
+      ],
+      "sha256": "b6221791e9bba242ff9ede5432cf7139a58f6ff1afed94346b87d62d00e113cb",
+      "sizeBytes": 17119738,
+      "install": {
+        "type": "nsis-silent",
+        "args": [
+          "/S"
+        ],
+        "notes": "Tauri NSIS build with the default current-user install mode → %LOCALAPPDATA%\\NextAI Translator (productName carries a space, so the probe quotes the path). No admin, no UAC; /S is NSIS's silent switch.",
+        "probe": {
+          "cmd": "powershell -NoProfile -Command Test-Path '%LOCALAPPDATA%\\NextAI Translator\\NextAI Translator.exe'",
+          "expect": "True"
+        }
+      },
+      "configTarget": "~/AppData/Roaming/xyz.yetone.apps.openai-translator/config.json",
+      "dataPaths": [
+        "~/AppData/Roaming/xyz.yetone.apps.openai-translator"
+      ],
+      "residualPaths": [
+        "~/AppData/Local/NextAI Translator"
+      ]
+    },
+    {
+      "id": "nextai-translator-mac-arm64",
+      "name": "NextAI Translator (dmg, macOS Apple silicon)",
+      "kind": "app",
+      "version": "0.6.80",
+      "arch": "arm64",
+      "platforms": [
+        "macos"
+      ],
+      "hashSource": "GitHub API release asset digest (measured 2026-12-06 UTC by auto-bump CI)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/nextai-translator/nextai-translator/releases/download/v0.6.80/NextAI.Translator_0.6.80_aarch64.dmg",
+          "region": "global",
+          "operator": "github",
+          "note": "Apple silicon dmg (no Intel build in this release)"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/nextai-translator/nextai-translator/releases/download/v0.6.80/NextAI.Translator_0.6.80_aarch64.dmg",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway (repo-wide list)"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/nextai-translator/nextai-translator/releases/download/v0.6.80/NextAI.Translator_0.6.80_aarch64.dmg",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway (repo-wide list)"
+        }
+      ],
+      "sha256": "b321c51ee98db3950e157c8a46f9671ae6ef9659053d6139bb8d45cf4af0f70b",
+      "sizeBytes": 22537067,
+      "install": {
+        "type": "script",
+        "args": [
+          "bash",
+          "-lc",
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/b321c51ee98db3950e157c8a46f9671ae6ef9659053d6139bb8d45cf4af0f70b.dmg\"; rm -rf \"/Applications/NextAI Translator.app\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+        ],
+        "notes": "Mount the dmg at a temp mountpoint, copy the single contained bundle (NextAI Translator.app — tauri.conf.json productName) into /Applications, detach. Apple silicon only: v0.6.80 has no Intel dmg and no universal build.",
+        "probe": {
+          "cmd": "defaults read \"/Applications/NextAI Translator.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      },
+      "configTarget": "~/Library/Application Support/xyz.yetone.apps.openai-translator/config.json",
+      "dataPaths": [
+        "~/Library/Application Support/xyz.yetone.apps.openai-translator"
+      ],
+      "residualPaths": []
+    }
+  ],
+  "packageManagerOverrides": {},
+  "routes": {
+    "global": [
+      "direct-install"
+    ],
+    "cn": [
+      "proxy-install"
+    ]
+  },
+  "routePlans": {
+    "direct-install": {
+      "label": "Official direct install (GitHub Releases)",
+      "steps": [
+        "nextai-translator-win-x64",
+        "nextai-translator-mac-arm64"
+      ],
+      "note": "macOS steps list the Apple silicon package only — upstream ships no Intel build for this release, so an Intel Mac gets an architecture notice instead of a guessed download."
+    },
+    "proxy-install": {
+      "label": "CN accelerated install (ghfast/gh-proxy channels)",
+      "steps": [
+        "nextai-translator-win-x64",
+        "nextai-translator-mac-arm64"
+      ],
+      "note": "Same packages; the download layer prefers proxy channels in CN and falls back to direct automatically."
+    }
+  },
+  "netConfig": {
+    "registrySources": [
+      "github-api",
+      "raw",
+      "jsdelivr"
+    ],
+    "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); hash acquisition only through these sources plus GitHub release metadata.",
+    "proxyGateways": [
+      {
+        "prefix": "https://ghfast.top/",
+        "status": "active",
+        "checkedAt": "2026-12-06T18:30:00Z",
+        "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL."
+      },
+      {
+        "prefix": "https://gh-proxy.com/",
+        "status": "active",
+        "checkedAt": "2026-12-06T18:30:00Z",
+        "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL."
+      }
+    ]
+  },
+  "modelProviders": {
+    "openai": {
+      "label": "OpenAI / TokensHubs / any OpenAI-compatible endpoint (one key)",
+      "authType": "api-key",
+      "keyFormat": "^sk-[A-Za-z0-9_-]{16,}$",
+      "configTarget": "~/AppData/Roaming/xyz.yetone.apps.openai-translator/config.json",
+      "configFormat": "json",
+      "configWritable": false,
+      "getKeyUrl": "https://tokenshubs.com/login",
+      "recommendedModels": [
+        {
+          "id": "gpt-4o-mini",
+          "name": "GPT-4o mini",
+          "note": "Cheap, fast everyday translation",
+          "priceHint": "low"
+        },
+        {
+          "id": "gemini-2.5-flash",
+          "name": "Gemini 2.5 Flash",
+          "note": "Very cheap, good for long pages",
+          "priceHint": "low"
+        }
+      ],
+      "notes": "The recommended route is a TokensHubs key (sign up, top up, press New key → sk-TH-…, then set the OpenAI-compatible base URL to https://api.tokenshubs.com/v1 in the app's provider settings). Any OpenAI-compatible gateway, Azure OpenAI or MiniMax works the same way. Keys are entered in the app UI and stored by the app itself (the config file at configTarget carries only UI preferences — src-tauri/src/config.rs, measured 2026-12-08), so AiBOX never writes this one."
+    },
+    "openrouter": {
+      "label": "OpenRouter (one key, every model)",
+      "authType": "api-key",
+      "keyFormat": "^sk-or-v1-[A-Za-z0-9]{64}$",
+      "configTarget": "~/AppData/Roaming/xyz.yetone.apps.openai-translator/config.json",
+      "configFormat": "json",
+      "configWritable": false,
+      "getKeyUrl": "https://openrouter.ai/keys",
+      "recommendedModels": [
+        {
+          "id": "google/gemini-2.5-flash",
+          "name": "Gemini 2.5 Flash",
+          "note": "Cheap and fast for translation",
+          "priceHint": "low"
+        },
+        {
+          "id": "anthropic/claude-haiku-4.5",
+          "name": "Claude Haiku 4.5",
+          "note": "Natural tone for polish/rewrite mode",
+          "priceHint": "low"
+        }
+      ],
+      "notes": "OpenRouter is used through the same OpenAI-compatible provider slot (base URL https://openrouter.ai/api/v1). Same storage story as above: the key is typed into the app, AiBOX does not write it."
+    }
+  },
+  "deepLinks": {
+    "console": "https://github.com/nextai-translator/nextai-translator#readme",
+    "docs": "https://github.com/nextai-translator/nextai-translator#preparation",
+    "tutorial": "https://aibox.im/en/apps/nextai-translator/"
+  },
+  "maintenance": {
+    "upgrade": {
+      "type": "rerun-dag",
+      "probe": {
+        "cmd": "powershell -NoProfile -Command Test-Path '%LOCALAPPDATA%\\NextAI Translator\\NextAI Translator.exe'",
+        "expect": "True"
+      },
+      "notes": "Check = local version against the tag the daily probe records; upgrade = run the newer installer over the existing one (NSIS on Windows, dmg copy on macOS); settings, hotkeys and the vocabulary book survive. This shared probe mirrors the Windows form; per-platform verification uses each package's install.probe."
+    },
+    "uninstall": {
+      "steps": [
+        "Quit NextAI Translator, then remove the app (Windows: Apps settings; macOS: drag the app from /Applications to the Trash)",
+        "Delete the app data folder if you also want the vocabulary book and settings gone (back up first)"
+      ],
+      "stepsByPlatform": {
+        "windows": [
+          "Quit NextAI Translator, then uninstall it from Windows Apps settings (per-user install, no admin), or run the uninstaller in %LOCALAPPDATA%\\NextAI Translator",
+          "Delete %APPDATA%\\xyz.yetone.apps.openai-translator to remove settings and the vocabulary book as well (back up first)"
+        ],
+        "macos": [
+          "Quit NextAI Translator, then drag \"NextAI Translator.app\" from /Applications to the Trash",
+          "Delete ~/Library/Application Support/xyz.yetone.apps.openai-translator to remove settings and the vocabulary book as well (back up first)"
+        ]
+      },
+      "residualPaths": [
+        "~/AppData/Local/NextAI Translator"
+      ],
+      "notes": "The install folder itself is per-user (%LOCALAPPDATA%\\NextAI Translator) and is removed by the uninstaller; settings and the vocabulary book live in the app data folder."
+    },
+    "dataPaths": [
+      "~/AppData/Roaming/xyz.yetone.apps.openai-translator",
+      "~/Library/Application Support/xyz.yetone.apps.openai-translator"
+    ],
+    "risk": {
+      "onUninstall": "设置、快捷键与生词本都在数据目录里，删除即丢失，建议先备份（API key 由应用自己保存，同样会随目录一起消失）",
+      "backupFirst": true
+    }
+  },
+  "locales": {
+    "base": "en",
+    "fallback": "en",
+    "packs": {
+      "en": "locales/en.json",
+      "zh-CN": "locales/zh-CN.json"
+    }
+  },
+  "guides": {
+    "en": "guides/en.md",
+    "zh-CN": "guides/zh-cn.md"
+  }
+}

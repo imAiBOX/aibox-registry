@@ -1,0 +1,295 @@
+{
+  "id": "meetily",
+  "name": "Meetily",
+  "category": "productivity",
+  "version": "0.5.0",
+  "updatedAt": "2026-11-14T13:53:36Z",
+  "description": {
+    "zh-CN": "开会时自动录音、实时转写、会后自动出纪要：转写用本地 Whisper 模型，录音和文字都不出本机；摘要可以走本地 Ollama，也可以接你自己的模型 key。",
+    "en": "Records your meetings, transcribes them live and writes the minutes afterwards. Transcription runs on a local Whisper model, so audio and text never leave the machine; summaries use local Ollama or your own model key."
+  },
+  "tagline": {
+    "zh-CN": "会议录音→实时转写→自动纪要（默认全本地，音视频不出机）",
+    "en": "Meeting recorder with local transcription and auto summaries"
+  },
+  "icon": "icons/meetily.png",
+  "upstream": {
+    "github": [
+      {
+        "repo": "Zackriya-Solutions/meetily",
+        "tag": "v0.5.0"
+      }
+    ]
+  },
+  "runtime": {
+    "bundled": true,
+    "node": {
+      "recommended": "not required (Tauri bundle ships its own runtime)",
+      "supported": "not required (Tauri bundle ships its own runtime)"
+    },
+    "disallowed": [],
+    "note": "Self-contained Tauri desktop app (tauri.conf.json: productName meetily, identifier com.meetily.ai) that bundles its own FFmpeg and llama helper. Windows: the packaged installer uses a Vulkan-enabled Whisper build and requires an AVX2-capable x64 CPU (README, measured 2026-12-08). macOS: Apple silicon only — v0.5.0 ships no Intel dmg. Recording and transcription are local and need no key; summaries default to local Ollama and may be pointed at an OpenAI-compatible provider instead."
+  },
+  "packages": [
+    {
+      "id": "meetily-win-x64",
+      "name": "Meetily (NSIS, win32-x64)",
+      "kind": "app",
+      "version": "0.5.0",
+      "arch": "x64",
+      "platforms": [
+        "windows"
+      ],
+      "hashSource": "GitHub API release asset digest (measured 2026-11-14 UTC by auto-bump CI)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/Zackriya-Solutions/meetily/releases/download/v0.5.0/meetily_0.5.0_x64-setup.exe",
+          "region": "global",
+          "operator": "github",
+          "note": "Official Tauri NSIS installer"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/Zackriya-Solutions/meetily/releases/download/v0.5.0/meetily_0.5.0_x64-setup.exe",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway (repo-wide list)"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/Zackriya-Solutions/meetily/releases/download/v0.5.0/meetily_0.5.0_x64-setup.exe",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway (repo-wide list)"
+        }
+      ],
+      "sha256": "555c55dbc7c6514c8e60c6a190ebe42107d7e2bc8bce5ef2209bb472ca10561c",
+      "sizeBytes": 42600112,
+      "install": {
+        "type": "nsis-silent",
+        "args": [
+          "/S"
+        ],
+        "notes": "Tauri NSIS build with the default current-user install mode → %LOCALAPPDATA%\\meetily (productName is lowercase 'meetily' in tauri.conf.json), no admin, no UAC. /S is NSIS's silent switch.",
+        "probe": {
+          "cmd": "powershell -NoProfile -Command Test-Path '%LOCALAPPDATA%\\meetily\\meetily.exe'",
+          "expect": "True"
+        }
+      },
+      "configTarget": "~/AppData/Roaming/com.meetily.ai",
+      "dataPaths": [
+        "~/AppData/Roaming/com.meetily.ai"
+      ],
+      "residualPaths": [
+        "~/AppData/Local/meetily"
+      ]
+    },
+    {
+      "id": "meetily-mac-arm64",
+      "name": "Meetily (dmg, macOS Apple silicon)",
+      "kind": "app",
+      "version": "0.5.0",
+      "arch": "arm64",
+      "platforms": [
+        "macos"
+      ],
+      "hashSource": "GitHub API release asset digest (measured 2026-11-14 UTC by auto-bump CI)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/Zackriya-Solutions/meetily/releases/download/v0.5.0/meetily_0.5.0_aarch64.dmg",
+          "region": "global",
+          "operator": "github",
+          "note": "Apple silicon dmg (no Intel build in this release)"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/Zackriya-Solutions/meetily/releases/download/v0.5.0/meetily_0.5.0_aarch64.dmg",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway (repo-wide list)"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/Zackriya-Solutions/meetily/releases/download/v0.5.0/meetily_0.5.0_aarch64.dmg",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway (repo-wide list)"
+        }
+      ],
+      "sha256": "c7ac63bf80c4085d95388e6c569c95f9a7bcb1b539f3fe964f4522c63eac2ef3",
+      "sizeBytes": 48053942,
+      "install": {
+        "type": "script",
+        "args": [
+          "bash",
+          "-lc",
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/c7ac63bf80c4085d95388e6c569c95f9a7bcb1b539f3fe964f4522c63eac2ef3.dmg\"; rm -rf /Applications/meetily.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+        ],
+        "notes": "Mount the dmg at a temp mountpoint, copy the single contained bundle (meetily.app — tauri.conf.json productName is lowercase) into /Applications, detach. Upstream builds are ad-hoc signed (signingIdentity \"-\"), so the guide covers the Gatekeeper right-click / xattr route.",
+        "probe": {
+          "cmd": "defaults read \"/Applications/meetily.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      },
+      "configTarget": "~/Library/Application Support/com.meetily.ai",
+      "dataPaths": [
+        "~/Library/Application Support/com.meetily.ai"
+      ],
+      "residualPaths": []
+    }
+  ],
+  "packageManagerOverrides": {},
+  "routes": {
+    "global": [
+      "direct-install"
+    ],
+    "cn": [
+      "proxy-install"
+    ]
+  },
+  "routePlans": {
+    "direct-install": {
+      "label": "Official direct install (GitHub Releases)",
+      "steps": [
+        "meetily-win-x64",
+        "meetily-mac-arm64"
+      ],
+      "note": "macOS steps list the Apple silicon package only — upstream ships no Intel dmg, so an Intel Mac gets an architecture notice instead of a guessed download."
+    },
+    "proxy-install": {
+      "label": "CN accelerated install (ghfast/gh-proxy channels)",
+      "steps": [
+        "meetily-win-x64",
+        "meetily-mac-arm64"
+      ],
+      "note": "Same packages; the download layer prefers proxy channels in CN and falls back to direct automatically."
+    }
+  },
+  "netConfig": {
+    "registrySources": [
+      "github-api",
+      "raw",
+      "jsdelivr"
+    ],
+    "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); hash acquisition only through these sources plus GitHub release metadata.",
+    "proxyGateways": [
+      {
+        "prefix": "https://ghfast.top/",
+        "status": "active",
+        "checkedAt": "2026-11-14T14:30:00Z",
+        "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL."
+      },
+      {
+        "prefix": "https://gh-proxy.com/",
+        "status": "active",
+        "checkedAt": "2026-11-14T14:30:00Z",
+        "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL."
+      }
+    ]
+  },
+  "modelProviders": {
+    "ollama": {
+      "label": "Local Ollama models (free, offline, no key — the default)",
+      "authType": "local",
+      "configTarget": "~/AppData/Roaming/com.meetily.ai",
+      "configFormat": "dir",
+      "configWritable": false,
+      "recommendedModels": [
+        {
+          "id": "llama3.1:8b",
+          "name": "Llama 3.1 8B",
+          "note": "Default-quality summaries on an 8–16GB machine",
+          "priceHint": "free"
+        },
+        {
+          "id": "qwen2.5:7b",
+          "name": "Qwen2.5 7B",
+          "note": "Strong Chinese summaries",
+          "priceHint": "free"
+        }
+      ],
+      "notes": "Ollama on http://localhost:11434 is the recommended summary backend and the app's default (README 'AI-Powered Summaries'; the CSP in tauri.conf.json allows exactly that origin) — install Ollama from this catalog first, pull a model, then pick it in Meetily's summary settings. Transcription itself never needs any key: it runs local Whisper/Parakeet models. configTarget here is the app data directory (configFormat dir), not a file AiBOX writes."
+    },
+    "openai": {
+      "label": "OpenAI / TokensHubs / any OpenAI-compatible endpoint",
+      "authType": "api-key",
+      "keyFormat": "^sk-[A-Za-z0-9_-]{16,}$",
+      "configTarget": "~/AppData/Roaming/com.meetily.ai",
+      "configFormat": "dir",
+      "configWritable": false,
+      "getKeyUrl": "https://tokenshubs.com/login",
+      "recommendedModels": [
+        {
+          "id": "gpt-4o-mini",
+          "name": "GPT-4o mini",
+          "note": "Cheap summaries of long transcripts",
+          "priceHint": "low"
+        },
+        {
+          "id": "gemini-2.5-flash",
+          "name": "Gemini 2.5 Flash",
+          "note": "Long context, very cheap",
+          "priceHint": "low"
+        }
+      ],
+      "notes": "For cloud summaries: a TokensHubs key (sk-TH-…) works through the custom OpenAI-compatible slot with base URL https://api.tokenshubs.com/v1; Claude / Groq / OpenRouter are also listed by upstream. Only transcript text is sent when you choose a cloud provider — audio never is. The key is entered inside the app, so AiBOX does not write it."
+    }
+  },
+  "deepLinks": {
+    "console": "https://meetily.ai",
+    "docs": "https://github.com/Zackriya-Solutions/meetily#readme",
+    "tutorial": "https://aibox.im/en/apps/meetily/"
+  },
+  "maintenance": {
+    "upgrade": {
+      "type": "rerun-dag",
+      "probe": {
+        "cmd": "powershell -NoProfile -Command Test-Path '%LOCALAPPDATA%\\meetily\\meetily.exe'",
+        "expect": "True"
+      },
+      "notes": "Check = local version against the tag the daily probe records; upgrade = run the newer installer over the existing one (NSIS on Windows, dmg copy on macOS); meetings, transcripts and settings survive. This shared probe mirrors the Windows form; per-platform verification uses each package's install.probe."
+    },
+    "uninstall": {
+      "steps": [
+        "Quit Meetily, then remove the app (Windows: Apps settings; macOS: drag meetily.app from /Applications to the Trash)",
+        "Delete the app data folder if you also want the recordings, transcripts and summaries gone — this is the only copy, so back it up first"
+      ],
+      "stepsByPlatform": {
+        "windows": [
+          "Quit Meetily, then uninstall it from Windows Apps settings (per-user install, no admin), or run the uninstaller in %LOCALAPPDATA%\\meetily",
+          "Delete %APPDATA%\\com.meetily.ai to remove the meeting database, recordings and summaries as well (back up first)"
+        ],
+        "macos": [
+          "Quit Meetily, then drag meetily.app from /Applications to the Trash",
+          "Delete ~/Library/Application Support/com.meetily.ai to remove the meeting database, recordings and summaries as well (back up first)"
+        ]
+      },
+      "residualPaths": [
+        "~/AppData/Local/meetily"
+      ],
+      "notes": "Upstream keeps its SQLite database (meeting_minutes.sqlite) and recordings in the app data directory (frontend/src-tauri/src/database/manager.rs calls app_data_dir()), so the data folder IS the archive — back it up before any cleanup."
+    },
+    "dataPaths": [
+      "~/AppData/Roaming/com.meetily.ai",
+      "~/Library/Application Support/com.meetily.ai"
+    ],
+    "risk": {
+      "onUninstall": "会议录音、转写文本与生成的纪要都在数据目录里（本地 SQLite），这是唯一一份，删除即永久丢失，务必先备份",
+      "backupFirst": true
+    }
+  },
+  "locales": {
+    "base": "en",
+    "fallback": "en",
+    "packs": {
+      "en": "locales/en.json",
+      "zh-CN": "locales/zh-CN.json"
+    }
+  },
+  "guides": {
+    "en": "guides/en.md",
+    "zh-CN": "guides/zh-cn.md"
+  }
+}

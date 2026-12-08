@@ -1,0 +1,331 @@
+{
+  "id": "concat",
+  "name": "Concat",
+  "category": "media",
+  "version": "0.2.13",
+  "updatedAt": "2026-11-27T09:10:30Z",
+  "description": {
+    "zh-CN": "开源版的「剪映」：自动字幕、人声分离、文字转语音、一键抠像，4K 导出，无水印、不要账号，素材和 AI 处理都留在本机。",
+    "en": "An open-source CapCut alternative: automatic captions, vocal separation, text-to-speech and one-click cutout, 4K export — no watermark, no account, and all AI work happens on your machine."
+  },
+  "tagline": {
+    "zh-CN": "无水印无账号的开源视频剪辑（自动字幕 + 人声分离）",
+    "en": "Open-source video editor — auto captions, vocal separation, no watermark"
+  },
+  "icon": "icons/concat.png",
+  "upstream": {
+    "github": [
+      {
+        "repo": "jub0t/Concat",
+        "tag": "v0.2.13"
+      }
+    ]
+  },
+  "runtime": {
+    "bundled": true,
+    "node": {
+      "recommended": "not required (native Rust build)",
+      "supported": "not required (native Rust build)"
+    },
+    "disallowed": [],
+    "note": "Native Rust desktop app (not an Electron/Tauri shell): the bundle carries its own FFmpeg, codec libraries and ONNX Runtime (release workflow build-app.yml, measured 2026-12-08). The AI models for captions, vocal separation, TTS and cutout download once from Settings and run offline afterwards (README). Windows builds are not code-signed yet (CODE_SIGNING.md); macOS builds are signed only when the release was built with the maintainer's certificate, so an unsigned build needs one `xattr` command (README)."
+  },
+  "packages": [
+    {
+      "id": "concat-win-x64",
+      "name": "Concat (Inno Setup, win32-x64)",
+      "kind": "app",
+      "version": "0.2.13",
+      "arch": "x64",
+      "platforms": [
+        "windows"
+      ],
+      "hashSource": "GitHub API release asset digest (measured 2026-11-27 UTC by auto-bump CI)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/jub0t/Concat/releases/download/v0.2.13/Concat-0.2.13-windows-x86_64-setup.exe",
+          "region": "global",
+          "operator": "github",
+          "note": "Official Inno Setup installer (unsigned build)"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/jub0t/Concat/releases/download/v0.2.13/Concat-0.2.13-windows-x86_64-setup.exe",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway (repo-wide list)"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/jub0t/Concat/releases/download/v0.2.13/Concat-0.2.13-windows-x86_64-setup.exe",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway (repo-wide list)"
+        }
+      ],
+      "sha256": "36883d98cb0f96ccf188c92a1a08a23fc583c971a207567c07ae4c91f29349b0",
+      "sizeBytes": 103116717,
+      "install": {
+        "type": "script",
+        "args": [
+          "powershell",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-Command",
+          "$p = Start-Process -Wait -PassThru -FilePath \"$env:USERPROFILE\\.aibox\\cache\\downloads\\36883d98cb0f96ccf188c92a1a08a23fc583c971a207567c07ae4c91f29349b0.exe\" -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/SP-'; exit $p.ExitCode"
+        ],
+        "notes": "This is an Inno Setup installer, not NSIS (assets/windows/concat.iss in the repo), so the silent switches are Inno's own: /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-. The .iss sets PrivilegesRequired=lowest with DefaultDirName={autopf}\\Concat, which resolves to %LOCALAPPDATA%\\Programs\\Concat for a non-admin install (per-user, no UAC); the binary is concat.exe ([Icons] concat.exe). Start-Process -Wait -PassThru is used because PowerShell does not wait for a GUI-subsystem child started with '&'.",
+        "probe": {
+          "cmd": "powershell -NoProfile -Command Test-Path '%LOCALAPPDATA%\\Programs\\Concat\\concat.exe'",
+          "expect": "True"
+        }
+      },
+      "dataPaths": [
+        "~/AppData/Local/app.concat.editor"
+      ],
+      "residualPaths": []
+    },
+    {
+      "id": "concat-mac-x64",
+      "name": "Concat (dmg, macOS Intel)",
+      "kind": "app",
+      "version": "0.2.13",
+      "arch": "x64",
+      "platforms": [
+        "macos"
+      ],
+      "hashSource": "GitHub API release asset digest (measured 2026-11-27 UTC by auto-bump CI)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/jub0t/Concat/releases/download/v0.2.13/Concat-0.2.13-macos-x86_64.dmg",
+          "region": "global",
+          "operator": "github",
+          "note": "Intel dmg"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/jub0t/Concat/releases/download/v0.2.13/Concat-0.2.13-macos-x86_64.dmg",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway (repo-wide list)"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/jub0t/Concat/releases/download/v0.2.13/Concat-0.2.13-macos-x86_64.dmg",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway (repo-wide list)"
+        }
+      ],
+      "sha256": "9bb8e13e8d1e176d739f75e1776f145b816a5bf98df886473f113cdba9aeba62",
+      "sizeBytes": 115703948,
+      "install": {
+        "type": "script",
+        "args": [
+          "bash",
+          "-lc",
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/9bb8e13e8d1e176d739f75e1776f145b816a5bf98df886473f113cdba9aeba62.dmg\"; rm -rf /Applications/Concat.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+        ],
+        "notes": "Mount the dmg at a temp mountpoint, copy the single contained bundle (Concat.app, CFBundleName/DisplayName in the release workflow's hand-written Info.plist) into /Applications, detach. Unsigned builds keep the quarantine flag — the guide tells the reader how to clear it with xattr.",
+        "probe": {
+          "cmd": "defaults read \"/Applications/Concat.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      },
+      "dataPaths": [
+        "~/Library/Application Support/app.concat.editor"
+      ],
+      "residualPaths": []
+    },
+    {
+      "id": "concat-mac-arm64",
+      "name": "Concat (dmg, macOS Apple silicon)",
+      "kind": "app",
+      "version": "0.2.13",
+      "arch": "arm64",
+      "platforms": [
+        "macos"
+      ],
+      "hashSource": "GitHub API release asset digest (measured 2026-11-27 UTC by auto-bump CI)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/jub0t/Concat/releases/download/v0.2.13/Concat-0.2.13-macos-arm64.dmg",
+          "region": "global",
+          "operator": "github",
+          "note": "Apple silicon dmg"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/jub0t/Concat/releases/download/v0.2.13/Concat-0.2.13-macos-arm64.dmg",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway (repo-wide list)"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/jub0t/Concat/releases/download/v0.2.13/Concat-0.2.13-macos-arm64.dmg",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway (repo-wide list)"
+        }
+      ],
+      "sha256": "0d978c8aa408921a009b8e1cb3f96387596806d64428e3e623ae8342b5e2b6f8",
+      "sizeBytes": 87044482,
+      "install": {
+        "type": "script",
+        "args": [
+          "bash",
+          "-lc",
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/0d978c8aa408921a009b8e1cb3f96387596806d64428e3e623ae8342b5e2b6f8.dmg\"; rm -rf /Applications/Concat.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+        ],
+        "notes": "Same dmg route as the Intel build; both install Concat.app, only the architecture differs. ARM builds are the maintainer's main macOS target.",
+        "probe": {
+          "cmd": "defaults read \"/Applications/Concat.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      },
+      "dataPaths": [
+        "~/Library/Application Support/app.concat.editor"
+      ],
+      "residualPaths": []
+    }
+  ],
+  "packageManagerOverrides": {},
+  "routes": {
+    "global": [
+      "direct-install"
+    ],
+    "cn": [
+      "proxy-install"
+    ]
+  },
+  "routePlans": {
+    "direct-install": {
+      "label": "Official direct install (GitHub Releases)",
+      "steps": [
+        "concat-win-x64",
+        "concat-mac-x64",
+        "concat-mac-arm64"
+      ],
+      "note": "Steps list both macOS architectures; the plan filter keeps only the machine's own arch (an arm64 machine also rewrites the -x64 step to its -arm64 twin), so exactly one package installs."
+    },
+    "proxy-install": {
+      "label": "CN accelerated install (ghfast/gh-proxy channels)",
+      "steps": [
+        "concat-win-x64",
+        "concat-mac-x64",
+        "concat-mac-arm64"
+      ],
+      "note": "Same packages; the download layer prefers proxy channels in CN and falls back to direct automatically."
+    }
+  },
+  "netConfig": {
+    "registrySources": [
+      "github-api",
+      "raw",
+      "jsdelivr"
+    ],
+    "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); hash acquisition only through these sources plus GitHub release metadata.",
+    "proxyGateways": [
+      {
+        "prefix": "https://ghfast.top/",
+        "status": "active",
+        "checkedAt": "2026-11-27T10:00:00Z",
+        "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL."
+      },
+      {
+        "prefix": "https://gh-proxy.com/",
+        "status": "active",
+        "checkedAt": "2026-11-27T10:00:00Z",
+        "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL."
+      }
+    ]
+  },
+  "modelProviders": {
+    "local": {
+      "label": "Local AI models (downloaded once from Settings, then offline)",
+      "authType": "local",
+      "configTarget": "~/Library/Application Support/app.concat.editor",
+      "configFormat": "dir",
+      "configWritable": false,
+      "recommendedModels": [
+        {
+          "id": "captions",
+          "name": "Caption model",
+          "note": "Automatic subtitles for the timeline (downloads from Settings)",
+          "priceHint": "free"
+        },
+        {
+          "id": "vocal-separation",
+          "name": "Vocal / background separation",
+          "note": "Split speech from music for clean edits",
+          "priceHint": "free"
+        },
+        {
+          "id": "cutout",
+          "name": "Cutout (background removal)",
+          "note": "One-click subject cutout, runs on ONNX Runtime",
+          "priceHint": "free"
+        }
+      ],
+      "notes": "Concat needs no API key and has no account: every model downloads once from inside the app and then runs locally (README). Model and project files live under the app data directory — macOS ~/Library/Application Support/app.concat.editor, Windows %LOCALAPPDATA%\\app.concat.editor (docs/LOGGING.md lists the same per-platform root; logs sit in its logs/ subfolder). configTarget is that directory (configFormat dir), not a file AiBOX writes."
+    }
+  },
+  "deepLinks": {
+    "console": "https://concat.standalones.org",
+    "docs": "https://concat.standalones.org/guides/system-requirements",
+    "tutorial": "https://aibox.im/en/apps/concat/"
+  },
+  "maintenance": {
+    "upgrade": {
+      "type": "rerun-dag",
+      "probe": {
+        "cmd": "powershell -NoProfile -Command Test-Path '%LOCALAPPDATA%\\Programs\\Concat\\concat.exe'",
+        "expect": "True"
+      },
+      "notes": "Check = local version against the tag the daily probe records; upgrade = run the newer installer over the existing install (Inno keeps one AppId for the life of the product, so an install over an older one is an upgrade, not a second copy). Projects, settings and downloaded models survive. This shared probe mirrors the Windows form; per-platform verification uses each package's install.probe."
+    },
+    "uninstall": {
+      "steps": [
+        "Quit Concat, then remove the app (Windows: Apps settings / the Inno uninstaller; macOS: drag Concat.app from /Applications to the Trash)",
+        "Delete the app data folder if you also want projects, settings and the downloaded models gone (back up first)"
+      ],
+      "stepsByPlatform": {
+        "windows": [
+          "Quit Concat, then uninstall it from Windows Apps settings (the per-user Inno uninstaller lives in %LOCALAPPDATA%\\Programs\\Concat)",
+          "Delete %LOCALAPPDATA%\\app.concat.editor to remove projects, settings, logs and downloaded models as well (back up first)"
+        ],
+        "macos": [
+          "Quit Concat, then drag Concat.app from /Applications to the Trash (the dmg has no uninstaller)",
+          "Delete ~/Library/Application Support/app.concat.editor to remove projects, settings, logs and downloaded models as well (back up first)"
+        ]
+      },
+      "residualPaths": [],
+      "notes": "The installer/uninstaller removes the program folder itself; everything Concat wrote after that — projects, settings, logs and the downloaded AI models — lives in the app data folder, which is also the backup target."
+    },
+    "dataPaths": [
+      "~/AppData/Local/app.concat.editor",
+      "~/Library/Application Support/app.concat.editor"
+    ],
+    "risk": {
+      "onUninstall": "工程、设置、日志与下载好的字幕/抠像模型都在数据目录里，删除即丢失，建议先备份",
+      "backupFirst": true
+    }
+  },
+  "locales": {
+    "base": "en",
+    "fallback": "en",
+    "packs": {
+      "en": "locales/en.json",
+      "zh-CN": "locales/zh-CN.json"
+    }
+  },
+  "guides": {
+    "en": "guides/en.md",
+    "zh-CN": "guides/zh-cn.md"
+  }
+}

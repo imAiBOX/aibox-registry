@@ -1,0 +1,330 @@
+{
+  "id": "handy",
+  "name": "Handy",
+  "category": "media",
+  "version": "0.10.3",
+  "updatedAt": "2026-12-07T15:52:37Z",
+  "description": {
+    "zh-CN": "按住快捷键说话，文字直接出现在任意软件里：完全离线的开源语音输入，用本地 Whisper/Parakeet 模型识别，不用账号、不传音频。",
+    "en": "Hold a shortcut, speak, and the text appears in whatever app you are typing into — offline open-source dictation running local Whisper/Parakeet models. No account, no audio leaves your machine."
+  },
+  "tagline": {
+    "zh-CN": "说话变文字的离线听写（本地模型，全局快捷键）",
+    "en": "Offline dictation — speak and the text lands wherever you type"
+  },
+  "icon": "icons/handy.png",
+  "upstream": {
+    "github": [
+      {
+        "repo": "cjpais/Handy",
+        "tag": "v0.10.3"
+      }
+    ]
+  },
+  "runtime": {
+    "bundled": true,
+    "node": {
+      "recommended": "not required (Tauri bundle ships its own runtime)",
+      "supported": "not required (Tauri bundle ships its own runtime)"
+    },
+    "disallowed": [],
+    "note": "Self-contained Tauri desktop app (tauri.conf.json: productName Handy, identifier com.pais.handy). No account and no API key: transcription runs locally with Whisper (GGML) or Parakeet models. The first launch downloads a model (Whisper Small ≈487MB by default; Turbo ≈1.6GB; Parakeet ≈731MB — README model list, measured 2026-12-07); README has a documented manual model-placement path for restricted networks."
+  },
+  "packages": [
+    {
+      "id": "handy-win-x64",
+      "name": "Handy (NSIS, win32-x64)",
+      "kind": "app",
+      "version": "0.10.3",
+      "arch": "x64",
+      "platforms": [
+        "windows"
+      ],
+      "hashSource": "GitHub API release asset digest (measured 2026-12-07 UTC by auto-bump CI)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_x64-setup.exe",
+          "region": "global",
+          "operator": "github",
+          "note": "Official Tauri NSIS installer"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_x64-setup.exe",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway (repo-wide list)"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_x64-setup.exe",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway (repo-wide list)"
+        }
+      ],
+      "sha256": "aefe94ed92b2caa89813827fbc08e230b2809edda9c381a0f7e576353d7d437a",
+      "sizeBytes": 17215632,
+      "install": {
+        "type": "nsis-silent",
+        "args": [
+          "/S"
+        ],
+        "notes": "Tauri NSIS build (tauri.conf.json: productName Handy) with the default current-user install mode → %LOCALAPPDATA%\\Handy, no admin, no UAC. /S is NSIS's silent switch.",
+        "probe": {
+          "cmd": "powershell -NoProfile -Command Test-Path '%LOCALAPPDATA%\\Handy\\Handy.exe'",
+          "expect": "True"
+        }
+      },
+      "dataPaths": [
+        "~/AppData/Roaming/com.pais.handy"
+      ],
+      "residualPaths": [
+        "~/AppData/Local/Handy"
+      ]
+    },
+    {
+      "id": "handy-mac-x64",
+      "name": "Handy (dmg, macOS Intel)",
+      "kind": "app",
+      "version": "0.10.3",
+      "arch": "x64",
+      "platforms": [
+        "macos"
+      ],
+      "hashSource": "GitHub API release asset digest (measured 2026-12-07 UTC by auto-bump CI)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_x64.dmg",
+          "region": "global",
+          "operator": "github",
+          "note": "Intel dmg"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_x64.dmg",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway (repo-wide list)"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_x64.dmg",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway (repo-wide list)"
+        }
+      ],
+      "sha256": "db423c517001da10947bfebd3ed67e67c5ebc2a23a4f6b90f9081a3eadbb33c6",
+      "sizeBytes": 15609035,
+      "install": {
+        "type": "script",
+        "args": [
+          "bash",
+          "-lc",
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/db423c517001da10947bfebd3ed67e67c5ebc2a23a4f6b90f9081a3eadbb33c6.dmg\"; rm -rf /Applications/Handy.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+        ],
+        "notes": "Mount the dmg at a temp mountpoint, copy the single contained bundle (Handy.app) into /Applications (user-writable, no admin), detach. The bundle name comes from tauri.conf.json productName (Handy), so the probe can name it.",
+        "probe": {
+          "cmd": "defaults read \"/Applications/Handy.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      },
+      "dataPaths": [
+        "~/Library/Application Support/com.pais.handy"
+      ],
+      "residualPaths": []
+    },
+    {
+      "id": "handy-mac-arm64",
+      "name": "Handy (dmg, macOS Apple silicon)",
+      "kind": "app",
+      "version": "0.10.3",
+      "arch": "arm64",
+      "platforms": [
+        "macos"
+      ],
+      "hashSource": "GitHub API release asset digest (measured 2026-12-07 UTC by auto-bump CI)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_aarch64.dmg",
+          "region": "global",
+          "operator": "github",
+          "note": "Apple silicon dmg"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_aarch64.dmg",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway (repo-wide list)"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_aarch64.dmg",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway (repo-wide list)"
+        }
+      ],
+      "sha256": "b3309a06ff4ed8b9347761051207827a430181038ba9d2f6f589b09032a25a83",
+      "sizeBytes": 15363329,
+      "install": {
+        "type": "script",
+        "args": [
+          "bash",
+          "-lc",
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/b3309a06ff4ed8b9347761051207827a430181038ba9d2f6f589b09032a25a83.dmg\"; rm -rf /Applications/Handy.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+        ],
+        "notes": "Same dmg route as the Intel build; the two dmgs install the same Handy.app bundle, only the architecture differs.",
+        "probe": {
+          "cmd": "defaults read \"/Applications/Handy.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      },
+      "dataPaths": [
+        "~/Library/Application Support/com.pais.handy"
+      ],
+      "residualPaths": []
+    }
+  ],
+  "packageManagerOverrides": {},
+  "routes": {
+    "global": [
+      "direct-install"
+    ],
+    "cn": [
+      "proxy-install"
+    ]
+  },
+  "routePlans": {
+    "direct-install": {
+      "label": "Official direct install (GitHub Releases)",
+      "steps": [
+        "handy-win-x64",
+        "handy-mac-x64",
+        "handy-mac-arm64"
+      ],
+      "note": "Steps list both macOS architectures; the plan filter keeps only the machine's own arch (an arm64 machine also rewrites the -x64 step to its -arm64 twin, which is the same package), so exactly one package installs."
+    },
+    "proxy-install": {
+      "label": "CN accelerated install (ghfast/gh-proxy channels)",
+      "steps": [
+        "handy-win-x64",
+        "handy-mac-x64",
+        "handy-mac-arm64"
+      ],
+      "note": "Same packages; the download layer prefers proxy channels in CN and falls back to direct automatically."
+    }
+  },
+  "netConfig": {
+    "registrySources": [
+      "github-api",
+      "raw",
+      "jsdelivr"
+    ],
+    "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); hash acquisition only through these sources plus GitHub release metadata.",
+    "proxyGateways": [
+      {
+        "prefix": "https://ghfast.top/",
+        "status": "active",
+        "checkedAt": "2026-12-07T16:30:00Z",
+        "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL."
+      },
+      {
+        "prefix": "https://gh-proxy.com/",
+        "status": "active",
+        "checkedAt": "2026-12-07T16:30:00Z",
+        "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL."
+      }
+    ]
+  },
+  "modelProviders": {
+    "local": {
+      "label": "Local Whisper / Parakeet models (free, offline, no key)",
+      "authType": "local",
+      "configTarget": "~/Library/Application Support/com.pais.handy",
+      "configFormat": "dir",
+      "configWritable": false,
+      "recommendedModels": [
+        {
+          "id": "whisper-small",
+          "name": "Whisper Small",
+          "note": "Default first-run download (~487MB), good Chinese accuracy",
+          "priceHint": "free"
+        },
+        {
+          "id": "whisper-turbo",
+          "name": "Whisper Turbo",
+          "note": "Faster and more accurate, ~1.6GB download",
+          "priceHint": "free"
+        },
+        {
+          "id": "parakeet-v3",
+          "name": "Parakeet V3",
+          "note": "CPU-optimised, automatic language detection (~731MB)",
+          "priceHint": "free"
+        }
+      ],
+      "notes": "No key anywhere in the app. Models live in the app data directory: macOS ~/Library/Application Support/com.pais.handy/models, Windows %APPDATA%\\com.pais.handy\\models (README 'Manual Model Installation', measured 2026-12-07). Handy also picks up models already present in the shared Hugging Face cache (~/.cache/huggingface/hub). configTarget is the app data directory itself (configFormat dir), not a file AiBOX writes."
+    }
+  },
+  "deepLinks": {
+    "console": "https://handy.computer",
+    "docs": "https://github.com/cjpais/Handy#readme",
+    "tutorial": "https://aibox.im/en/apps/handy/"
+  },
+  "maintenance": {
+    "upgrade": {
+      "type": "rerun-dag",
+      "probe": {
+        "cmd": "powershell -NoProfile -Command Test-Path '%LOCALAPPDATA%\\Handy\\Handy.exe'",
+        "expect": "True"
+      },
+      "notes": "Check = local version against the tag the daily probe records; upgrade = run the newer installer over the existing one (NSIS on Windows, dmg copy on macOS), downloaded models and transcripts survive. This shared probe mirrors the Windows form; per-platform verification uses each package's install.probe. Handy also ships its own Tauri updater, which is independent of this route."
+    },
+    "uninstall": {
+      "steps": [
+        "Quit Handy, then remove the app (Windows: Apps settings; macOS: drag Handy.app from /Applications to the Trash)",
+        "Delete the app data folder if you also want the downloaded models and transcript history gone (back up first)"
+      ],
+      "stepsByPlatform": {
+        "windows": [
+          "Quit Handy, then uninstall it from Windows Apps settings (per-user install, no admin), or run the uninstaller in %LOCALAPPDATA%\\Handy",
+          "Delete %APPDATA%\\com.pais.handy to remove downloaded models and transcript history as well (back up first)"
+        ],
+        "macos": [
+          "Quit Handy, then drag Handy.app from /Applications to the Trash",
+          "Delete ~/Library/Application Support/com.pais.handy to remove downloaded models and transcript history as well (back up first)"
+        ]
+      },
+      "residualPaths": [
+        "~/AppData/Local/Handy"
+      ],
+      "notes": "The install folder itself is per-user (%LOCALAPPDATA%\\Handy) and is removed by the uninstaller; everything Handy wrote afterwards lives in the app data folder."
+    },
+    "dataPaths": [
+      "~/AppData/Roaming/com.pais.handy",
+      "~/Library/Application Support/com.pais.handy"
+    ],
+    "risk": {
+      "onUninstall": "下载的语音模型（默认 Whisper Small 约 487MB，Turbo 约 1.6GB）、听写历史与自定义词典都在数据目录里，删除即丢失，建议先备份",
+      "backupFirst": true
+    }
+  },
+  "locales": {
+    "base": "en",
+    "fallback": "en",
+    "packs": {
+      "en": "locales/en.json",
+      "zh-CN": "locales/zh-CN.json"
+    }
+  },
+  "guides": {
+    "en": "guides/en.md",
+    "zh-CN": "guides/zh-cn.md"
+  }
+}
