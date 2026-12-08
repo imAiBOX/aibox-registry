@@ -1,0 +1,335 @@
+{
+  "id": "toonflow",
+  "name": "Toonflow",
+  "category": "media",
+  "version": "2.0.12",
+  "tagline": {
+    "zh-CN": "AI 短剧/漫剧创作工作台：剧本 → 分镜 → 出图出片，无限画布",
+    "en": "AI short-drama studio: script → storyboard → images and video on an infinite canvas"
+  },
+  "icon": "icons/toonflow.png",
+  "description": {
+    "zh-CN": "中文团队做的 AI 短剧/漫剧创作工具：剧本创作、智能分镜、角色与场景资产管理、图像与视频生成，配无限画布和可视化工作流。自带 Seedance/Seedream/MiniMax/Wan 等模型入口，也能接第三方 OpenAI 兼容 API、本地大模型或本机 ComfyUI。需要配模型才能出内容。",
+    "en": "An AI short-drama and motion-comic studio built by a Chinese team: script writing, smart storyboarding, character/scene asset management and image/video generation on an infinite canvas with visual workflows. Ships model entries for Seedance/Seedream/MiniMax/Wan, and can also call a third-party OpenAI-compatible API, local models, or your own ComfyUI. You need to configure a model before it produces anything."
+  },
+  "updatedAt": "2026-12-08T01:45:00Z",
+  "upstream": {
+    "github": [
+      {
+        "repo": "HBAI-Ltd/Toonflow-app",
+        "tag": "v2.0.12"
+      }
+    ]
+  },
+  "runtime": {
+    "bundled": true,
+    "node": {
+      "recommended": "not required (Electron/Electrobun bundle ships its own runtime)",
+      "supported": "not required (Electron/Electrobun bundle ships its own runtime)"
+    },
+    "disallowed": [],
+    "note": "Self-contained Electrobun desktop bundle (bundled Bun runtime, ffmpeg and a local model process). Windows needs WebView2 (ships with Windows 11 and current Windows 10). Upstream license: MIT. macOS build requires macOS 14+ (upstream pkg declares --min-os-version 14.0)."
+  },
+  "packages": [
+    {
+      "id": "toonflow-win-x64",
+      "name": "Toonflow (NSIS, win32-x64)",
+      "kind": "app",
+      "version": "2.0.12",
+      "arch": "x64",
+      "platforms": [
+        "windows"
+      ],
+      "sha256": "66817e4e8fe15117f22e2ea48fd415e59baed8514ecbc97f8a65c867d39af9ae",
+      "sizeBytes": 40784024,
+      "hashSource": "GitHub API release asset digest (read 2026-12-08 UTC; registry batch B). Not re-measured by a local full download.",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/HBAI-Ltd/Toonflow-app/releases/download/v2.0.12/toonflow-2.0.12-Setup.exe",
+          "region": "global",
+          "operator": "github",
+          "note": "Official NSIS installer"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/HBAI-Ltd/Toonflow-app/releases/download/v2.0.12/toonflow-2.0.12-Setup.exe",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/HBAI-Ltd/Toonflow-app/releases/download/v2.0.12/toonflow-2.0.12-Setup.exe",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway"
+        }
+      ],
+      "dataPaths": [
+        "~/AppData/Local/local.toonflow.desktop/stable"
+      ],
+      "residualPaths": [],
+      "install": {
+        "type": "nsis-silent",
+        "args": [
+          "/S"
+        ],
+        "notes": "Upstream NSIS script sets RequestExecutionLevel user and InstallDir \"$LOCALAPPDATA\\${appIdentifier}\\stable\" with appIdentifier = the Electrobun identifier local.toonflow.desktop, so the silent /S install is per-user (no admin). The launcher lives at app\\Resources\\app\\startupLauncher.exe (upstream installer.nsi MUI_FINISHPAGE_RUN). Projects, downloaded runtime and tool/model data sit under the same install root (upstream apps/desktop/src/index.ts resolves dataDirectory = <install>\\data).",
+        "probe": {
+          "cmd": "powershell -NoProfile -Command \"Test-Path $env:LOCALAPPDATA\\local.toonflow.desktop\\stable\\app\\Resources\\app\\startupLauncher.exe\"",
+          "expect": "True"
+        }
+      }
+    },
+    {
+      "id": "toonflow-mac-arm64",
+      "name": "Toonflow (pkg, arm64)",
+      "kind": "app",
+      "version": "2.0.12",
+      "arch": "arm64",
+      "platforms": [
+        "macos"
+      ],
+      "sha256": "217c57631772a7499a7400cdd0717a6d0c2c5b4370d08de27e8c9348cebfab09",
+      "sizeBytes": 43218009,
+      "hashSource": "GitHub API release asset digest (read 2026-12-08 UTC; registry batch B). Not re-measured by a local full download.",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/HBAI-Ltd/Toonflow-app/releases/download/v2.0.12/toonflow-2.0.12-macos-arm64.pkg",
+          "region": "global",
+          "operator": "github",
+          "note": "Apple silicon pkg (macOS 14+)"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/HBAI-Ltd/Toonflow-app/releases/download/v2.0.12/toonflow-2.0.12-macos-arm64.pkg",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/HBAI-Ltd/Toonflow-app/releases/download/v2.0.12/toonflow-2.0.12-macos-arm64.pkg",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway"
+        }
+      ],
+      "dataPaths": [
+        "~/Applications/data"
+      ],
+      "residualPaths": [],
+      "install": {
+        "type": "pkg",
+        "args": [
+          "-target",
+          "CurrentUserHomeDirectory"
+        ],
+        "notes": "Upstream builds this pkg with --install-location /Applications and a preinstall script that re-executes the runtime downloader as the console user (it needs a logged-in desktop session; upstream prints 请登录 Mac 桌面后重新安装 Toonflow otherwise). Installing into the current-user domain keeps it out of the system volume (bundle lands under ~/Applications) — the system Installer may still ask for an admin password for the preinstall script. Upstream ships no dmg/zip for macOS. Data path is derived from upstream apps/desktop/src/index.ts (dataDirectory = <install root>/data) and has not been checked on a real Mac yet.",
+        "probe": {
+          "cmd": "bash -lc 'for p in \"$HOME/Applications/toonflow.app\" /Applications/toonflow.app; do if [ -d \"$p\" ]; then defaults read \"$p/Contents/Info.plist\" CFBundleShortVersionString; exit 0; fi; done; echo missing'",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    },
+    {
+      "id": "toonflow-mac-x64",
+      "name": "Toonflow (pkg, x64)",
+      "kind": "app",
+      "version": "2.0.12",
+      "arch": "x64",
+      "platforms": [
+        "macos"
+      ],
+      "sha256": "78bcc539dda1441af67181ce2f2047683736f98819638f4203b3a6cacd645432",
+      "sizeBytes": 43729623,
+      "hashSource": "GitHub API release asset digest (read 2026-12-08 UTC; registry batch B). Not re-measured by a local full download.",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/HBAI-Ltd/Toonflow-app/releases/download/v2.0.12/toonflow-2.0.12-macos-x64.pkg",
+          "region": "global",
+          "operator": "github",
+          "note": "Intel pkg (macOS 14+)"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/HBAI-Ltd/Toonflow-app/releases/download/v2.0.12/toonflow-2.0.12-macos-x64.pkg",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/HBAI-Ltd/Toonflow-app/releases/download/v2.0.12/toonflow-2.0.12-macos-x64.pkg",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway"
+        }
+      ],
+      "dataPaths": [
+        "~/Applications/data"
+      ],
+      "residualPaths": [],
+      "install": {
+        "type": "pkg",
+        "args": [
+          "-target",
+          "CurrentUserHomeDirectory"
+        ],
+        "notes": "Same upstream pkg flow as the arm64 package (Intel build); Apple silicon machines are routed to the arm64 package by the plan resolver. Same caveats: /Applications install-location, preinstall script needs a logged-in desktop session.",
+        "probe": {
+          "cmd": "bash -lc 'for p in \"$HOME/Applications/toonflow.app\" /Applications/toonflow.app; do if [ -d \"$p\" ]; then defaults read \"$p/Contents/Info.plist\" CFBundleShortVersionString; exit 0; fi; done; echo missing'",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    }
+  ],
+  "packageManagerOverrides": {},
+  "routes": {
+    "global": [
+      "direct-install"
+    ],
+    "cn": [
+      "proxy-install"
+    ]
+  },
+  "routePlans": {
+    "direct-install": {
+      "label": "Direct install",
+      "steps": [
+        "toonflow-win-x64",
+        "toonflow-mac-x64"
+      ]
+    },
+    "proxy-install": {
+      "label": "Proxy install (CN)",
+      "steps": [
+        "toonflow-win-x64",
+        "toonflow-mac-x64"
+      ]
+    }
+  },
+  "netConfig": {
+    "registrySources": [
+      "github-api",
+      "raw",
+      "jsdelivr"
+    ],
+    "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); hash acquisition only through these sources plus GitHub release metadata (asset digest field).",
+    "proxyGateways": [
+      {
+        "prefix": "https://ghfast.top/",
+        "status": "active",
+        "checkedAt": "2026-12-08T01:45:00Z",
+        "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL."
+      },
+      {
+        "prefix": "https://gh-proxy.com/",
+        "status": "active",
+        "checkedAt": "2026-12-08T01:45:00Z",
+        "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL."
+      }
+    ]
+  },
+  "modelProviders": {
+    "openai": {
+      "label": "OpenAI or any OpenAI-compatible endpoint (custom base URL)",
+      "authType": "api-key",
+      "keyFormat": "^sk-[A-Za-z0-9_-]{16,}$",
+      "configTarget": "~/.config/toonflow/toonflow.json5",
+      "configFormat": "json5",
+      "configWritable": false,
+      "getKeyUrl": "https://platform.openai.com/api-keys",
+      "recommendedModels": [
+        {
+          "id": "gpt-5-mini",
+          "name": "GPT-5 mini",
+          "note": "Cheap script and storyboard drafting",
+          "priceHint": "low"
+        },
+        {
+          "id": "gpt-5.1",
+          "name": "GPT-5.1",
+          "note": "Better long-form script structure",
+          "priceHint": "medium"
+        }
+      ],
+      "notes": "In Toonflow's model settings add an OpenAI-compatible provider and paste the key; for a third-party gateway set the base URL to its /v1 endpoint. Toonflow additionally ships its own image/video provider entries (Seedance, Seedream, MiniMax, Wan) that each need their own account and key. configTarget is AiBOX's CONFIG write location, not a Toonflow file — Toonflow keeps settings in its data directory (see dataPaths)."
+    },
+    "ollama": {
+      "label": "Local Ollama models (free, offline, no key)",
+      "authType": "local",
+      "configTarget": "~/.config/toonflow/toonflow.json5",
+      "configFormat": "json5",
+      "configWritable": false,
+      "getKeyUrl": "https://ollama.com/download",
+      "recommendedModels": [
+        {
+          "id": "qwen2.5:7b",
+          "name": "Qwen2.5 7B",
+          "note": "Good Chinese scripts, 8GB RAM",
+          "priceHint": "free"
+        }
+      ],
+      "notes": "Add http://127.0.0.1:11434 as a local OpenAI-compatible endpoint for text work. Image/video generation still needs a hosted provider or a local ComfyUI — Toonflow can drive ComfyUI as the image backend."
+    }
+  },
+  "deepLinks": {
+    "console": "https://toonflow.app",
+    "docs": "https://github.com/HBAI-Ltd/Toonflow-app#readme",
+    "tutorial": "https://aibox.im/en/apps/toonflow/"
+  },
+  "maintenance": {
+    "upgrade": {
+      "type": "rerun-dag",
+      "probe": {
+        "cmd": "powershell -NoProfile -Command \"Test-Path $env:LOCALAPPDATA\\local.toonflow.desktop\\stable\\app\\Resources\\app\\startupLauncher.exe\"",
+        "expect": "True"
+      },
+      "notes": "Check = local probe against the version this registry entry records; upgrade = run the newer installer/pkg over the existing install (projects and generated assets survive). Toonflow also has a built-in updater — if it already self-updated, the version probe simply reports the newer string. This shared probe mirrors the Windows form; macOS verification uses its own package probe (pkg install path + CFBundleShortVersionString)."
+    },
+    "uninstall": {
+      "steps": [
+        "Quit Toonflow, then remove the app (Windows: uninstall it from Windows Apps settings; macOS: move toonflow.app from Applications to the Trash)",
+        "Delete the install/data folder (see data paths) to remove projects, generated images/videos, downloaded runtime and model settings"
+      ],
+      "stepsByPlatform": {
+        "windows": [
+          "Quit Toonflow, then uninstall it from Windows Apps settings (per-user install under %LOCALAPPDATA%\\local.toonflow.desktop\\stable)",
+          "Delete %LOCALAPPDATA%\\local.toonflow.desktop\\stable — projects, generated assets, the downloaded runtime and model settings all live there (back up first)"
+        ],
+        "macos": [
+          "Quit Toonflow, then drag toonflow.app from Applications (or ~/Applications) to the Trash",
+          "Upstream keeps its data next to the app bundle (install root/data); delete that folder if you want projects and generated assets gone (back up first)"
+        ]
+      },
+      "residualPaths": [],
+      "notes": "Everything Toonflow keeps lives under one install root, so there is nothing left behind outside it. Generated videos can be large — back up the data folder before deleting."
+    },
+    "dataPaths": [
+      "~/AppData/Local/local.toonflow.desktop/stable"
+    ],
+    "risk": {
+      "onUninstall": "项目工程、生成的分镜/图片/视频、下载的运行时与模型配置都在安装根目录的数据文件夹里，删除即丢失（运行时和模型要重新下载），建议先备份。/ Projects, generated storyboards/images/videos, the downloaded runtime and model settings all live in the install root's data folder — deleting it loses them and forces a re-download.",
+      "backupFirst": true
+    }
+  },
+  "locales": {
+    "base": "en",
+    "fallback": "en",
+    "packs": {
+      "en": "locales/en.json",
+      "zh-CN": "locales/zh-CN.json"
+    }
+  },
+  "guides": {
+    "en": "guides/en.md",
+    "zh-CN": "guides/zh-cn.md"
+  },
+  "dataPaths": [
+    "~/AppData/Local/local.toonflow.desktop/stable"
+  ]
+}

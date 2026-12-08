@@ -1,0 +1,347 @@
+{
+  "id": "open-webui-desktop",
+  "name": "Open WebUI Desktop",
+  "category": "chat",
+  "version": "0.1.4",
+  "tagline": {
+    "zh-CN": "把开源的 Open WebUI 装成本机应用：文档问答 + 知识库 + 多模型聊天",
+    "en": "The open-source Open WebUI as a desktop app: document chat, knowledge base, many models"
+  },
+  "icon": "icons/open-webui-desktop.png",
+  "description": {
+    "zh-CN": "Open WebUI 官方桌面版：把开源 Open WebUI 一键装成本机应用——上传文档、建知识库（RAG）、多模型聊天，能直接连本机 Ollama，也能接任意 OpenAI 兼容 key。注意：首次启动需要联网安装它自己的后端运行时。",
+    "en": "Official Open WebUI desktop: installs the open-source Open WebUI as a local app — document upload, knowledge base (RAG) and multi-model chat, wired to your local Ollama or any OpenAI-compatible key. Note: the first launch needs network access to install its own backend runtime."
+  },
+  "updatedAt": "2026-12-08T01:45:00Z",
+  "upstream": {
+    "github": [
+      {
+        "repo": "open-webui/desktop",
+        "tag": "v0.1.4"
+      }
+    ]
+  },
+  "runtime": {
+    "bundled": true,
+    "node": {
+      "recommended": "not required (Electron shell + app-managed backend)",
+      "supported": "not required (Electron shell + app-managed backend)"
+    },
+    "disallowed": [],
+    "note": "Electron shell plus an Open WebUI backend that the app installs and manages locally on first launch (its own runtime, no system Python needed). That first launch downloads from the internet — on a blocked or very slow network it stalls at \"installing backend\" (see the guide). Upstream license: AGPL-3.0."
+  },
+  "packages": [
+    {
+      "id": "open-webui-desktop-win-x64",
+      "name": "Open WebUI Desktop (NSIS, win32-x64)",
+      "kind": "app",
+      "version": "0.1.4",
+      "arch": "x64",
+      "platforms": [
+        "windows"
+      ],
+      "sha256": "a5bfe726d1eb84de87e3d093d8e3db6bccc385545a07b755c9ac4efa28131e5c",
+      "sizeBytes": 132291365,
+      "hashSource": "GitHub API release asset digest (read 2026-12-08 UTC; registry batch B). Not re-measured by a local full download.",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/open-webui/desktop/releases/download/v0.1.4/open-webui-x64-setup.exe",
+          "region": "global",
+          "operator": "github",
+          "note": "Official NSIS installer"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/open-webui/desktop/releases/download/v0.1.4/open-webui-x64-setup.exe",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/open-webui/desktop/releases/download/v0.1.4/open-webui-x64-setup.exe",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway"
+        }
+      ],
+      "dataPaths": [
+        "~/AppData/Roaming/open-webui"
+      ],
+      "residualPaths": [
+        "~/AppData/Local/Programs/Open WebUI"
+      ],
+      "install": {
+        "type": "nsis-silent",
+        "args": [
+          "/S"
+        ],
+        "notes": "electron-builder one-click NSIS, per-user (default target %LOCALAPPDATA%\\Programs\\Open WebUI, no admin). Probe reads the per-user uninstall registry entry (HKCU) because the default install directory contains a space, so a plain `Test-Path $env:LOCALAPPDATA\\...` existence probe cannot be expressed without quoting.",
+        "probe": {
+          "cmd": "powershell -NoProfile -Command \"(Get-ItemProperty 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*' -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -like 'Open WebUI*' } | Select-Object -First 1).DisplayVersion\"",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    },
+    {
+      "id": "open-webui-desktop-mac-arm64",
+      "name": "Open WebUI Desktop (dmg, arm64)",
+      "kind": "app",
+      "version": "0.1.4",
+      "arch": "arm64",
+      "platforms": [
+        "macos"
+      ],
+      "sha256": "91265013455cc699f94adc4d8f91167ca411a770ff88e1e0792c19b50c2b4af3",
+      "sizeBytes": 135159437,
+      "hashSource": "GitHub API release asset digest (read 2026-12-08 UTC; registry batch B). Not re-measured by a local full download.",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/open-webui/desktop/releases/download/v0.1.4/open-webui-arm64.dmg",
+          "region": "global",
+          "operator": "github",
+          "note": "Apple silicon dmg"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/open-webui/desktop/releases/download/v0.1.4/open-webui-arm64.dmg",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/open-webui/desktop/releases/download/v0.1.4/open-webui-arm64.dmg",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway"
+        }
+      ],
+      "dataPaths": [
+        "~/Library/Application Support/open-webui"
+      ],
+      "residualPaths": [],
+      "install": {
+        "type": "script",
+        "args": [
+          "bash",
+          "-lc",
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/91265013455cc699f94adc4d8f91167ca411a770ff88e1e0792c19b50c2b4af3.dmg\"; rm -rf \"/Applications/Open WebUI.app\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+        ],
+        "notes": "Mount the dmg at a temp mountpoint, copy the contained \"Open WebUI.app\" into /Applications (user-writable, no admin), detach.",
+        "probe": {
+          "cmd": "defaults read \"/Applications/Open WebUI.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    },
+    {
+      "id": "open-webui-desktop-mac-x64",
+      "name": "Open WebUI Desktop (dmg, x64)",
+      "kind": "app",
+      "version": "0.1.4",
+      "arch": "x64",
+      "platforms": [
+        "macos"
+      ],
+      "sha256": "38837952d6cc5e28d6f262a51db5161a6f43b6b504cfadb3e9e5a96da5655fe8",
+      "sizeBytes": 142369847,
+      "hashSource": "GitHub API release asset digest (read 2026-12-08 UTC; registry batch B). Not re-measured by a local full download.",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/open-webui/desktop/releases/download/v0.1.4/open-webui-x64.dmg",
+          "region": "global",
+          "operator": "github",
+          "note": "Intel dmg"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/open-webui/desktop/releases/download/v0.1.4/open-webui-x64.dmg",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/open-webui/desktop/releases/download/v0.1.4/open-webui-x64.dmg",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway"
+        }
+      ],
+      "dataPaths": [
+        "~/Library/Application Support/open-webui"
+      ],
+      "residualPaths": [],
+      "install": {
+        "type": "script",
+        "args": [
+          "bash",
+          "-lc",
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/38837952d6cc5e28d6f262a51db5161a6f43b6b504cfadb3e9e5a96da5655fe8.dmg\"; rm -rf \"/Applications/Open WebUI.app\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+        ],
+        "notes": "Same dmg flow as the arm64 package (Intel build). Apple silicon machines are routed to the arm64 package by the plan resolver.",
+        "probe": {
+          "cmd": "defaults read \"/Applications/Open WebUI.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    }
+  ],
+  "packageManagerOverrides": {},
+  "routes": {
+    "global": [
+      "direct-install"
+    ],
+    "cn": [
+      "proxy-install"
+    ]
+  },
+  "routePlans": {
+    "direct-install": {
+      "label": "Direct install",
+      "steps": [
+        "open-webui-desktop-win-x64",
+        "open-webui-desktop-mac-x64"
+      ]
+    },
+    "proxy-install": {
+      "label": "Proxy install (CN)",
+      "steps": [
+        "open-webui-desktop-win-x64",
+        "open-webui-desktop-mac-x64"
+      ]
+    }
+  },
+  "netConfig": {
+    "registrySources": [
+      "github-api",
+      "raw",
+      "jsdelivr"
+    ],
+    "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); hash acquisition only through these sources plus GitHub release metadata (asset digest field).",
+    "proxyGateways": [
+      {
+        "prefix": "https://ghfast.top/",
+        "status": "active",
+        "checkedAt": "2026-12-08T01:45:00Z",
+        "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL."
+      },
+      {
+        "prefix": "https://gh-proxy.com/",
+        "status": "active",
+        "checkedAt": "2026-12-08T01:45:00Z",
+        "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL."
+      }
+    ]
+  },
+  "modelProviders": {
+    "ollama": {
+      "label": "Local Ollama (free, offline, no key)",
+      "authType": "local",
+      "configTarget": "~/.config/open-webui-desktop/open-webui-desktop.json5",
+      "configFormat": "json5",
+      "configWritable": false,
+      "getKeyUrl": "https://ollama.com/download",
+      "recommendedModels": [
+        {
+          "id": "qwen2.5:7b",
+          "name": "Qwen2.5 7B",
+          "note": "Good Chinese, runs on 8GB RAM",
+          "priceHint": "free"
+        },
+        {
+          "id": "llama3.2:3b",
+          "name": "Llama 3.2 3B",
+          "note": "Low-spec starter",
+          "priceHint": "free"
+        }
+      ],
+      "notes": "Open WebUI talks to Ollama natively (Settings → Connections → Ollama, default http://127.0.0.1:11434). configTarget is AiBOX's CONFIG write location, not an Open WebUI file: the app keeps its own settings inside its user data folder (Windows %APPDATA%\\open-webui, macOS ~/Library/Application Support/open-webui)."
+    },
+    "openai": {
+      "label": "OpenAI or any OpenAI-compatible endpoint (one key, many models)",
+      "authType": "api-key",
+      "keyFormat": "^sk-[A-Za-z0-9_-]{16,}$",
+      "configTarget": "~/.config/open-webui-desktop/open-webui-desktop.json5",
+      "configFormat": "json5",
+      "configWritable": false,
+      "getKeyUrl": "https://platform.openai.com/api-keys",
+      "recommendedModels": [
+        {
+          "id": "gpt-5-mini",
+          "name": "GPT-5 mini",
+          "note": "Cheap everyday default",
+          "priceHint": "low"
+        },
+        {
+          "id": "gpt-5.1",
+          "name": "GPT-5.1",
+          "note": "Stronger on hard tasks",
+          "priceHint": "medium"
+        }
+      ],
+      "notes": "Settings → Connections → OpenAI API: paste the key and, for a third-party gateway, change the base URL to its /v1 endpoint. Same configTarget caveat as the Ollama entry — AiBOX never writes this key to disk."
+    }
+  },
+  "deepLinks": {
+    "console": "https://openwebui.com",
+    "docs": "https://docs.openwebui.com",
+    "tutorial": "https://aibox.im/en/apps/open-webui-desktop/"
+  },
+  "maintenance": {
+    "upgrade": {
+      "type": "rerun-dag",
+      "probe": {
+        "cmd": "defaults read \"/Applications/Open WebUI.app/Contents/Info.plist\" CFBundleShortVersionString",
+        "expect": "\\d+\\.\\d+\\.\\d+"
+      },
+      "notes": "Check = local probe against the version this registry entry records; upgrade = run the newer installer/dmg over the existing install (user data and knowledge bases survive). This shared probe mirrors the macOS form; Windows verification uses its own package probe (per-user uninstall registry entry, DisplayVersion)."
+    },
+    "uninstall": {
+      "steps": [
+        "Quit Open WebUI, then remove the app (Windows: uninstall it from Windows Apps settings; macOS: drag \"Open WebUI.app\" from /Applications to the Trash)",
+        "Delete the app data folder (see data paths) to remove chats, uploaded documents and knowledge bases"
+      ],
+      "stepsByPlatform": {
+        "windows": [
+          "Quit Open WebUI, then uninstall it from Windows Apps settings (per-user install, default folder %LOCALAPPDATA%\\Programs\\Open WebUI)",
+          "Delete %APPDATA%\\open-webui to remove chats, uploaded documents and knowledge bases (back up first)"
+        ],
+        "macos": [
+          "Quit Open WebUI, then drag \"Open WebUI.app\" from /Applications to the Trash",
+          "Delete ~/Library/Application Support/open-webui to remove chats, uploaded documents and knowledge bases (back up first)"
+        ]
+      },
+      "residualPaths": [
+        "~/AppData/Local/Programs/Open WebUI"
+      ],
+      "notes": "The installed app is small, but the backend runtime it downloads on first launch plus uploaded documents can take gigabytes — the data folder holds all of it."
+    },
+    "dataPaths": [
+      "~/AppData/Roaming/open-webui"
+    ],
+    "risk": {
+      "onUninstall": "聊天记录、上传的文档、知识库索引与首启下载的后端运行时都在数据目录里，删除即丢失（重建要重新下载），建议先备份。/ Chats, uploaded documents, knowledge-base indexes and the downloaded backend runtime all live in the data folder — deleting it loses them and forces a fresh download.",
+      "backupFirst": true
+    }
+  },
+  "locales": {
+    "base": "en",
+    "fallback": "en",
+    "packs": {
+      "en": "locales/en.json",
+      "zh-CN": "locales/zh-CN.json"
+    }
+  },
+  "guides": {
+    "en": "guides/en.md",
+    "zh-CN": "guides/zh-cn.md"
+  },
+  "dataPaths": [
+    "~/AppData/Roaming/open-webui"
+  ]
+}

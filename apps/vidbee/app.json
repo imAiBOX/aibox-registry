@@ -1,0 +1,335 @@
+{
+  "id": "vidbee",
+  "name": "VidBee",
+  "category": "media",
+  "version": "2.6.0",
+  "tagline": {
+    "zh-CN": "视频/音频 → 可搜索文字库：本地转写、摘要、翻译、问答",
+    "en": "Video/audio into a searchable text library: local transcription, summaries, translation"
+  },
+  "icon": "icons/vidbee.png",
+  "description": {
+    "zh-CN": "把网上的视频或本地音视频变成可搜索的文字：下载（1000+ 站点）+ 本地转写（带说话人）+ 摘要 + 翻译 + 对内容提问。转写默认完全在本机跑，不录音不上传；摘要可选本地 Ollama 或你自己的 key。",
+    "en": "Turns online or local video and audio into searchable text: download (1000+ sites), transcribe locally with speaker labels, summarise, translate and ask questions about the content. Transcription runs on your machine; summaries optionally use local Ollama or your own key."
+  },
+  "updatedAt": "2026-12-08T01:45:00Z",
+  "upstream": {
+    "github": [
+      {
+        "repo": "nexmoe/VidBee",
+        "tag": "v2.6.0"
+      }
+    ]
+  },
+  "runtime": {
+    "bundled": true,
+    "node": {
+      "recommended": "not required (Electron bundle ships its own runtime)",
+      "supported": "not required (Electron bundle ships its own runtime)"
+    },
+    "disallowed": [],
+    "note": "Self-contained Electron app; speech models (Whisper / SenseVoice / Parakeet / Qwen3-ASR) download inside the app on first use and then run offline. Upstream license: MIT. Only content summarisation needs a model provider — local Ollama works without any key."
+  },
+  "packages": [
+    {
+      "id": "vidbee-win-x64",
+      "name": "VidBee (NSIS, win32-x64)",
+      "kind": "app",
+      "version": "2.6.0",
+      "arch": "x64",
+      "platforms": [
+        "windows"
+      ],
+      "sha256": "3c4d186fe0f32d47287c52bffca9c3d554994708779c4a191c36d29b87d1df3d",
+      "sizeBytes": 240183881,
+      "hashSource": "GitHub API release asset digest (read 2026-12-08 UTC; registry batch B). Not re-measured by a local full download.",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/nexmoe/VidBee/releases/download/v2.6.0/vidbee-2.6.0-setup.exe",
+          "region": "global",
+          "operator": "github",
+          "note": "Official NSIS installer"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/nexmoe/VidBee/releases/download/v2.6.0/vidbee-2.6.0-setup.exe",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/nexmoe/VidBee/releases/download/v2.6.0/vidbee-2.6.0-setup.exe",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway"
+        }
+      ],
+      "dataPaths": [
+        "~/AppData/Roaming/vidbee"
+      ],
+      "residualPaths": [
+        "~/AppData/Local/Programs/VidBee"
+      ],
+      "install": {
+        "type": "nsis-silent",
+        "args": [
+          "/S"
+        ],
+        "notes": "electron-builder one-click NSIS, per-user (default target %LOCALAPPDATA%\\Programs\\VidBee, no admin). Upstream also publishes a portable exe; AiBOX installs the NSIS build so shortcuts and uninstall entries exist.",
+        "probe": {
+          "cmd": "powershell -NoProfile -Command \"Test-Path $env:LOCALAPPDATA\\Programs\\VidBee\\vidbee.exe\"",
+          "expect": "True"
+        }
+      }
+    },
+    {
+      "id": "vidbee-mac-arm64",
+      "name": "VidBee (dmg, arm64)",
+      "kind": "app",
+      "version": "2.6.0",
+      "arch": "arm64",
+      "platforms": [
+        "macos"
+      ],
+      "sha256": "21f4837147fa72cab1aee441bb42f7f08c2a4a0b1bdb1278d2233f2fbe21852a",
+      "sizeBytes": 226836231,
+      "hashSource": "GitHub API release asset digest (read 2026-12-08 UTC; registry batch B). Not re-measured by a local full download.",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/nexmoe/VidBee/releases/download/v2.6.0/vidbee-2.6.0-arm64.dmg",
+          "region": "global",
+          "operator": "github",
+          "note": "Apple silicon dmg"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/nexmoe/VidBee/releases/download/v2.6.0/vidbee-2.6.0-arm64.dmg",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/nexmoe/VidBee/releases/download/v2.6.0/vidbee-2.6.0-arm64.dmg",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway"
+        }
+      ],
+      "dataPaths": [
+        "~/Library/Application Support/vidbee"
+      ],
+      "residualPaths": [],
+      "install": {
+        "type": "script",
+        "args": [
+          "bash",
+          "-lc",
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/21f4837147fa72cab1aee441bb42f7f08c2a4a0b1bdb1278d2233f2fbe21852a.dmg\"; rm -rf \"/Applications/VidBee.app\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+        ],
+        "notes": "Mount the dmg at a temp mountpoint, copy the contained VidBee.app into /Applications (user-writable, no admin), detach.",
+        "probe": {
+          "cmd": "defaults read \"/Applications/VidBee.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    },
+    {
+      "id": "vidbee-mac-x64",
+      "name": "VidBee (dmg, x64)",
+      "kind": "app",
+      "version": "2.6.0",
+      "arch": "x64",
+      "platforms": [
+        "macos"
+      ],
+      "sha256": "bc8318bffe2660e664ee624d9b5327b9c18220e588eb9ffe96098bbd86d8609f",
+      "sizeBytes": 238474863,
+      "hashSource": "GitHub API release asset digest (read 2026-12-08 UTC; registry batch B). Not re-measured by a local full download.",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/nexmoe/VidBee/releases/download/v2.6.0/vidbee-2.6.0-x64.dmg",
+          "region": "global",
+          "operator": "github",
+          "note": "Intel dmg"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/nexmoe/VidBee/releases/download/v2.6.0/vidbee-2.6.0-x64.dmg",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/nexmoe/VidBee/releases/download/v2.6.0/vidbee-2.6.0-x64.dmg",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway"
+        }
+      ],
+      "dataPaths": [
+        "~/Library/Application Support/vidbee"
+      ],
+      "residualPaths": [],
+      "install": {
+        "type": "script",
+        "args": [
+          "bash",
+          "-lc",
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/bc8318bffe2660e664ee624d9b5327b9c18220e588eb9ffe96098bbd86d8609f.dmg\"; rm -rf \"/Applications/VidBee.app\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+        ],
+        "notes": "Same dmg flow as the arm64 package (Intel build). Apple silicon machines are routed to the arm64 package by the plan resolver.",
+        "probe": {
+          "cmd": "defaults read \"/Applications/VidBee.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    }
+  ],
+  "packageManagerOverrides": {},
+  "routes": {
+    "global": [
+      "direct-install"
+    ],
+    "cn": [
+      "proxy-install"
+    ]
+  },
+  "routePlans": {
+    "direct-install": {
+      "label": "Direct install",
+      "steps": [
+        "vidbee-win-x64",
+        "vidbee-mac-x64"
+      ]
+    },
+    "proxy-install": {
+      "label": "Proxy install (CN)",
+      "steps": [
+        "vidbee-win-x64",
+        "vidbee-mac-x64"
+      ]
+    }
+  },
+  "netConfig": {
+    "registrySources": [
+      "github-api",
+      "raw",
+      "jsdelivr"
+    ],
+    "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); hash acquisition only through these sources plus GitHub release metadata (asset digest field).",
+    "proxyGateways": [
+      {
+        "prefix": "https://ghfast.top/",
+        "status": "active",
+        "checkedAt": "2026-12-08T01:45:00Z",
+        "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL."
+      },
+      {
+        "prefix": "https://gh-proxy.com/",
+        "status": "active",
+        "checkedAt": "2026-12-08T01:45:00Z",
+        "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL."
+      }
+    ]
+  },
+  "modelProviders": {
+    "ollama": {
+      "label": "Local Ollama for summaries (free, offline, no key)",
+      "authType": "local",
+      "configTarget": "~/.config/vidbee/vidbee.json5",
+      "configFormat": "json5",
+      "configWritable": false,
+      "getKeyUrl": "https://ollama.com/download",
+      "recommendedModels": [
+        {
+          "id": "qwen2.5:7b",
+          "name": "Qwen2.5 7B",
+          "note": "Good Chinese summaries on 8GB RAM",
+          "priceHint": "free"
+        }
+      ],
+      "notes": "Transcription itself is fully local (speech models download inside the app). Summaries and Q&A can use Ollama at http://127.0.0.1:11434. configTarget is AiBOX's CONFIG write location, not a VidBee file — VidBee keeps its own settings in its user data folder (Windows %APPDATA%\\vidbee, macOS ~/Library/Application Support/vidbee)."
+    },
+    "openai": {
+      "label": "OpenAI or any OpenAI-compatible key (optional, for summaries)",
+      "authType": "api-key",
+      "keyFormat": "^sk-[A-Za-z0-9_-]{16,}$",
+      "configTarget": "~/.config/vidbee/vidbee.json5",
+      "configFormat": "json5",
+      "configWritable": false,
+      "getKeyUrl": "https://platform.openai.com/api-keys",
+      "recommendedModels": [
+        {
+          "id": "gpt-5-mini",
+          "name": "GPT-5 mini",
+          "note": "Cheap summaries and translation",
+          "priceHint": "low"
+        }
+      ],
+      "notes": "Paste the key in VidBee's model settings; for a third-party gateway change the base URL to its /v1 endpoint. Optional — without a key you still get transcription and search."
+    }
+  },
+  "deepLinks": {
+    "console": "https://vidbee.org",
+    "docs": "https://github.com/nexmoe/VidBee#readme",
+    "tutorial": "https://aibox.im/en/apps/vidbee/"
+  },
+  "maintenance": {
+    "upgrade": {
+      "type": "rerun-dag",
+      "probe": {
+        "cmd": "defaults read \"/Applications/VidBee.app/Contents/Info.plist\" CFBundleShortVersionString",
+        "expect": "\\d+\\.\\d+\\.\\d+"
+      },
+      "notes": "Check = local probe against the version this registry entry records; upgrade = run the newer installer/dmg over the existing install. Downloaded speech models and the library survive an upgrade. This shared probe mirrors the macOS form; Windows verification uses its own package probe (existence)."
+    },
+    "uninstall": {
+      "steps": [
+        "Quit VidBee, then remove the app (Windows: uninstall it from Windows Apps settings; macOS: drag VidBee.app from /Applications to the Trash)",
+        "Delete the app data folder (see data paths) to remove the transcript library, settings and downloaded speech models"
+      ],
+      "stepsByPlatform": {
+        "windows": [
+          "Quit VidBee, then uninstall it from Windows Apps settings (per-user install, default folder %LOCALAPPDATA%\\Programs\\VidBee)",
+          "Delete %APPDATA%\\vidbee to remove transcripts, settings and downloaded speech models (back up first)"
+        ],
+        "macos": [
+          "Quit VidBee, then drag VidBee.app from /Applications to the Trash",
+          "Delete ~/Library/Application Support/vidbee to remove transcripts, settings and downloaded speech models (back up first)"
+        ]
+      },
+      "residualPaths": [
+        "~/AppData/Local/Programs/VidBee"
+      ],
+      "notes": "Transcripts and downloaded speech models can take several GB. Downloaded videos stay in the folder you picked in the app (often ~/Downloads) — AiBOX does not touch that folder."
+    },
+    "dataPaths": [
+      "~/AppData/Roaming/vidbee"
+    ],
+    "risk": {
+      "onUninstall": "转写结果、说话人标注、下载的语音模型和设置都在数据目录里，删除即丢失（模型要重新下载），建议先备份；你自己选定目录里的下载视频不会被删除。/ Transcripts, speaker labels, downloaded speech models and settings live in the data folder — deleting it loses them and forces re-downloading the models. Videos you downloaded into your own folder are not removed.",
+      "backupFirst": true
+    }
+  },
+  "locales": {
+    "base": "en",
+    "fallback": "en",
+    "packs": {
+      "en": "locales/en.json",
+      "zh-CN": "locales/zh-CN.json"
+    }
+  },
+  "guides": {
+    "en": "guides/en.md",
+    "zh-CN": "guides/zh-cn.md"
+  },
+  "dataPaths": [
+    "~/AppData/Roaming/vidbee"
+  ]
+}

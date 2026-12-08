@@ -1,0 +1,341 @@
+{
+  "id": "anarlog",
+  "name": "Anarlog",
+  "category": "productivity",
+  "version": "2.0.9",
+  "tagline": {
+    "zh-CN": "本地优先的会议笔记（原 Hyprnote）：录音转写 + 自动摘要 + 待办",
+    "en": "Local-first meeting notes (formerly Hyprnote): recording, transcript, summary, todos"
+  },
+  "icon": "icons/anarlog.png",
+  "description": {
+    "zh-CN": "本地优先的会议记录与笔记应用（前身 Hyprnote）：录制会议（麦克风 + 系统声音）→ 本地转写 → 自动摘要与待办，录音默认不出本机。摘要与问答可选本地模型或你自己的 key；需要 macOS 15+ 或 Windows 10/11。",
+    "en": "Local-first meeting notes app (formerly Hyprnote): record a meeting (microphone plus system audio), transcribe locally, then get an automatic summary and todos — recordings stay on your machine by default. Summaries and Q&A can run on a local model or your own key. Needs macOS 15+ or Windows 10/11."
+  },
+  "updatedAt": "2026-12-08T01:45:00Z",
+  "upstream": {
+    "github": [
+      {
+        "repo": "fastrepl/anarlog",
+        "tag": "desktop_v2.0.9"
+      }
+    ]
+  },
+  "runtime": {
+    "bundled": true,
+    "node": {
+      "recommended": "not required (native desktop bundle)",
+      "supported": "not required (native desktop bundle)"
+    },
+    "disallowed": [],
+    "note": "Native Rust/GPUI desktop app with bundled meeting-capture helpers. Upstream license: MIT. macOS build declares minimumSystemVersion 15.0 (upstream packaging config), so older Macs cannot install it. Recording needs Microphone + System Audio Capture permission; the calendar/contacts features ask for their own permissions."
+  },
+  "packages": [
+    {
+      "id": "anarlog-win-x64",
+      "name": "Anarlog (NSIS, win32-x64)",
+      "kind": "app",
+      "version": "2.0.9",
+      "arch": "x64",
+      "platforms": [
+        "windows"
+      ],
+      "sha256": "0a3f29c8e0244d6eb5c3bd116e8a5de29e1cc085c6bbe015e6b86e3fb33a1654",
+      "sizeBytes": 110961304,
+      "hashSource": "GitHub API release asset digest (read 2026-12-08 UTC; registry batch B). Not re-measured by a local full download.",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.9/anarlog-windows-x86_64-setup.exe",
+          "region": "global",
+          "operator": "github",
+          "note": "Official NSIS installer (x86_64)"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.9/anarlog-windows-x86_64-setup.exe",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.9/anarlog-windows-x86_64-setup.exe",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway"
+        }
+      ],
+      "dataPaths": [
+        "~/AppData/Roaming/com.hyprnote.stable"
+      ],
+      "residualPaths": [
+        "~/AppData/Local/Anarlog"
+      ],
+      "install": {
+        "type": "nsis-silent",
+        "args": [
+          "/S"
+        ],
+        "notes": "Upstream bundles with NSIS in current-user mode (productName Anarlog, mainBinaryName anarlog), so /S is a per-user silent install into %LOCALAPPDATA%\\Anarlog (no admin). The Tauri-era 1.4.x installer used the same per-user location, so an upgrade replaces it in place.",
+        "probe": {
+          "cmd": "powershell -NoProfile -Command \"Test-Path $env:LOCALAPPDATA\\Anarlog\\anarlog.exe\"",
+          "expect": "True"
+        }
+      }
+    },
+    {
+      "id": "anarlog-mac-arm64",
+      "name": "Anarlog (dmg, arm64)",
+      "kind": "app",
+      "version": "2.0.9",
+      "arch": "arm64",
+      "platforms": [
+        "macos"
+      ],
+      "sha256": "14aed5f9bf33779aac63f25f9a8ecb100c365cec51e19d5506274e8e4ef38ff1",
+      "sizeBytes": 186656805,
+      "hashSource": "GitHub API release asset digest (read 2026-12-08 UTC; registry batch B). Not re-measured by a local full download.",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.9/anarlog-macos-aarch64.dmg",
+          "region": "global",
+          "operator": "github",
+          "note": "Apple silicon dmg (macOS 15+)"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.9/anarlog-macos-aarch64.dmg",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.9/anarlog-macos-aarch64.dmg",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway"
+        }
+      ],
+      "dataPaths": [
+        "~/Library/Application Support/com.hyprnote.stable"
+      ],
+      "residualPaths": [],
+      "install": {
+        "type": "script",
+        "args": [
+          "bash",
+          "-lc",
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/14aed5f9bf33779aac63f25f9a8ecb100c365cec51e19d5506274e8e4ef38ff1.dmg\"; rm -rf \"/Applications/Anarlog.app\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+        ],
+        "notes": "Mount the dmg at a temp mountpoint, copy the contained Anarlog.app into /Applications (user-writable, no admin), detach. Requires macOS 15 or newer — the app refuses to launch on older systems.",
+        "probe": {
+          "cmd": "defaults read \"/Applications/Anarlog.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    },
+    {
+      "id": "anarlog-mac-x64",
+      "name": "Anarlog (dmg, x64)",
+      "kind": "app",
+      "version": "2.0.9",
+      "arch": "x64",
+      "platforms": [
+        "macos"
+      ],
+      "sha256": "95333064fa9cdceeab4629d85194ec129980c3bca8d69a727645eb003a340c6c",
+      "sizeBytes": 153369567,
+      "hashSource": "GitHub API release asset digest (read 2026-12-08 UTC; registry batch B). Not re-measured by a local full download.",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.9/anarlog-macos-x86_64.dmg",
+          "region": "global",
+          "operator": "github",
+          "note": "Intel dmg (macOS 15+)"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.9/anarlog-macos-x86_64.dmg",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.9/anarlog-macos-x86_64.dmg",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway"
+        }
+      ],
+      "dataPaths": [
+        "~/Library/Application Support/com.hyprnote.stable"
+      ],
+      "residualPaths": [],
+      "install": {
+        "type": "script",
+        "args": [
+          "bash",
+          "-lc",
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/95333064fa9cdceeab4629d85194ec129980c3bca8d69a727645eb003a340c6c.dmg\"; rm -rf \"/Applications/Anarlog.app\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+        ],
+        "notes": "Same dmg flow as the arm64 package (Intel build); Apple silicon machines are routed to the arm64 package by the plan resolver.",
+        "probe": {
+          "cmd": "defaults read \"/Applications/Anarlog.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    }
+  ],
+  "packageManagerOverrides": {},
+  "routes": {
+    "global": [
+      "direct-install"
+    ],
+    "cn": [
+      "proxy-install"
+    ]
+  },
+  "routePlans": {
+    "direct-install": {
+      "label": "Direct install",
+      "steps": [
+        "anarlog-win-x64",
+        "anarlog-mac-x64"
+      ]
+    },
+    "proxy-install": {
+      "label": "Proxy install (CN)",
+      "steps": [
+        "anarlog-win-x64",
+        "anarlog-mac-x64"
+      ]
+    }
+  },
+  "netConfig": {
+    "registrySources": [
+      "github-api",
+      "raw",
+      "jsdelivr"
+    ],
+    "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); hash acquisition only through these sources plus GitHub release metadata (asset digest field).",
+    "proxyGateways": [
+      {
+        "prefix": "https://ghfast.top/",
+        "status": "active",
+        "checkedAt": "2026-12-08T01:45:00Z",
+        "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL."
+      },
+      {
+        "prefix": "https://gh-proxy.com/",
+        "status": "active",
+        "checkedAt": "2026-12-08T01:45:00Z",
+        "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL."
+      }
+    ]
+  },
+  "modelProviders": {
+    "ollama": {
+      "label": "Local Ollama models (free, offline, no key)",
+      "authType": "local",
+      "configTarget": "~/.config/anarlog/anarlog.json5",
+      "configFormat": "json5",
+      "configWritable": false,
+      "getKeyUrl": "https://ollama.com/download",
+      "recommendedModels": [
+        {
+          "id": "qwen2.5:7b",
+          "name": "Qwen2.5 7B",
+          "note": "Good Chinese summaries on 8GB RAM",
+          "priceHint": "free"
+        },
+        {
+          "id": "llama3.2:3b",
+          "name": "Llama 3.2 3B",
+          "note": "Low-spec starter",
+          "priceHint": "free"
+        }
+      ],
+      "notes": "Settings → Models and providers adds a local endpoint (http://127.0.0.1:11434/v1) for summaries; transcription is already local. configTarget is AiBOX's CONFIG write location, not an Anarlog file — Anarlog keeps everything in its per-app data folder (Windows %APPDATA%\\com.hyprnote.stable, macOS ~/Library/Application Support/com.hyprnote.stable)."
+    },
+    "openai": {
+      "label": "OpenAI or any OpenAI-compatible key (optional, cloud summaries)",
+      "authType": "api-key",
+      "keyFormat": "^sk-[A-Za-z0-9_-]{16,}$",
+      "configTarget": "~/.config/anarlog/anarlog.json5",
+      "configFormat": "json5",
+      "configWritable": false,
+      "getKeyUrl": "https://platform.openai.com/api-keys",
+      "recommendedModels": [
+        {
+          "id": "gpt-5-mini",
+          "name": "GPT-5 mini",
+          "note": "Cheap meeting summaries",
+          "priceHint": "low"
+        }
+      ],
+      "notes": "Optional: paste the key under Settings → Models and providers (set the base URL to your gateway's /v1 endpoint for third-party keys). Without a provider you still get recording and local transcription."
+    }
+  },
+  "deepLinks": {
+    "console": "https://anarlog.so",
+    "docs": "https://docs.anarlog.so",
+    "tutorial": "https://aibox.im/en/apps/anarlog/"
+  },
+  "maintenance": {
+    "upgrade": {
+      "type": "rerun-dag",
+      "probe": {
+        "cmd": "defaults read \"/Applications/Anarlog.app/Contents/Info.plist\" CFBundleShortVersionString",
+        "expect": "\\d+\\.\\d+\\.\\d+"
+      },
+      "notes": "Check = local probe against the version this registry entry records; upgrade = run the newer installer/dmg over the existing install (notes, transcripts and recordings survive). Anarlog also ships its own updater (updates.anarlog.so); if it already self-updated the probe simply reports the newer string. This shared probe mirrors the macOS form; Windows verification uses its own package probe (existence)."
+    },
+    "uninstall": {
+      "steps": [
+        "Quit Anarlog, then remove the app (Windows: uninstall it from Windows Apps settings; macOS: drag Anarlog.app from /Applications to the Trash)",
+        "Delete the app data folder (see data paths) to remove notes, transcripts, recordings and the local database"
+      ],
+      "stepsByPlatform": {
+        "windows": [
+          "Quit Anarlog, then uninstall it from Windows Apps settings (per-user install into %LOCALAPPDATA%\\Anarlog)",
+          "Delete %APPDATA%\\com.hyprnote.stable to remove notes, transcripts, recordings and the local database (back up first)"
+        ],
+        "macos": [
+          "Quit Anarlog, then drag Anarlog.app from /Applications to the Trash",
+          "Delete ~/Library/Application Support/com.hyprnote.stable to remove notes, transcripts, recordings and the local database (back up first)"
+        ]
+      },
+      "residualPaths": [
+        "~/AppData/Local/Anarlog"
+      ],
+      "notes": "Recordings and transcripts are the only copy unless you exported them — they live in the data folder (upstream crates/desktop-identity/src/paths.rs resolves it as dirs::data_dir()/<bundle identifier>; notes and recordings sit under its vault subfolder)."
+    },
+    "dataPaths": [
+      "~/AppData/Roaming/com.hyprnote.stable"
+    ],
+    "risk": {
+      "onUninstall": "笔记、转写文本、录音文件与本地数据库都在数据目录里，删除即丢失（录音通常没有第二份），建议先备份或导出。/ Notes, transcripts, recordings and the local database all live in the data folder — deleting it loses them, and recordings usually have no second copy.",
+      "backupFirst": true
+    }
+  },
+  "locales": {
+    "base": "en",
+    "fallback": "en",
+    "packs": {
+      "en": "locales/en.json",
+      "zh-CN": "locales/zh-CN.json"
+    }
+  },
+  "guides": {
+    "en": "guides/en.md",
+    "zh-CN": "guides/zh-cn.md"
+  },
+  "dataPaths": [
+    "~/AppData/Roaming/com.hyprnote.stable"
+  ]
+}
