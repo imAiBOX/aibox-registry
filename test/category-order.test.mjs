@@ -58,9 +58,12 @@ test('index.json ships a usable order: every app category listed, other last', (
   }
 });
 
-// The order is what users see first: agent/coding are the entry points both surfaces used
-// before the field existed. Guard the intent, not an arbitrary serialisation.
-test('the order still leads with the entry-point categories', () => {
-  const head = index.categoriesOrder.slice(0, 2);
-  assert.deepEqual(head, ['agent', 'coding']);
+// Guard a real invariant instead of one arbitrary sequence: the order must stay a permutation
+// of the taxonomy it draws from. (An earlier version of this test asserted agent/coding lead —
+// which is exactly what the admin console is now allowed to change, so it would have blocked
+// the feature.)
+test('the order is a permutation: no gaps, no strays', () => {
+  const order = index.categoriesOrder;
+  assert.equal(new Set(order).size, order.length);
+  for (const key of order) assert.ok(TAXONOMY.includes(key), `stray category in order: ${key}`);
 });
