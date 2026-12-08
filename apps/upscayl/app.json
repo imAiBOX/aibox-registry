@@ -1,7 +1,7 @@
 {
   "id": "upscayl",
   "name": "Upscayl",
-  "category": "media",
+  "category": "image-tool",
   "version": "2.15.0",
   "description": {
     "zh-CN": "开源 AI 图片放大工具：把模糊、低分辨率的照片一键放大多倍并补回细节，内置 Real-ESRGAN 等模型，完全离线、免费、无水印，不需要任何 API key。",

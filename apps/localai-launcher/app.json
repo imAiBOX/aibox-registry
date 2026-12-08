@@ -1,7 +1,7 @@
 {
   "id": "localai-launcher",
   "name": "LocalAI Launcher",
-  "category": "local-llm",
+  "category": "local-server",
   "version": "5.2.0",
   "description": {
     "zh-CN": "LocalAI 的桌面启动器：点几下就把本地模型服务装上、跑起来，并直接打开它的 Web 界面。服务对外是 OpenAI 和 Anthropic 兼容接口，别的软件（Cursor、Continue、各种客户端）都能直接连它，模型按需下载，全部跑在本机。",

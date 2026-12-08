@@ -1,6 +1,6 @@
 {
-  "registryVersion": "2026.12.07.1",
-  "generatedAt": "2026-12-07T15:18:00Z",
+  "registryVersion": "2026.12.08.1",
+  "generatedAt": "2026-12-08T12:00:00Z",
   "note": "SSOT for AiBOX.im (aibox-site + AiBOX installer both read this repo). Data baselines were live-verified on 2026-11-09/11/12/14 (see README).",
   "apps": [
     {
@@ -917,6 +917,290 @@
         "anthropic"
       ],
       "updatedAt": "2026-12-04T00:45:00Z"
+    },
+    {
+      "id": "handy",
+      "name": "Handy",
+      "category": "audio",
+      "tagline": {
+        "zh-CN": "说话变文字的离线听写（本地模型，全局快捷键）",
+        "en": "Offline dictation — speak and the text lands wherever you type"
+      },
+      "icon": "icons/handy.png",
+      "difficulty": 2,
+      "popularity": 3,
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "status": "stable",
+      "providers": [
+        "local"
+      ],
+      "keyProviders": [],
+      "updatedAt": "2026-12-08T00:00:00Z"
+    },
+    {
+      "id": "concat",
+      "name": "Concat",
+      "category": "video",
+      "tagline": {
+        "zh-CN": "无水印无账号的开源视频剪辑（自动字幕 + 人声分离）",
+        "en": "Open-source video editor — auto captions, vocal separation, no watermark"
+      },
+      "icon": "icons/concat.png",
+      "difficulty": 3,
+      "popularity": 2,
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "status": "stable",
+      "providers": [
+        "local"
+      ],
+      "keyProviders": [],
+      "updatedAt": "2026-12-08T00:00:00Z"
+    },
+    {
+      "id": "nextai-translator",
+      "name": "NextAI Translator",
+      "category": "translate",
+      "tagline": {
+        "zh-CN": "划词/截图即译的桌面翻译器（OpenAI 兼容，一个 key 通吃）",
+        "en": "Select-and-translate desktop translator (OpenAI-compatible, one key)"
+      },
+      "icon": "icons/nextai-translator.png",
+      "difficulty": 2,
+      "popularity": 3,
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "status": "stable",
+      "providers": [
+        "openai",
+        "openrouter"
+      ],
+      "keyProviders": [
+        "openai",
+        "openrouter"
+      ],
+      "updatedAt": "2026-12-08T00:00:00Z"
+    },
+    {
+      "id": "meetily",
+      "name": "Meetily",
+      "category": "notes",
+      "tagline": {
+        "zh-CN": "会议录音→实时转写→自动纪要（默认全本地，音视频不出机）",
+        "en": "Meeting recorder with local transcription and auto summaries"
+      },
+      "icon": "icons/meetily.png",
+      "difficulty": 3,
+      "popularity": 3,
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "status": "stable",
+      "providers": [
+        "ollama",
+        "openai"
+      ],
+      "keyProviders": [
+        "openai"
+      ],
+      "updatedAt": "2026-12-08T00:00:00Z"
+    },
+    {
+      "id": "open-webui-desktop",
+      "name": "Open WebUI Desktop",
+      "category": "local-server",
+      "tagline": {
+        "zh-CN": "把开源的 Open WebUI 装成本机应用：文档问答 + 知识库 + 多模型聊天",
+        "en": "The open-source Open WebUI as a desktop app: document chat, knowledge base, many models"
+      },
+      "icon": "icons/open-webui-desktop.png",
+      "difficulty": 3,
+      "popularity": 4,
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "status": "stable",
+      "providers": [
+        "ollama",
+        "openai"
+      ],
+      "keyProviders": [
+        "openai"
+      ],
+      "updatedAt": "2026-12-08T00:00:00Z"
+    },
+    {
+      "id": "vidbee",
+      "name": "VidBee",
+      "category": "video",
+      "tagline": {
+        "zh-CN": "视频/音频 → 可搜索文字库：本地转写、摘要、翻译、问答",
+        "en": "Video/audio into a searchable text library: local transcription, summaries, translation"
+      },
+      "icon": "icons/vidbee.png",
+      "difficulty": 3,
+      "popularity": 2,
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "status": "stable",
+      "providers": [
+        "ollama",
+        "openai"
+      ],
+      "keyProviders": [
+        "openai"
+      ],
+      "updatedAt": "2026-12-08T00:00:00Z"
+    },
+    {
+      "id": "toonflow",
+      "name": "Toonflow",
+      "category": "video",
+      "tagline": {
+        "zh-CN": "AI 短剧/漫剧创作工作台：剧本 → 分镜 → 出图出片，无限画布",
+        "en": "AI short-drama studio: script → storyboard → images and video on an infinite canvas"
+      },
+      "icon": "icons/toonflow.png",
+      "difficulty": 4,
+      "popularity": 2,
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "status": "stable",
+      "providers": [
+        "openai",
+        "ollama"
+      ],
+      "keyProviders": [
+        "openai"
+      ],
+      "updatedAt": "2026-12-08T00:00:00Z"
+    },
+    {
+      "id": "anarlog",
+      "name": "Anarlog",
+      "category": "notes",
+      "tagline": {
+        "zh-CN": "本地优先的会议笔记（原 Hyprnote）：录音转写 + 自动摘要 + 待办",
+        "en": "Local-first meeting notes (formerly Hyprnote): recording, transcript, summary, todos"
+      },
+      "icon": "icons/anarlog.png",
+      "difficulty": 3,
+      "popularity": 2,
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "status": "stable",
+      "providers": [
+        "ollama",
+        "openai"
+      ],
+      "keyProviders": [
+        "openai"
+      ],
+      "updatedAt": "2026-12-08T00:00:00Z"
+    },
+    {
+      "id": "upscayl",
+      "name": "Upscayl",
+      "category": "image-tool",
+      "tagline": {
+        "zh-CN": "糊图变清晰：一键 AI 放大（离线免费，无需 key）",
+        "en": "Turn blurry photos sharp with one-click AI upscaling (offline, free, no key)"
+      },
+      "icon": "icons/upscayl.png",
+      "difficulty": 1,
+      "popularity": 4,
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "status": "stable",
+      "providers": [
+        "local"
+      ],
+      "keyProviders": [],
+      "updatedAt": "2026-12-08T00:00:00Z"
+    },
+    {
+      "id": "chainner",
+      "name": "chaiNNer",
+      "category": "image-tool",
+      "tagline": {
+        "zh-CN": "节点式图像后期：批量放大/去噪/修复，拖一条链跑完",
+        "en": "Node-based image post-processing: batch upscale, denoise and restore with one chain"
+      },
+      "icon": "icons/chainner.png",
+      "difficulty": 4,
+      "popularity": 3,
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "status": "stable",
+      "providers": [
+        "local"
+      ],
+      "keyProviders": [],
+      "updatedAt": "2026-12-08T00:00:00Z"
+    },
+    {
+      "id": "localai-launcher",
+      "name": "LocalAI Launcher",
+      "category": "local-server",
+      "tagline": {
+        "zh-CN": "本地模型服务：OpenAI/Anthropic 兼容接口，装完就能给别的软件当后端",
+        "en": "A local model server with OpenAI/Anthropic-compatible APIs for your other tools"
+      },
+      "icon": "icons/localai-launcher.png",
+      "difficulty": 3,
+      "popularity": 2,
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "status": "stable",
+      "providers": [
+        "local",
+        "openai"
+      ],
+      "keyProviders": [],
+      "updatedAt": "2026-12-08T00:00:00Z"
+    },
+    {
+      "id": "unsloth-desktop",
+      "name": "Unsloth Desktop",
+      "category": "local-llm",
+      "tagline": {
+        "zh-CN": "本地跑模型 + 微调（Unsloth 官方桌面端，轻量客户端）",
+        "en": "Run and fine-tune models locally (Unsloth's official desktop client)"
+      },
+      "icon": "icons/unsloth-desktop.png",
+      "difficulty": 3,
+      "popularity": 3,
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "status": "stable",
+      "providers": [
+        "local"
+      ],
+      "keyProviders": [],
+      "updatedAt": "2026-12-08T00:00:00Z"
     }
   ]
 }

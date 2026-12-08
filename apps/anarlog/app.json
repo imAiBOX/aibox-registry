@@ -1,7 +1,7 @@
 {
   "id": "anarlog",
   "name": "Anarlog",
-  "category": "productivity",
+  "category": "notes",
   "version": "2.0.9",
   "tagline": {
     "zh-CN": "本地优先的会议笔记（原 Hyprnote）：录音转写 + 自动摘要 + 待办",

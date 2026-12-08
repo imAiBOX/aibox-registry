@@ -54,16 +54,22 @@
               "agent",
               "chat",
               "local-llm",
+              "local-server",
               "coding",
               "devtool",
               "knowledge",
               "media",
+              "audio",
+              "video",
+              "image-tool",
+              "notes",
+              "translate",
               "automation",
               "productivity",
               "utility",
               "other"
             ],
-            "description": "Taxonomy sized for 50-100 apps. agent — autonomous AI assistants/agents that run tasks for you; chat — desktop chat clients that converse with one or more LLMs; local-llm — local model runtimes and inference servers; coding — coding assistants and code-generation tools; devtool — developer tooling and build/infra utilities; knowledge — knowledge-base and RAG tools; media — image, audio and video creation; automation — workflow and task automation; productivity — office and personal-productivity suites; utility — general-purpose system and everyday utilities; other — fallback when nothing else fits."
+            "description": "Taxonomy sized for 50-100 apps. agent — autonomous AI assistants/agents that run tasks for you; chat — desktop chat clients that converse with one or more LLMs; local-llm — local model runtimes and inference engines; local-server — self-hosted AI servers/backends you run on your own machine; coding — coding assistants and code-generation tools; devtool — developer tooling and build/infra utilities; knowledge — knowledge-base and RAG tools; media — general creative/media suites that span several kinds; audio — dictation, speech-to-text and audio processing; video — video editing, download and short-drama generation; image-tool — image upscaling, restoration and node-based image pipelines; notes — meeting notes, transcription and personal note-taking; translate — translation and language tools; automation — workflow and task automation; productivity — office and personal-productivity suites; utility — general-purpose system and everyday utilities; other — fallback when nothing else fits."
           },
           "tagline": {
             "type": "object",

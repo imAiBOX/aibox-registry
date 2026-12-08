@@ -1,7 +1,7 @@
 {
   "id": "nextai-translator",
   "name": "NextAI Translator",
-  "category": "utility",
+  "category": "translate",
   "version": "0.6.80",
   "updatedAt": "2026-12-06T17:58:45Z",
   "description": {

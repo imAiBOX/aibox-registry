@@ -85,3 +85,25 @@ test('the taxonomy is not collapsed: apps land in more than one category', () =>
   const used = new Set(apps.map(({ doc }) => doc.category));
   assert.ok(used.size >= 5, `expected a spread of categories, got ${[...used].join(', ')}`);
 });
+
+// A value added to the enum but used by nothing is dead taxonomy: it shows up in the site's
+// category chips/filter with zero results. Every domain bucket must earn its place.
+test('every domain-specific bucket is used by at least one app', () => {
+  const used = new Set(apps.map(({ doc }) => doc.category));
+  const domain = ['audio', 'video', 'image-tool', 'notes', 'translate', 'local-server'];
+  const dead = domain.filter((v) => !used.has(v));
+  assert.deepEqual(dead, [], `taxonomy values with no app behind them: ${dead.join(', ')}`);
+});
+
+// The enum is single-sourced, so a new value is easy to add — and easy to leave unexplained in
+// the schema descriptions that both the site editors and app authors read as the definition.
+test('every taxonomy value is explained in both schema descriptions', () => {
+  const read = (label, schema, pointer) => {
+    const desc = pointer(schema)?.description;
+    assert.equal(typeof desc, 'string', `${label}: category description missing`);
+    const undocumented = TAXONOMY.filter((v) => !new RegExp(`(^|[^a-z-])${v}([^a-z-]|$)`).test(desc));
+    assert.deepEqual(undocumented, [], `${label}: taxonomy values with no explanation`);
+  };
+  read('schemas/app.schema.json', appSchema, (s) => s.properties.category);
+  read('schemas/index.schema.json', indexSchema, (s) => s.properties.apps.items.properties.category);
+});

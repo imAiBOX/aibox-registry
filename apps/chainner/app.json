@@ -1,7 +1,7 @@
 {
   "id": "chainner",
   "name": "chaiNNer",
-  "category": "media",
+  "category": "image-tool",
   "version": "0.26.1",
   "description": {
     "zh-CN": "节点式图像处理流水线：把放大、去噪、修复、色彩调整拖成一条链，一次批量跑几百张图。自带 AI 放大能力，模型从 OpenModelDB 按需下载，全部本地运行、免费、无需 API key。",

@@ -1,7 +1,7 @@
 {
   "id": "open-webui-desktop",
   "name": "Open WebUI Desktop",
-  "category": "chat",
+  "category": "local-server",
   "version": "0.1.4",
   "tagline": {
     "zh-CN": "把开源的 Open WebUI 装成本机应用：文档问答 + 知识库 + 多模型聊天",

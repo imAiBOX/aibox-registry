@@ -1,7 +1,7 @@
 {
   "id": "vidbee",
   "name": "VidBee",
-  "category": "media",
+  "category": "video",
   "version": "2.6.0",
   "tagline": {
     "zh-CN": "视频/音频 → 可搜索文字库：本地转写、摘要、翻译、问答",
