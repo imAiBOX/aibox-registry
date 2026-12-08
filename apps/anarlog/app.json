@@ -2,7 +2,7 @@
   "id": "anarlog",
   "name": "Anarlog",
   "category": "notes",
-  "version": "2.0.9",
+  "version": "2.0.10",
   "tagline": {
     "zh-CN": "本地优先的会议笔记（原 Hyprnote）：录音转写 + 自动摘要 + 待办",
     "en": "Local-first meeting notes (formerly Hyprnote): recording, transcript, summary, todos"
@@ -12,12 +12,12 @@
     "zh-CN": "本地优先的会议记录与笔记应用（前身 Hyprnote）：录制会议（麦克风 + 系统声音）→ 本地转写 → 自动摘要与待办，录音默认不出本机。摘要与问答可选本地模型或你自己的 key；需要 macOS 15+ 或 Windows 10/11。",
     "en": "Local-first meeting notes app (formerly Hyprnote): record a meeting (microphone plus system audio), transcribe locally, then get an automatic summary and todos — recordings stay on your machine by default. Summaries and Q&A can run on a local model or your own key. Needs macOS 15+ or Windows 10/11."
   },
-  "updatedAt": "2026-12-08T01:45:00Z",
+  "updatedAt": "2026-12-08T07:45:01Z",
   "upstream": {
     "github": [
       {
         "repo": "fastrepl/anarlog",
-        "tag": "desktop_v2.0.9"
+        "tag": "desktop_v2.0.10"
       }
     ]
   },
@@ -35,32 +35,32 @@
       "id": "anarlog-win-x64",
       "name": "Anarlog (NSIS, win32-x64)",
       "kind": "app",
-      "version": "2.0.9",
+      "version": "2.0.10",
       "arch": "x64",
       "platforms": [
         "windows"
       ],
-      "sha256": "0a3f29c8e0244d6eb5c3bd116e8a5de29e1cc085c6bbe015e6b86e3fb33a1654",
-      "sizeBytes": 110961304,
-      "hashSource": "GitHub API release asset digest (read 2026-12-08 UTC; registry batch B). Not re-measured by a local full download.",
+      "sha256": "822046c149dbd6b2821c6edcc36b20d827e2561b7500ea9f96b169127b9e40bd",
+      "sizeBytes": 110992456,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-08 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.9/anarlog-windows-x86_64-setup.exe",
+          "url": "https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.10/anarlog-windows-x86_64-setup.exe",
           "region": "global",
           "operator": "github",
           "note": "Official NSIS installer (x86_64)"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.9/anarlog-windows-x86_64-setup.exe",
+          "url": "https://ghfast.top/https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.10/anarlog-windows-x86_64-setup.exe",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.9/anarlog-windows-x86_64-setup.exe",
+          "url": "https://gh-proxy.com/https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.10/anarlog-windows-x86_64-setup.exe",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
@@ -88,32 +88,32 @@
       "id": "anarlog-mac-arm64",
       "name": "Anarlog (dmg, arm64)",
       "kind": "app",
-      "version": "2.0.9",
+      "version": "2.0.10",
       "arch": "arm64",
       "platforms": [
         "macos"
       ],
-      "sha256": "14aed5f9bf33779aac63f25f9a8ecb100c365cec51e19d5506274e8e4ef38ff1",
-      "sizeBytes": 186656805,
-      "hashSource": "GitHub API release asset digest (read 2026-12-08 UTC; registry batch B). Not re-measured by a local full download.",
+      "sha256": "cb62673ceb7081b4c295694630d958497459027fedb8a119c8ccc1ffbb54a614",
+      "sizeBytes": 186617402,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-08 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.9/anarlog-macos-aarch64.dmg",
+          "url": "https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.10/anarlog-macos-aarch64.dmg",
           "region": "global",
           "operator": "github",
           "note": "Apple silicon dmg (macOS 15+)"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.9/anarlog-macos-aarch64.dmg",
+          "url": "https://ghfast.top/https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.10/anarlog-macos-aarch64.dmg",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.9/anarlog-macos-aarch64.dmg",
+          "url": "https://gh-proxy.com/https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.10/anarlog-macos-aarch64.dmg",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
@@ -128,7 +128,7 @@
         "args": [
           "bash",
           "-lc",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/14aed5f9bf33779aac63f25f9a8ecb100c365cec51e19d5506274e8e4ef38ff1.dmg\"; rm -rf \"/Applications/Anarlog.app\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/cb62673ceb7081b4c295694630d958497459027fedb8a119c8ccc1ffbb54a614.dmg\"; rm -rf \"/Applications/Anarlog.app\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "Mount the dmg at a temp mountpoint, copy the contained Anarlog.app into /Applications (user-writable, no admin), detach. Requires macOS 15 or newer — the app refuses to launch on older systems.",
         "probe": {
@@ -141,32 +141,32 @@
       "id": "anarlog-mac-x64",
       "name": "Anarlog (dmg, x64)",
       "kind": "app",
-      "version": "2.0.9",
+      "version": "2.0.10",
       "arch": "x64",
       "platforms": [
         "macos"
       ],
-      "sha256": "95333064fa9cdceeab4629d85194ec129980c3bca8d69a727645eb003a340c6c",
-      "sizeBytes": 153369567,
-      "hashSource": "GitHub API release asset digest (read 2026-12-08 UTC; registry batch B). Not re-measured by a local full download.",
+      "sha256": "9770a201c88b171e124ebbb46caf638075cf32977bf5d9fba6d767dd38de3572",
+      "sizeBytes": 154002407,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-08 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.9/anarlog-macos-x86_64.dmg",
+          "url": "https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.10/anarlog-macos-x86_64.dmg",
           "region": "global",
           "operator": "github",
           "note": "Intel dmg (macOS 15+)"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.9/anarlog-macos-x86_64.dmg",
+          "url": "https://ghfast.top/https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.10/anarlog-macos-x86_64.dmg",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.9/anarlog-macos-x86_64.dmg",
+          "url": "https://gh-proxy.com/https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.10/anarlog-macos-x86_64.dmg",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
@@ -181,7 +181,7 @@
         "args": [
           "bash",
           "-lc",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/95333064fa9cdceeab4629d85194ec129980c3bca8d69a727645eb003a340c6c.dmg\"; rm -rf \"/Applications/Anarlog.app\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/9770a201c88b171e124ebbb46caf638075cf32977bf5d9fba6d767dd38de3572.dmg\"; rm -rf \"/Applications/Anarlog.app\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "Same dmg flow as the arm64 package (Intel build); Apple silicon machines are routed to the arm64 package by the plan resolver.",
         "probe": {
