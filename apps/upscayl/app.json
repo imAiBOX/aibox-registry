@@ -1,0 +1,266 @@
+{
+  "id": "upscayl",
+  "name": "Upscayl",
+  "category": "media",
+  "version": "2.15.0",
+  "description": {
+    "zh-CN": "开源 AI 图片放大工具：把模糊、低分辨率的照片一键放大多倍并补回细节，内置 Real-ESRGAN 等模型，完全离线、免费、无水印，不需要任何 API key。",
+    "en": "Open-source AI image upscaler: blow up a blurry or low-resolution photo several times and rebuild detail with the bundled Real-ESRGAN-family models — free, offline, watermark-free and no API key."
+  },
+  "updatedAt": "2026-12-08T09:45:00Z",
+  "tagline": {
+    "zh-CN": "糊图变清晰：一键 AI 放大（离线免费，无需 key）",
+    "en": "Turn blurry photos sharp with one-click AI upscaling (offline, free, no key)"
+  },
+  "icon": "icons/upscayl.png",
+  "upstream": {
+    "github": [
+      {
+        "repo": "upscayl/upscayl",
+        "tag": "v2.15.0"
+      }
+    ]
+  },
+  "runtime": {
+    "bundled": true,
+    "node": {
+      "recommended": "not required (Electron bundle ships its own runtime)",
+      "supported": "not required (Electron bundle ships its own runtime)"
+    },
+    "disallowed": [],
+    "note": "Electron app (appId org.upscayl.Upscayl, productName Upscayl); the macOS build declares minimumSystemVersion 12.0.0 and the dmg is a universal (x64 + arm64) build (package.json build.mac, measured 2026-12-08). Upscaling runs on bundled NCNN binaries, so a working Vulkan graphics driver is what makes it fast — with an old or missing Vulkan driver the processing step fails instead of falling back. Upstream timing (measured 2026-12-08): the latest release is still v2.15.0 from 2024-12-25 (~713 days old) while commits continue, so this is packaged as a stable older build, not an abandoned project."
+  },
+  "packages": [
+    {
+      "id": "upscayl-win-x64",
+      "name": "Upscayl (NSIS, win32-x64)",
+      "kind": "app",
+      "version": "2.15.0",
+      "arch": "x64",
+      "platforms": [
+        "windows"
+      ],
+      "hashSource": "This release ships no checksums and the GitHub API returns no asset digest for it (pre-digest-era release) — full download and sha256 measured locally on 2026-12-08; the measured byte count equals the API sizeBytes exactly.",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/upscayl/upscayl/releases/download/v2.15.0/upscayl-2.15.0-win.exe",
+          "region": "global",
+          "operator": "github",
+          "note": "Official electron-builder NSIS installer"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/upscayl/upscayl/releases/download/v2.15.0/upscayl-2.15.0-win.exe",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway (measured 2026-12-08 from the build network: connect timeout on this app's assets — the client falls back to the next channel)"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/upscayl/upscayl/releases/download/v2.15.0/upscayl-2.15.0-win.exe",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway (measured 206 + matching bytes on 2026-12-08)"
+        }
+      ],
+      "sha256": "5dd7f58abafae2907fede489324a074cb6959a93c5714f3d0609650ab942ff3c",
+      "sizeBytes": 260912662,
+      "install": {
+        "type": "nsis-silent",
+        "args": [
+          "/S",
+          "/allusers"
+        ],
+        "notes": "electron-builder NSIS with oneClick false / perMachine true / allowElevation true (package.json build.nsis, measured 2026-12-08) → machine-wide install into C:\\Program Files\\Upscayl, so an administrator prompt appears; a machine-level install also means a non-admin account cannot complete it. /S plus /allusers is the assisted-NSIS silent form (same shape as the 5ire manifest, verified there on a real Windows machine 2026-11-19); this app's silent run has not yet been verified on a real machine. The exe name follows productName: Upscayl.exe.",
+        "probe": {
+          "cmd": "powershell -NoProfile -Command \"Test-Path 'C:\\Program Files\\Upscayl\\Upscayl.exe'\"",
+          "expect": "True"
+        }
+      }
+    },
+    {
+      "id": "upscayl-mac-universal",
+      "name": "Upscayl (dmg, universal)",
+      "kind": "app",
+      "version": "2.15.0",
+      "arch": "universal",
+      "platforms": [
+        "macos"
+      ],
+      "hashSource": "This release ships no checksums and the GitHub API returns no asset digest for it (pre-digest-era release) — full download and sha256 measured locally on 2026-12-08; the measured byte count equals the API sizeBytes exactly.",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/upscayl/upscayl/releases/download/v2.15.0/upscayl-2.15.0-mac.dmg",
+          "region": "global",
+          "operator": "github",
+          "note": "Official universal dmg (contains Upscayl.app)"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/upscayl/upscayl/releases/download/v2.15.0/upscayl-2.15.0-mac.dmg",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway (measured 2026-12-08 from the build network: connect timeout on this app's assets — the client falls back to the next channel)"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/upscayl/upscayl/releases/download/v2.15.0/upscayl-2.15.0-mac.dmg",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway (measured 206 + matching bytes on 2026-12-08)"
+        }
+      ],
+      "sha256": "0e53c9ee8c1800cb3e2ce0f574e4e1a35a51945e19ff2b93f33928bbd7fd4c5a",
+      "sizeBytes": 385264901,
+      "install": {
+        "type": "script",
+        "args": [
+          "bash",
+          "-lc",
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/0e53c9ee8c1800cb3e2ce0f574e4e1a35a51945e19ff2b93f33928bbd7fd4c5a.dmg\"; rm -rf \"/Applications/Upscayl.app\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+        ],
+        "notes": "Universal dmg (build.mac target dmg arch universal) containing a single Upscayl.app: mount at a temp mountpoint, drop any previous copy, copy the bundle into /Applications (user-writable, no admin), detach. The old copy is removed first so a reinstall does not nest bundles.",
+        "probe": {
+          "cmd": "defaults read \"/Applications/Upscayl.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    }
+  ],
+  "packageManagerOverrides": {},
+  "routes": {
+    "global": [
+      "direct-install"
+    ],
+    "cn": [
+      "proxy-install"
+    ]
+  },
+  "routePlans": {
+    "direct-install": {
+      "label": "Direct install",
+      "steps": [
+        "upscayl-win-x64",
+        "upscayl-mac-universal"
+      ]
+    },
+    "proxy-install": {
+      "label": "Proxy install (CN)",
+      "steps": [
+        "upscayl-win-x64",
+        "upscayl-mac-universal"
+      ]
+    }
+  },
+  "netConfig": {
+    "registrySources": [
+      "github-api",
+      "raw",
+      "jsdelivr"
+    ],
+    "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); hash acquisition only through these sources plus GitHub release metadata. This release carries no upstream digest, so the hashes above come from a full download of the official asset.",
+    "proxyGateways": [
+      {
+        "prefix": "https://ghfast.top/",
+        "status": "degraded",
+        "checkedAt": "2026-12-08T09:40:00Z",
+        "note": "Measured 2026-12-08 while packaging this app: connect timeout (>70s, HTTP 000) on both this app's Windows and macOS assets. Kept in the channel list because the daily CI probe re-measures it, and the client falls through to the next channel."
+      },
+      {
+        "prefix": "https://gh-proxy.com/",
+        "status": "active",
+        "checkedAt": "2026-12-08T09:40:00Z",
+        "note": "Measured 2026-12-08: HTTP 206 with matching bytes for this app's assets."
+      }
+    ]
+  },
+  "modelProviders": {
+    "local": {
+      "label": "Bundled models (free, offline, no key)",
+      "authType": "local",
+      "configTarget": "~/.config/upscayl/upscayl.json5",
+      "configFormat": "none",
+      "configWritable": false,
+      "recommendedModels": [
+        {
+          "id": "upscayl-standard-4x",
+          "name": "Upscayl Standard 4x",
+          "note": "Default general-purpose model shipped with the app",
+          "priceHint": "free"
+        },
+        {
+          "id": "upscayl-ultrasharp-4x",
+          "name": "UltraSharp 4x",
+          "note": "Extra detail on real photos",
+          "priceHint": "free"
+        },
+        {
+          "id": "remacri-4x",
+          "name": "Remacri 4x",
+          "note": "Good on textures and artwork",
+          "priceHint": "free"
+        }
+      ],
+      "notes": "Upscayl needs no key at all: the upscaling models ship inside the app and run locally. The UI keeps its settings in the Electron user data folder (Local Storage), not in a plain JSON file — configTarget is only AiBOX's CONFIG write location and AiBOX never writes this app."
+    }
+  },
+  "deepLinks": {
+    "console": "https://upscayl.org/",
+    "docs": "https://github.com/upscayl/upscayl/tree/main/docs",
+    "tutorial": "https://aibox.im/en/apps/upscayl/"
+  },
+  "maintenance": {
+    "upgrade": {
+      "type": "rerun-dag",
+      "probe": {
+        "cmd": "powershell -NoProfile -Command \"Test-Path 'C:\\Program Files\\Upscayl\\Upscayl.exe'\"",
+        "expect": "True"
+      },
+      "notes": "Run the newer official installer over the existing install (an administrator prompt appears, machine-wide target); settings survive. This one probe mirrors the Windows form — macOS uses defaults read \"/Applications/Upscayl.app/Contents/Info.plist\" CFBundleShortVersionString. Upstream has not published a release since v2.15.0 (2024-12-25), so until that changes the daily drift check has nothing newer to report."
+    },
+    "uninstall": {
+      "steps": [
+        "Quit Upscayl, then remove the app (Windows: Apps settings or the Start menu uninstaller; macOS: move Upscayl.app from /Applications to the Trash)",
+        "Delete the user data folder (see data paths) if you also want the app's settings and window state gone"
+      ],
+      "stepsByPlatform": {
+        "windows": [
+          "Uninstall from Windows Apps settings (or the Upscayl entry in the Start menu) — it is a machine-wide install in C:\\Program Files\\Upscayl, so the uninstaller asks for administrator rights",
+          "Check C:\\Program Files\\Upscayl is gone; custom models you copied into its models folder are deleted with it, so back them up first",
+          "Delete %APPDATA%\\upscayl to clear settings and cached state"
+        ],
+        "macos": [
+          "Quit Upscayl, then drag Upscayl.app from /Applications to the Trash (the dmg has no uninstaller)",
+          "Delete ~/Library/Application Support/upscayl to clear settings and cached state"
+        ]
+      },
+      "residualPaths": [
+        "~/AppData/Roaming/upscayl",
+        "~/Library/Application Support/upscayl"
+      ],
+      "notes": "The program folder itself is not user data but it does hold downloadable/custom models: anything you dropped into the install's models directory is removed by the uninstaller. Back up custom models before uninstalling."
+    },
+    "dataPaths": [
+      "~/AppData/Roaming/upscayl",
+      "~/Library/Application Support/upscayl"
+    ],
+    "risk": {
+      "onUninstall": "已处理/上传的图片不留在应用里，但自定义模型别放安装目录——卸载会连模型一起删掉；界面设置存在数据目录，删掉就恢复默认。 / Your images are not stored by the app, but custom models placed inside the install folder are deleted by the uninstaller, and settings in the data folder are lost when you clear it.",
+      "backupFirst": true
+    }
+  },
+  "locales": {
+    "base": "en",
+    "fallback": "en",
+    "packs": {
+      "en": "locales/en.json",
+      "zh-CN": "locales/zh-CN.json"
+    }
+  },
+  "guides": {
+    "en": "guides/en.md",
+    "zh-CN": "guides/zh-cn.md"
+  }
+}

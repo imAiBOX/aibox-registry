@@ -1,0 +1,258 @@
+{
+  "id": "chainner",
+  "name": "chaiNNer",
+  "category": "media",
+  "version": "0.26.1",
+  "description": {
+    "zh-CN": "节点式图像处理流水线：把放大、去噪、修复、色彩调整拖成一条链，一次批量跑几百张图。自带 AI 放大能力，模型从 OpenModelDB 按需下载，全部本地运行、免费、无需 API key。",
+    "en": "Node-based image processing pipeline: wire upscaling, denoising, restoration and colour steps into one chain and run it over hundreds of images. Ships AI upscaling, pulls models from OpenModelDB on demand, and runs entirely on your machine — free, no API key."
+  },
+  "updatedAt": "2026-12-08T09:45:00Z",
+  "tagline": {
+    "zh-CN": "节点式图像后期：批量放大/去噪/修复，拖一条链跑完",
+    "en": "Node-based image post-processing: batch upscale, denoise and restore with one chain"
+  },
+  "icon": "icons/chainner.png",
+  "upstream": {
+    "github": [
+      {
+        "repo": "chaiNNer-org/chaiNNer",
+        "tag": "v0.26.1"
+      }
+    ]
+  },
+  "runtime": {
+    "bundled": true,
+    "node": {
+      "recommended": "not required (Electron bundle ships its own runtime)",
+      "supported": "not required (Electron bundle ships its own runtime)"
+    },
+    "disallowed": [],
+    "note": "Electron + Python app (productName chaiNNer, appId app.chainner). The Python backend ships inside the app, but the first time you use a node it asks to install its Python dependencies (PyTorch and friends) — that download needs internet and is measured in gigabytes, and models are fetched from OpenModelDB on demand. This makes chaiNNer noticeably harder than a point-and-click upscaler: expect a real first-run setup, and a GPU (CUDA / Metal) for acceptable speed."
+  },
+  "packages": [
+    {
+      "id": "chainner-win-x64",
+      "name": "chaiNNer (Squirrel setup, win32-x64)",
+      "kind": "app",
+      "version": "0.26.1",
+      "arch": "x64",
+      "platforms": [
+        "windows"
+      ],
+      "hashSource": "GitHub API release asset digest (read 2026-12-08 from the v0.26.1 asset list, sha256 field)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/chaiNNer-org/chaiNNer/releases/download/v0.26.1/chaiNNer-0.26.1-windows-setup.exe",
+          "region": "global",
+          "operator": "github",
+          "note": "Official Windows setup (Electron Forge maker-squirrel)"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/chaiNNer-org/chaiNNer/releases/download/v0.26.1/chaiNNer-0.26.1-windows-setup.exe",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway (measured 2026-12-08 from the build network: connect timeout on this app's assets — the client falls back to the next channel)"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/chaiNNer-org/chaiNNer/releases/download/v0.26.1/chaiNNer-0.26.1-windows-setup.exe",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway (measured 206 + matching bytes on 2026-12-08)"
+        }
+      ],
+      "sha256": "03301c9addc5591ec54ec3053302470e67274fd788a852256332ac74eba07e2f",
+      "sizeBytes": 157438976,
+      "install": {
+        "type": "nsis-silent",
+        "args": [
+          "/S"
+        ],
+        "notes": "Not NSIS: forge.config.js uses @electron-forge/maker-squirrel with name = productName (chaiNNer), so the .exe is a Squirrel.Windows setup that installs per-user into %LOCALAPPDATA%\\chaiNNer with no UAC, creates the Start-menu shortcut and keeps app-<version> folders next to chaiNNer.exe. /S is the silent switch for this maker (the Squirrel-shaped dyad installer, same maker, was verified on a real Windows machine 2026-11-19: silent exit 0, %LOCALAPPDATA%\\dyad\\dyad.exe present). Squirrel starts the app once after installing, so a chaiNNer window may open by itself at the end of the install.",
+        "probe": {
+          "cmd": "powershell -NoProfile -Command \"Test-Path $env:LOCALAPPDATA\\chaiNNer\\chaiNNer.exe\"",
+          "expect": "True"
+        }
+      }
+    },
+    {
+      "id": "chainner-mac-universal",
+      "name": "chaiNNer (dmg, universal)",
+      "kind": "app",
+      "version": "0.26.1",
+      "arch": "universal",
+      "platforms": [
+        "macos"
+      ],
+      "hashSource": "GitHub API release asset digest (read 2026-12-08 from the v0.26.1 asset list, sha256 field)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/chaiNNer-org/chaiNNer/releases/download/v0.26.1/chaiNNer-0.26.1-macos-universal.dmg",
+          "region": "global",
+          "operator": "github",
+          "note": "Official universal dmg (Apple silicon + Intel, contains chaiNNer.app)"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/chaiNNer-org/chaiNNer/releases/download/v0.26.1/chaiNNer-0.26.1-macos-universal.dmg",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway (measured 2026-12-08 from the build network: connect timeout on this app's assets — the client falls back to the next channel)"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/chaiNNer-org/chaiNNer/releases/download/v0.26.1/chaiNNer-0.26.1-macos-universal.dmg",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway (measured 206 + matching bytes on 2026-12-08)"
+        }
+      ],
+      "sha256": "b71538607e05bbce8f000bdfedd73f7817600436c15ce9a6e0f79bfe7e7fd463",
+      "sizeBytes": 178589358,
+      "install": {
+        "type": "script",
+        "args": [
+          "bash",
+          "-lc",
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/b71538607e05bbce8f000bdfedd73f7817600436c15ce9a6e0f79bfe7e7fd463.dmg\"; rm -rf \"/Applications/chaiNNer.app\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+        ],
+        "notes": "Universal dmg made by @electron-forge/maker-dmg containing a single chaiNNer.app: mount at a temp mountpoint, drop any previous copy, copy the bundle into /Applications (user-writable, no admin), detach. The forge config signs and notarizes when the Apple credentials are present in CI; if Gatekeeper still complains, right-click → Open once.",
+        "probe": {
+          "cmd": "defaults read \"/Applications/chaiNNer.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    }
+  ],
+  "packageManagerOverrides": {},
+  "routes": {
+    "global": [
+      "direct-install"
+    ],
+    "cn": [
+      "proxy-install"
+    ]
+  },
+  "routePlans": {
+    "direct-install": {
+      "label": "Direct install",
+      "steps": [
+        "chainner-win-x64",
+        "chainner-mac-universal"
+      ]
+    },
+    "proxy-install": {
+      "label": "Proxy install (CN)",
+      "steps": [
+        "chainner-win-x64",
+        "chainner-mac-universal"
+      ]
+    }
+  },
+  "netConfig": {
+    "registrySources": [
+      "github-api",
+      "raw",
+      "jsdelivr"
+    ],
+    "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); hash acquisition only through these sources plus GitHub release metadata (this release publishes sha256 digests in the GitHub API).",
+    "proxyGateways": [
+      {
+        "prefix": "https://ghfast.top/",
+        "status": "degraded",
+        "checkedAt": "2026-12-08T09:40:00Z",
+        "note": "Measured 2026-12-08 while packaging this app: connect timeout (>70s, HTTP 000) on this app's assets. Kept in the channel list because the daily CI probe re-measures it, and the client falls through to the next channel."
+      },
+      {
+        "prefix": "https://gh-proxy.com/",
+        "status": "active",
+        "checkedAt": "2026-12-08T09:40:00Z",
+        "note": "Measured 2026-12-08: HTTP 206 with matching bytes for this app's macos-universal dmg."
+      }
+    ]
+  },
+  "modelProviders": {
+    "local": {
+      "label": "Local models (OpenModelDB, free, offline)",
+      "authType": "local",
+      "configTarget": "~/.config/chainner/chainner.json5",
+      "configFormat": "none",
+      "configWritable": false,
+      "recommendedModels": [
+        {
+          "id": "4x-ultrasharp",
+          "name": "4x UltraSharp",
+          "note": "Popular general photo upscaler on OpenModelDB",
+          "priceHint": "free"
+        },
+        {
+          "id": "2x-realplksr",
+          "name": "2x RealPLKSR",
+          "note": "Fast, clean 2x upscale",
+          "priceHint": "free"
+        }
+      ],
+      "notes": "chaiNNer takes no API key: models are downloaded from OpenModelDB inside the app and stored in its user data folder. configTarget is only AiBOX's CONFIG write location (chaiNNer keeps its own settings in the Electron user data folder), and AiBOX never writes this app."
+    }
+  },
+  "deepLinks": {
+    "console": "https://chainner.app/",
+    "docs": "https://chainner.app/docs",
+    "tutorial": "https://aibox.im/en/apps/chainner/"
+  },
+  "maintenance": {
+    "upgrade": {
+      "type": "rerun-dag",
+      "probe": {
+        "cmd": "powershell -NoProfile -Command \"Test-Path $env:LOCALAPPDATA\\chaiNNer\\chaiNNer.exe\"",
+        "expect": "True"
+      },
+      "notes": "Re-run the new Squirrel setup: it installs the new app-<version> folder next to the old one and switches the stub, so settings and downloaded models stay. This single probe mirrors the Windows form (existence, because the installed version lives in the app-<version> folder name) — macOS uses defaults read \"/Applications/chaiNNer.app/Contents/Info.plist\" CFBundleShortVersionString."
+    },
+    "uninstall": {
+      "steps": [
+        "Quit chaiNNer, then remove the app (Windows: Apps settings entry created by the Squirrel installer, or delete the %LOCALAPPDATA%\\chaiNNer folder; macOS: move chaiNNer.app from /Applications to the Trash)",
+        "Delete the user data folder (see data paths) to remove settings, the downloaded Python dependencies and models"
+      ],
+      "stepsByPlatform": {
+        "windows": [
+          "Uninstall chaiNNer from Windows Apps settings, or delete %LOCALAPPDATA%\\chaiNNer (per-user install, no admin needed) and its Start-menu shortcut",
+          "Delete %APPDATA%\\chainner to remove settings, the Python dependency environment and downloaded models (gigabytes — back up models first if you want them)"
+        ],
+        "macos": [
+          "Quit chaiNNer and drag chaiNNer.app from /Applications to the Trash",
+          "Delete ~/Library/Application Support/chainner to remove settings, the Python dependency environment and downloaded models (back up models first)"
+        ]
+      },
+      "residualPaths": [
+        "~/AppData/Roaming/chainner",
+        "~/Library/Application Support/chainner"
+      ],
+      "notes": "The downloaded Python dependencies and models are the heavy part and live in the user data folder, not inside the app bundle — removing the app alone leaves several gigabytes behind."
+    },
+    "dataPaths": [
+      "~/AppData/Roaming/chainner",
+      "~/Library/Application Support/chainner"
+    ],
+    "risk": {
+      "onUninstall": "设置、Python 依赖环境和下载的模型都在数据目录（几个 GB），删掉要重新下；模型请先备份。 / Settings, the Python dependency environment and downloaded models live in the data folder — several gigabytes that must be re-downloaded, so back up the models first.",
+      "backupFirst": true
+    }
+  },
+  "locales": {
+    "base": "en",
+    "fallback": "en",
+    "packs": {
+      "en": "locales/en.json",
+      "zh-CN": "locales/zh-CN.json"
+    }
+  },
+  "guides": {
+    "en": "guides/en.md",
+    "zh-CN": "guides/zh-cn.md"
+  }
+}

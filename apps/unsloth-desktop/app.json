@@ -1,0 +1,268 @@
+{
+  "id": "unsloth-desktop",
+  "name": "Unsloth Desktop",
+  "category": "local-llm",
+  "version": "0.1.930-beta",
+  "description": {
+    "zh-CN": "Unsloth 的桌面客户端：在自己电脑上跑 GGUF / MLX 模型，也能微调小模型。本体很轻（20MB 左右），运行时和模型按需下载，全部本地推理、免费、不需要 API key。",
+    "en": "The Unsloth desktop client: run GGUF / MLX models on your own machine and fine-tune small ones. The app itself is tiny (~20MB) and downloads its runtime and models on demand — local inference, free, no API key."
+  },
+  "updatedAt": "2026-12-08T09:45:00Z",
+  "tagline": {
+    "zh-CN": "本地跑模型 + 微调（Unsloth 官方桌面端，轻量客户端）",
+    "en": "Run and fine-tune models locally (Unsloth's official desktop client)"
+  },
+  "icon": "icons/unsloth-desktop.png",
+  "upstream": {
+    "github": [
+      {
+        "repo": "unslothai/unsloth",
+        "tag": "v0.1.930-beta"
+      }
+    ]
+  },
+  "runtime": {
+    "bundled": true,
+    "node": {
+      "recommended": "not required (Tauri app, no Node runtime needed)",
+      "supported": "not required (Tauri app, no Node runtime needed)"
+    },
+    "disallowed": [],
+    "note": "Tauri 2 desktop app (productName Unsloth, identifier ai.unsloth.studio) — a thin client: the 21-45MB installer carries only the shell, and the first launch downloads the local runtime it needs, so internet is required once. Inference and fine-tuning run locally afterwards (GGUF on Windows, GGUF/MLX on Apple silicon). Upstream ships this channel as a **beta** (release tag v0.1.930-beta), which is why the recorded version carries the -beta suffix; macOS builds are Apple silicon only. Licensing note: the repository LICENSE is Apache-2.0, while the desktop bundle metadata declares AGPL-3.0-only — an upstream inconsistency we record rather than resolve, and we only redistribute the official installer."
+  },
+  "packages": [
+    {
+      "id": "unsloth-desktop-win-x64",
+      "name": "Unsloth Desktop (NSIS, win32-x64)",
+      "kind": "app",
+      "version": "0.1.930-beta",
+      "arch": "x64",
+      "platforms": [
+        "windows"
+      ],
+      "hashSource": "GitHub API release asset digest (read 2026-12-08 from the v0.1.930-beta asset list, sha256 field)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/unslothai/unsloth/releases/download/v0.1.930-beta/Unsloth-Desktop-Windows-x64.exe",
+          "region": "global",
+          "operator": "github",
+          "note": "Official Tauri NSIS installer, x64 build"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/unslothai/unsloth/releases/download/v0.1.930-beta/Unsloth-Desktop-Windows-x64.exe",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway (measured 2026-12-08 from the build network: connect timeout on this app's assets — the client falls back to the next channel)"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/unslothai/unsloth/releases/download/v0.1.930-beta/Unsloth-Desktop-Windows-x64.exe",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway (measured 2026-12-08: usable, but slow from the build network)"
+        }
+      ],
+      "sha256": "6bf36f3540f4bb516a13686eb541557be59ab9bacdfdd8fc3f18825f5e42b9b8",
+      "sizeBytes": 22520608,
+      "install": {
+        "type": "nsis-silent",
+        "args": [
+          "/S"
+        ],
+        "notes": "Tauri v2 NSIS with installMode currentUser (studio/src-tauri/tauri.conf.json) → per-user install, no UAC; /S is the NSIS/Tauri silent switch. Upstream replaces Tauri's default template (studio/src-tauri/windows/installer.nsi), and that template installs into %LOCALAPPDATA%\\Unsloth Studio (Desktop) (INSTALLIDENTITY, not PRODUCTNAME) with the Cargo binary unsloth-studio.exe. Because the directory and binary name come from a custom template rather than Tauri defaults, the probe accepts either evidence of the install (the uninstall registry key defined by that template, or an .exe inside the same folder) instead of pinning one path — and neither form has been measured on a real Windows machine yet.",
+        "probe": {
+          "cmd": "powershell -NoProfile -Command \"$k='HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Unsloth Studio (Desktop)'; $d=Join-Path $env:LOCALAPPDATA 'Unsloth Studio (Desktop)'; if ((Test-Path $k) -or (Test-Path (Join-Path $d '*.exe'))) {'installed'} else {'missing'}\"",
+          "expect": "installed"
+        }
+      }
+    },
+    {
+      "id": "unsloth-desktop-mac-arm64",
+      "name": "Unsloth Desktop (dmg, arm64)",
+      "kind": "app",
+      "version": "0.1.930-beta",
+      "arch": "arm64",
+      "platforms": [
+        "macos"
+      ],
+      "hashSource": "GitHub API release asset digest (read 2026-12-08 from the v0.1.930-beta asset list, sha256 field)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/unslothai/unsloth/releases/download/v0.1.930-beta/Unsloth-Desktop-MacOS.dmg",
+          "region": "global",
+          "operator": "github",
+          "note": "Official dmg (contains Unsloth.app) — Apple silicon only"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/unslothai/unsloth/releases/download/v0.1.930-beta/Unsloth-Desktop-MacOS.dmg",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway (measured 2026-12-08 from the build network: connect timeout on this app's assets — the client falls back to the next channel)"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/unslothai/unsloth/releases/download/v0.1.930-beta/Unsloth-Desktop-MacOS.dmg",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway (measured 2026-12-08: usable, but slow from the build network)"
+        }
+      ],
+      "sha256": "bfc0f3aaa1ced4f17b644fe054da6bb596884f48d86b2f291b311cbf78ca84e2",
+      "sizeBytes": 23050220,
+      "install": {
+        "type": "script",
+        "args": [
+          "bash",
+          "-lc",
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/bfc0f3aaa1ced4f17b644fe054da6bb596884f48d86b2f291b311cbf78ca84e2.dmg\"; rm -rf \"/Applications/Unsloth.app\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+        ],
+        "notes": "Tauri dmg (productName Unsloth → Unsloth.app): mount at a temp mountpoint, drop any previous copy, copy the bundle into /Applications (user-writable, no admin), detach. The build is Apple silicon only; the updater is wired to the same GitHub release feed.",
+        "probe": {
+          "cmd": "defaults read \"/Applications/Unsloth.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    }
+  ],
+  "packageManagerOverrides": {},
+  "routes": {
+    "global": [
+      "direct-install"
+    ],
+    "cn": [
+      "proxy-install"
+    ]
+  },
+  "routePlans": {
+    "direct-install": {
+      "label": "Direct install",
+      "steps": [
+        "unsloth-desktop-win-x64",
+        "unsloth-desktop-mac-arm64"
+      ],
+      "note": "macOS builds are Apple silicon only — an Intel Mac falls back to the arm64 package with an explicit architecture notice (Rosetta cannot run it)."
+    },
+    "proxy-install": {
+      "label": "Proxy install (CN)",
+      "steps": [
+        "unsloth-desktop-win-x64",
+        "unsloth-desktop-mac-arm64"
+      ]
+    }
+  },
+  "netConfig": {
+    "registrySources": [
+      "github-api",
+      "raw",
+      "jsdelivr"
+    ],
+    "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); hash acquisition only through these sources plus GitHub release metadata (this release publishes sha256 digests in the GitHub API).",
+    "proxyGateways": [
+      {
+        "prefix": "https://ghfast.top/",
+        "status": "degraded",
+        "checkedAt": "2026-12-08T09:40:00Z",
+        "note": "Measured 2026-12-08 while packaging this app: connect timeout (>70s, HTTP 000) on this app's assets. Kept in the channel list because the daily CI probe re-measures it, and the client falls through to the next channel."
+      },
+      {
+        "prefix": "https://gh-proxy.com/",
+        "status": "active",
+        "checkedAt": "2026-12-08T09:40:00Z",
+        "note": "Measured 2026-12-08: HTTP 206 with partial bytes (slow from the build network, but usable)."
+      }
+    ]
+  },
+  "modelProviders": {
+    "local": {
+      "label": "Local GGUF / MLX models (free, offline after download)",
+      "authType": "local",
+      "configTarget": "~/.config/unsloth-desktop/unsloth-desktop.json5",
+      "configFormat": "none",
+      "configWritable": false,
+      "recommendedModels": [
+        {
+          "id": "unsloth-qwen2.5-7b-gguf",
+          "name": "Qwen2.5 7B (GGUF)",
+          "note": "Good Chinese + English starter, runs on 8-16GB RAM",
+          "priceHint": "free"
+        },
+        {
+          "id": "unsloth-llama-3.2-3b-gguf",
+          "name": "Llama 3.2 3B (GGUF)",
+          "note": "Small and fast; also a good fine-tuning target",
+          "priceHint": "free"
+        },
+        {
+          "id": "unsloth-phi-3.5-mini",
+          "name": "Phi-3.5 mini",
+          "note": "Tiny model for low-spec machines",
+          "priceHint": "free"
+        }
+      ],
+      "notes": "No API key: models are downloaded inside the app and run locally. The app keeps its own preferences in its Tauri config directory (Windows %APPDATA%\\ai.unsloth.studio, macOS ~/Library/Application Support/ai.unsloth.studio); configTarget is only AiBOX's CONFIG write location, and AiBOX never writes this app."
+    }
+  },
+  "deepLinks": {
+    "console": "https://unsloth.ai/",
+    "docs": "https://docs.unsloth.ai/",
+    "tutorial": "https://aibox.im/en/apps/unsloth-desktop/"
+  },
+  "maintenance": {
+    "upgrade": {
+      "type": "rerun-dag",
+      "probe": {
+        "cmd": "powershell -NoProfile -Command \"$k='HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Unsloth Studio (Desktop)'; $d=Join-Path $env:LOCALAPPDATA 'Unsloth Studio (Desktop)'; if ((Test-Path $k) -or (Test-Path (Join-Path $d '*.exe'))) {'installed'} else {'missing'}\"",
+        "expect": "installed"
+      },
+      "notes": "Install the newer build over the old one (NSIS currentUser target, no admin); downloaded runtime and models stay. This single probe mirrors the Windows form — macOS uses defaults read \"/Applications/Unsloth.app/Contents/Info.plist\" CFBundleShortVersionString. The app also carries its own updater against the same GitHub release feed."
+    },
+    "uninstall": {
+      "steps": [
+        "Quit Unsloth (it keeps a tray icon — quit it from there), then remove the app (Windows: Apps settings entry 'Unsloth Studio (Desktop)'; macOS: move Unsloth.app from /Applications to the Trash)",
+        "Delete the app data folder (see data paths) to remove settings and logs",
+        "Downloaded models are cached outside the app folder (typically the Hugging Face cache in your home directory) and are not removed by the uninstaller — delete them by hand if you want the space back"
+      ],
+      "stepsByPlatform": {
+        "windows": [
+          "Uninstall 'Unsloth Studio (Desktop)' from Windows Apps settings (per-user, no admin), or delete %LOCALAPPDATA%\\Unsloth Studio (Desktop)",
+          "Delete %APPDATA%\\ai.unsloth.studio to remove preferences, logs and the desktop ownership marker",
+          "Model weights stay in your home directory cache (e.g. %USERPROFILE%\\.cache\\huggingface) — remove them separately"
+        ],
+        "macos": [
+          "Quit Unsloth from its tray icon, then drag Unsloth.app from /Applications to the Trash",
+          "Delete ~/Library/Application Support/ai.unsloth.studio to remove preferences and logs",
+          "Model weights stay in ~/.cache/huggingface (or the folder you picked) — remove them separately"
+        ]
+      },
+      "residualPaths": [
+        "~/AppData/Roaming/ai.unsloth.studio",
+        "~/Library/Application Support/ai.unsloth.studio"
+      ],
+      "notes": "Small install, big downloads: the installer is ~21MB but the runtime and model weights land in the user's cache and can reach many gigabytes, so removing the app alone frees almost nothing."
+    },
+    "dataPaths": [
+      "~/AppData/Roaming/ai.unsloth.studio",
+      "~/Library/Application Support/ai.unsloth.studio"
+    ],
+    "risk": {
+      "onUninstall": "应用本体只有 20MB 左右，占地方的是运行时和模型权重（在用户目录的缓存里，卸载器不会删）——想省空间要手动删缓存。 / The app itself is ~20MB; the runtime and model weights live in your home-directory cache and are not touched by the uninstaller — delete them by hand to reclaim space.",
+      "backupFirst": false
+    }
+  },
+  "locales": {
+    "base": "en",
+    "fallback": "en",
+    "packs": {
+      "en": "locales/en.json",
+      "zh-CN": "locales/zh-CN.json"
+    }
+  },
+  "guides": {
+    "en": "guides/en.md",
+    "zh-CN": "guides/zh-cn.md"
+  }
+}
