@@ -4,34 +4,6 @@
   "note": "SSOT for AiBOX.im (aibox-site + AiBOX installer both read this repo). Data baselines were live-verified on 2026-11-09/11/12/14 (see README).",
   "apps": [
     {
-      "id": "aidog",
-      "name": "AiDog",
-      "category": "agent",
-      "tagline": {
-        "zh-CN": "本地运行的个人 AI 伙伴：接 Telegram、飞书、钉钉，网页控制台自己管",
-        "en": "Self-hosted personal AI companion — talks to you on Telegram, Feishu and DingTalk, managed from a local web console"
-      },
-      "icon": "icons/aidog.png",
-      "difficulty": 2,
-      "popularity": 1,
-      "platforms": [
-        "windows",
-        "macos"
-      ],
-      "status": "stable",
-      "providers": [
-        "openrouter",
-        "openai-compatible",
-        "ollama"
-      ],
-      "keyProviders": [
-        "TokensHubs",
-        "openrouter",
-        "openai-compatible"
-      ],
-      "updatedAt": "2026-12-03T11:04:00Z"
-    },
-    {
       "id": "openclaw",
       "name": "OpenClaw",
       "category": "agent",
@@ -62,6 +34,34 @@
         "openai",
         "google"
       ]
+    },
+    {
+      "id": "aidog",
+      "name": "AiDog",
+      "category": "agent",
+      "tagline": {
+        "zh-CN": "本地运行的个人 AI 伙伴：接 Telegram、飞书、钉钉，网页控制台自己管",
+        "en": "Self-hosted personal AI companion — talks to you on Telegram, Feishu and DingTalk, managed from a local web console"
+      },
+      "icon": "icons/aidog.png",
+      "difficulty": 2,
+      "popularity": 1,
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "status": "stable",
+      "providers": [
+        "openrouter",
+        "openai-compatible",
+        "ollama"
+      ],
+      "keyProviders": [
+        "TokensHubs",
+        "openrouter",
+        "openai-compatible"
+      ],
+      "updatedAt": "2026-12-03T11:04:00Z"
     },
     {
       "id": "hermes-agent",
