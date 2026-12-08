@@ -83,6 +83,35 @@ validateAgainst('schemas/index.schema.json', index, 'index.json');
 // Shared taxonomy, read from the schema so there is exactly one enum in this repo.
 const CATEGORIES = load('schemas/index.schema.json').properties.apps.items.properties.category.enum;
 
+// ---- categoriesOrder (optional, but must be usable when present) ----
+// It is the display order of the category chips/groups on aibox.im and in the AiBOX client, and
+// the admin console writes it. A list that misses a category silently hides that group's ordering
+// intent; duplicates make the order ambiguous; 'other' anywhere but last contradicts both renderers
+// (they always pin "uncategorised" to the end).
+const categoriesOrder = index.categoriesOrder;
+if (categoriesOrder !== undefined) {
+  if (!Array.isArray(categoriesOrder) || categoriesOrder.length === 0) {
+    fail('index.json: categoriesOrder must be a non-empty array when present');
+  } else {
+    const seen = new Set();
+    for (const c of categoriesOrder) {
+      if (!CATEGORIES.includes(c)) {
+        fail(`index.json: categoriesOrder entry ${JSON.stringify(c)} is not in the taxonomy`);
+      }
+      if (seen.has(c)) fail(`index.json: categoriesOrder lists ${JSON.stringify(c)} more than once`);
+      seen.add(c);
+    }
+    if (seen.has('other') && categoriesOrder[categoriesOrder.length - 1] !== 'other') {
+      fail('index.json: categoriesOrder must end with "other" (it is always rendered last)');
+    }
+    const missing = [...new Set((index.apps || []).map((a) => a.category))]
+      .filter((c) => c && !seen.has(c));
+    if (missing.length) {
+      fail(`index.json: categoriesOrder omits categor${missing.length === 1 ? 'y' : 'ies'} used by apps: ${missing.join(', ')}`);
+    }
+  }
+}
+
 // ---- apps/* ----
 const appsDir = path.join(root, 'apps');
 const appDirs = fs.existsSync(appsDir)

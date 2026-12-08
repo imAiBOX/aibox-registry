@@ -22,6 +22,34 @@
     "note": {
       "type": "string"
     },
+    "categoriesOrder": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "agent",
+          "chat",
+          "local-llm",
+          "local-server",
+          "coding",
+          "devtool",
+          "knowledge",
+          "media",
+          "audio",
+          "video",
+          "image-tool",
+          "notes",
+          "translate",
+          "automation",
+          "productivity",
+          "utility",
+          "other"
+        ]
+      },
+      "description": "Optional display order for the category chips/groups (site + client read it). Must list every category used by apps[]; 'other' (if present) must be last. Omitted = fall back to first-appearance order in apps[] (older clients)."
+    },
     "apps": {
       "type": "array",
       "minItems": 1,
