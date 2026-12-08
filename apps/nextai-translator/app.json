@@ -2,8 +2,8 @@
   "id": "nextai-translator",
   "name": "NextAI Translator",
   "category": "translate",
-  "version": "0.6.80",
-  "updatedAt": "2026-12-06T17:58:45Z",
+  "version": "0.6.81",
+  "updatedAt": "2026-12-08T13:41:27Z",
   "description": {
     "zh-CN": "划词即译的桌面翻译器：选中文字或截图，按快捷键就出译文，还能润色、总结、生词本。支持 OpenAI 兼容接口，配 AiBOX 的一个 key 就能全平台通用。",
     "en": "Desktop translator that works on whatever you select: pick text or a screenshot, hit the shortcut, get the translation — plus polish, summarise and a vocabulary book. Speaks the OpenAI-compatible protocol, so one AiBOX key covers it."
@@ -17,7 +17,7 @@
     "github": [
       {
         "repo": "nextai-translator/nextai-translator",
-        "tag": "v0.6.80"
+        "tag": "v0.6.81"
       }
     ]
   },
@@ -35,37 +35,37 @@
       "id": "nextai-translator-win-x64",
       "name": "NextAI Translator (NSIS, win32-x64)",
       "kind": "app",
-      "version": "0.6.80",
+      "version": "0.6.81",
       "arch": "x64",
       "platforms": [
         "windows"
       ],
-      "hashSource": "GitHub API release asset digest (measured 2026-12-06 UTC by auto-bump CI)",
+      "hashSource": "GitHub API release asset digest (measured 2026-12-08 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/nextai-translator/nextai-translator/releases/download/v0.6.80/NextAI.Translator_0.6.80_x64-setup.exe",
+          "url": "https://github.com/nextai-translator/nextai-translator/releases/download/v0.6.81/NextAI.Translator_0.6.81_x64-setup.exe",
           "region": "global",
           "operator": "github",
           "note": "Official Tauri NSIS installer"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/nextai-translator/nextai-translator/releases/download/v0.6.80/NextAI.Translator_0.6.80_x64-setup.exe",
+          "url": "https://ghfast.top/https://github.com/nextai-translator/nextai-translator/releases/download/v0.6.81/NextAI.Translator_0.6.81_x64-setup.exe",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway (repo-wide list)"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/nextai-translator/nextai-translator/releases/download/v0.6.80/NextAI.Translator_0.6.80_x64-setup.exe",
+          "url": "https://gh-proxy.com/https://github.com/nextai-translator/nextai-translator/releases/download/v0.6.81/NextAI.Translator_0.6.81_x64-setup.exe",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway (repo-wide list)"
         }
       ],
-      "sha256": "b6221791e9bba242ff9ede5432cf7139a58f6ff1afed94346b87d62d00e113cb",
-      "sizeBytes": 17119738,
+      "sha256": "9f731f2ffe8d57945c7ed6fdc99e009a68123155c0ed794de998d153b33305fa",
+      "sizeBytes": 17024045,
       "install": {
         "type": "nsis-silent",
         "args": [
@@ -89,43 +89,43 @@
       "id": "nextai-translator-mac-arm64",
       "name": "NextAI Translator (dmg, macOS Apple silicon)",
       "kind": "app",
-      "version": "0.6.80",
+      "version": "0.6.81",
       "arch": "arm64",
       "platforms": [
         "macos"
       ],
-      "hashSource": "GitHub API release asset digest (measured 2026-12-06 UTC by auto-bump CI)",
+      "hashSource": "GitHub API release asset digest (measured 2026-12-08 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/nextai-translator/nextai-translator/releases/download/v0.6.80/NextAI.Translator_0.6.80_aarch64.dmg",
+          "url": "https://github.com/nextai-translator/nextai-translator/releases/download/v0.6.81/NextAI.Translator_0.6.81_aarch64.dmg",
           "region": "global",
           "operator": "github",
           "note": "Apple silicon dmg (no Intel build in this release)"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/nextai-translator/nextai-translator/releases/download/v0.6.80/NextAI.Translator_0.6.80_aarch64.dmg",
+          "url": "https://ghfast.top/https://github.com/nextai-translator/nextai-translator/releases/download/v0.6.81/NextAI.Translator_0.6.81_aarch64.dmg",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway (repo-wide list)"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/nextai-translator/nextai-translator/releases/download/v0.6.80/NextAI.Translator_0.6.80_aarch64.dmg",
+          "url": "https://gh-proxy.com/https://github.com/nextai-translator/nextai-translator/releases/download/v0.6.81/NextAI.Translator_0.6.81_aarch64.dmg",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway (repo-wide list)"
         }
       ],
-      "sha256": "b321c51ee98db3950e157c8a46f9671ae6ef9659053d6139bb8d45cf4af0f70b",
-      "sizeBytes": 22537067,
+      "sha256": "11b308df18f578dbf3b41a69720c0d92b4e06b4728f37c48969c25487cc823b1",
+      "sizeBytes": 21849739,
       "install": {
         "type": "script",
         "args": [
           "bash",
           "-lc",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/b321c51ee98db3950e157c8a46f9671ae6ef9659053d6139bb8d45cf4af0f70b.dmg\"; rm -rf \"/Applications/NextAI Translator.app\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/11b308df18f578dbf3b41a69720c0d92b4e06b4728f37c48969c25487cc823b1.dmg\"; rm -rf \"/Applications/NextAI Translator.app\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "Mount the dmg at a temp mountpoint, copy the single contained bundle (NextAI Translator.app — tauri.conf.json productName) into /Applications, detach. Apple silicon only: v0.6.80 has no Intel dmg and no universal build.",
         "probe": {
