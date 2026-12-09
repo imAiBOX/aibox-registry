@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "name": "AiBOX Installer",
+    "packVersion": "2026.11.09.1",
+    "locale": "tr",
+    "fallback": "en",
+    "note": "Türkçe dil paketi. CI, buradaki her anahtarın en.json içinde bulunduğunu garanti eder."
+  },
+  "screens": {
+    "idle": {
+      "title": "Ne kurmak istiyorsunuz?",
+      "ctaInstall": "Bir uygulama kur",
+      "ctaManage": "Kurulu uygulamaları yönet"
+    },
+    "scan": {
+      "title": "Bilgisayarınız denetleniyor",
+      "checking": "Zaten neler kurulu olduğuna bakılıyor…",
+      "allGood": "Her şey yolunda görünüyor.",
+      "issueFound": "Önce düzeltilecek bir şey bulduk — biz hallediyoruz."
+    },
+    "plan": {
+      "title": "İşte plan",
+      "routeGlobal": "Resmî indirme yolu",
+      "routeCn": "Çin için optimize edilmiş yol (yerelde daha hızlı)"
+    },
+    "confirm": {
+      "title": "Kurmaya hazır",
+      "confirmBtn": "Şimdi kur",
+      "noAdmin": "Yönetici hakkı gerekmez."
+    },
+    "execute": {
+      "title": "Kuruluyor…",
+      "retry": "Yeniden dene",
+      "switchChannel": "Sonraki indirme kaynağına geçiliyor…"
+    },
+    "config": {
+      "title": "AI anahtarınızı bağlayın",
+      "pasteKey": "API anahtarınızı yapıştırın",
+      "keyHint": "Anahtar bilgisayarınızda kalır — günlüklerimize asla girmez."
+    },
+    "verify": {
+      "title": "Gerçekten çalıştığı doğrulanıyor",
+      "pass": "Kuruldu. Gerçekten çalışıyor.",
+      "fail": "Neredeyse oldu — doğrulama başarısız, hadi düzeltelim."
+    },
+    "done": {
+      "title": "Hepsi tamam",
+      "next": "Sonraki adımlar",
+      "share": "Paylaş"
+    },
+    "manage": {
+      "title": "Uygulamaları yönet",
+      "checkUpdate": "Güncellemeleri denetle",
+      "upgrade": "Yükselt",
+      "uninstall": "Kaldır",
+      "reinstall": "Yeniden kur",
+      "backupWarn": "Verileriniz burada duruyor — herhangi bir şeye dokunmadan önce yedekliyoruz."
+    }
+  }
+}

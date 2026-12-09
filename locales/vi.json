@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "name": "Bộ cài AiBOX",
+    "packVersion": "2026.11.09.1",
+    "locale": "vi",
+    "fallback": "en",
+    "note": "Gói ngôn ngữ tiếng Việt. CI bảo đảm mọi khoá trong en luôn có ở đây."
+  },
+  "screens": {
+    "idle": {
+      "title": "Bạn muốn cài gì?",
+      "ctaInstall": "Cài một ứng dụng",
+      "ctaManage": "Quản lý ứng dụng đã cài"
+    },
+    "scan": {
+      "title": "Đang kiểm tra máy của bạn",
+      "checking": "Xem những gì đã được cài…",
+      "allGood": "Mọi thứ có vẻ ổn.",
+      "issueFound": "Có một việc cần xử lý trước — chúng tôi sẽ lo."
+    },
+    "plan": {
+      "title": "Đây là kế hoạch",
+      "routeGlobal": "Đường tải chính thức",
+      "routeCn": "Đường tối ưu cho Trung Quốc (nhanh hơn tại đó)"
+    },
+    "confirm": {
+      "title": "Sẵn sàng cài đặt",
+      "confirmBtn": "Cài ngay",
+      "noAdmin": "Không cần quyền quản trị viên."
+    },
+    "execute": {
+      "title": "Đang cài đặt…",
+      "retry": "Thử lại",
+      "switchChannel": "Đang chuyển sang nguồn tải tiếp theo…"
+    },
+    "config": {
+      "title": "Kết nối khoá AI của bạn",
+      "pasteKey": "Dán khoá API của bạn",
+      "keyHint": "Khoá ở lại trên máy bạn — không bao giờ vào nhật ký của chúng tôi."
+    },
+    "verify": {
+      "title": "Xác minh nó thật sự hoạt động",
+      "pass": "Đã cài. Nó thật sự hoạt động.",
+      "fail": "Gần xong rồi — xác minh thất bại, hãy sửa cùng nhau."
+    },
+    "done": {
+      "title": "Xong tất cả",
+      "next": "Các bước tiếp theo",
+      "share": "Chia sẻ"
+    },
+    "manage": {
+      "title": "Quản lý ứng dụng",
+      "checkUpdate": "Kiểm tra cập nhật",
+      "upgrade": "Nâng cấp",
+      "uninstall": "Gỡ cài đặt",
+      "reinstall": "Cài lại",
+      "backupWarn": "Dữ liệu của bạn nằm ở đây — chúng tôi sao lưu trước khi động vào bất cứ thứ gì."
+    }
+  }
+}
