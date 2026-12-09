@@ -63,7 +63,7 @@
           "-Command",
           "New-Item -ItemType Directory -Force -Path \"$env:LOCALAPPDATA\\Programs\" | Out-Null; tar -xf \"$env:USERPROFILE\\.aibox\\cache\\downloads\\8ab3f3f22161689436befe60fcc127a306577ab4eec3b524d0ef6ecd1aed8153.7z\" -C \"$env:LOCALAPPDATA\\Programs\""
         ],
-        "notes": "Extracts the hash-verified official portable into %LOCALAPPDATA%\\Programs\\ComfyUI_windows_portable (per-user, zero admin, no Python install needed — the portable ships python_embeded). Uses Windows' built-in `tar`, which reads 7z on recent Windows (README: extract with 7-Zip or Explorer on recent Windows); if `tar` fails, install 7-Zip and extract manually. First run: double-click run_nvidia_gpu.bat (or run_cpu.bat under ComfyUI\\advanced for CPU-only). ~2 GB download.",
+        "notes": "Extracts the hash-verified official portable INTO %LOCALAPPDATA%\\Programs\\ComfyUI_windows_portable (merge-in-place: files from the new archive overwrite same-named ones, everything else — notably ComfyUI\\models with your downloaded checkpoints — stays put) (per-user, zero admin, no Python install needed — the portable ships python_embeded). Uses Windows' built-in `tar`, which reads 7z on recent Windows (README: extract with 7-Zip or Explorer on recent Windows); if `tar` fails, install 7-Zip and extract manually. First run: double-click run_nvidia_gpu.bat (or run_cpu.bat under ComfyUI\\advanced for CPU-only). ~2 GB download. Upgrades therefore never delete your models, so no pre-upgrade backup copy is needed (maintenance.upgrade.preservesData).",
         "probe": {
           "cmd": "type \"%LOCALAPPDATA%\\Programs\\ComfyUI_windows_portable\\ComfyUI\\comfyui_version.py\"",
           "expect": "__version__\\s*=\\s*['\"]?\\d+\\.\\d+\\.\\d+"
@@ -108,9 +108,9 @@
         "args": [
           "sh",
           "-c",
-          "set -e; S=$(mktemp -d); tar -xzf \"$HOME/.aibox/cache/downloads/87a7368c51dffc6d28873f629786f7ff270615fb3392babf6b138996d8eb52b5.gz\" -C \"$S\"; rm -rf \"$HOME/ComfyUI\"; mv \"$S/ComfyUI-0.47.0\" \"$HOME/ComfyUI\"; rmdir \"$S\"; cd \"$HOME/ComfyUI\"; python3 -m venv .venv; .venv/bin/pip install -r requirements.txt"
+          "set -e; S=$(mktemp -d); tar -xzf \"$HOME/.aibox/cache/downloads/87a7368c51dffc6d28873f629786f7ff270615fb3392babf6b138996d8eb52b5.gz\" -C \"$S\"; NEW=\"$S/ComfyUI-0.47.0\"; DEST=\"$HOME/ComfyUI\"; if [ -d \"$DEST\" ]; then mkdir -p \"$HOME/.aibox/tmp\"; OLD=\"$HOME/.aibox/tmp/comfyui-old-$(date +%s)\"; mv \"$DEST\" \"$OLD\"; mv \"$NEW\" \"$DEST\"; for k in models output input user custom_nodes extra_model_paths.yaml; do if [ -e \"$OLD/$k\" ]; then if [ -e \"$DEST/$k\" ]; then rm -rf \"$DEST/$k\"; fi; mv \"$OLD/$k\" \"$DEST/$k\"; fi; done; rm -rf \"$OLD\"; else mv \"$NEW\" \"$DEST\"; fi; rm -rf \"$S\"; cd \"$DEST\"; python3 -m venv .venv; .venv/bin/pip install -r requirements.txt"
         ],
-        "notes": "Unpacks the hash-verified source archive to ~/ComfyUI (official manual-install layout), creates a venv inside it and installs requirements — everything under the user home, zero admin. Prerequisites: Python 3.10–3.13 (`python3 --version`) and several GB of disk; the dependency pull includes PyTorch (~1–2 GB, PyPI default index — CN: PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple). First run: `cd ~/ComfyUI && .venv/bin/python main.py` → http://127.0.0.1:8188 (port measured in main.py).",
+        "notes": "Unpacks the hash-verified source archive to ~/ComfyUI (official manual-install layout), creates a venv inside it and installs requirements — everything under the user home, zero admin. UPGRADE-SAFE: on an existing install the old tree is first renamed into ~/.aibox/tmp/comfyui-old-<ts>, the new tree is unpacked in its place, then models/ output/ input/ user/ custom_nodes/ extra_model_paths.yaml are moved back in and only then is the old tree deleted — a failure at any step leaves the old tree on disk, so multi-GB models are never at risk and no backup copy is needed (see maintenance.upgrade.preservesData). Prerequisites: Python 3.10–3.13 (`python3 --version`) and several GB of disk; the dependency pull includes PyTorch (~1–2 GB, PyPI default index — CN: PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple). First run: `cd ~/ComfyUI && .venv/bin/python main.py` → http://127.0.0.1:8188 (port measured in main.py).",
         "probe": {
           "cmd": "cat ~/ComfyUI/comfyui_version.py",
           "expect": "__version__\\s*=\\s*['\"]?\\d+\\.\\d+\\.\\d+"
@@ -227,7 +227,8 @@
         "cmd": "type \"%LOCALAPPDATA%\\Programs\\ComfyUI_windows_portable\\ComfyUI\\comfyui_version.py\"",
         "expect": "__version__\\s*=\\s*['\"]?\\d+\\.\\d+\\.\\d+"
       },
-      "notes": "Windows: extract the newer portable over the old folder (keep the models folder — it lives inside ComfyUI\\models). macOS: re-run the install route with the newer tag archive (re-extract + `.venv/bin/pip install -r requirements.txt`), or `git pull` if you cloned. Check = read comfyui_version.py against the version the daily probe records; macOS probe: `cat ~/ComfyUI/comfyui_version.py`."
+      "notes": "Both platforms upgrade in place and keep user assets, so NO pre-upgrade backup copy is taken (preservesData): Windows extracts the newer portable over the old folder (ComfyUI\\models survives); macOS renames the old ~/ComfyUI into ~/.aibox/tmp/, unpacks the newer tag in its place, moves models/output/input/user/custom_nodes/extra_model_paths.yaml back, and only then removes the old tree. Check = read comfyui_version.py against the version recorded by the probe; macOS probe: `cat ~/ComfyUI/comfyui_version.py`. If you cloned from git instead, `git pull` is equivalent.",
+      "preservesData": true
     },
     "uninstall": {
       "steps": [

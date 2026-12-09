@@ -132,6 +132,33 @@ test('审计器本身有效：能识别两种写法', () => {
   );
 });
 
+/**
+ * `maintenance.upgrade.preservesData` 与脚本必须自洽（comfyui 的教训反向用）：
+ * 声明了「升级保留用户数据、不需要全量备份」的应用，脚本里就不能再出现
+ * `rm -rf "$HOME/X"` —— 否则「不备份」+「会删」= 静默丢用户几十 GB 模型。
+ */
+const PRESERVES = (app) => app?.maintenance?.upgrade?.preservesData === true;
+
+test('声明 preservesData 的应用，脚本里不许有 rm -rf 家目录（否则等于不备份还删）', () => {
+  const offenders = [];
+  for (const app of apps) {
+    if (!PRESERVES(app)) continue;
+    for (const pkg of app.packages ?? []) {
+      for (const target of homeDeletes(pkg)) {
+        offenders.push(`${app.id}/${pkg.id}: 声明了 preservesData，却仍删 ~/${target}`);
+      }
+    }
+  }
+  assert.deepEqual(offenders, [], offenders.join('\n'));
+});
+
+test('comfyui 确实声明了 preservesData 且 dataPaths 仍指向安装目录（完成页/卸载残留要用）', () => {
+  const comfy = apps.find((a) => a.id === 'comfyui');
+  assert.ok(comfy, 'comfyui app.json missing');
+  assert.equal(PRESERVES(comfy), true);
+  assert.ok(homeRelativeDataPaths(comfy).includes('ComfyUI'), 'dataPaths 应保留 ~/ComfyUI（展示安装位置），只是不再据此备份几十 GB');
+});
+
 test('覆盖判定按路径段，不做前缀误判', () => {
   assert.equal(coveredByDataPaths('SillyTavern', ['SillyTavern']), true);
   assert.equal(coveredByDataPaths('SillyTavern/data', ['SillyTavern']), true);

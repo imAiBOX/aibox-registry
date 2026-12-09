@@ -222,6 +222,10 @@
             },
             "notes": {
               "type": "string"
+            },
+            "preservesData": {
+              "type": "boolean",
+              "description": "升级脚本自行保留用户数据（不删，或挪走后搬回）：声明后客户端不再做升级前全量备份。CI 校验：声明 true 的脚本里不得出现 rm -rf 家目录。"
             }
           }
         },
@@ -825,6 +829,10 @@
             },
             "notes": {
               "type": "string"
+            },
+            "preservesData": {
+              "type": "boolean",
+              "description": "升级脚本自行保留用户数据（不删，或挪走后搬回）：声明后客户端不再做升级前全量备份。CI 校验：声明 true 的脚本里不得出现 rm -rf 家目录。"
             }
           }
         },
