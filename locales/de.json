@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "name": "AiBOX-Installationsprogramm",
+    "packVersion": "2026.11.09.1",
+    "locale": "de",
+    "fallback": "en",
+    "note": "Deutsches Sprachpaket für das AiBOX-Installationsprogramm. CI prüft, dass jeder Schlüssel der Basisversion hier vorhanden ist."
+  },
+  "screens": {
+    "idle": {
+      "title": "Was möchten Sie installieren?",
+      "ctaInstall": "Eine App installieren",
+      "ctaManage": "Installierte Apps verwalten"
+    },
+    "scan": {
+      "title": "Ihr Rechner wird geprüft",
+      "checking": "Es wird nachgesehen, was schon installiert ist…",
+      "allGood": "Alles sieht gut aus.",
+      "issueFound": "Wir haben etwas gefunden, das zuerst in Ordnung gebracht werden sollte – darum kümmern wir uns."
+    },
+    "plan": {
+      "title": "Das ist der Plan",
+      "routeGlobal": "Offizieller Download-Weg",
+      "routeCn": "China-optimierter Weg (vor Ort schneller)"
+    },
+    "confirm": {
+      "title": "Bereit zum Installieren",
+      "confirmBtn": "Jetzt installieren",
+      "noAdmin": "Keine Administratorrechte nötig."
+    },
+    "execute": {
+      "title": "Wird installiert…",
+      "retry": "Erneut versuchen",
+      "switchChannel": "Wechsel zur nächsten Download-Quelle…"
+    },
+    "config": {
+      "title": "KI-Schlüssel verbinden",
+      "pasteKey": "API-Schlüssel einfügen",
+      "keyHint": "Der Schlüssel bleibt auf Ihrem PC – nie in unseren Protokollen."
+    },
+    "verify": {
+      "title": "Es wird geprüft, ob es wirklich funktioniert",
+      "pass": "Installiert. Es funktioniert wirklich.",
+      "fail": "Fast geschafft – die Prüfung ist fehlgeschlagen, das beheben wir."
+    },
+    "done": {
+      "title": "Alles erledigt",
+      "next": "Wie es weitergeht",
+      "share": "Teilen"
+    },
+    "manage": {
+      "title": "Apps verwalten",
+      "checkUpdate": "Nach Aktualisierungen sehen",
+      "upgrade": "Aktualisieren",
+      "uninstall": "Deinstallieren",
+      "reinstall": "Neu installieren",
+      "backupWarn": "Hier liegen Ihre Daten – wir sichern sie, bevor wir irgendetwas anfassen."
+    }
+  }
+}

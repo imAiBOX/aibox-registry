@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "name": "Penginstal AiBOX",
+    "packVersion": "2026.11.09.1",
+    "locale": "id",
+    "fallback": "en",
+    "note": "Paket bahasa Indonesia. CI memastikan setiap kunci di en selalu ada di sini juga."
+  },
+  "screens": {
+    "idle": {
+      "title": "Mau pasang apa?",
+      "ctaInstall": "Pasang aplikasi",
+      "ctaManage": "Kelola aplikasi terpasang"
+    },
+    "scan": {
+      "title": "Memeriksa komputer Anda",
+      "checking": "Melihat apa yang sudah terpasang…",
+      "allGood": "Semuanya terlihat baik.",
+      "issueFound": "Ada yang perlu dibereskan dulu — kami yang urus."
+    },
+    "plan": {
+      "title": "Ini rencananya",
+      "routeGlobal": "Jalur unduhan resmi",
+      "routeCn": "Jalur khusus China (lebih cepat di sana)"
+    },
+    "confirm": {
+      "title": "Siap dipasang",
+      "confirmBtn": "Pasang sekarang",
+      "noAdmin": "Tidak butuh hak administrator."
+    },
+    "execute": {
+      "title": "Memasang…",
+      "retry": "Coba lagi",
+      "switchChannel": "Beralih ke sumber unduhan berikutnya…"
+    },
+    "config": {
+      "title": "Hubungkan kunci AI Anda",
+      "pasteKey": "Tempel API key Anda",
+      "keyHint": "Kunci tetap di PC Anda — tidak pernah masuk catatan kami."
+    },
+    "verify": {
+      "title": "Memastikan benar-benar berfungsi",
+      "pass": "Terpasang. Benar-benar berfungsi.",
+      "fail": "Hampir selesai — verifikasi gagal, mari dibereskan."
+    },
+    "done": {
+      "title": "Semua selesai",
+      "next": "Langkah berikutnya",
+      "share": "Bagikan"
+    },
+    "manage": {
+      "title": "Kelola aplikasi",
+      "checkUpdate": "Periksa pembaruan",
+      "upgrade": "Perbarui",
+      "uninstall": "Hapus",
+      "reinstall": "Pasang ulang",
+      "backupWarn": "Data Anda ada di sini — kami mencadangkannya sebelum menyentuh apa pun."
+    }
+  }
+}

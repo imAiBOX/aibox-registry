@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "name": "AiBOX Installer",
+    "packVersion": "2026.11.09.1",
+    "locale": "es",
+    "fallback": "en",
+    "note": "Paquete de idioma español. CI garantiza que todas las claves de aquí existen en zh-CN y en cualquier paquete futuro."
+  },
+  "screens": {
+    "idle": {
+      "title": "¿Qué quieres instalar?",
+      "ctaInstall": "Instalar una aplicación",
+      "ctaManage": "Gestionar las aplicaciones instaladas"
+    },
+    "scan": {
+      "title": "Revisando tu equipo",
+      "checking": "Mirando qué hay ya instalado…",
+      "allGood": "Todo parece correcto.",
+      "issueFound": "Hemos encontrado algo que conviene arreglar antes: nos encargamos."
+    },
+    "plan": {
+      "title": "Este es el plan",
+      "routeGlobal": "Ruta de descarga oficial",
+      "routeCn": "Ruta optimizada para China (más rápida en local)"
+    },
+    "confirm": {
+      "title": "Listo para instalar",
+      "confirmBtn": "Instalar ahora",
+      "noAdmin": "No hacen falta permisos de administrador."
+    },
+    "execute": {
+      "title": "Instalando…",
+      "retry": "Reintentar",
+      "switchChannel": "Cambiando a la siguiente fuente de descarga…"
+    },
+    "config": {
+      "title": "Conecta tu clave de IA",
+      "pasteKey": "Pega tu clave de API",
+      "keyHint": "La clave se queda en tu PC: nunca en nuestros registros."
+    },
+    "verify": {
+      "title": "Comprobando que funciona de verdad",
+      "pass": "Instalada. Funciona de verdad.",
+      "fail": "Casi está: la verificación ha fallado, vamos a arreglarlo."
+    },
+    "done": {
+      "title": "Todo listo",
+      "next": "Siguientes pasos",
+      "share": "Compartir"
+    },
+    "manage": {
+      "title": "Gestionar aplicaciones",
+      "checkUpdate": "Buscar actualizaciones",
+      "upgrade": "Actualizar",
+      "uninstall": "Desinstalar",
+      "reinstall": "Reinstalar",
+      "backupWarn": "Aquí están tus datos: hacemos copia antes de tocar nada."
+    }
+  }
+}

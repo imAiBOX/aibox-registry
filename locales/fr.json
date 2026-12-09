@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "name": "AiBOX Installer",
+    "packVersion": "2026.11.09.1",
+    "locale": "fr",
+    "fallback": "en",
+    "note": "Pack de langue français. Chaque clé présente ici doit aussi exister dans en ; le CI le vérifie à chaque build."
+  },
+  "screens": {
+    "idle": {
+      "title": "Que voulez-vous installer ?",
+      "ctaInstall": "Installer une application",
+      "ctaManage": "Gérer les applications installées"
+    },
+    "scan": {
+      "title": "Analyse de votre ordinateur",
+      "checking": "Examen de ce qui est déjà installé…",
+      "allGood": "Tout semble en ordre.",
+      "issueFound": "Un point à régler d’abord a été trouvé — nous nous en occupons."
+    },
+    "plan": {
+      "title": "Voici le plan",
+      "routeGlobal": "Route de téléchargement officielle",
+      "routeCn": "Route optimisée pour la Chine (plus rapide en local)"
+    },
+    "confirm": {
+      "title": "Prêt à installer",
+      "confirmBtn": "Installer maintenant",
+      "noAdmin": "Aucun droit administrateur requis."
+    },
+    "execute": {
+      "title": "Installation…",
+      "retry": "Réessayer",
+      "switchChannel": "Passage à la source de téléchargement suivante…"
+    },
+    "config": {
+      "title": "Connectez votre clé IA",
+      "pasteKey": "Collez votre clé API",
+      "keyHint": "La clé reste sur votre PC — jamais dans nos journaux."
+    },
+    "verify": {
+      "title": "Vérification que tout fonctionne vraiment",
+      "pass": "Installé. Ça fonctionne vraiment.",
+      "fail": "Presque terminé — la vérification a échoué, réparons cela."
+    },
+    "done": {
+      "title": "Terminé",
+      "next": "Prochaines étapes",
+      "share": "Partager"
+    },
+    "manage": {
+      "title": "Gérer les applications",
+      "checkUpdate": "Vérifier les mises à jour",
+      "upgrade": "Mettre à niveau",
+      "uninstall": "Désinstaller",
+      "reinstall": "Réinstaller",
+      "backupWarn": "Vos données sont ici — nous les sauvegardons avant de toucher à quoi que ce soit."
+    }
+  }
+}
