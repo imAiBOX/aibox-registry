@@ -114,7 +114,7 @@
           "-lc",
           "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/4bdbbf16f5a0125d6d6b223851b4b3b2550bb8b07912a6569103b51618a77d2c.dmg\"; rm -rf /Applications/OpenHands*.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
-        "notes": "Mount dmg at temp mountpoint, copy the contained .app (bundle filename varies by release, e.g. 'OpenHands Agent Canvas.app') to /Applications (user-writable).",
+        "notes": "Universal DMG (%APPDATA% not used on mac). 2026-12-09 真机实测：app 是 Electron 默认签名（Identifier=Electron、TeamIdentifier 为空、无 Developer ID），spctl 判定 rejected → 首次双击会被 Gatekeeper 拦下，需右键「打开」或在「系统设置 → 隐私与安全性」点「仍要打开」。安装脚本本身退出 0、进程能起，但没有窗口。",
         "probe": {
           "cmd": "defaults read \"/Applications/OpenHands Agent Canvas.app/Contents/Info.plist\" CFBundleShortVersionString",
           "expect": "\\d+\\.\\d+\\.\\d+"
