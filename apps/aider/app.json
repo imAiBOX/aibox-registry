@@ -163,7 +163,7 @@
           "priceHint": "medium"
         }
       ],
-      "notes": "Aider reads OPENAI_API_KEY from the environment (official \"Connecting to LLMs\" docs, measured 2026-11-14); options can also be set in ~/.aider.conf.yml (searched in git root, cwd or home — official config docs). AiBOX never writes keys to disk.",
+      "notes": "Aider reads OPENAI_API_KEY from the environment (official \"Connecting to LLMs\" docs, measured 2026-11-14); options can also be set in ~/.aider.conf.yml (searched in git root, cwd or home — official config docs). AiBOX does not put keys in its own config; when the user picks the assisted write, it writes `openai-api-key` into `~/.aider.conf.yml` (created 0600, previous file backed up first) — that is the only place a key lands on disk.",
       "configWrite": {
         "format": "yaml",
         "fields": [
