@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "name": "AiBOX 설치 프로그램",
+    "packVersion": "2026.11.09.1",
+    "locale": "ko",
+    "fallback": "en",
+    "note": "한국어 팩. CI 검증: en 기준의 모든 키가 여기에 존재해야 합니다."
+  },
+  "screens": {
+    "idle": {
+      "title": "무엇을 설치할까요?",
+      "ctaInstall": "앱 설치",
+      "ctaManage": "설치된 앱 관리"
+    },
+    "scan": {
+      "title": "컴퓨터를 확인하는 중",
+      "checking": "이미 설치된 항목을 확인하는 중…",
+      "allGood": "모두 정상입니다.",
+      "issueFound": "먼저 고칠 것이 있습니다 — 저희가 처리할게요."
+    },
+    "plan": {
+      "title": "설치 계획",
+      "routeGlobal": "공식 다운로드 경로",
+      "routeCn": "중국 최적화 경로 (현지에서 더 빠름)"
+    },
+    "confirm": {
+      "title": "설치 준비 완료",
+      "confirmBtn": "지금 설치",
+      "noAdmin": "관리자 권한이 필요 없습니다."
+    },
+    "execute": {
+      "title": "설치 중…",
+      "retry": "다시 시도",
+      "switchChannel": "다음 다운로드 소스로 전환하는 중…"
+    },
+    "config": {
+      "title": "AI 키 연결",
+      "pasteKey": "API 키 붙여넣기",
+      "keyHint": "키는 내 PC에만 보관되며 로그에 남지 않습니다."
+    },
+    "verify": {
+      "title": "실제로 작동하는지 확인",
+      "pass": "설치 완료. 정말 잘 작동합니다.",
+      "fail": "거의 다 왔어요 — 검증에 실패했습니다. 고쳐 봅시다."
+    },
+    "done": {
+      "title": "모두 완료",
+      "next": "다음 단계",
+      "share": "공유"
+    },
+    "manage": {
+      "title": "앱 관리",
+      "checkUpdate": "업데이트 확인",
+      "upgrade": "업그레이드",
+      "uninstall": "제거",
+      "reinstall": "다시 설치",
+      "backupWarn": "데이터는 여기에 있습니다 — 건드리기 전에 백업합니다."
+    }
+  }
+}

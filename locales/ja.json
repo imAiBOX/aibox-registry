@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "name": "AiBOX インストーラー",
+    "packVersion": "2026.11.09.1",
+    "locale": "ja",
+    "fallback": "en",
+    "note": "日本語パック。CI 検証：en ベースラインのキーはすべてここに存在すること。"
+  },
+  "screens": {
+    "idle": {
+      "title": "何をインストールしますか？",
+      "ctaInstall": "アプリをインストール",
+      "ctaManage": "インストール済みアプリを管理"
+    },
+    "scan": {
+      "title": "パソコンをチェックしています",
+      "checking": "すでに入っているものを確認中…",
+      "allGood": "すべて問題ありません。",
+      "issueFound": "先に直すことがあります — こちらで対応します。"
+    },
+    "plan": {
+      "title": "インストール手順",
+      "routeGlobal": "公式ダウンロード経路",
+      "routeCn": "中国向け高速経路（現地で高速）"
+    },
+    "confirm": {
+      "title": "インストールの準備ができました",
+      "confirmBtn": "今すぐインストール",
+      "noAdmin": "管理者権限は不要です。"
+    },
+    "execute": {
+      "title": "インストール中…",
+      "retry": "再試行",
+      "switchChannel": "次のダウンロード元に切り替えています…"
+    },
+    "config": {
+      "title": "AI キーを接続",
+      "pasteKey": "API キーを貼り付け",
+      "keyHint": "キーはあなたの PC にのみ保管され、ログには残りません。"
+    },
+    "verify": {
+      "title": "本当に動くか確認します",
+      "pass": "インストール完了。ちゃんと動きます。",
+      "fail": "あと少し — 検証に失敗しました。直しましょう。"
+    },
+    "done": {
+      "title": "すべて完了",
+      "next": "次のステップ",
+      "share": "共有"
+    },
+    "manage": {
+      "title": "アプリを管理",
+      "checkUpdate": "更新を確認",
+      "upgrade": "アップグレード",
+      "uninstall": "アンインストール",
+      "reinstall": "再インストール",
+      "backupWarn": "データはここにあります — 触る前にバックアップします。"
+    }
+  }
+}
