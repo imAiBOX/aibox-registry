@@ -326,6 +326,7 @@
       "notes": "Remove app files and data folders listed."
     },
     "dataPaths": [
+      "~/SillyTavern",
       "~/AppData/Roaming/SillyTavern",
       "~/Library/Application Support/SillyTavern"
     ],
