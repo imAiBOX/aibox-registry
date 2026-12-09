@@ -49,7 +49,14 @@ export const TARGETS = [
  * genuinely ships nothing for the target platform (documented, not guessed).
  * Everything not listed here must be installable on all TARGETS.
  */
-export const ALLOWLIST = {};
+export const ALLOWLIST = {
+  // 2026-12-09 真机实测：pkg 的 preinstall（./prepareRuntime）要 launchctl asuser + sudo
+  // 才能以桌面用户身份准备 Bun 运行时；AiBOX 全程零提权 → 非提权 install 必失败
+  // （installer 报「运行软件包的脚本时出错」）。故撤掉 macOS 变体，Mac 用户走官网 Installer。
+  // 恢复条件：支持「需管理员权限的安装包」专用流程（要产品裁决）。
+  toonflow:
+    'macOS 版只有 pkg，preinstall 需管理员/桌面会话权限；AiBOX 零提权装不了（详见 app.json maintenance.notes），Mac 用户引导到官网',
+};
 
 // ---------------------------------------------------------------- checker
 // Mirrors aibox-app/src/state/plan.ts :: buildPlan (selection block only):

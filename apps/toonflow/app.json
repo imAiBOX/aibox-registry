@@ -81,110 +81,6 @@
           "expect": "True"
         }
       }
-    },
-    {
-      "id": "toonflow-mac-arm64",
-      "name": "Toonflow (pkg, arm64)",
-      "kind": "app",
-      "version": "2.0.12",
-      "arch": "arm64",
-      "platforms": [
-        "macos"
-      ],
-      "sha256": "217c57631772a7499a7400cdd0717a6d0c2c5b4370d08de27e8c9348cebfab09",
-      "sizeBytes": 43218009,
-      "hashSource": "GitHub API release asset digest (read 2026-12-08 UTC; registry batch B). Not re-measured by a local full download.",
-      "channels": [
-        {
-          "type": "direct",
-          "url": "https://github.com/HBAI-Ltd/Toonflow-app/releases/download/v2.0.12/toonflow-2.0.12-macos-arm64.pkg",
-          "region": "global",
-          "operator": "github",
-          "note": "Apple silicon pkg (macOS 14+)"
-        },
-        {
-          "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/HBAI-Ltd/Toonflow-app/releases/download/v2.0.12/toonflow-2.0.12-macos-arm64.pkg",
-          "region": "cn",
-          "operator": "ghfast",
-          "note": "CN gateway"
-        },
-        {
-          "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/HBAI-Ltd/Toonflow-app/releases/download/v2.0.12/toonflow-2.0.12-macos-arm64.pkg",
-          "region": "cn",
-          "operator": "gh-proxy",
-          "note": "CN gateway"
-        }
-      ],
-      "dataPaths": [
-        "~/Applications/data"
-      ],
-      "residualPaths": [],
-      "install": {
-        "type": "pkg",
-        "args": [
-          "-target",
-          "CurrentUserHomeDirectory"
-        ],
-        "notes": "Upstream builds this pkg with --install-location /Applications and a preinstall script that re-executes the runtime downloader as the console user (it needs a logged-in desktop session; upstream prints 请登录 Mac 桌面后重新安装 Toonflow otherwise). Installing into the current-user domain keeps it out of the system volume (bundle lands under ~/Applications) — the system Installer may still ask for an admin password for the preinstall script. Upstream ships no dmg/zip for macOS. Data path is derived from upstream apps/desktop/src/index.ts (dataDirectory = <install root>/data) and has not been checked on a real Mac yet.",
-        "probe": {
-          "cmd": "bash -lc 'for p in \"$HOME/Applications/toonflow.app\" /Applications/toonflow.app; do if [ -d \"$p\" ]; then defaults read \"$p/Contents/Info.plist\" CFBundleShortVersionString; exit 0; fi; done; echo missing'",
-          "expect": "\\d+\\.\\d+\\.\\d+"
-        }
-      }
-    },
-    {
-      "id": "toonflow-mac-x64",
-      "name": "Toonflow (pkg, x64)",
-      "kind": "app",
-      "version": "2.0.12",
-      "arch": "x64",
-      "platforms": [
-        "macos"
-      ],
-      "sha256": "78bcc539dda1441af67181ce2f2047683736f98819638f4203b3a6cacd645432",
-      "sizeBytes": 43729623,
-      "hashSource": "GitHub API release asset digest (read 2026-12-08 UTC; registry batch B). Not re-measured by a local full download.",
-      "channels": [
-        {
-          "type": "direct",
-          "url": "https://github.com/HBAI-Ltd/Toonflow-app/releases/download/v2.0.12/toonflow-2.0.12-macos-x64.pkg",
-          "region": "global",
-          "operator": "github",
-          "note": "Intel pkg (macOS 14+)"
-        },
-        {
-          "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/HBAI-Ltd/Toonflow-app/releases/download/v2.0.12/toonflow-2.0.12-macos-x64.pkg",
-          "region": "cn",
-          "operator": "ghfast",
-          "note": "CN gateway"
-        },
-        {
-          "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/HBAI-Ltd/Toonflow-app/releases/download/v2.0.12/toonflow-2.0.12-macos-x64.pkg",
-          "region": "cn",
-          "operator": "gh-proxy",
-          "note": "CN gateway"
-        }
-      ],
-      "dataPaths": [
-        "~/Applications/data"
-      ],
-      "residualPaths": [],
-      "install": {
-        "type": "pkg",
-        "args": [
-          "-target",
-          "CurrentUserHomeDirectory"
-        ],
-        "notes": "Same upstream pkg flow as the arm64 package (Intel build); Apple silicon machines are routed to the arm64 package by the plan resolver. Same caveats: /Applications install-location, preinstall script needs a logged-in desktop session.",
-        "probe": {
-          "cmd": "bash -lc 'for p in \"$HOME/Applications/toonflow.app\" /Applications/toonflow.app; do if [ -d \"$p\" ]; then defaults read \"$p/Contents/Info.plist\" CFBundleShortVersionString; exit 0; fi; done; echo missing'",
-          "expect": "\\d+\\.\\d+\\.\\d+"
-        }
-      }
     }
   ],
   "packageManagerOverrides": {},
@@ -200,15 +96,13 @@
     "direct-install": {
       "label": "Direct install",
       "steps": [
-        "toonflow-win-x64",
-        "toonflow-mac-x64"
+        "toonflow-win-x64"
       ]
     },
     "proxy-install": {
       "label": "Proxy install (CN)",
       "steps": [
-        "toonflow-win-x64",
-        "toonflow-mac-x64"
+        "toonflow-win-x64"
       ]
     }
   },
@@ -300,10 +194,6 @@
         "windows": [
           "Quit Toonflow, then uninstall it from Windows Apps settings (per-user install under %LOCALAPPDATA%\\local.toonflow.desktop\\stable)",
           "Delete %LOCALAPPDATA%\\local.toonflow.desktop\\stable — projects, generated assets, the downloaded runtime and model settings all live there (back up first)"
-        ],
-        "macos": [
-          "Quit Toonflow, then drag toonflow.app from Applications (or ~/Applications) to the Trash",
-          "Upstream keeps its data next to the app bundle (install root/data); delete that folder if you want projects and generated assets gone (back up first)"
         ]
       },
       "residualPaths": [],
@@ -315,6 +205,12 @@
     "risk": {
       "onUninstall": "项目工程、生成的分镜/图片/视频、下载的运行时与模型配置都在安装根目录的数据文件夹里，删除即丢失（运行时和模型要重新下载），建议先备份。/ Projects, generated storyboards/images/videos, the downloaded runtime and model settings all live in the install root's data folder — deleting it loses them and forces a re-download.",
       "backupFirst": true
+    },
+    "notes": "2026-12-09 真机实测：macOS 两个 pkg 在**非提权**的 install 下必失败（installer 报「运行软件包的脚本时出错」，install.log 指向包内 ./prepareRuntime——上游 preinstall 要 launchctl asuser + sudo 才能以桌面用户身份准备 Bun 运行时）。AiBOX 全程零提权（红线），装这类包会半路失败且错误对小白不可解释，故先**撤掉 macOS 变体**：Mac 用户在目录里看到的是「这个应用暂时不支持你的系统 → 去官网下载」，由 Installer.app 正常提权安装。恢复条件：支持「需管理员权限的安装包」专用流程（要产品裁决）。",
+    "macosUnavailable": {
+      "since": "2026-12-09",
+      "reason": "pkg preinstall needs admin/desktop-session privileges; AiBOX installs without elevation",
+      "where": "https://github.com/HBAI-Ltd/Toonflow-app/releases"
     }
   },
   "locales": {
