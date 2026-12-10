@@ -2,17 +2,17 @@
   "id": "lobechat",
   "name": "LobeHub",
   "category": "chat",
-  "version": "2.3.7",
+  "version": "2.3.9",
   "description": {
     "zh-CN": "开源 AI 聊天工作台的官方桌面版：一个客户端接入 OpenAI / Anthropic / Google / TokensHubs / OpenRouter 等多家模型和本地 Ollama，多 Agent、记忆、MCP 连接器都在本地应用里，凭据加密存储。",
     "en": "Official desktop app of the open-source AI chat workspace — one client for OpenAI / Anthropic / Google / TokensHubs / OpenRouter and local Ollama, with multi-agent chats, memory and MCP connectors; credentials are stored encrypted on your machine."
   },
-  "updatedAt": "2026-12-04T05:07:36Z",
+  "updatedAt": "2026-12-10T23:01:10Z",
   "upstream": {
     "github": [
       {
         "repo": "lobehub/lobehub",
-        "tag": "v2.3.7"
+        "tag": "v2.3.9"
       }
     ]
   },
@@ -29,32 +29,32 @@
       "id": "lobechat-win-x64",
       "name": "LobeHub desktop installer (Windows x64, NSIS)",
       "kind": "app",
-      "version": "2.3.7",
+      "version": "2.3.9",
       "platforms": [
         "windows"
       ],
       "arch": "x64",
-      "sha256": "14e855ceb3aa1e3ab01df13fd14412365ea73b2bc00150c680344ee7552ebc84",
-      "sizeBytes": 158723422,
-      "hashSource": "GitHub API release asset digest (measured 2026-12-04 UTC by auto-bump CI)",
+      "sha256": "e1b6ba9b56225077f0fd68a60de3e4ad2701ef7a924d67533ef7e200fff4656a",
+      "sizeBytes": 160280761,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-10 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/lobehub/lobehub/releases/download/v2.3.7/LobeHub-2.3.7-setup.exe",
+          "url": "https://github.com/lobehub/lobehub/releases/download/v2.3.9/LobeHub-2.3.9-setup.exe",
           "region": "global",
           "operator": "lobehub",
           "note": "GitHub Releases direct (daily CI HEAD; 2026-11-14 measured 200 / Content-Length = sizeBytes)"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/lobehub/lobehub/releases/download/v2.3.7/LobeHub-2.3.7-setup.exe",
+          "url": "https://ghfast.top/https://github.com/lobehub/lobehub/releases/download/v2.3.9/LobeHub-2.3.9-setup.exe",
           "region": "cn",
           "operator": "ghfast.top",
           "note": "Community GitHub acceleration gateway (2026-11-14 measured 200 / same size)"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/lobehub/lobehub/releases/download/v2.3.7/LobeHub-2.3.7-setup.exe",
+          "url": "https://gh-proxy.com/https://github.com/lobehub/lobehub/releases/download/v2.3.9/LobeHub-2.3.9-setup.exe",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community GitHub acceleration gateway (2026-11-14 measured 200 / same size)"
@@ -76,32 +76,32 @@
       "id": "lobechat-mac-arm64",
       "name": "LobeHub desktop (macOS Apple Silicon, DMG)",
       "kind": "app",
-      "version": "2.3.7",
+      "version": "2.3.9",
       "platforms": [
         "macos"
       ],
       "arch": "arm64",
-      "sha256": "40b58eab53fad641c90653a6fca1a7f15755dffc15c892c0a463b4a7588215af",
-      "sizeBytes": 170568018,
-      "hashSource": "GitHub API release asset digest (measured 2026-12-04 UTC by auto-bump CI)",
+      "sha256": "64186604603253e1082da1ff3ceb22fd2efcf1275afb7cfb3a3680004c328cd3",
+      "sizeBytes": 172196899,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-10 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/lobehub/lobehub/releases/download/v2.3.7/LobeHub-2.3.7-arm64.dmg",
+          "url": "https://github.com/lobehub/lobehub/releases/download/v2.3.9/LobeHub-2.3.9-arm64.dmg",
           "region": "global",
           "operator": "lobehub",
           "note": "GitHub Releases direct (daily CI HEAD; asset digest from the GitHub API)"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/lobehub/lobehub/releases/download/v2.3.7/LobeHub-2.3.7-arm64.dmg",
+          "url": "https://ghfast.top/https://github.com/lobehub/lobehub/releases/download/v2.3.9/LobeHub-2.3.9-arm64.dmg",
           "region": "cn",
           "operator": "ghfast.top",
           "note": "Community GitHub acceleration gateway (2026-11-14 measured 200 / same size)"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/lobehub/lobehub/releases/download/v2.3.7/LobeHub-2.3.7-arm64.dmg",
+          "url": "https://gh-proxy.com/https://github.com/lobehub/lobehub/releases/download/v2.3.9/LobeHub-2.3.9-arm64.dmg",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community GitHub acceleration gateway (2026-11-14 measured 200 / same size)"
@@ -112,7 +112,7 @@
         "args": [
           "sh",
           "-c",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/40b58eab53fad641c90653a6fca1a7f15755dffc15c892c0a463b4a7588215af.dmg\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/64186604603253e1082da1ff3ceb22fd2efcf1275afb7cfb3a3680004c328cd3.dmg\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "dmg mount + copy LobeHub.app + detach (hdiutil convention, destName = URL basename; same shape as Chatbox/Jan). Signed & notarized build (desktop README).",
         "probe": {
@@ -125,32 +125,32 @@
       "id": "lobechat-mac-x64",
       "name": "LobeHub desktop (macOS Intel, DMG)",
       "kind": "app",
-      "version": "2.3.7",
+      "version": "2.3.9",
       "platforms": [
         "macos"
       ],
       "arch": "x64",
-      "sha256": "1d6ce88bb00f263cc9cee820a9ea42991a787d3c321b9811ba969bc4e3ead7a0",
-      "sizeBytes": 175809335,
-      "hashSource": "GitHub API release asset digest (measured 2026-12-04 UTC by auto-bump CI)",
+      "sha256": "956b3815d01431b5dfac7231053813a9780785c414668d4ee94dbc6738dd2d10",
+      "sizeBytes": 177262880,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-10 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/lobehub/lobehub/releases/download/v2.3.7/LobeHub-2.3.7-x64.dmg",
+          "url": "https://github.com/lobehub/lobehub/releases/download/v2.3.9/LobeHub-2.3.9-x64.dmg",
           "region": "global",
           "operator": "lobehub",
           "note": "GitHub Releases direct (daily CI HEAD; asset digest from the GitHub API)"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/lobehub/lobehub/releases/download/v2.3.7/LobeHub-2.3.7-x64.dmg",
+          "url": "https://ghfast.top/https://github.com/lobehub/lobehub/releases/download/v2.3.9/LobeHub-2.3.9-x64.dmg",
           "region": "cn",
           "operator": "ghfast.top",
           "note": "Community GitHub acceleration gateway (2026-11-14 measured 200 / same size)"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/lobehub/lobehub/releases/download/v2.3.7/LobeHub-2.3.7-x64.dmg",
+          "url": "https://gh-proxy.com/https://github.com/lobehub/lobehub/releases/download/v2.3.9/LobeHub-2.3.9-x64.dmg",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community GitHub acceleration gateway (2026-11-14 measured 200 / same size)"
@@ -161,7 +161,7 @@
         "args": [
           "sh",
           "-c",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/1d6ce88bb00f263cc9cee820a9ea42991a787d3c321b9811ba969bc4e3ead7a0.dmg\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/956b3815d01431b5dfac7231053813a9780785c414668d4ee94dbc6738dd2d10.dmg\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "Same dmg flow as arm64 (Intel Macs).",
         "probe": {
