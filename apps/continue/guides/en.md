@@ -62,7 +62,6 @@ code --list-extensions --show-versions | rg Continue
 - **Updates**: the Marketplace updates it, or re-install the newer VSIX through AiBOX (`--force` overwrites)
 - **Offline**: with a local Ollama model Continue runs without internet (official guide)
 - **VS Code or JetBrains?** Both are supported; if you live in the terminal, the official README suggests the CLI instead of the JetBrains plugin
-- **Nothing phones home by default**: the final 2.0.0 line removed anonymous telemetry (official README)
 
 ## Uninstall
 
