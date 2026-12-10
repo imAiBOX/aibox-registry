@@ -33,6 +33,10 @@
       "platforms": [
         "macos"
       ],
+      "dataPaths": [
+        "~/SillyTavern",
+        "~/Library/Application Support/SillyTavern"
+      ],
       "channels": [
         {
           "type": "direct",
@@ -86,6 +90,10 @@
       "id": "sillytavern-win",
       "platforms": [
         "windows"
+      ],
+      "dataPaths": [
+        "~/SillyTavern",
+        "~/AppData/Roaming/SillyTavern"
       ],
       "channels": [
         {
