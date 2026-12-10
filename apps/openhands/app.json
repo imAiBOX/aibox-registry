@@ -1,17 +1,17 @@
 {
   "id": "openhands",
   "name": "OpenHands",
-  "version": "1.51.0",
+  "version": "1.52.0",
   "description": {
     "zh-CN": "OpenHands 桌面版：给它一个任务，它会自己写代码、跑命令、改文件，直到完成。需要你自己的模型 API key。",
     "en": "OpenHands desktop: give it a task and it writes code, runs commands and edits files until done. Uses your own model API key."
   },
-  "updatedAt": "2026-12-08T19:25:37Z",
+  "updatedAt": "2026-12-10T23:01:31Z",
   "upstream": {
     "github": [
       {
         "repo": "All-Hands-AI/OpenHands",
-        "tag": "v1.51.0"
+        "tag": "v1.52.0"
       }
     ]
   },
@@ -29,37 +29,37 @@
       "id": "openhands-win-x64",
       "name": "OpenHands Agent Canvas (NSIS, win32-x64)",
       "kind": "app",
-      "version": "1.51.0",
+      "version": "1.52.0",
       "arch": "x64",
       "platforms": [
         "windows"
       ],
-      "hashSource": "GitHub API release asset digest (measured 2026-12-08 UTC by auto-bump CI)",
+      "hashSource": "GitHub API release asset digest (measured 2026-12-10 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/All-Hands-AI/OpenHands/releases/download/v1.51.0/OpenHands-Agent-Canvas-Setup-1.51.0.exe",
+          "url": "https://github.com/All-Hands-AI/OpenHands/releases/download/v1.52.0/OpenHands-Agent-Canvas-Setup-1.52.0.exe",
           "region": "global",
           "operator": "github",
           "note": "Official NSIS installer"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/All-Hands-AI/OpenHands/releases/download/v1.51.0/OpenHands-Agent-Canvas-Setup-1.51.0.exe",
+          "url": "https://ghfast.top/https://github.com/All-Hands-AI/OpenHands/releases/download/v1.52.0/OpenHands-Agent-Canvas-Setup-1.52.0.exe",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/All-Hands-AI/OpenHands/releases/download/v1.51.0/OpenHands-Agent-Canvas-Setup-1.51.0.exe",
+          "url": "https://gh-proxy.com/https://github.com/All-Hands-AI/OpenHands/releases/download/v1.52.0/OpenHands-Agent-Canvas-Setup-1.52.0.exe",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
         }
       ],
-      "sha256": "36e7fcaf6056e0693d03a947f9aaf70789e70b674fe9673eb4fd062d13501b80",
-      "sizeBytes": 169264334,
+      "sha256": "b3c7a603869596bf012a498f422c729093f185738f16fb740bfdf98014ff8417",
+      "sizeBytes": 169553903,
       "install": {
         "type": "nsis-silent",
         "args": [
@@ -76,43 +76,43 @@
       "id": "openhands-mac-universal",
       "name": "OpenHands Agent Canvas (dmg, universal)",
       "kind": "app",
-      "version": "1.51.0",
+      "version": "1.52.0",
       "arch": "any",
       "platforms": [
         "macos"
       ],
-      "hashSource": "GitHub API release asset digest (measured 2026-12-08 UTC by auto-bump CI)",
+      "hashSource": "GitHub API release asset digest (measured 2026-12-10 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/All-Hands-AI/OpenHands/releases/download/v1.51.0/OpenHands-Agent-Canvas-1.51.0-universal.dmg",
+          "url": "https://github.com/All-Hands-AI/OpenHands/releases/download/v1.52.0/OpenHands-Agent-Canvas-1.52.0-universal.dmg",
           "region": "global",
           "operator": "github",
           "note": "Universal dmg"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/All-Hands-AI/OpenHands/releases/download/v1.51.0/OpenHands-Agent-Canvas-1.51.0-universal.dmg",
+          "url": "https://ghfast.top/https://github.com/All-Hands-AI/OpenHands/releases/download/v1.52.0/OpenHands-Agent-Canvas-1.52.0-universal.dmg",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/All-Hands-AI/OpenHands/releases/download/v1.51.0/OpenHands-Agent-Canvas-1.51.0-universal.dmg",
+          "url": "https://gh-proxy.com/https://github.com/All-Hands-AI/OpenHands/releases/download/v1.52.0/OpenHands-Agent-Canvas-1.52.0-universal.dmg",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
         }
       ],
-      "sha256": "4bdbbf16f5a0125d6d6b223851b4b3b2550bb8b07912a6569103b51618a77d2c",
-      "sizeBytes": 350449811,
+      "sha256": "0957aafb935fb890b9b6bb9bfc50225083e5ac361313499d111e02998d90ddb8",
+      "sizeBytes": 350892754,
       "install": {
         "type": "script",
         "args": [
           "bash",
           "-lc",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/4bdbbf16f5a0125d6d6b223851b4b3b2550bb8b07912a6569103b51618a77d2c.dmg\"; rm -rf /Applications/OpenHands*.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/0957aafb935fb890b9b6bb9bfc50225083e5ac361313499d111e02998d90ddb8.dmg\"; rm -rf /Applications/OpenHands*.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "Universal DMG (%APPDATA% not used on mac). 2026-12-09 真机实测：app 是 Electron 默认签名（Identifier=Electron、TeamIdentifier 为空、无 Developer ID），spctl 判定 rejected → 首次双击会被 Gatekeeper 拦下，需右键「打开」或在「系统设置 → 隐私与安全性」点「仍要打开」。安装脚本本身退出 0、进程能起，但没有窗口。",
         "probe": {
