@@ -2,12 +2,12 @@
   "id": "unsloth-desktop",
   "name": "Unsloth Desktop",
   "category": "local-llm",
-  "version": "0.1.931-beta",
+  "version": "0.1.932-beta",
   "description": {
     "zh-CN": "Unsloth 的桌面客户端：在自己电脑上跑 GGUF / MLX 模型，也能微调小模型。本体很轻（20MB 左右），运行时和模型按需下载，全部本地推理、免费、不需要 API key。",
     "en": "The Unsloth desktop client: run GGUF / MLX models on your own machine and fine-tune small ones. The app itself is tiny (~20MB) and downloads its runtime and models on demand — local inference, free, no API key."
   },
-  "updatedAt": "2026-12-08T19:25:45Z",
+  "updatedAt": "2026-12-10T23:01:49Z",
   "tagline": {
     "zh-CN": "本地跑模型 + 微调（Unsloth 官方桌面端，轻量客户端）",
     "en": "Run and fine-tune models locally (Unsloth's official desktop client)"
@@ -17,7 +17,7 @@
     "github": [
       {
         "repo": "unslothai/unsloth",
-        "tag": "v0.1.931-beta"
+        "tag": "v0.1.932-beta"
       }
     ]
   },
@@ -35,37 +35,37 @@
       "id": "unsloth-desktop-win-x64",
       "name": "Unsloth Desktop (NSIS, win32-x64)",
       "kind": "app",
-      "version": "0.1.931-beta",
+      "version": "0.1.932-beta",
       "arch": "x64",
       "platforms": [
         "windows"
       ],
-      "hashSource": "GitHub API release asset digest (measured 2026-12-08 UTC by auto-bump CI)",
+      "hashSource": "GitHub API release asset digest (measured 2026-12-10 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/unslothai/unsloth/releases/download/v0.1.931-beta/Unsloth-Desktop-Windows-x64.exe",
+          "url": "https://github.com/unslothai/unsloth/releases/download/v0.1.932-beta/Unsloth-Desktop-Windows-x64.exe",
           "region": "global",
           "operator": "github",
           "note": "Official Tauri NSIS installer, x64 build"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/unslothai/unsloth/releases/download/v0.1.931-beta/Unsloth-Desktop-Windows-x64.exe",
+          "url": "https://ghfast.top/https://github.com/unslothai/unsloth/releases/download/v0.1.932-beta/Unsloth-Desktop-Windows-x64.exe",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway (measured 2026-12-08 from the build network: connect timeout on this app's assets — the client falls back to the next channel)"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/unslothai/unsloth/releases/download/v0.1.931-beta/Unsloth-Desktop-Windows-x64.exe",
+          "url": "https://gh-proxy.com/https://github.com/unslothai/unsloth/releases/download/v0.1.932-beta/Unsloth-Desktop-Windows-x64.exe",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway (measured 2026-12-08: usable, but slow from the build network)"
         }
       ],
-      "sha256": "ec3f5ebdee066b1a32c19c19bc48138492c056022c7d75b71478619586c89e6c",
-      "sizeBytes": 22539520,
+      "sha256": "e9c566fec6307692643ea9842ade535026de5eeffe1f9c850b8c2569661923d1",
+      "sizeBytes": 22954480,
       "install": {
         "type": "nsis-silent",
         "args": [
@@ -82,43 +82,43 @@
       "id": "unsloth-desktop-mac-arm64",
       "name": "Unsloth Desktop (dmg, arm64)",
       "kind": "app",
-      "version": "0.1.931-beta",
+      "version": "0.1.932-beta",
       "arch": "arm64",
       "platforms": [
         "macos"
       ],
-      "hashSource": "GitHub API release asset digest (measured 2026-12-08 UTC by auto-bump CI)",
+      "hashSource": "GitHub API release asset digest (measured 2026-12-10 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/unslothai/unsloth/releases/download/v0.1.931-beta/Unsloth-Desktop-MacOS.dmg",
+          "url": "https://github.com/unslothai/unsloth/releases/download/v0.1.932-beta/Unsloth-Desktop-MacOS.dmg",
           "region": "global",
           "operator": "github",
           "note": "Official dmg (contains Unsloth.app) — Apple silicon only"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/unslothai/unsloth/releases/download/v0.1.931-beta/Unsloth-Desktop-MacOS.dmg",
+          "url": "https://ghfast.top/https://github.com/unslothai/unsloth/releases/download/v0.1.932-beta/Unsloth-Desktop-MacOS.dmg",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway (measured 2026-12-08 from the build network: connect timeout on this app's assets — the client falls back to the next channel)"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/unslothai/unsloth/releases/download/v0.1.931-beta/Unsloth-Desktop-MacOS.dmg",
+          "url": "https://gh-proxy.com/https://github.com/unslothai/unsloth/releases/download/v0.1.932-beta/Unsloth-Desktop-MacOS.dmg",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway (measured 2026-12-08: usable, but slow from the build network)"
         }
       ],
-      "sha256": "995f7ac2364207b4ecb882841b58278c0419e75452c1949a0e8fd28b7c200c3f",
-      "sizeBytes": 23065072,
+      "sha256": "e3f5f3c7081ca85f010c4e51aada2f4ba7c48a81efa83978f14d4acff6396057",
+      "sizeBytes": 23331010,
       "install": {
         "type": "script",
         "args": [
           "bash",
           "-lc",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/995f7ac2364207b4ecb882841b58278c0419e75452c1949a0e8fd28b7c200c3f.dmg\"; rm -rf \"/Applications/Unsloth.app\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/e3f5f3c7081ca85f010c4e51aada2f4ba7c48a81efa83978f14d4acff6396057.dmg\"; rm -rf \"/Applications/Unsloth.app\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "Tauri dmg (productName Unsloth → Unsloth.app): mount at a temp mountpoint, drop any previous copy, copy the bundle into /Applications (user-writable, no admin), detach. The build is Apple silicon only; the updater is wired to the same GitHub release feed.",
         "probe": {
