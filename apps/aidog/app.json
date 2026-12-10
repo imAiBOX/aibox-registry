@@ -2,17 +2,17 @@
   "id": "aidog",
   "name": "AiDog",
   "category": "agent",
-  "version": "0.5.144",
+  "version": "0.5.149",
   "description": {
     "zh-CN": "本地运行的私人具身 AI：一个命令装好，通过 Telegram、飞书、钉钉、网页控制台和你聊天，自带技能、定时任务与自我进化记忆，密钥只留在你自己电脑上。",
     "en": "A self-hosted personal embodied AI: one-command install, talks to you over Telegram, Feishu, DingTalk and a loopback web console, with skills, scheduling and self-evolution memory — credentials never leave your machine."
   },
-  "updatedAt": "2026-12-09T08:14:37Z",
+  "updatedAt": "2026-12-10T03:16:51Z",
   "upstream": {
     "github": [
       {
         "repo": "AiDog-im/AiDog",
-        "tag": "v0.5.144"
+        "tag": "v0.5.149"
       }
     ]
   },
@@ -29,27 +29,27 @@
       "id": "aidog-win",
       "name": "AiDog source archive (Windows via WSL2)",
       "kind": "app",
-      "version": "0.5.144",
+      "version": "0.5.149",
       "platforms": [
         "windows"
       ],
       "arch": "any",
-      "sha256": "9449c3d9e85555c9de04ee8428b503643db02e2c3dfa50d12d4ca211a85e3bc7",
-      "sizeBytes": 4875131,
-      "hashSource": "GitHub source archive pinned to commit 484b64950515965cae5e6f655c5f43ea6aa15672 (measured 2026-12-09 UTC by auto-bump CI); contentSha256 = sha256 of the decompressed tar bytes, so gzip re-packaging upstream cannot break installed copies.",
+      "sha256": "f8e860f5f5297f9e0a89d75d0df68f1bb813fa362a13472b5c0fef25caea6135",
+      "sizeBytes": 4954666,
+      "hashSource": "GitHub source archive pinned to commit 0912de4070aef9fa639e35e0bfbf7d831dc6aa86 (measured 2026-12-10 UTC by auto-bump CI); contentSha256 = sha256 of the decompressed tar bytes, so gzip re-packaging upstream cannot break installed copies.",
       "hashMode": "content",
-      "contentSha256": "403f185ceab25db5258da8d6e0f34e158466e0ffdcd1ccf80206e9c94712faf0",
+      "contentSha256": "c87195c0746a555a7be447305e20e4d918c926de2fe6222cc2d81d0c6a836532",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/AiDog-im/AiDog/archive/484b64950515965cae5e6f655c5f43ea6aa15672.tar.gz",
+          "url": "https://github.com/AiDog-im/AiDog/archive/0912de4070aef9fa639e35e0bfbf7d831dc6aa86.tar.gz",
           "region": "global",
           "operator": "GitHub",
           "note": "Official source archive pinned to a Git commit."
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/AiDog-im/AiDog/archive/484b64950515965cae5e6f655c5f43ea6aa15672.tar.gz",
+          "url": "https://gh-proxy.com/https://github.com/AiDog-im/AiDog/archive/0912de4070aef9fa639e35e0bfbf7d831dc6aa86.tar.gz",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community accelerator for the same commit-pinned archive."
@@ -61,7 +61,7 @@
           "wsl",
           "bash",
           "-lc",
-          "set -e; W=$(wslpath \"$(cmd.exe /c echo %USERPROFILE% 2>/dev/null | tr -d '\\r')\"); S=$(mktemp -d); tar -xzf \"$W/.aibox/cache/downloads/403f185ceab25db5258da8d6e0f34e158466e0ffdcd1ccf80206e9c94712faf0.gz\" -C \"$S\"; mkdir -p \"$HOME/aidog\"; cp -a \"$S\"/AiDog-484b64950515965cae5e6f655c5f43ea6aa15672/. \"$HOME/aidog/\"; rm -rf \"$S\"; bash \"$HOME/aidog/deploy/install.sh\""
+          "set -e; W=$(wslpath \"$(cmd.exe /c echo %USERPROFILE% 2>/dev/null | tr -d '\\r')\"); S=$(mktemp -d); tar -xzf \"$W/.aibox/cache/downloads/c87195c0746a555a7be447305e20e4d918c926de2fe6222cc2d81d0c6a836532.gz\" -C \"$S\"; mkdir -p \"$HOME/aidog\"; cp -a \"$S\"/AiDog-0912de4070aef9fa639e35e0bfbf7d831dc6aa86/. \"$HOME/aidog/\"; rm -rf \"$S\"; bash \"$HOME/aidog/deploy/install.sh\""
         ],
         "notes": "Windows route = WSL2 (official reference platform). The script locates the AiBOX-cached source archive from inside WSL, unpacks it to ~/aidog (official Quick Start path) and runs the official one-command installer `deploy/install.sh` (provision + boot + verify, idempotent). Prerequisites inside WSL: Python 3.10+, tmux (manual, admin), a free port 19167. Re-running merges the new version over an existing checkout.",
         "probe": {
@@ -74,30 +74,30 @@
       "id": "aidog-mac",
       "name": "AiDog source archive (macOS)",
       "kind": "app",
-      "version": "0.5.144",
+      "version": "0.5.149",
       "platforms": [
         "macos"
       ],
       "arch": "any",
-      "sha256": "9449c3d9e85555c9de04ee8428b503643db02e2c3dfa50d12d4ca211a85e3bc7",
-      "sizeBytes": 4875131,
-      "hashSource": "GitHub source archive pinned to commit 484b64950515965cae5e6f655c5f43ea6aa15672 (measured 2026-12-09 UTC by auto-bump CI); contentSha256 = sha256 of the decompressed tar bytes, so gzip re-packaging upstream cannot break installed copies.",
+      "sha256": "f8e860f5f5297f9e0a89d75d0df68f1bb813fa362a13472b5c0fef25caea6135",
+      "sizeBytes": 4954666,
+      "hashSource": "GitHub source archive pinned to commit 0912de4070aef9fa639e35e0bfbf7d831dc6aa86 (measured 2026-12-10 UTC by auto-bump CI); contentSha256 = sha256 of the decompressed tar bytes, so gzip re-packaging upstream cannot break installed copies.",
       "hashMode": "content",
-      "contentSha256": "403f185ceab25db5258da8d6e0f34e158466e0ffdcd1ccf80206e9c94712faf0",
+      "contentSha256": "c87195c0746a555a7be447305e20e4d918c926de2fe6222cc2d81d0c6a836532",
       "requires": {
         "python": ">=3.10"
       },
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/AiDog-im/AiDog/archive/484b64950515965cae5e6f655c5f43ea6aa15672.tar.gz",
+          "url": "https://github.com/AiDog-im/AiDog/archive/0912de4070aef9fa639e35e0bfbf7d831dc6aa86.tar.gz",
           "region": "global",
           "operator": "GitHub",
           "note": "Official source archive pinned to a Git commit."
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/AiDog-im/AiDog/archive/484b64950515965cae5e6f655c5f43ea6aa15672.tar.gz",
+          "url": "https://gh-proxy.com/https://github.com/AiDog-im/AiDog/archive/0912de4070aef9fa639e35e0bfbf7d831dc6aa86.tar.gz",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community accelerator for the same commit-pinned archive."
@@ -108,7 +108,7 @@
         "args": [
           "sh",
           "-c",
-          "set -e; S=$(mktemp -d); tar -xzf \"$HOME/.aibox/cache/downloads/403f185ceab25db5258da8d6e0f34e158466e0ffdcd1ccf80206e9c94712faf0.gz\" -C \"$S\"; mkdir -p \"$HOME/aidog\"; cp -a \"$S\"/AiDog-484b64950515965cae5e6f655c5f43ea6aa15672/. \"$HOME/aidog/\"; rm -rf \"$S\"; bash \"$HOME/aidog/deploy/install.sh\""
+          "set -e; S=$(mktemp -d); tar -xzf \"$HOME/.aibox/cache/downloads/c87195c0746a555a7be447305e20e4d918c926de2fe6222cc2d81d0c6a836532.gz\" -C \"$S\"; mkdir -p \"$HOME/aidog\"; cp -a \"$S\"/AiDog-0912de4070aef9fa639e35e0bfbf7d831dc6aa86/. \"$HOME/aidog/\"; rm -rf \"$S\"; bash \"$HOME/aidog/deploy/install.sh\""
         ],
         "notes": "Unpack the cached, hash-verified source archive to ~/aidog and run the official installer (provision + boot + verify; idempotent, safe to re-run). Needs Python 3.10+ and tmux (brew install tmux) — installed manually beforehand, AiBOX never escalates. Upstream marks macOS as expected-but-untested.",
         "probe": {
