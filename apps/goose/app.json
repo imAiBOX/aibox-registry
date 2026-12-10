@@ -1,17 +1,17 @@
 {
   "id": "goose",
   "name": "Goose",
-  "version": "1.62.0",
+  "version": "1.63.0",
   "description": {
     "zh-CN": "Goose 是 Block 开源的可扩展 AI 智能体，桌面版 + 命令行。接入任意 LLM（TokensHubs/OpenRouter/Anthropic/Ollama 等），它能自己动手完成开发任务。",
     "en": "Goose is Block’s extensible AI agent (desktop + CLI). Plug in any LLM (TokensHubs/OpenRouter/Anthropic/Ollama…) and let it do the work for you."
   },
-  "updatedAt": "2026-12-07T19:47:44Z",
+  "updatedAt": "2026-12-10T23:00:58Z",
   "upstream": {
     "github": [
       {
         "repo": "block/goose",
-        "tag": "v1.62.0",
+        "tag": "v1.63.0",
         "note": "Pinned on the last tag that shipped desktop installers. v1.62.0 (2026-12-04) is a broken upstream release: the Release run failed in the Linux desktop packaging step (47397731600) so the aggregate Release job was skipped and only 5 lean `goose-acp-*` assets were published — no `Goose-win32-x64-setup.exe`, no `Goose-darwin-*.zip`. Same shape happened at v1.59.1 (Package Desktop failed; v1.59.2 restored the missing assets), so the desktop app has NOT moved: it is published from this repo's Release job. Deliberately not rewired to the ACP tarballs (CLI protocol bundle, not an installer) and no separate desktop repo exists in the block org. auto-bump reports this as a manual (issue-class) item, not a failure, and the next upstream patch release bumps it automatically."
       }
     ]
@@ -30,37 +30,37 @@
       "id": "goose-win-x64",
       "name": "Goose Desktop (NSIS, win32-x64)",
       "kind": "app",
-      "version": "1.62.0",
+      "version": "1.63.0",
       "arch": "x64",
       "platforms": [
         "windows"
       ],
-      "hashSource": "GitHub API release asset digest (measured 2026-12-07 UTC by auto-bump CI)",
+      "hashSource": "GitHub API release asset digest (measured 2026-12-10 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/block/goose/releases/download/v1.62.0/Goose-win32-x64-setup.exe",
+          "url": "https://github.com/block/goose/releases/download/v1.63.0/Goose-win32-x64-setup.exe",
           "region": "global",
           "operator": "github",
           "note": "Official NSIS installer"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/block/goose/releases/download/v1.62.0/Goose-win32-x64-setup.exe",
+          "url": "https://ghfast.top/https://github.com/block/goose/releases/download/v1.63.0/Goose-win32-x64-setup.exe",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/block/goose/releases/download/v1.62.0/Goose-win32-x64-setup.exe",
+          "url": "https://gh-proxy.com/https://github.com/block/goose/releases/download/v1.63.0/Goose-win32-x64-setup.exe",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
         }
       ],
-      "sha256": "3940c70a7ed52a06a0d518d683c9a6132583f26d448b81b7e9a6b9b8faa79b3e",
-      "sizeBytes": 163427576,
+      "sha256": "923d02695a547301dfc2407d15bb672b5509e4211ba3f6b31ada74a19ee91bb2",
+      "sizeBytes": 163401912,
       "install": {
         "type": "nsis-silent",
         "args": [
@@ -77,43 +77,43 @@
       "id": "goose-mac-arm64",
       "name": "Goose Desktop (zip, Apple silicon)",
       "kind": "app",
-      "version": "1.62.0",
+      "version": "1.63.0",
       "arch": "arm64",
       "platforms": [
         "macos"
       ],
-      "hashSource": "GitHub API release asset digest (measured 2026-12-07 UTC by auto-bump CI)",
+      "hashSource": "GitHub API release asset digest (measured 2026-12-10 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/block/goose/releases/download/v1.62.0/Goose-darwin-arm64.zip",
+          "url": "https://github.com/block/goose/releases/download/v1.63.0/Goose-darwin-arm64.zip",
           "region": "global",
           "operator": "github",
           "note": "Contains Goose.app (verified via zip central directory)"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/block/goose/releases/download/v1.62.0/Goose-darwin-arm64.zip",
+          "url": "https://ghfast.top/https://github.com/block/goose/releases/download/v1.63.0/Goose-darwin-arm64.zip",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/block/goose/releases/download/v1.62.0/Goose-darwin-arm64.zip",
+          "url": "https://gh-proxy.com/https://github.com/block/goose/releases/download/v1.63.0/Goose-darwin-arm64.zip",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
         }
       ],
-      "sha256": "87b0a0aabe909d7b33ccb1bd692b2823ae446771b440046d5d5e90c71ed5f157",
-      "sizeBytes": 184368847,
+      "sha256": "bf00a2ef2b4be2e4285c9babea885fc94344dd2c761fdaeef65ffb1b59e10cd5",
+      "sizeBytes": 184401820,
       "install": {
         "type": "script",
         "args": [
           "bash",
           "-lc",
-          "unzip -qo \"$HOME/.aibox/cache/downloads/87b0a0aabe909d7b33ccb1bd692b2823ae446771b440046d5d5e90c71ed5f157.zip\" -d /tmp/aibox-goose && cp -R /tmp/aibox-goose/Goose.app /Applications/ && rm -rf /tmp/aibox-goose"
+          "unzip -qo \"$HOME/.aibox/cache/downloads/bf00a2ef2b4be2e4285c9babea885fc94344dd2c761fdaeef65ffb1b59e10cd5.zip\" -d /tmp/aibox-goose && cp -R /tmp/aibox-goose/Goose.app /Applications/ && rm -rf /tmp/aibox-goose"
         ],
         "notes": "Unzip and copy Goose.app into /Applications (user-writable).",
         "probe": {
@@ -126,43 +126,43 @@
       "id": "goose-mac-x64",
       "name": "Goose Desktop (zip, Intel)",
       "kind": "app",
-      "version": "1.62.0",
+      "version": "1.63.0",
       "arch": "x64",
       "platforms": [
         "macos"
       ],
-      "hashSource": "GitHub API release asset digest (measured 2026-12-07 UTC by auto-bump CI)",
+      "hashSource": "GitHub API release asset digest (measured 2026-12-10 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/block/goose/releases/download/v1.62.0/Goose-darwin-x64.zip",
+          "url": "https://github.com/block/goose/releases/download/v1.63.0/Goose-darwin-x64.zip",
           "region": "global",
           "operator": "github",
           "note": "Contains Goose.app"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/block/goose/releases/download/v1.62.0/Goose-darwin-x64.zip",
+          "url": "https://ghfast.top/https://github.com/block/goose/releases/download/v1.63.0/Goose-darwin-x64.zip",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/block/goose/releases/download/v1.62.0/Goose-darwin-x64.zip",
+          "url": "https://gh-proxy.com/https://github.com/block/goose/releases/download/v1.63.0/Goose-darwin-x64.zip",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
         }
       ],
-      "sha256": "af0b8019399bee69a6cca2598525d9e6743e090ec7b6a879506aafbd6b6f224e",
-      "sizeBytes": 196494426,
+      "sha256": "c1f0b1b8e48a6d9e3dff251b4a7e9e4f5e7a01977dbc76bfb196a160fa4fd7e5",
+      "sizeBytes": 196476504,
       "install": {
         "type": "script",
         "args": [
           "bash",
           "-lc",
-          "unzip -qo \"$HOME/.aibox/cache/downloads/af0b8019399bee69a6cca2598525d9e6743e090ec7b6a879506aafbd6b6f224e.zip\" -d /tmp/aibox-goose && cp -R /tmp/aibox-goose/Goose.app /Applications/ && rm -rf /tmp/aibox-goose"
+          "unzip -qo \"$HOME/.aibox/cache/downloads/c1f0b1b8e48a6d9e3dff251b4a7e9e4f5e7a01977dbc76bfb196a160fa4fd7e5.zip\" -d /tmp/aibox-goose && cp -R /tmp/aibox-goose/Goose.app /Applications/ && rm -rf /tmp/aibox-goose"
         ],
         "notes": "Same flow as arm64.",
         "probe": {
