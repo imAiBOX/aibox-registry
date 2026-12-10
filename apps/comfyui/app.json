@@ -2,12 +2,12 @@
   "id": "comfyui",
   "name": "ComfyUI",
   "category": "media",
-  "version": "0.47.0",
+  "version": "0.48.0",
   "description": {
     "zh-CN": "节点式 AI 图像 / 视频生成工作流：Windows 官方便携版解压即用（自带 Python 与 PyTorch），macOS 源码装进用户目录；海量官方工作流模板与模型随手可用。",
     "en": "Node-based AI image / video generation workflows: the official Windows portable build runs after extraction (bundled Python + PyTorch), macOS installs from source into your home directory; a huge library of official workflow templates and models is ready to use."
   },
-  "updatedAt": "2026-12-02T06:02:12Z",
+  "updatedAt": "2026-12-10T03:17:06Z",
   "upstream": {
     "github": [
       {
@@ -74,30 +74,30 @@
       "id": "comfyui-mac",
       "name": "ComfyUI source archive (macOS, venv install)",
       "kind": "app",
-      "version": "0.47.0",
+      "version": "0.48.0",
       "platforms": [
         "macos"
       ],
       "arch": "any",
-      "sha256": "4c72dd254efdb3c831c17401662b54937c079aef6021fa13260093cdfd0401a9",
-      "sizeBytes": 13028211,
-      "hashSource": "GitHub tag source archive v0.47.0 (measured 2026-12-06): byte sha256 + contentSha256 = sha256 of the decompressed tar bytes. Content mode because GitHub re-gzips source archives at will — the byte sha256 of a tag archive changes without any content change, which is what produced repeated false 'content mismatch' reports.",
+      "sha256": "f0d3e71f5b14e497b7eb999597ecbf5fa03200613437133b26b7c9528ed83cbc",
+      "sizeBytes": 13145500,
+      "hashSource": "GitHub source archive pinned to commit 96489a738aa2b10cf8505d63348543d5d9e0595a (measured 2026-12-10 UTC by auto-bump CI); contentSha256 = sha256 of the decompressed tar bytes, so gzip re-packaging upstream cannot break installed copies.",
       "hashMode": "content",
-      "contentSha256": "87a7368c51dffc6d28873f629786f7ff270615fb3392babf6b138996d8eb52b5",
+      "contentSha256": "814cf18c717833cb7bb826fd9fab4f8e5e562681ba57baaf46c2a3d8f0db067c",
       "requires": {
         "python": ">=3.10"
       },
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/Comfy-Org/ComfyUI/archive/refs/tags/v0.47.0.tar.gz",
+          "url": "https://github.com/Comfy-Org/ComfyUI/archive/refs/tags/v0.48.0.tar.gz",
           "region": "global",
           "operator": "comfyorg",
           "note": "GitHub tag source archive (2026-12-06 measured: contentSha256 pinned over the decompressed tar, so a re-gzip of the same tag still verifies; codeload answers HEAD without Content-Length, so the size check is digest-based). ghfast.top answered 403 for Comfy-Org archives (measured 2026-11-14) — only the gh-proxy channel is shipped."
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/Comfy-Org/ComfyUI/archive/refs/tags/v0.47.0.tar.gz",
+          "url": "https://gh-proxy.com/https://github.com/Comfy-Org/ComfyUI/archive/refs/tags/v0.48.0.tar.gz",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community GitHub acceleration gateway (2026-11-14 measured 200)"
@@ -108,7 +108,7 @@
         "args": [
           "sh",
           "-c",
-          "set -e; S=$(mktemp -d); tar -xzf \"$HOME/.aibox/cache/downloads/87a7368c51dffc6d28873f629786f7ff270615fb3392babf6b138996d8eb52b5.gz\" -C \"$S\"; NEW=\"$S/ComfyUI-0.47.0\"; DEST=\"$HOME/ComfyUI\"; if [ -d \"$DEST\" ]; then mkdir -p \"$HOME/.aibox/tmp\"; OLD=\"$HOME/.aibox/tmp/comfyui-old-$(date +%s)\"; mv \"$DEST\" \"$OLD\"; mv \"$NEW\" \"$DEST\"; for k in models output input user custom_nodes extra_model_paths.yaml; do if [ -e \"$OLD/$k\" ]; then if [ -e \"$DEST/$k\" ]; then rm -rf \"$DEST/$k\"; fi; mv \"$OLD/$k\" \"$DEST/$k\"; fi; done; rm -rf \"$OLD\"; else mv \"$NEW\" \"$DEST\"; fi; rm -rf \"$S\"; cd \"$DEST\"; python3 -m venv .venv; .venv/bin/pip install -r requirements.txt"
+          "set -e; S=$(mktemp -d); tar -xzf \"$HOME/.aibox/cache/downloads/814cf18c717833cb7bb826fd9fab4f8e5e562681ba57baaf46c2a3d8f0db067c.gz\" -C \"$S\"; NEW=\"$S/ComfyUI-0.48.0\"; DEST=\"$HOME/ComfyUI\"; if [ -d \"$DEST\" ]; then mkdir -p \"$HOME/.aibox/tmp\"; OLD=\"$HOME/.aibox/tmp/comfyui-old-$(date +%s)\"; mv \"$DEST\" \"$OLD\"; mv \"$NEW\" \"$DEST\"; for k in models output input user custom_nodes extra_model_paths.yaml; do if [ -e \"$OLD/$k\" ]; then if [ -e \"$DEST/$k\" ]; then rm -rf \"$DEST/$k\"; fi; mv \"$OLD/$k\" \"$DEST/$k\"; fi; done; rm -rf \"$OLD\"; else mv \"$NEW\" \"$DEST\"; fi; rm -rf \"$S\"; cd \"$DEST\"; python3 -m venv .venv; .venv/bin/pip install -r requirements.txt"
         ],
         "notes": "Unpacks the hash-verified source archive to ~/ComfyUI (official manual-install layout), creates a venv inside it and installs requirements — everything under the user home, zero admin. UPGRADE-SAFE: on an existing install the old tree is first renamed into ~/.aibox/tmp/comfyui-old-<ts>, the new tree is unpacked in its place, then models/ output/ input/ user/ custom_nodes/ extra_model_paths.yaml are moved back in and only then is the old tree deleted — a failure at any step leaves the old tree on disk, so multi-GB models are never at risk and no backup copy is needed (see maintenance.upgrade.preservesData). Prerequisites: Python 3.10–3.13 (`python3 --version`) and several GB of disk; the dependency pull includes PyTorch (~1–2 GB, PyPI default index — CN: PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple). First run: `cd ~/ComfyUI && .venv/bin/python main.py` → http://127.0.0.1:8188 (port measured in main.py).",
         "probe": {
