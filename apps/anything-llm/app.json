@@ -164,8 +164,8 @@
         ],
         "notes": "dmg mount + copy AnythingLLM.app into /Applications + detach (official docs: drag the AnythingLLM logo into Applications; brew: install --cask anythingllm).",
         "probe": {
-          "cmd": "/Applications/AnythingLLM.app/Contents/MacOS/AnythingLLM --version",
-          "expect": "(\\d+\\.\\d+\\.\\d+)"
+          "cmd": "defaults read \"/Applications/AnythingLLM.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
         }
       }
     },
@@ -213,8 +213,8 @@
         ],
         "notes": "Same dmg mount + copy as arm64.",
         "probe": {
-          "cmd": "/Applications/AnythingLLM.app/Contents/MacOS/AnythingLLM --version",
-          "expect": "(\\d+\\.\\d+\\.\\d+)"
+          "cmd": "defaults read \"/Applications/AnythingLLM.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
         }
       }
     }

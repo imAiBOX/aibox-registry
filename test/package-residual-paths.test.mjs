@@ -65,10 +65,11 @@ test('moneyprinterturbo never reports the Windows folder on macOS', () => {
   const mac = app.doc.packages.find((p) => p.id === 'mpt-mac-arm64');
   // Windows: portable folder, removal of the folder IS the uninstall (upstream guide).
   assert.deepEqual(win.residualPaths, ['~/AppData/Local/MoneyPrinterTurbo']);
-  // macOS: the build is a signed .app in /Applications (outside the home dir, so not declarable)
-  // and everything it writes lives under ~/Library/Application Support/MoneyPrinterTurbo, which is
-  // user data (dataPaths), not a leftover. Explicit empty list = nothing left to clean.
-  assert.deepEqual(mac.residualPaths, []);
+  // macOS: the app itself is a signed .app in /Applications (outside the home dir, so not
+  // declarable). Its two data dirs are user data (dataPaths). 2026-12-10 真机发现：Electron 外壳
+  // 启动即建 bundle id 目录 `io.github.harry0703.moneyprinterturbo`，删掉 app 后它仍留在盘上
+  // → 这就是「卸载残留」，必须声明出来（否则用户以为删干净了）。
+  assert.deepEqual(mac.residualPaths, ['~/Library/Application Support/io.github.harry0703.moneyprinterturbo']);
   assert.deepEqual(app.doc.maintenance.uninstall.residualPaths, win.residualPaths,
     'app-level list stays the Windows one (it is the fallback, not a portable value)');
   for (const p of mac.residualPaths) {

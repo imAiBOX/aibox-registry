@@ -95,7 +95,8 @@
       ],
       "configTarget": "~/Library/Application Support/MoneyPrinterTurbo/config.toml",
       "dataPaths": [
-        "~/Library/Application Support/MoneyPrinterTurbo"
+        "~/Library/Application Support/MoneyPrinterTurbo",
+        "~/Library/Application Support/io.github.harry0703.moneyprinterturbo"
       ],
       "hashSource": "GitHub API release asset digest (measured 2026-12-08 UTC by auto-bump CI)",
       "channels": [
@@ -136,7 +137,9 @@
           "expect": "\\d+\\.\\d+\\.\\d+"
         }
       },
-      "residualPaths": []
+      "residualPaths": [
+        "~/Library/Application Support/io.github.harry0703.moneyprinterturbo"
+      ]
     }
   ],
   "packageManagerOverrides": {},

@@ -67,8 +67,15 @@ test('moneyprinterturbo keeps user data per platform (not the Windows path on ma
   // Verified upstream: app/paths.py runtime_root() is %LOCALAPPDATA%\MoneyPrinterTurbo on
   // Windows and ~/Library/Application Support/MoneyPrinterTurbo on macOS; drafts, projects
   // and config.toml all live under it.
+  //
+  // 2026-12-10 mac 真机补充：1.3.12 的 macOS 包是 Electron 外壳 + python 后端，
+  // 外壳启动即建自己那份 `~/Library/Application Support/io.github.harry0703.moneyprinterturbo`
+  // （bundle id 目录，与后端 runtime_root() 的目录同时存在）→ 两条都要备份，否则只备一份。
   assert.deepEqual(win.dataPaths, ['~/AppData/Local/MoneyPrinterTurbo']);
-  assert.deepEqual(mac.dataPaths, ['~/Library/Application Support/MoneyPrinterTurbo']);
+  assert.deepEqual(mac.dataPaths, [
+    '~/Library/Application Support/MoneyPrinterTurbo',
+    '~/Library/Application Support/io.github.harry0703.moneyprinterturbo',
+  ]);
   assert.deepEqual(app.doc.maintenance.dataPaths, win.dataPaths, 'app-level list stays the Windows one');
   // dataPaths must contain the config target directory, otherwise a backup would miss the config.
   for (const pkg of [win, mac]) {

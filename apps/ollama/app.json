@@ -102,12 +102,12 @@
         "args": [
           "sh",
           "-c",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/12f28fe99b7ad87c7cf565fe046f28bc6263c334a324ca799f9ac538fbcff321.dmg\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/12f28fe99b7ad87c7cf565fe046f28bc6263c334a324ca799f9ac538fbcff321.dmg\"; rm -rf /Applications/Ollama.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
-        "notes": "dmg 挂载 + 拷贝 .app + 卸载（hdiutil 惯例，destName=URL 末段）。单一 dmg 覆盖 Intel/Apple Silicon（上游 scripts/build_darwin.sh lipo universal 二进制）→ arch=any。",
+        "notes": "dmg 挂载 → 删旧 Ollama.app → 拷贝 → 卸载挂载点（重复安装不会叠加 .app，与其它 dmg 类应用一致）。单一 dmg 覆盖 Intel/Apple Silicon（上游 scripts/build_darwin.sh lipo universal 二进制）→ arch=any。",
         "probe": {
           "cmd": "/Applications/Ollama.app/Contents/MacOS/ollama --version",
-          "expect": "version is (\\d+\\.\\d+\\.\\d+)"
+          "expect": "(\\d+\\.\\d+\\.\\d+)"
         }
       }
     }
@@ -208,7 +208,8 @@
       ],
       "residualPaths": [
         "~/AppData/Local/Ollama",
-        "~/Library/Application Support/Ollama"
+        "~/Library/Application Support/Ollama",
+        "~/.ollama"
       ],
       "notes": "模型目录随版本变化（~/.ollama 或 dataPaths 内），删除前逐项确认；macOS 卸载 app 不自动删数据。"
     },
