@@ -305,7 +305,6 @@
       "notes": "本地 baseUrl http://127.0.0.1:11434；无 key（authType=local），C3 屏提示模型下载耗时。"
     }
   },
-  "dataPaths": {},
   "maintenance": {
     "upgrade": {
       "type": "rerun-dag",

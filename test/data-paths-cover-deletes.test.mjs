@@ -165,3 +165,26 @@ test('覆盖判定按路径段，不做前缀误判', () => {
   assert.equal(coveredByDataPaths('SillyTavern', ['SillyTavern/data']), true);
   assert.equal(coveredByDataPaths('SillyTavern2', ['SillyTavern']), false);
 });
+
+test('数据文件里的 dataPaths 必须是数组（写成 {} 会让客户端闸门静默失效）', () => {
+  // 2026-12-10 真机：sillytavern 顶层写成 `dataPaths: {}`。
+  // 客户端 `homeRelativeDataPaths` 用 `...doc.dataPaths` 展开 → TypeError →
+  // S8Manage 的逐应用 try/catch 吞掉 → G1「会重建哪些目录」静默不弹，直接进重装，
+  // 而它的脚本第一句就是 `rm -rf "$HOME/SillyTavern"`。
+  // 客户端已经加了 asList 防御，这里再从数据侧钉一次：不许出现非数组写法。
+  const bad = [];
+  for (const app of apps) {
+    if ('dataPaths' in app && !Array.isArray(app.dataPaths)) bad.push(`${app.id}(顶层)`);
+    const appLevel = app?.maintenance?.dataPaths;
+    if (appLevel !== undefined && !Array.isArray(appLevel)) bad.push(`${app.id}(maintenance)`);
+    for (const pkg of Array.isArray(app.packages) ? app.packages : []) {
+      const pkgPaths = pkg?.dataPaths;
+      if (pkgPaths !== undefined && !Array.isArray(pkgPaths)) bad.push(`${app.id}/${pkg.id}(包级)`);
+      const args = pkg?.install?.args;
+      if (args !== undefined && !Array.isArray(args)) bad.push(`${app.id}/${pkg.id}(install.args)`);
+      const platforms = pkg?.platforms;
+      if (platforms !== undefined && !Array.isArray(platforms)) bad.push(`${app.id}/${pkg.id}(platforms)`);
+    }
+  }
+  assert.deepEqual(bad, []);
+});
