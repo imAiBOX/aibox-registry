@@ -21,6 +21,10 @@
     "utility",
     "other"
   ],
+  "recommend": {
+    "pin": [],
+    "hide": []
+  },
   "apps": [
     {
       "id": "aidog",
