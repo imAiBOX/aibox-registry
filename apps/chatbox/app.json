@@ -2,17 +2,17 @@
   "id": "chatbox",
   "name": "Chatbox",
   "category": "chat",
-  "version": "1.24.4",
+  "version": "1.25.0",
   "description": {
     "zh-CN": "轻量跨平台 AI 聊天客户端：界面简单、上手即用，支持多家模型随时切换，对话数据保存在自己电脑。",
     "en": "Lightweight cross-platform AI chat client: simple UI, bring your own key, switch between providers freely — conversations stay on your machine."
   },
-  "updatedAt": "2026-11-11T21:45:00Z",
+  "updatedAt": "2026-12-11T15:25:27Z",
   "upstream": {
     "github": [
       {
         "repo": "chatboxai/chatbox",
-        "tag": "v1.24.4"
+        "tag": "v1.25.0"
       }
     ]
   },
@@ -30,18 +30,18 @@
       "id": "chatbox-win-x64",
       "name": "Chatbox Windows Installer (x64)",
       "kind": "app",
-      "version": "1.24.4",
+      "version": "1.25.0",
       "platforms": [
         "windows"
       ],
       "arch": "x64",
-      "sha256": "7d67a0df61c9daf5d3aed57434fcd7d6b0bb98856ec69d16cd3c07bafef24187",
-      "sizeBytes": 241083488,
-      "hashSource": "本地全量下载实测 sha256（2026-11-11 三资产复核一致）；sizeBytes 与上游官方 latest.yml 一致。上游自 v1.21 起不再发布 GitHub release 资产，改用官方 CDN download.chatboxai.app（GitHub API 无 digest 可取）",
+      "sha256": "cfec9c89b8685c7cc601013f75c8cd59a33fb82ab23ea88792ebae1613400599",
+      "sizeBytes": 252595760,
+      "hashSource": "Full download sha256 measured 2026-12-11 UTC by auto-bump CI (source download.chatboxai.app)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://download.chatboxai.app/releases/Chatbox-1.24.4-Setup.exe",
+          "url": "https://download.chatboxai.app/releases/Chatbox-1.25.0-Setup.exe",
           "region": "global",
           "operator": "chatboxai",
           "note": "官方 CDN 直连（探活 CI 每日 HEAD）。本应用资产不在 GitHub，社区加速网关（ghfast/gh-proxy 仅代理 github.com）不适用 → 无 proxy 通道"
@@ -55,7 +55,7 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "$ErrorActionPreference='Stop'; $p=Start-Process -FilePath \"$env:USERPROFILE\\.aibox\\cache\\downloads\\7d67a0df61c9daf5d3aed57434fcd7d6b0bb98856ec69d16cd3c07bafef24187.exe\" -ArgumentList '/S',\"/D=$env:LOCALAPPDATA\\Programs\\Chatbox\" -Wait -PassThru; exit $p.ExitCode"
+          "$ErrorActionPreference='Stop'; $p=Start-Process -FilePath \"$env:USERPROFILE\\.aibox\\cache\\downloads\\cfec9c89b8685c7cc601013f75c8cd59a33fb82ab23ea88792ebae1613400599.exe\" -ArgumentList '/S',\"/D=$env:LOCALAPPDATA\\Programs\\Chatbox\" -Wait -PassThru; exit $p.ExitCode"
         ],
         "notes": "原 nsis-silent /S 改为 script 型（2026-12-05 实测定案）：① NSIS 官方 exehead（Main.c）对 /D= 原样拷贝、不展开环境变量（文档亦要求绝对路径），AiBOX exec 层对 install.args 同样不展开 %VAR% → 直接传 /D=%LOCALAPPDATA%... 会变成字面量目录；且 electron-builder（oneClick:false 辅助安装模式，productName=Chatbox）会读 HKCU InstallLocation，旧自定义目录会让静默升级跑偏。故用 PowerShell Start-Process 显式展开 $env:LOCALAPPDATA，以 /D= 绝对路径钉死 %LOCALAPPDATA%\\Programs\\Chatbox（electron-builder GetDParameter 宏兼容带/不带引号两种传参）。② 必须 -Wait -PassThru + exit $p.ExitCode：NSIS 安装器是 GUI 子系统，PowerShell 的 & 调用符不等待（本机实测：700ms 自退的 GUI exe，& 形态 99ms 即返回且退出码丢失；Start-Process -Wait 形态 1089ms 返回、退出码 7 正确传播）。③ /S 为 NSIS 官方静默参数；/D= 必须位于末位。",
         "probe": {
@@ -68,18 +68,18 @@
       "id": "chatbox-mac-arm64",
       "name": "Chatbox macOS dmg (Apple Silicon)",
       "kind": "app",
-      "version": "1.24.4",
+      "version": "1.25.0",
       "platforms": [
         "macos"
       ],
       "arch": "arm64",
-      "sha256": "09a48e314ec4d2988219db3e128a58fe6b32cd2da24a779f8068d98874a04d78",
-      "sizeBytes": 157996502,
-      "hashSource": "本地全量下载实测 sha256（2026-11-11 三资产复核一致）；sizeBytes 与官方 CDN HEAD Content-Length 一致（上游无 GitHub 资产，无 API digest）",
+      "sha256": "f7d4671391f019a6883cb66018d3334f4dc8184d9517278cde8ad0dfebf49f7b",
+      "sizeBytes": 178210578,
+      "hashSource": "Full download sha256 measured 2026-12-11 UTC by auto-bump CI (source download.chatboxai.app)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://download.chatboxai.app/releases/Chatbox-1.24.4-arm64.dmg",
+          "url": "https://download.chatboxai.app/releases/Chatbox-1.25.0-arm64.dmg",
           "region": "global",
           "operator": "chatboxai",
           "note": "官方 CDN 直连（探活 CI 每日 HEAD）；无 proxy 通道（资产不在 GitHub）"
@@ -90,7 +90,7 @@
         "args": [
           "sh",
           "-c",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/09a48e314ec4d2988219db3e128a58fe6b32cd2da24a779f8068d98874a04d78.dmg\"; rm -rf /Applications/Chatbox.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/f7d4671391f019a6883cb66018d3334f4dc8184d9517278cde8ad0dfebf49f7b.dmg\"; rm -rf /Applications/Chatbox.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "dmg 挂载 + 拷贝 Chatbox.app + 卸载（hdiutil 惯例，destName=URL 末段）。",
         "probe": {
@@ -103,18 +103,18 @@
       "id": "chatbox-mac-x64",
       "name": "Chatbox macOS dmg (Intel)",
       "kind": "app",
-      "version": "1.24.4",
+      "version": "1.25.0",
       "platforms": [
         "macos"
       ],
       "arch": "x64",
-      "sha256": "c2bc74141321e783394f2a1db9ca0984f93a90b42bf58659a3f76b29c9ad144f",
-      "sizeBytes": 165182243,
-      "hashSource": "本地全量下载实测 sha256（2026-11-11 三资产复核一致）；sizeBytes 与官方 CDN HEAD Content-Length 一致（上游无 GitHub 资产，无 API digest）",
+      "sha256": "af71e7fa0e5dfd3154ae8dc664a8770d1630ca137c61ea71e40f9d7d861cfb63",
+      "sizeBytes": 185466858,
+      "hashSource": "Full download sha256 measured 2026-12-11 UTC by auto-bump CI (source download.chatboxai.app)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://download.chatboxai.app/releases/Chatbox-1.24.4.dmg",
+          "url": "https://download.chatboxai.app/releases/Chatbox-1.25.0.dmg",
           "region": "global",
           "operator": "chatboxai",
           "note": "官方 CDN 直连（探活 CI 每日 HEAD）；无 proxy 通道（资产不在 GitHub）"
@@ -125,7 +125,7 @@
         "args": [
           "sh",
           "-c",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/c2bc74141321e783394f2a1db9ca0984f93a90b42bf58659a3f76b29c9ad144f.dmg\"; rm -rf /Applications/Chatbox.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/af71e7fa0e5dfd3154ae8dc664a8770d1630ca137c61ea71e40f9d7d861cfb63.dmg\"; rm -rf /Applications/Chatbox.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "dmg 挂载 + 拷贝 Chatbox.app + 卸载（hdiutil 惯例，destName=URL 末段）。",
         "probe": {
