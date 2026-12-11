@@ -7,7 +7,7 @@
     "zh-CN": "多渠道 AI 网关，把大模型接到你的聊天软件（Telegram/WhatsApp 等），支持 Anthropic/OpenAI/Google/OpenRouter/TokensHubs/Claude 订阅/Ollama 等多种接入。",
     "en": "Multi-channel AI gateway that connects LLMs to your messengers (Telegram/WhatsApp, etc.), with provider paths: Anthropic / OpenAI / Google / OpenRouter / TokensHubs / Claude subscription / Ollama."
   },
-  "updatedAt": "2026-12-10T23:01:25Z",
+  "updatedAt": "2026-12-11T15:25:49Z",
   "upstream": {
     "npm": {
       "name": "openclaw",
@@ -16,7 +16,7 @@
     "github": [
       {
         "repo": "openclaw/openclaw",
-        "tag": "v2026.12.7"
+        "tag": "v2026.12.8"
       },
       {
         "repo": "openclaw/openclaw-windows-node",
@@ -400,32 +400,32 @@
       "id": "openclaw-mac-x64",
       "name": "OpenClaw macOS dmg (x86_64)",
       "kind": "app",
-      "version": "2026.12.7",
+      "version": "2026.12.8",
       "platforms": [
         "macos"
       ],
       "arch": "x64",
-      "sha256": "28ddd6736d724f8021d481b95f895514f71342aac6f863df284dbdd908a7541d",
-      "sizeBytes": 284428745,
-      "hashSource": "GitHub API release asset digest (measured 2026-12-10 UTC by auto-bump CI)",
+      "sha256": "061c01891b6fb3e83ef97d7a430b64c3bd2cf6687504c7dda68717c69d6fe2e4",
+      "sizeBytes": 284245798,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-11 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.7/OpenClaw-2026.12.7-x86_64.dmg",
+          "url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.8/OpenClaw-2026.12.8-x86_64.dmg",
           "region": "global",
           "operator": "openclaw",
           "note": "GitHub Releases 直连。"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/openclaw/openclaw/releases/download/v2026.12.7/OpenClaw-2026.12.7-x86_64.dmg",
+          "url": "https://ghfast.top/https://github.com/openclaw/openclaw/releases/download/v2026.12.8/OpenClaw-2026.12.8-x86_64.dmg",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/openclaw/openclaw/releases/download/v2026.12.7/OpenClaw-2026.12.7-x86_64.dmg",
+          "url": "https://gh-proxy.com/https://github.com/openclaw/openclaw/releases/download/v2026.12.8/OpenClaw-2026.12.8-x86_64.dmg",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
@@ -436,7 +436,7 @@
         "args": [
           "bash",
           "-lc",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/28ddd6736d724f8021d481b95f895514f71342aac6f863df284dbdd908a7541d.dmg\"; rm -rf /Applications/OpenClaw*.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/061c01891b6fb3e83ef97d7a430b64c3bd2cf6687504c7dda68717c69d6fe2e4.dmg\"; rm -rf /Applications/OpenClaw*.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "dmg 挂载到临时目录，把内含 .app 拷贝到 /Applications（用户可写），随后卸载并清理挂载点。",
         "probe": {
@@ -449,32 +449,32 @@
       "id": "openclaw-mac-arm64",
       "name": "OpenClaw macOS dmg (ARM64)",
       "kind": "app",
-      "version": "2026.12.7",
+      "version": "2026.12.8",
       "platforms": [
         "macos"
       ],
       "arch": "arm64",
-      "sha256": "50ecb2d0f58b33d523a979b417b525295b583eed23a69323e3ef33ed3a867a6f",
-      "sizeBytes": 265651099,
-      "hashSource": "GitHub API release asset digest (measured 2026-12-10 UTC by auto-bump CI)",
+      "sha256": "ae4292a4c029f4578e052436c9d2849af9e22782651f1fd92dfd8cd7e988847f",
+      "sizeBytes": 265856260,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-11 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.7/OpenClaw-2026.12.7-arm64.dmg",
+          "url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.8/OpenClaw-2026.12.8-arm64.dmg",
           "region": "global",
           "operator": "openclaw",
           "note": "GitHub Releases 直连。"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/openclaw/openclaw/releases/download/v2026.12.7/OpenClaw-2026.12.7-arm64.dmg",
+          "url": "https://ghfast.top/https://github.com/openclaw/openclaw/releases/download/v2026.12.8/OpenClaw-2026.12.8-arm64.dmg",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/openclaw/openclaw/releases/download/v2026.12.7/OpenClaw-2026.12.7-arm64.dmg",
+          "url": "https://gh-proxy.com/https://github.com/openclaw/openclaw/releases/download/v2026.12.8/OpenClaw-2026.12.8-arm64.dmg",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
@@ -485,7 +485,7 @@
         "args": [
           "bash",
           "-lc",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/50ecb2d0f58b33d523a979b417b525295b583eed23a69323e3ef33ed3a867a6f.dmg\"; rm -rf /Applications/OpenClaw*.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/ae4292a4c029f4578e052436c9d2849af9e22782651f1fd92dfd8cd7e988847f.dmg\"; rm -rf /Applications/OpenClaw*.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "同 x64。",
         "probe": {
