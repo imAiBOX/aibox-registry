@@ -2,17 +2,17 @@
   "id": "anything-llm",
   "name": "AnythingLLM",
   "category": "knowledge",
-  "version": "1.20.0",
+  "version": "1.21.0",
   "description": {
     "zh-CN": "把任意文档变成私人知识库的桌面 AI 工作台：本地拖入文件自动向量化，聊天引用原文出处；内置本地模型引擎，也能接 OpenAI/Claude/开源模型的 Key。",
     "en": "Desktop AI workspace that turns any documents into a private knowledge base — drop files in, they are vectorized automatically and answers cite their sources; ships with a built-in local model engine and can also use OpenAI/Claude/open-model API keys."
   },
-  "updatedAt": "2026-11-12T14:30:00Z",
+  "updatedAt": "2026-12-11T15:25:16Z",
   "upstream": {
     "github": [
       {
         "repo": "Mintplex-Labs/anything-llm",
-        "tag": "v1.20.0"
+        "tag": "v1.21.0"
       }
     ]
   },
@@ -30,32 +30,32 @@
       "id": "anyllm-win-x64",
       "name": "AnythingLLM Desktop Windows installer (x64)",
       "kind": "app",
-      "version": "1.20.0",
+      "version": "1.21.0",
       "platforms": [
         "windows"
       ],
       "arch": "x64",
-      "sha256": "63dad00f576986d5403a3ff5f354192347ecafdbb885e10168e3d8b77c725f55",
-      "sizeBytes": 396626360,
-      "hashSource": "GitHub API releases/latest asset digest field (2026-11-12 measured) (upstream published sha256, v1.20.0)",
+      "sha256": "d03bf84b539cc852701ebd04cba1abf51c5b07bbced08e5b3ba298fbc38a6cdd",
+      "sizeBytes": 303995208,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-11 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/Mintplex-Labs/anything-llm/releases/download/v1.20.0/AnythingLLMDesktop.exe",
+          "url": "https://github.com/Mintplex-Labs/anything-llm/releases/download/v1.21.0/AnythingLLMDesktop.exe",
           "region": "global",
           "operator": "Mintplex-Labs",
           "note": "GitHub Releases direct (daily CI HEAD)"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/Mintplex-Labs/anything-llm/releases/download/v1.20.0/AnythingLLMDesktop.exe",
+          "url": "https://ghfast.top/https://github.com/Mintplex-Labs/anything-llm/releases/download/v1.21.0/AnythingLLMDesktop.exe",
           "region": "cn",
           "operator": "ghfast.top",
           "note": "Community GitHub acceleration gateway (2026-11-12 measured 200 / same size)"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/Mintplex-Labs/anything-llm/releases/download/v1.20.0/AnythingLLMDesktop.exe",
+          "url": "https://gh-proxy.com/https://github.com/Mintplex-Labs/anything-llm/releases/download/v1.21.0/AnythingLLMDesktop.exe",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community GitHub acceleration gateway (2026-11-12 measured 200 / same size)"
@@ -77,32 +77,32 @@
       "id": "anyllm-win-arm64",
       "name": "AnythingLLM Desktop Windows installer (ARM64)",
       "kind": "app",
-      "version": "1.20.0",
+      "version": "1.21.0",
       "platforms": [
         "windows"
       ],
       "arch": "arm64",
-      "sha256": "347ace31a06a63c6982ec576361437374d10abd7d27c5cdcbfc0dfeca9bfe719",
-      "sizeBytes": 484456520,
-      "hashSource": "GitHub API releases/latest asset digest field (2026-11-12 measured) (upstream published sha256, v1.20.0)",
+      "sha256": "4f4f85deda009da45e8289a59902840da29a4550726f80b88b6af869a3d7bdf4",
+      "sizeBytes": 332230368,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-11 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/Mintplex-Labs/anything-llm/releases/download/v1.20.0/AnythingLLMDesktop-Arm64.exe",
+          "url": "https://github.com/Mintplex-Labs/anything-llm/releases/download/v1.21.0/AnythingLLMDesktop-Arm64.exe",
           "region": "global",
           "operator": "Mintplex-Labs",
           "note": "GitHub Releases direct (daily CI HEAD)"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/Mintplex-Labs/anything-llm/releases/download/v1.20.0/AnythingLLMDesktop-Arm64.exe",
+          "url": "https://ghfast.top/https://github.com/Mintplex-Labs/anything-llm/releases/download/v1.21.0/AnythingLLMDesktop-Arm64.exe",
           "region": "cn",
           "operator": "ghfast.top",
           "note": "Community GitHub acceleration gateway (2026-11-12 measured 200 / same size)"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/Mintplex-Labs/anything-llm/releases/download/v1.20.0/AnythingLLMDesktop-Arm64.exe",
+          "url": "https://gh-proxy.com/https://github.com/Mintplex-Labs/anything-llm/releases/download/v1.21.0/AnythingLLMDesktop-Arm64.exe",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community GitHub acceleration gateway (2026-11-12 measured 200 / same size)"
@@ -124,32 +124,32 @@
       "id": "anyllm-mac-arm64",
       "name": "AnythingLLM macOS dmg (Apple Silicon)",
       "kind": "app",
-      "version": "1.20.0",
+      "version": "1.21.0",
       "platforms": [
         "macos"
       ],
       "arch": "arm64",
-      "sha256": "eb5d0702d86ba7452660efcb6482141e8da863e397e802498a3884f21404aade",
-      "sizeBytes": 604481437,
-      "hashSource": "GitHub API releases/latest asset digest field (2026-11-12 measured) (upstream published sha256, v1.20.0)",
+      "sha256": "3a39688e6a0f94aba8a3192ba3ec945cf1cc84bd2adba9359feef3681c71cc7c",
+      "sizeBytes": 548575684,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-11 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/Mintplex-Labs/anything-llm/releases/download/v1.20.0/AnythingLLMDesktop-Silicon.dmg",
+          "url": "https://github.com/Mintplex-Labs/anything-llm/releases/download/v1.21.0/AnythingLLMDesktop-Silicon.dmg",
           "region": "global",
           "operator": "Mintplex-Labs",
           "note": "GitHub Releases direct (daily CI HEAD)"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/Mintplex-Labs/anything-llm/releases/download/v1.20.0/AnythingLLMDesktop-Silicon.dmg",
+          "url": "https://ghfast.top/https://github.com/Mintplex-Labs/anything-llm/releases/download/v1.21.0/AnythingLLMDesktop-Silicon.dmg",
           "region": "cn",
           "operator": "ghfast.top",
           "note": "Community GitHub acceleration gateway (2026-11-12 measured 200 / same size)"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/Mintplex-Labs/anything-llm/releases/download/v1.20.0/AnythingLLMDesktop-Silicon.dmg",
+          "url": "https://gh-proxy.com/https://github.com/Mintplex-Labs/anything-llm/releases/download/v1.21.0/AnythingLLMDesktop-Silicon.dmg",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community GitHub acceleration gateway (2026-11-12 measured 200 / same size)"
@@ -160,7 +160,7 @@
         "args": [
           "sh",
           "-c",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/eb5d0702d86ba7452660efcb6482141e8da863e397e802498a3884f21404aade.dmg\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/3a39688e6a0f94aba8a3192ba3ec945cf1cc84bd2adba9359feef3681c71cc7c.dmg\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "dmg mount + copy AnythingLLM.app into /Applications + detach (official docs: drag the AnythingLLM logo into Applications; brew: install --cask anythingllm).",
         "probe": {
@@ -173,32 +173,32 @@
       "id": "anyllm-mac-x64",
       "name": "AnythingLLM macOS dmg (Intel)",
       "kind": "app",
-      "version": "1.20.0",
+      "version": "1.21.0",
       "platforms": [
         "macos"
       ],
       "arch": "x64",
-      "sha256": "5255b43221f56dbde3ec745636743910a3adebafc0f67e86aa573462fabf68a9",
-      "sizeBytes": 551384444,
-      "hashSource": "GitHub API releases/latest asset digest field (2026-11-12 measured) (upstream published sha256, v1.20.0)",
+      "sha256": "2e0c6c312caf4732fa8b46615bfbd49c5952da8fca2f0bde7ca1e063000586f2",
+      "sizeBytes": 502623087,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-11 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/Mintplex-Labs/anything-llm/releases/download/v1.20.0/AnythingLLMDesktop.dmg",
+          "url": "https://github.com/Mintplex-Labs/anything-llm/releases/download/v1.21.0/AnythingLLMDesktop.dmg",
           "region": "global",
           "operator": "Mintplex-Labs",
           "note": "GitHub Releases direct (daily CI HEAD)"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/Mintplex-Labs/anything-llm/releases/download/v1.20.0/AnythingLLMDesktop.dmg",
+          "url": "https://ghfast.top/https://github.com/Mintplex-Labs/anything-llm/releases/download/v1.21.0/AnythingLLMDesktop.dmg",
           "region": "cn",
           "operator": "ghfast.top",
           "note": "Community GitHub acceleration gateway (2026-11-12 measured 200 / same size)"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/Mintplex-Labs/anything-llm/releases/download/v1.20.0/AnythingLLMDesktop.dmg",
+          "url": "https://gh-proxy.com/https://github.com/Mintplex-Labs/anything-llm/releases/download/v1.21.0/AnythingLLMDesktop.dmg",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community GitHub acceleration gateway (2026-11-12 measured 200 / same size)"
@@ -209,7 +209,7 @@
         "args": [
           "sh",
           "-c",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/5255b43221f56dbde3ec745636743910a3adebafc0f67e86aa573462fabf68a9.dmg\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/2e0c6c312caf4732fa8b46615bfbd49c5952da8fca2f0bde7ca1e063000586f2.dmg\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "Same dmg mount + copy as arm64.",
         "probe": {
