@@ -1,17 +1,17 @@
 {
   "id": "pi",
   "name": "Pi",
-  "version": "1.9.1",
+  "version": "1.10.0",
   "description": {
     "zh-CN": "Pi 是 MIT 开源的 AI 编码智能体工具箱：统一 LLM API、智能体循环、TUI 与编码 CLI 二合一。平台包自包含（无需 Node），接任意模型即装即用。",
     "en": "Pi is an MIT-licensed AI agent toolkit: unified LLM API, agent loop, TUI and coding CLI in one. Platform bundles are self-contained (no Node needed) — bring any model and go."
   },
-  "updatedAt": "2026-12-10T23:01:39Z",
+  "updatedAt": "2026-12-12T09:46:00Z",
   "upstream": {
     "github": [
       {
         "repo": "earendil-works/pi",
-        "tag": "v1.9.1"
+        "tag": "v1.10.0"
       }
     ]
   },
@@ -29,37 +29,37 @@
       "id": "pi-win-x64",
       "name": "Pi coding agent (zip, win32-x64)",
       "kind": "app",
-      "version": "1.9.1",
+      "version": "1.10.0",
       "arch": "x64",
       "platforms": [
         "windows"
       ],
-      "hashSource": "GitHub API release asset digest (measured 2026-12-10 UTC by auto-bump CI)",
+      "hashSource": "GitHub API release asset digest (measured 2026-12-12 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/earendil-works/pi/releases/download/v1.9.1/pi-windows-x64.zip",
+          "url": "https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-windows-x64.zip",
           "region": "global",
           "operator": "github",
           "note": "Self-contained pi.exe (verified via zip central directory)"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/earendil-works/pi/releases/download/v1.9.1/pi-windows-x64.zip",
+          "url": "https://ghfast.top/https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-windows-x64.zip",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/earendil-works/pi/releases/download/v1.9.1/pi-windows-x64.zip",
+          "url": "https://gh-proxy.com/https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-windows-x64.zip",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
         }
       ],
-      "sha256": "3262b7e7dfb038ed1875f0617e31c13e6ef553d8e2fb0ce597995075f672d835",
-      "sizeBytes": 62073661,
+      "sha256": "ebfb395df6253aebf410f1efb27c8bc763d126b525f6a6b0adef6b952e5761cb",
+      "sizeBytes": 62081072,
       "install": {
         "type": "script",
         "args": [
@@ -68,7 +68,7 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "$d=\"$env:LOCALAPPDATA\\Programs\\Pi\"; New-Item -ItemType Directory -Force -Path $d | Out-Null; Expand-Archive -Force \"$env:USERPROFILE\\.aibox\\cache\\downloads\\3262b7e7dfb038ed1875f0617e31c13e6ef553d8e2fb0ce597995075f672d835.zip\" \"$env:TEMP\\aibox-pi\"; Copy-Item \"$env:TEMP\\aibox-pi\\pi.exe\" \"$d\\pi.exe\" -Force; Remove-Item -Recurse -Force \"$env:TEMP\\aibox-pi\""
+          "$d=\"$env:LOCALAPPDATA\\Programs\\Pi\"; New-Item -ItemType Directory -Force -Path $d | Out-Null; Expand-Archive -Force \"$env:USERPROFILE\\.aibox\\cache\\downloads\\ebfb395df6253aebf410f1efb27c8bc763d126b525f6a6b0adef6b952e5761cb.zip\" \"$env:TEMP\\aibox-pi\"; Copy-Item \"$env:TEMP\\aibox-pi\\pi.exe\" \"$d\\pi.exe\" -Force; Remove-Item -Recurse -Force \"$env:TEMP\\aibox-pi\""
         ],
         "notes": "Expand the zip and copy the self-contained pi.exe into %LOCALAPPDATA%\\Programs\\Pi (no Node required). Launch from any terminal.",
         "probe": {
@@ -81,37 +81,37 @@
       "id": "pi-win-arm64",
       "name": "Pi coding agent (zip, win32-arm64)",
       "kind": "app",
-      "version": "1.9.1",
+      "version": "1.10.0",
       "arch": "arm64",
       "platforms": [
         "windows"
       ],
-      "hashSource": "GitHub API release asset digest (measured 2026-12-10 UTC by auto-bump CI)",
+      "hashSource": "GitHub API release asset digest (measured 2026-12-12 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/earendil-works/pi/releases/download/v1.9.1/pi-windows-arm64.zip",
+          "url": "https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-windows-arm64.zip",
           "region": "global",
           "operator": "github",
           "note": "Self-contained pi.exe (verified via zip central directory)"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/earendil-works/pi/releases/download/v1.9.1/pi-windows-arm64.zip",
+          "url": "https://ghfast.top/https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-windows-arm64.zip",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/earendil-works/pi/releases/download/v1.9.1/pi-windows-arm64.zip",
+          "url": "https://gh-proxy.com/https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-windows-arm64.zip",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
         }
       ],
-      "sha256": "84f1715a5b7f6f0bac78ec28fb1ac99db98fec809478be662a4f421b66b3887e",
-      "sizeBytes": 56749264,
+      "sha256": "28cd1c08118f53f643067af6f10b035cfa23138613da4356f67543400ed6f527",
+      "sizeBytes": 56756807,
       "install": {
         "type": "script",
         "args": [
@@ -120,7 +120,7 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "$d=\"$env:LOCALAPPDATA\\Programs\\Pi\"; New-Item -ItemType Directory -Force -Path $d | Out-Null; Expand-Archive -Force \"$env:USERPROFILE\\.aibox\\cache\\downloads\\84f1715a5b7f6f0bac78ec28fb1ac99db98fec809478be662a4f421b66b3887e.zip\" \"$env:TEMP\\aibox-pi\"; Copy-Item \"$env:TEMP\\aibox-pi\\pi.exe\" \"$d\\pi.exe\" -Force; Remove-Item -Recurse -Force \"$env:TEMP\\aibox-pi\""
+          "$d=\"$env:LOCALAPPDATA\\Programs\\Pi\"; New-Item -ItemType Directory -Force -Path $d | Out-Null; Expand-Archive -Force \"$env:USERPROFILE\\.aibox\\cache\\downloads\\28cd1c08118f53f643067af6f10b035cfa23138613da4356f67543400ed6f527.zip\" \"$env:TEMP\\aibox-pi\"; Copy-Item \"$env:TEMP\\aibox-pi\\pi.exe\" \"$d\\pi.exe\" -Force; Remove-Item -Recurse -Force \"$env:TEMP\\aibox-pi\""
         ],
         "notes": "Expand the zip and copy the self-contained pi.exe into %LOCALAPPDATA%\\Programs\\Pi (no Node required). Launch from any terminal.",
         "probe": {
@@ -133,43 +133,43 @@
       "id": "pi-mac-arm64",
       "name": "Pi coding agent (tar.gz, arm64)",
       "kind": "app",
-      "version": "1.9.1",
+      "version": "1.10.0",
       "arch": "arm64",
       "platforms": [
         "macos"
       ],
-      "hashSource": "GitHub API release asset digest (measured 2026-12-10 UTC by auto-bump CI)",
+      "hashSource": "GitHub API release asset digest (measured 2026-12-12 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/earendil-works/pi/releases/download/v1.9.1/pi-darwin-arm64.tar.gz",
+          "url": "https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-darwin-arm64.tar.gz",
           "region": "global",
           "operator": "github",
           "note": "pi/ directory with self-contained executable"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/earendil-works/pi/releases/download/v1.9.1/pi-darwin-arm64.tar.gz",
+          "url": "https://ghfast.top/https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-darwin-arm64.tar.gz",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/earendil-works/pi/releases/download/v1.9.1/pi-darwin-arm64.tar.gz",
+          "url": "https://gh-proxy.com/https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-darwin-arm64.tar.gz",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
         }
       ],
-      "sha256": "583b9dfb0c676e9737961d992ce5b16bf364d3650b7a313fca023d7cf0529339",
-      "sizeBytes": 48212422,
+      "sha256": "f62b267c3f5a47b5cf2c560f883b599f530be1729e5a33b4df4769e9b32b1f8f",
+      "sizeBytes": 48220918,
       "install": {
         "type": "script",
         "args": [
           "bash",
           "-lc",
-          "set -e; M=$(mktemp -d); tar -xzf \"$HOME/.aibox/cache/downloads/583b9dfb0c676e9737961d992ce5b16bf364d3650b7a313fca023d7cf0529339.gz\" -C \"$M\"; rm -rf /Applications/Pi; mkdir -p /Applications/Pi; cp -R \"$M/pi/.\" /Applications/Pi/; chmod +x /Applications/Pi/pi; rm -rf \"$M\""
+          "set -e; M=$(mktemp -d); tar -xzf \"$HOME/.aibox/cache/downloads/f62b267c3f5a47b5cf2c560f883b599f530be1729e5a33b4df4769e9b32b1f8f.gz\" -C \"$M\"; rm -rf /Applications/Pi; mkdir -p /Applications/Pi; cp -R \"$M/pi/.\" /Applications/Pi/; chmod +x /Applications/Pi/pi; rm -rf \"$M\""
         ],
         "notes": "Extract pi/ and copy into /Applications/Pi (executable at Pi/pi; no Node required).",
         "probe": {
@@ -182,43 +182,43 @@
       "id": "pi-mac-x64",
       "name": "Pi coding agent (tar.gz, x64)",
       "kind": "app",
-      "version": "1.9.1",
+      "version": "1.10.0",
       "arch": "x64",
       "platforms": [
         "macos"
       ],
-      "hashSource": "GitHub API release asset digest (measured 2026-12-10 UTC by auto-bump CI)",
+      "hashSource": "GitHub API release asset digest (measured 2026-12-12 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/earendil-works/pi/releases/download/v1.9.1/pi-darwin-x64.tar.gz",
+          "url": "https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-darwin-x64.tar.gz",
           "region": "global",
           "operator": "github",
           "note": "pi/ directory with self-contained executable"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/earendil-works/pi/releases/download/v1.9.1/pi-darwin-x64.tar.gz",
+          "url": "https://ghfast.top/https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-darwin-x64.tar.gz",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/earendil-works/pi/releases/download/v1.9.1/pi-darwin-x64.tar.gz",
+          "url": "https://gh-proxy.com/https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-darwin-x64.tar.gz",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
         }
       ],
-      "sha256": "4dd2b4211572806b786c0b556cb7a43effd62b007d7235394df1afcc335cc91f",
-      "sizeBytes": 50720122,
+      "sha256": "ef00212bb6347f81c9c0ab1fde4d07ba958ffb26078e07e6c6202ab1907fe4e6",
+      "sizeBytes": 50728611,
       "install": {
         "type": "script",
         "args": [
           "bash",
           "-lc",
-          "set -e; M=$(mktemp -d); tar -xzf \"$HOME/.aibox/cache/downloads/4dd2b4211572806b786c0b556cb7a43effd62b007d7235394df1afcc335cc91f.gz\" -C \"$M\"; rm -rf /Applications/Pi; mkdir -p /Applications/Pi; cp -R \"$M/pi/.\" /Applications/Pi/; chmod +x /Applications/Pi/pi; rm -rf \"$M\""
+          "set -e; M=$(mktemp -d); tar -xzf \"$HOME/.aibox/cache/downloads/ef00212bb6347f81c9c0ab1fde4d07ba958ffb26078e07e6c6202ab1907fe4e6.gz\" -C \"$M\"; rm -rf /Applications/Pi; mkdir -p /Applications/Pi; cp -R \"$M/pi/.\" /Applications/Pi/; chmod +x /Applications/Pi/pi; rm -rf \"$M\""
         ],
         "notes": "Extract pi/ and copy into /Applications/Pi (executable at Pi/pi; no Node required).",
         "probe": {
