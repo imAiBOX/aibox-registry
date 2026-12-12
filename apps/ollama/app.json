@@ -2,12 +2,12 @@
   "id": "ollama",
   "name": "Ollama",
   "category": "local-llm",
-  "version": "0.40.21",
+  "version": "0.40.22",
   "description": {
     "zh-CN": "本地大模型运行器：一条命令下载并运行上千个开源模型（Llama、Qwen、Gemma 等），完全离线免费，聊天/编程工具都能直连它。",
     "en": "Local LLM runner: download and run thousands of open models (Llama, Qwen, Gemma…) with one command — fully offline and free; any chat or coding tool can connect to it."
   },
-  "updatedAt": "2026-12-05T04:58:16Z",
+  "updatedAt": "2026-12-12T09:44:34Z",
   "upstream": {
     "github": [
       {
@@ -73,25 +73,25 @@
       "id": "ollama-mac",
       "name": "Ollama macOS dmg (Universal)",
       "kind": "app",
-      "version": "0.40.21",
+      "version": "0.40.22",
       "platforms": [
         "macos"
       ],
       "arch": "any",
-      "sha256": "12f28fe99b7ad87c7cf565fe046f28bc6263c334a324ca799f9ac538fbcff321",
-      "sizeBytes": 234932411,
-      "hashSource": "GitHub API release asset digest (measured 2026-12-05 UTC by auto-bump CI)",
+      "sha256": "d44b79008f1053e670463486f080ab894cba0198fa7346d0f3b1f47aebd48715",
+      "sizeBytes": 237473923,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-12 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/ollama/ollama/releases/download/v0.40.21/Ollama.dmg",
+          "url": "https://github.com/ollama/ollama/releases/download/v0.40.22/Ollama.dmg",
           "region": "global",
           "operator": "ollama",
           "note": "GitHub Releases 直连（探活 CI 每日 HEAD）"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/ollama/ollama/releases/download/v0.40.21/Ollama.dmg",
+          "url": "https://gh-proxy.com/https://github.com/ollama/ollama/releases/download/v0.40.22/Ollama.dmg",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "社区 GitHub 加速网关（网关清单热更，每日探活复核）。注：ghfast.top 对 ollama/ollama 仓库全部资产实测 403（2026-11-11），本应用通道未走 ghfast。"
@@ -102,7 +102,7 @@
         "args": [
           "sh",
           "-c",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/12f28fe99b7ad87c7cf565fe046f28bc6263c334a324ca799f9ac538fbcff321.dmg\"; rm -rf /Applications/Ollama.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/d44b79008f1053e670463486f080ab894cba0198fa7346d0f3b1f47aebd48715.dmg\"; rm -rf /Applications/Ollama.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "dmg 挂载 → 删旧 Ollama.app → 拷贝 → 卸载挂载点（重复安装不会叠加 .app，与其它 dmg 类应用一致）。单一 dmg 覆盖 Intel/Apple Silicon（上游 scripts/build_darwin.sh lipo universal 二进制）→ arch=any。",
         "probe": {
