@@ -2,7 +2,7 @@
   "id": "vidbee",
   "name": "VidBee",
   "category": "video",
-  "version": "2.6.0",
+  "version": "2.6.1",
   "tagline": {
     "zh-CN": "视频/音频 → 可搜索文字库：本地转写、摘要、翻译、问答",
     "en": "Video/audio into a searchable text library: local transcription, summaries, translation"
@@ -12,12 +12,12 @@
     "zh-CN": "把网上的视频或本地音视频变成可搜索的文字：下载（1000+ 站点）+ 本地转写（带说话人）+ 摘要 + 翻译 + 对内容提问。转写默认完全在本机跑，不录音不上传；摘要可选本地 Ollama 或你自己的 key。",
     "en": "Turns online or local video and audio into searchable text: download (1000+ sites), transcribe locally with speaker labels, summarise, translate and ask questions about the content. Transcription runs on your machine; summaries optionally use local Ollama or your own key."
   },
-  "updatedAt": "2026-12-08T01:45:00Z",
+  "updatedAt": "2026-12-13T21:53:16Z",
   "upstream": {
     "github": [
       {
         "repo": "nexmoe/VidBee",
-        "tag": "v2.6.0"
+        "tag": "v2.6.1"
       }
     ]
   },
@@ -35,32 +35,32 @@
       "id": "vidbee-win-x64",
       "name": "VidBee (NSIS, win32-x64)",
       "kind": "app",
-      "version": "2.6.0",
+      "version": "2.6.1",
       "arch": "x64",
       "platforms": [
         "windows"
       ],
-      "sha256": "3c4d186fe0f32d47287c52bffca9c3d554994708779c4a191c36d29b87d1df3d",
-      "sizeBytes": 240183881,
-      "hashSource": "GitHub API release asset digest (read 2026-12-08 UTC; registry batch B). Not re-measured by a local full download.",
+      "sha256": "f54c0d5b5db17bba403d28b817993b9aaad9d5464716dcc725968f7b272b11f8",
+      "sizeBytes": 240309551,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-13 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/nexmoe/VidBee/releases/download/v2.6.0/vidbee-2.6.0-setup.exe",
+          "url": "https://github.com/nexmoe/VidBee/releases/download/v2.6.1/vidbee-2.6.1-setup.exe",
           "region": "global",
           "operator": "github",
           "note": "Official NSIS installer"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/nexmoe/VidBee/releases/download/v2.6.0/vidbee-2.6.0-setup.exe",
+          "url": "https://ghfast.top/https://github.com/nexmoe/VidBee/releases/download/v2.6.1/vidbee-2.6.1-setup.exe",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/nexmoe/VidBee/releases/download/v2.6.0/vidbee-2.6.0-setup.exe",
+          "url": "https://gh-proxy.com/https://github.com/nexmoe/VidBee/releases/download/v2.6.1/vidbee-2.6.1-setup.exe",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
@@ -88,32 +88,32 @@
       "id": "vidbee-mac-arm64",
       "name": "VidBee (dmg, arm64)",
       "kind": "app",
-      "version": "2.6.0",
+      "version": "2.6.1",
       "arch": "arm64",
       "platforms": [
         "macos"
       ],
-      "sha256": "21f4837147fa72cab1aee441bb42f7f08c2a4a0b1bdb1278d2233f2fbe21852a",
-      "sizeBytes": 226836231,
-      "hashSource": "GitHub API release asset digest (read 2026-12-08 UTC; registry batch B). Not re-measured by a local full download.",
+      "sha256": "982c59af242f70e53921137eadaa9a0f3d9572ffd6b483f943125ea24aebefbd",
+      "sizeBytes": 227419369,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-13 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/nexmoe/VidBee/releases/download/v2.6.0/vidbee-2.6.0-arm64.dmg",
+          "url": "https://github.com/nexmoe/VidBee/releases/download/v2.6.1/vidbee-2.6.1-arm64.dmg",
           "region": "global",
           "operator": "github",
           "note": "Apple silicon dmg"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/nexmoe/VidBee/releases/download/v2.6.0/vidbee-2.6.0-arm64.dmg",
+          "url": "https://ghfast.top/https://github.com/nexmoe/VidBee/releases/download/v2.6.1/vidbee-2.6.1-arm64.dmg",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/nexmoe/VidBee/releases/download/v2.6.0/vidbee-2.6.0-arm64.dmg",
+          "url": "https://gh-proxy.com/https://github.com/nexmoe/VidBee/releases/download/v2.6.1/vidbee-2.6.1-arm64.dmg",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
@@ -128,7 +128,7 @@
         "args": [
           "bash",
           "-lc",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/21f4837147fa72cab1aee441bb42f7f08c2a4a0b1bdb1278d2233f2fbe21852a.dmg\"; rm -rf \"/Applications/VidBee.app\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/982c59af242f70e53921137eadaa9a0f3d9572ffd6b483f943125ea24aebefbd.dmg\"; rm -rf \"/Applications/VidBee.app\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "Mount the dmg at a temp mountpoint, copy the contained VidBee.app into /Applications (user-writable, no admin), detach.",
         "probe": {
@@ -141,32 +141,32 @@
       "id": "vidbee-mac-x64",
       "name": "VidBee (dmg, x64)",
       "kind": "app",
-      "version": "2.6.0",
+      "version": "2.6.1",
       "arch": "x64",
       "platforms": [
         "macos"
       ],
-      "sha256": "bc8318bffe2660e664ee624d9b5327b9c18220e588eb9ffe96098bbd86d8609f",
-      "sizeBytes": 238474863,
-      "hashSource": "GitHub API release asset digest (read 2026-12-08 UTC; registry batch B). Not re-measured by a local full download.",
+      "sha256": "3112da3a51505475f900854318dfea338c8951ae56c9a204d3f8b7f053ecc721",
+      "sizeBytes": 238976475,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-13 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/nexmoe/VidBee/releases/download/v2.6.0/vidbee-2.6.0-x64.dmg",
+          "url": "https://github.com/nexmoe/VidBee/releases/download/v2.6.1/vidbee-2.6.1-x64.dmg",
           "region": "global",
           "operator": "github",
           "note": "Intel dmg"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/nexmoe/VidBee/releases/download/v2.6.0/vidbee-2.6.0-x64.dmg",
+          "url": "https://ghfast.top/https://github.com/nexmoe/VidBee/releases/download/v2.6.1/vidbee-2.6.1-x64.dmg",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/nexmoe/VidBee/releases/download/v2.6.0/vidbee-2.6.0-x64.dmg",
+          "url": "https://gh-proxy.com/https://github.com/nexmoe/VidBee/releases/download/v2.6.1/vidbee-2.6.1-x64.dmg",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
@@ -181,7 +181,7 @@
         "args": [
           "bash",
           "-lc",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/bc8318bffe2660e664ee624d9b5327b9c18220e588eb9ffe96098bbd86d8609f.dmg\"; rm -rf \"/Applications/VidBee.app\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/3112da3a51505475f900854318dfea338c8951ae56c9a204d3f8b7f053ecc721.dmg\"; rm -rf \"/Applications/VidBee.app\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "Same dmg flow as the arm64 package (Intel build). Apple silicon machines are routed to the arm64 package by the plan resolver.",
         "probe": {
