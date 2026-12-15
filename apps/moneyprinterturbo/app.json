@@ -1,17 +1,17 @@
 {
   "id": "moneyprinterturbo",
   "name": "MoneyPrinterTurbo",
-  "version": "1.3.12",
+  "version": "1.3.13",
   "description": {
     "zh-CN": "AI 短视频自动生成（中文热榜，输入主题出片）",
     "en": "AI short-video generator from a topic (trending Chinese tool)"
   },
-  "updatedAt": "2026-12-08T07:45:09Z",
+  "updatedAt": "2026-12-15T14:04:52Z",
   "upstream": {
     "github": [
       {
         "repo": "harry0703/MoneyPrinterTurbo",
-        "tag": "v1.3.12"
+        "tag": "v1.3.13"
       }
     ]
   },
@@ -29,7 +29,7 @@
       "id": "mpt-win-portable",
       "name": "MoneyPrinterTurbo Desktop (zip, win32-x64)",
       "kind": "app",
-      "version": "1.3.12",
+      "version": "1.3.13",
       "arch": "x64",
       "platforms": [
         "windows"
@@ -38,32 +38,32 @@
       "dataPaths": [
         "~/AppData/Local/MoneyPrinterTurbo"
       ],
-      "hashSource": "GitHub API release asset digest (measured 2026-12-08 UTC by auto-bump CI)",
+      "hashSource": "GitHub API release asset digest (measured 2026-12-15 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/harry0703/MoneyPrinterTurbo/releases/download/v1.3.12/MoneyPrinterTurbo-Desktop-windows-x64.zip",
+          "url": "https://github.com/harry0703/MoneyPrinterTurbo/releases/download/v1.3.13/MoneyPrinterTurbo-Desktop-windows-x64.zip",
           "region": "global",
           "operator": "github",
           "note": "Official release asset"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/harry0703/MoneyPrinterTurbo/releases/download/v1.3.12/MoneyPrinterTurbo-Desktop-windows-x64.zip",
+          "url": "https://ghfast.top/https://github.com/harry0703/MoneyPrinterTurbo/releases/download/v1.3.13/MoneyPrinterTurbo-Desktop-windows-x64.zip",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/harry0703/MoneyPrinterTurbo/releases/download/v1.3.12/MoneyPrinterTurbo-Desktop-windows-x64.zip",
+          "url": "https://gh-proxy.com/https://github.com/harry0703/MoneyPrinterTurbo/releases/download/v1.3.13/MoneyPrinterTurbo-Desktop-windows-x64.zip",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
         }
       ],
-      "sha256": "13a793ee20466d037b3e792b85680dd955891cf26e15cf53fc4d869268f437e6",
-      "sizeBytes": 455278335,
+      "sha256": "0c5e342e3d9e3faa6da6865d0d49c6e0f12a50a81f42dbad0e1ba59a5d4c3e64",
+      "sizeBytes": 455149971,
       "install": {
         "type": "script",
         "args": [
@@ -72,7 +72,7 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "$ErrorActionPreference='Stop'; $d=\"$env:LOCALAPPDATA\\MoneyPrinterTurbo\"; $z=\"$env:USERPROFILE\\.aibox\\cache\\downloads\\13a793ee20466d037b3e792b85680dd955891cf26e15cf53fc4d869268f437e6.zip\"; $t=\"$env:TEMP\\aibox-mpt\"; if(Test-Path $t){Remove-Item -Recurse -Force $t}; Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory($z,$t); if(Test-Path $d){Remove-Item -Recurse -Force $d}; Move-Item \"$t\\MoneyPrinterTurbo\" $d; Remove-Item -Recurse -Force $t"
+          "$ErrorActionPreference='Stop'; $d=\"$env:LOCALAPPDATA\\MoneyPrinterTurbo\"; $z=\"$env:USERPROFILE\\.aibox\\cache\\downloads\\0c5e342e3d9e3faa6da6865d0d49c6e0f12a50a81f42dbad0e1ba59a5d4c3e64.zip\"; $t=\"$env:TEMP\\aibox-mpt\"; if(Test-Path $t){Remove-Item -Recurse -Force $t}; Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory($z,$t); if(Test-Path $d){Remove-Item -Recurse -Force $d}; Move-Item \"$t\\MoneyPrinterTurbo\" $d; Remove-Item -Recurse -Force $t"
         ],
         "notes": "Extract the zip into ~/AppData/Local/MoneyPrinterTurbo (user folder, zero admin) and run the bundled exe.",
         "probe": {
@@ -88,7 +88,7 @@
       "id": "mpt-mac-arm64",
       "name": "MoneyPrinterTurbo Desktop (zip, macOS arm64)",
       "kind": "app",
-      "version": "1.3.12",
+      "version": "1.3.13",
       "arch": "arm64",
       "platforms": [
         "macos"
@@ -98,38 +98,38 @@
         "~/Library/Application Support/MoneyPrinterTurbo",
         "~/Library/Application Support/io.github.harry0703.moneyprinterturbo"
       ],
-      "hashSource": "GitHub API release asset digest (measured 2026-12-08 UTC by auto-bump CI)",
+      "hashSource": "GitHub API release asset digest (measured 2026-12-15 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/harry0703/MoneyPrinterTurbo/releases/download/v1.3.12/MoneyPrinterTurbo-Desktop-macos-arm64.zip",
+          "url": "https://github.com/harry0703/MoneyPrinterTurbo/releases/download/v1.3.13/MoneyPrinterTurbo-Desktop-macos-arm64.zip",
           "region": "global",
           "operator": "github",
           "note": "Official release asset (macOS arm64 build)"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/harry0703/MoneyPrinterTurbo/releases/download/v1.3.12/MoneyPrinterTurbo-Desktop-macos-arm64.zip",
+          "url": "https://ghfast.top/https://github.com/harry0703/MoneyPrinterTurbo/releases/download/v1.3.13/MoneyPrinterTurbo-Desktop-macos-arm64.zip",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/harry0703/MoneyPrinterTurbo/releases/download/v1.3.12/MoneyPrinterTurbo-Desktop-macos-arm64.zip",
+          "url": "https://gh-proxy.com/https://github.com/harry0703/MoneyPrinterTurbo/releases/download/v1.3.13/MoneyPrinterTurbo-Desktop-macos-arm64.zip",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
         }
       ],
-      "sha256": "f00f61fcdc0733260f0b5aeb346cf43ec2a0eb8156a7ea797b9fa054b023eb42",
-      "sizeBytes": 407419899,
+      "sha256": "c1935b72613b819b27f3a3afcf4b47e34e2f558de4026fab1bd22422487ca333",
+      "sizeBytes": 407745660,
       "install": {
         "type": "script",
         "args": [
           "sh",
           "-c",
-          "set -e; T=$(mktemp -d); ditto -x -k \"$HOME/.aibox/cache/downloads/f00f61fcdc0733260f0b5aeb346cf43ec2a0eb8156a7ea797b9fa054b023eb42.zip\" \"$T\"; rm -rf /Applications/MoneyPrinterTurbo*.app; cp -R \"$T\"/*.app /Applications/; rm -rf \"$T\""
+          "set -e; T=$(mktemp -d); ditto -x -k \"$HOME/.aibox/cache/downloads/c1935b72613b819b27f3a3afcf4b47e34e2f558de4026fab1bd22422487ca333.zip\" \"$T\"; rm -rf /Applications/MoneyPrinterTurbo*.app; cp -R \"$T\"/*.app /Applications/; rm -rf \"$T\""
         ],
         "notes": "ditto 解 zip（保留符号链接/签名）→ 覆盖 /Applications/MoneyPrinterTurbo.app。bundle 自带 python 运行时与 ffmpeg，无需系统 Python；若 /Applications 对当前账号不可写，用 guide 里的 ~/Applications 手工路线。",
         "probe": {
