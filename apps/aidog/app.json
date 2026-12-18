@@ -7,7 +7,7 @@
     "zh-CN": "本地运行的私人具身 AI：一个命令装好，通过 Telegram、飞书、钉钉、网页控制台和你聊天，自带技能、定时任务与自我进化记忆，密钥只留在你自己电脑上。",
     "en": "A self-hosted personal embodied AI: one-command install, talks to you over Telegram, Feishu, DingTalk and a loopback web console, with skills, scheduling and self-evolution memory — credentials never leave your machine."
   },
-  "updatedAt": "2026-12-18T01:55:00Z",
+  "updatedAt": "2026-12-18T12:05:00Z",
   "upstream": {
     "github": [
       {
@@ -65,11 +65,11 @@
         ],
         "notes": "Windows route = WSL2 (official reference platform). The script locates the AiBOX-cached source archive from inside WSL, unpacks it to ~/aidog (official Quick Start path) and runs the official one-command installer `deploy/install.sh` (provision + boot + verify, idempotent). Prerequisites inside WSL: Python 3.10+, tmux (manual, admin), a free port 19167. Re-running merges the new version over an existing checkout. 缓存包定位不依赖 cmd.exe interop（覆盖 appendWindowsPath=false、非 ASCII 用户名/GBK 输出、策略屏蔽 Windows 路径）：依次尝试 AIBOX_CACHE_WIN 环境变量 → cmd.exe 取 %USERPROFILE% → /mnt/*/Users/* 兜底；三路都找不到时退出码 3 并打印 AIBOX_CACHE_MISS。 AIBOX_CACHE_WIN 由客户端在启动 wsl 时注入（家目录形态，经 WSLENV 的 `/p` 预先翻成 /mnt/… 路径）；脚本对该变量的三种形态都接受：家目录、缓存目录、直指文件，各自补全后逐个 test -f。",
         "probe": {
-          "cmd": "wsl bash -lc \"cat ~/aidog/VERSION\"",
+          "cmd": "wsl cat ~/aidog/VERSION",
           "expect": "\\d+\\.\\d+\\.\\d+"
         }
       },
-      "notes": " 退出码 2 表示“已安装但有待填配置（如 Bot token/allowlist）”——客户端包装器将其视为安装成功，后续由 probe（~/aidog/VERSION）判定安装完成。"
+      "notes": " 退出码 2 表示“已安装但有待填配置（如 Bot token/allowlist）”——客户端包装器将其视为安装成功，后续由 probe（~/aidog/VERSION）判定安装完成。 Probe 用 `wsl cat ~/aidog/VERSION`：Windows cmd 的引号剥离会破坏 `bash -lc \"…\"` 中的引号（PROBE_EXIT 2）；该写法不依赖嵌套引号。"
     },
     {
       "id": "aidog-mac",
