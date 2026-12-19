@@ -69,7 +69,7 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "$d=\"$env:LOCALAPPDATA\\Programs\\Llamafile\"; New-Item -ItemType Directory -Force -Path $d | Out-Null; Copy-Item \"$env:USERPROFILE\\.aibox\\cache\\downloads\\fc6c53ebb362257d3a87df0c20e424381b16bf0d790e4e25aa64e32adfe3e9a5.7\" \"$d\\llamafile.exe\" -Force"
+          "$ErrorActionPreference='Stop'; try { $d=\"$env:LOCALAPPDATA\\Programs\\Llamafile\"; New-Item -ItemType Directory -Force -Path $d | Out-Null; Copy-Item \"$env:USERPROFILE\\.aibox\\cache\\downloads\\fc6c53ebb362257d3a87df0c20e424381b16bf0d790e4e25aa64e32adfe3e9a5.7\" \"$d\\llamafile.exe\" -Force; if ($LASTEXITCODE) { exit $LASTEXITCODE } } catch { Write-Error $_; exit 1 }"
         ],
         "notes": "Copies the hash-verified runner into the user's own directory and renames it to llamafile.exe (Windows requires the .exe extension, official README) — no installer, no admin. Use it with any external GGUF: .\\llamafile.exe -m model.gguf.",
         "probe": {

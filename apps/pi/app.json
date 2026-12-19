@@ -68,7 +68,7 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "$d=\"$env:LOCALAPPDATA\\Programs\\Pi\"; New-Item -ItemType Directory -Force -Path $d | Out-Null; Expand-Archive -Force \"$env:USERPROFILE\\.aibox\\cache\\downloads\\ebfb395df6253aebf410f1efb27c8bc763d126b525f6a6b0adef6b952e5761cb.zip\" \"$env:TEMP\\aibox-pi\"; Copy-Item \"$env:TEMP\\aibox-pi\\pi.exe\" \"$d\\pi.exe\" -Force; Remove-Item -Recurse -Force \"$env:TEMP\\aibox-pi\""
+          "$ErrorActionPreference='Stop'; try { $d=\"$env:LOCALAPPDATA\\Programs\\Pi\"; New-Item -ItemType Directory -Force -Path $d | Out-Null; Expand-Archive -Force \"$env:USERPROFILE\\.aibox\\cache\\downloads\\ebfb395df6253aebf410f1efb27c8bc763d126b525f6a6b0adef6b952e5761cb.zip\" \"$env:TEMP\\aibox-pi\"; Copy-Item \"$env:TEMP\\aibox-pi\\pi.exe\" \"$d\\pi.exe\" -Force; Remove-Item -Recurse -Force \"$env:TEMP\\aibox-pi\"; if ($LASTEXITCODE) { exit $LASTEXITCODE } } catch { Write-Error $_; exit 1 }"
         ],
         "notes": "Expand the zip and copy the self-contained pi.exe into %LOCALAPPDATA%\\Programs\\Pi (no Node required). Launch from any terminal.",
         "probe": {
@@ -120,7 +120,7 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "$d=\"$env:LOCALAPPDATA\\Programs\\Pi\"; New-Item -ItemType Directory -Force -Path $d | Out-Null; Expand-Archive -Force \"$env:USERPROFILE\\.aibox\\cache\\downloads\\28cd1c08118f53f643067af6f10b035cfa23138613da4356f67543400ed6f527.zip\" \"$env:TEMP\\aibox-pi\"; Copy-Item \"$env:TEMP\\aibox-pi\\pi.exe\" \"$d\\pi.exe\" -Force; Remove-Item -Recurse -Force \"$env:TEMP\\aibox-pi\""
+          "$ErrorActionPreference='Stop'; try { $d=\"$env:LOCALAPPDATA\\Programs\\Pi\"; New-Item -ItemType Directory -Force -Path $d | Out-Null; Expand-Archive -Force \"$env:USERPROFILE\\.aibox\\cache\\downloads\\28cd1c08118f53f643067af6f10b035cfa23138613da4356f67543400ed6f527.zip\" \"$env:TEMP\\aibox-pi\"; Copy-Item \"$env:TEMP\\aibox-pi\\pi.exe\" \"$d\\pi.exe\" -Force; Remove-Item -Recurse -Force \"$env:TEMP\\aibox-pi\"; if ($LASTEXITCODE) { exit $LASTEXITCODE } } catch { Write-Error $_; exit 1 }"
         ],
         "notes": "Expand the zip and copy the self-contained pi.exe into %LOCALAPPDATA%\\Programs\\Pi (no Node required). Launch from any terminal.",
         "probe": {

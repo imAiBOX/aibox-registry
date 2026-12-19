@@ -68,7 +68,7 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "$d=\"$env:LOCALAPPDATA\\Programs\\Codex\"; New-Item -ItemType Directory -Force -Path $d | Out-Null; Copy-Item \"$env:USERPROFILE\\.aibox\\cache\\downloads\\ce1945eb440b5481ed1233ebaf32b7056ee7e4e452fa62ffe1cbfb26103cdee0.exe\" \"$d\\codex.exe\" -Force"
+          "$ErrorActionPreference='Stop'; try { $d=\"$env:LOCALAPPDATA\\Programs\\Codex\"; New-Item -ItemType Directory -Force -Path $d | Out-Null; Copy-Item \"$env:USERPROFILE\\.aibox\\cache\\downloads\\ce1945eb440b5481ed1233ebaf32b7056ee7e4e452fa62ffe1cbfb26103cdee0.exe\" \"$d\\codex.exe\" -Force; if ($LASTEXITCODE) { exit $LASTEXITCODE } } catch { Write-Error $_; exit 1 }"
         ],
         "notes": "Copies the hash-verified binary into the user directory (same pattern as llamafile). No admin, no PATH mutation; launch from any terminal at %LOCALAPPDATA%\\Programs\\Codex\\codex.exe.",
         "probe": {

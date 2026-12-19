@@ -71,7 +71,7 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "$v=\"$env:USERPROFILE\\.nanobot\\venv\"; if (!(Test-Path $v)) { py -3 -m venv $v }; & \"$v\\Scripts\\python\" -m pip install -q --upgrade pip; $c=\"$env:USERPROFILE\\.aibox\\cache\\downloads\\6f972f7e70bf521c155eec1869c4e034acded2f77beaf15274b2030300ba3824.whl\"; $t=Join-Path $env:TEMP \"nanobot_ai-0.5.1-py3-none-win_amd64.whl\"; Copy-Item $c $t -Force; & \"$v\\Scripts\\python\" -m pip install -q $t"
+          "$ErrorActionPreference='Stop'; try { $v=\"$env:USERPROFILE\\.nanobot\\venv\"; if (!(Test-Path $v)) { py -3 -m venv $v }; & \"$v\\Scripts\\python\" -m pip install -q --upgrade pip; $c=\"$env:USERPROFILE\\.aibox\\cache\\downloads\\6f972f7e70bf521c155eec1869c4e034acded2f77beaf15274b2030300ba3824.whl\"; $t=Join-Path $env:TEMP \"nanobot_ai-0.5.1-py3-none-win_amd64.whl\"; Copy-Item $c $t -Force; & \"$v\\Scripts\\python\" -m pip install -q $t; if ($LASTEXITCODE) { exit $LASTEXITCODE } } catch { Write-Error $_; exit 1 }"
         ],
         "notes": "Mirrors the official installer's layout: dedicated virtualenv at ~/.nanobot/venv, installed from the hash-verified release wheel — no admin, no system pip (avoids PEP 668 issues). Prerequisite: Python 3.11+ (`py -3`) installed manually first; if absent, use the official one-liner route from the guide. Dependencies resolve from PyPI (pip); on CN networks a pip mirror can be set manually.",
         "probe": {

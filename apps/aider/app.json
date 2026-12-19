@@ -57,7 +57,7 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "$c=\"$env:USERPROFILE\\.aibox\\cache\\downloads\\64f6a0c66c9f4633ad9f479bca3e64ebcba02b9da03c6b604b74a44736b2416e.whl\"; $t=Join-Path $env:TEMP \"aider_chat-0.86.2-py3-none-any.whl\"; Copy-Item $c $t -Force; python -m pip install --user $t"
+          "$ErrorActionPreference='Stop'; try { $c=\"$env:USERPROFILE\\.aibox\\cache\\downloads\\64f6a0c66c9f4633ad9f479bca3e64ebcba02b9da03c6b604b74a44736b2416e.whl\"; $t=Join-Path $env:TEMP \"aider_chat-0.86.2-py3-none-any.whl\"; Copy-Item $c $t -Force; python -m pip install --user $t; if ($LASTEXITCODE) { exit $LASTEXITCODE } } catch { Write-Error $_; exit 1 }"
         ],
         "notes": "Installs the hash-verified wheel into the per-user site-packages (`--user`, zero admin). Dependencies (litellm, etc.) are resolved from PyPI at install time — in CN, prefix with `PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple` if the default index is slow. The `aider` console script lands in the user Scripts directory; if it is not on PATH, run `python -m aider`.",
         "probe": {

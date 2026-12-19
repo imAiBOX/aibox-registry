@@ -61,7 +61,7 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "New-Item -ItemType Directory -Force -Path \"$env:LOCALAPPDATA\\Programs\" | Out-Null; tar -xf \"$env:USERPROFILE\\.aibox\\cache\\downloads\\8ab3f3f22161689436befe60fcc127a306577ab4eec3b524d0ef6ecd1aed8153.7z\" -C \"$env:LOCALAPPDATA\\Programs\""
+          "$ErrorActionPreference='Stop'; try { New-Item -ItemType Directory -Force -Path \"$env:LOCALAPPDATA\\Programs\" | Out-Null; tar -xf \"$env:USERPROFILE\\.aibox\\cache\\downloads\\8ab3f3f22161689436befe60fcc127a306577ab4eec3b524d0ef6ecd1aed8153.7z\" -C \"$env:LOCALAPPDATA\\Programs\"; if ($LASTEXITCODE) { exit $LASTEXITCODE } } catch { Write-Error $_; exit 1 }"
         ],
         "notes": "Extracts the hash-verified official portable INTO %LOCALAPPDATA%\\Programs\\ComfyUI_windows_portable (merge-in-place: files from the new archive overwrite same-named ones, everything else — notably ComfyUI\\models with your downloaded checkpoints — stays put) (per-user, zero admin, no Python install needed — the portable ships python_embeded). Uses Windows' built-in `tar`, which reads 7z on recent Windows (README: extract with 7-Zip or Explorer on recent Windows); if `tar` fails, install 7-Zip and extract manually. First run: double-click run_nvidia_gpu.bat (or run_cpu.bat under ComfyUI\\advanced for CPU-only). ~2 GB download. Upgrades therefore never delete your models, so no pre-upgrade backup copy is needed (maintenance.upgrade.preservesData).",
         "probe": {
