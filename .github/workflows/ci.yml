@@ -93,8 +93,15 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh pr merge ${{ github.event.pull_request.number }} --squash --delete-branch \
-            || echo "::notice::auto-merge skipped"
+          set -uo pipefail
+          n=${{ github.event.pull_request.number }}
+          for i in 1 2 3; do
+            if gh pr merge "$n" --squash --delete-branch; then exit 0; fi
+            # 多个 bump PR 同时合入时主分支会推进：更新分支后重试（旧版只试一次，6 个 PR 全卡住）
+            gh pr update-branch "$n" >/dev/null 2>&1 || true
+            sleep 8
+          done
+          echo "::notice::auto-merge skipped after retries"
 
   dispatch-site:
     name: Trigger aibox-site rebuild
