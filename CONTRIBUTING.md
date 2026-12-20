@@ -28,8 +28,11 @@ Read `schemas/app.schema.json` and `docs/RECIPE_AUTHORING.md` before editing. Th
 npm ci
 node scripts/validate.mjs
 node scripts/check-locales.mjs
+node scripts/sign-index.mjs --check
 npm test
 ```
+
+If your PR changes `index.json`, a maintainer must re-sign it (`node scripts/sign-index.mjs`, signing key held offline by maintainers) before merge; CI fails when `index.sig.json` does not match.
 
 4. Open a PR using the template; describe what changed and how you verified the download URL / checksum.
 5. Never include API keys, cookies, private URLs or personal data in a PR, issue or commit.

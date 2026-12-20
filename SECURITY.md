@@ -21,7 +21,9 @@ We aim to acknowledge reports within 72 hours and will credit reporters unless a
 ## What we verify, and what we do not
 
 - Every package URL in the catalog carries `sha256` and `sizeBytes`; the installer checks downloaded bytes against them before executing anything.
-- Windows builds are not Authenticode-signed and macOS builds are ad-hoc signed (not notarized). Checksums prove file integrity against the published manifest; they do not replace OS code signing.
+- `index.json` carries an Ed25519 detached signature in `index.sig.json` (`kid: release-k1`); the client embeds the public key and verifies the signature over `sha256(index.json)` before accepting a freshly fetched catalog. `node scripts/sign-index.mjs` signs and `node scripts/sign-index.mjs --check` verifies (CI runs the check).
+- The release manifest served at `https://aibox.im/api/release` carries the same Ed25519 signature scheme; the client rejects unsigned or invalid manifests when checking for updates.
+- Windows builds are not Authenticode-signed and macOS builds are ad-hoc signed (not notarized). Checksums and Ed25519 manifest signatures prove file integrity and authenticity of the metadata against the published key; they do not replace OS code signing.
 - Never paste API keys, tokens or personal data into a public issue or a catalogue PR.
 
 ## Out of scope
