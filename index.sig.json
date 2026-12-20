@@ -1,0 +1,6 @@
+{
+  "kid": "release-k1",
+  "alg": "Ed25519",
+  "sha256": "bea625c47c7d808abacdfa801b523871287a115fcdf2e4826d3c3cb232906ad2",
+  "signature": "emfWb--bFdmYPLuyVhmF14J2GjqRhFkQmtBe1Nj3wdCo8IE_jKMsFe5P2XYyJORrmYSd-zi1Y1vt-4fEtREYCA"
+}

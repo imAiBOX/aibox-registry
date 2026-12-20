@@ -55,6 +55,8 @@ jobs:
         run: node scripts/validate.mjs
       - name: Locale key parity (en baseline vs zh-CN and any future pack)
         run: node scripts/check-locales.mjs
+      - name: Verify index signature
+        run: node scripts/sign-index.mjs --check
       - name: Unit tests (auto-bump helpers)
         run: node --test
 
