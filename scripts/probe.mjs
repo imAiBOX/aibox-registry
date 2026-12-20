@@ -366,10 +366,10 @@ for (const { app } of apps) {
 const seenGateways = new Map();
 for (const { dir, app } of apps) {
   for (const gw of app.netConfig?.proxyGateways || []) {
-    if (!seenGateways.has(gw.prefix)) seenGateways.set(gw.prefix, gw);
+    if (!seenGateways.has(gw.prefix)) seenGateways.set(gw.prefix, { gw, dir });
   }
 }
-for (const gw of seenGateways.values()) {
+for (const { gw, dir } of seenGateways.values()) {
   {
     const check = { type: 'proxy-gateway', prefix: gw.prefix, target: gatewayTarget, checkedAt: now() };
     try {
