@@ -21,7 +21,7 @@ Slogan: **Installed until it works.**
                          latest versions)
 ```
 
-- Website rebuild chain: push to this repo → `repository_dispatch` to the aibox-site repo → CF Pages build.
+- Website rebuild chain: push to this repo → `repository_dispatch` to the private website repository → CF Pages build.
 - Adding a language = add one file under `locales/` + a PR, **zero releases**.
 
 ## Repository layout
