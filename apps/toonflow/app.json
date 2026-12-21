@@ -2,7 +2,7 @@
   "id": "toonflow",
   "name": "Toonflow",
   "category": "video",
-  "version": "2.0.12",
+  "version": "2.1.0",
   "tagline": {
     "zh-CN": "AI 短剧/漫剧创作工作台：剧本 → 分镜 → 出图出片，无限画布",
     "en": "AI short-drama studio: script → storyboard → images and video on an infinite canvas"
@@ -12,12 +12,12 @@
     "zh-CN": "中文团队做的 AI 短剧/漫剧创作工具：剧本创作、智能分镜、角色与场景资产管理、图像与视频生成，配无限画布和可视化工作流。自带 Seedance/Seedream/MiniMax/Wan 等模型入口，也能接第三方 OpenAI 兼容 API、本地大模型或本机 ComfyUI。需要配模型才能出内容。",
     "en": "An AI short-drama and motion-comic studio built by a Chinese team: script writing, smart storyboarding, character/scene asset management and image/video generation on an infinite canvas with visual workflows. Ships model entries for Seedance/Seedream/MiniMax/Wan, and can also call a third-party OpenAI-compatible API, local models, or your own ComfyUI. You need to configure a model before it produces anything."
   },
-  "updatedAt": "2026-12-08T01:45:00Z",
+  "updatedAt": "2026-12-21T06:16:17Z",
   "upstream": {
     "github": [
       {
         "repo": "HBAI-Ltd/Toonflow-app",
-        "tag": "v2.0.12"
+        "tag": "v2.1.0"
       }
     ]
   },
@@ -35,32 +35,32 @@
       "id": "toonflow-win-x64",
       "name": "Toonflow (NSIS, win32-x64)",
       "kind": "app",
-      "version": "2.0.12",
+      "version": "2.1.0",
       "arch": "x64",
       "platforms": [
         "windows"
       ],
-      "sha256": "66817e4e8fe15117f22e2ea48fd415e59baed8514ecbc97f8a65c867d39af9ae",
-      "sizeBytes": 40784024,
-      "hashSource": "GitHub API release asset digest (read 2026-12-08 UTC; registry batch B). Not re-measured by a local full download.",
+      "sha256": "b1d8da120126d12ce135462381e17a2bf5ce3e683e3cb4d3bf989316a9ff84ee",
+      "sizeBytes": 45889496,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-21 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/HBAI-Ltd/Toonflow-app/releases/download/v2.0.12/toonflow-2.0.12-Setup.exe",
+          "url": "https://github.com/HBAI-Ltd/Toonflow-app/releases/download/v2.1.0/toonflow-2.1.0-Setup.exe",
           "region": "global",
           "operator": "github",
           "note": "Official NSIS installer"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/HBAI-Ltd/Toonflow-app/releases/download/v2.0.12/toonflow-2.0.12-Setup.exe",
+          "url": "https://ghfast.top/https://github.com/HBAI-Ltd/Toonflow-app/releases/download/v2.1.0/toonflow-2.1.0-Setup.exe",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/HBAI-Ltd/Toonflow-app/releases/download/v2.0.12/toonflow-2.0.12-Setup.exe",
+          "url": "https://gh-proxy.com/https://github.com/HBAI-Ltd/Toonflow-app/releases/download/v2.1.0/toonflow-2.1.0-Setup.exe",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
