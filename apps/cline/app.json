@@ -2,17 +2,17 @@
   "id": "cline",
   "name": "Cline",
   "category": "coding",
-  "version": "4.1.28",
+  "version": "4.1.30",
   "description": {
     "zh-CN": "开源的 IDE 编码代理：在 VS Code 里改文件、跑命令、开浏览器，每一步都要你点头；支持自带 Key、Cline 云端模型或本地开源模型。",
     "en": "Open-source coding agent for your IDE — edits files, runs commands and browses the web in VS Code, with human approval at every step; bring your own API key, use Cline's cloud models, or point it at local open-weight models."
   },
-  "updatedAt": "2026-11-27T05:36:27Z",
+  "updatedAt": "2026-12-21T06:07:34Z",
   "upstream": {
     "github": [
       {
         "repo": "cline/cline",
-        "tag": "v4.1.28"
+        "tag": "v4.1.30"
       }
     ]
   },
@@ -29,35 +29,35 @@
       "id": "cline-win",
       "name": "Cline VS Code extension (VSIX)",
       "kind": "app",
-      "version": "4.1.28",
+      "version": "4.1.30",
       "platforms": [
         "windows"
       ],
       "arch": "any",
-      "sha256": "83b87f50bbe83b8192f3f19c2a6c69be12526a58adaf6dcbc6bb8a2d0e382582",
-      "sizeBytes": 14277755,
-      "hashSource": "GitHub API release asset digest (measured 2026-11-27 UTC by auto-bump CI)",
+      "sha256": "73f3977fff0746239c4d1084d25168e78b7d9777cff014c726e8cece2b9bec87",
+      "sizeBytes": 14389948,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-21 UTC by auto-bump CI)",
       "requires": {
         "vscode": ">=1.101.0"
       },
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/cline/cline/releases/download/v4.1.28/cline-4.1.28.vsix",
+          "url": "https://github.com/cline/cline/releases/download/v4.1.30/cline-4.1.30.vsix",
           "region": "global",
           "operator": "cline",
           "note": "GitHub Releases direct (daily CI HEAD). Official release asset published with each version."
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/cline/cline/releases/download/v4.1.28/cline-4.1.28.vsix",
+          "url": "https://ghfast.top/https://github.com/cline/cline/releases/download/v4.1.30/cline-4.1.30.vsix",
           "region": "cn",
           "operator": "ghfast.top",
           "note": "Community GitHub acceleration gateway (2026-11-12 measured 200 / same size)"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/cline/cline/releases/download/v4.1.28/cline-4.1.28.vsix",
+          "url": "https://gh-proxy.com/https://github.com/cline/cline/releases/download/v4.1.30/cline-4.1.30.vsix",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community GitHub acceleration gateway (2026-11-12 measured 200 / same size)"
@@ -71,7 +71,7 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "$ErrorActionPreference='Stop'; try { code --install-extension \"$env:USERPROFILE\\.aibox\\cache\\downloads\\83b87f50bbe83b8192f3f19c2a6c69be12526a58adaf6dcbc6bb8a2d0e382582.vsix\" --force; if ($LASTEXITCODE) { exit $LASTEXITCODE } } catch { Write-Error $_; exit 1 }"
+          "$ErrorActionPreference='Stop'; try { code --install-extension \"$env:USERPROFILE\\.aibox\\cache\\downloads\\73f3977fff0746239c4d1084d25168e78b7d9777cff014c726e8cece2b9bec87.vsix\" --force; if ($LASTEXITCODE) { exit $LASTEXITCODE } } catch { Write-Error $_; exit 1 }"
         ],
         "notes": "Installs the hash-verified VSIX through VS Code's own CLI (`code --install-extension`), the same mechanism the Marketplace uses — per-user, zero admin. Prerequisites: VS Code installed and `code` on PATH (Windows default).",
         "probe": {
@@ -84,35 +84,35 @@
       "id": "cline-mac",
       "name": "Cline VS Code extension (VSIX)",
       "kind": "app",
-      "version": "4.1.28",
+      "version": "4.1.30",
       "platforms": [
         "macos"
       ],
       "arch": "any",
-      "sha256": "83b87f50bbe83b8192f3f19c2a6c69be12526a58adaf6dcbc6bb8a2d0e382582",
-      "sizeBytes": 14277755,
-      "hashSource": "GitHub API release asset digest (measured 2026-11-27 UTC by auto-bump CI)",
+      "sha256": "73f3977fff0746239c4d1084d25168e78b7d9777cff014c726e8cece2b9bec87",
+      "sizeBytes": 14389948,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-21 UTC by auto-bump CI)",
       "requires": {
         "vscode": ">=1.101.0"
       },
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/cline/cline/releases/download/v4.1.28/cline-4.1.28.vsix",
+          "url": "https://github.com/cline/cline/releases/download/v4.1.30/cline-4.1.30.vsix",
           "region": "global",
           "operator": "cline",
           "note": "GitHub Releases direct (daily CI HEAD)"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/cline/cline/releases/download/v4.1.28/cline-4.1.28.vsix",
+          "url": "https://ghfast.top/https://github.com/cline/cline/releases/download/v4.1.30/cline-4.1.30.vsix",
           "region": "cn",
           "operator": "ghfast.top",
           "note": "Community GitHub acceleration gateway (2026-11-12 measured 200 / same size)"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/cline/cline/releases/download/v4.1.28/cline-4.1.28.vsix",
+          "url": "https://gh-proxy.com/https://github.com/cline/cline/releases/download/v4.1.30/cline-4.1.30.vsix",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community GitHub acceleration gateway (2026-11-12 measured 200 / same size)"
@@ -123,7 +123,7 @@
         "args": [
           "sh",
           "-c",
-          "set -e; code --install-extension \"$HOME/.aibox/cache/downloads/83b87f50bbe83b8192f3f19c2a6c69be12526a58adaf6dcbc6bb8a2d0e382582.vsix\" --force"
+          "set -e; code --install-extension \"$HOME/.aibox/cache/downloads/73f3977fff0746239c4d1084d25168e78b7d9777cff014c726e8cece2b9bec87.vsix\" --force"
         ],
         "notes": "Same hash-verified VSIX via VS Code CLI. macOS prerequisite: run VS Code's Command Palette → \"Shell Command: Install 'code' command in PATH\" once, otherwise the `code` binary is not found. Zero admin.",
         "probe": {
