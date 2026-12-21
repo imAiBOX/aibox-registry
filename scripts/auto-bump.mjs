@@ -673,7 +673,8 @@ export function buildPrBody(app, plan, evidence, verification, stamp, deferred =
   }
   L.push('### Verification');
   L.push('- `scripts/validate.mjs`: passed');
-  L.push(`- channel re-HEAD after bump: ${verification.ok}/${verification.total} OK (Content-Length == sizeBytes where reported), 0 failures`);
+  L.push(`- channel re-HEAD after bump: ${verification.ok}/${verification.total} OK (Content-Length == sizeBytes where reported), ${(verification.failures?.length ?? Math.max(0, verification.total - verification.ok))} failures` +
+    (Array.isArray(verification.warnings) && verification.warnings.length ? `, ${verification.warnings.length} proxy warning(s) (direct OK): ${verification.warnings.slice(0, 4).join('; ')}` : ''));
   if (deferred.length) {
     L.push(`- deferred source(s): ${deferred.length} — the failed package(s) above are excluded from this re-HEAD (untouched)`);
   }
@@ -1030,25 +1031,37 @@ export async function measureAll(app, plan, measure = measurePackage, measureArc
 
 async function verifyChannels(edited, plan) {
   const failures = [];
+  const warnings = [];
   let total = 0;
   for (const id of plan.affected) {
     const pkg = (edited.packages || []).find((p) => p.id === id);
     // Source archives answer HEAD without a Content-Length (GitHub redirects to
     // codeload) and are re-gzipped at will — only reachability is meaningful.
     const contentMode = pkg?.hashMode === 'content';
+    const perChannel = [];
     for (const ch of pkg?.channels || []) {
       total++;
+      let error = '';
       try {
         const h = await head(ch.url);
         if (!contentMode && h.contentLength && Number(h.contentLength) !== pkg.sizeBytes) {
-          failures.push(`${id}/${ch.type}: Content-Length ${h.contentLength} != ${pkg.sizeBytes}`);
+          error = `${id}/${ch.type}: Content-Length ${h.contentLength} != ${pkg.sizeBytes}`;
         }
       } catch (e) {
-        failures.push(`${id}/${ch.type}: ${String(e.message || e).slice(0, 120)}`);
+        error = `${id}/${ch.type}: ${String(e.message || e).slice(0, 120)}`;
       }
+      perChannel.push({ type: ch.type, error });
+    }
+    // 决策（用户裁决 2026-12-20）：direct 通过时，proxy 镜像通道失败只记警告，不阻塞版本更新；
+    // direct 失败（或没有 direct 且 proxy 全失败）才视为硬失败。镜像抖动不能再卡住上游新版本。
+    const directOk = perChannel.some((c) => c.type === 'direct' && !c.error);
+    for (const c of perChannel) {
+      if (!c.error) continue;
+      if (c.type === 'proxy' && directOk) warnings.push(c.error);
+      else failures.push(c.error);
     }
   }
-  return { total, ok: total - failures.length, failures };
+  return { total, ok: total - failures.length, failures, warnings };
 }
 
 function runValidate() {
