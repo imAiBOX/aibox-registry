@@ -2,8 +2,8 @@
   "id": "sillytavern",
   "name": "SillyTavern",
   "category": "chat",
-  "version": "1.19.1",
-  "updatedAt": "2026-12-06T15:00:00Z",
+  "version": "1.20.1",
+  "updatedAt": "2026-12-21T06:15:54Z",
   "tagline": {
     "zh-CN": "角色扮演 AI 聊天前端（本地运行，自带浏览器访问）",
     "en": "Roleplay AI chat frontend that runs locally in your browser"
@@ -13,7 +13,7 @@
     "github": [
       {
         "repo": "SillyTavern/SillyTavern",
-        "tag": "1.19.1"
+        "tag": "1.20.1"
       }
     ]
   },
@@ -36,34 +36,34 @@
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/SillyTavern/SillyTavern/archive/refs/tags/1.19.1.tar.gz",
+          "url": "https://github.com/SillyTavern/SillyTavern/archive/refs/tags/1.20.1.tar.gz",
           "region": "global",
           "note": "",
           "operator": "github"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/SillyTavern/SillyTavern/archive/refs/tags/1.19.1.tar.gz",
+          "url": "https://ghfast.top/https://github.com/SillyTavern/SillyTavern/archive/refs/tags/1.20.1.tar.gz",
           "region": "cn",
           "note": "2026-12-07 实测：该网关以 chunked（无 Content-Length）方式下发这个 36 MiB 源归档，耗时超过旧的 10s 测量预算，中途 abort 曾被误判成「通道失效」（issue #310）。探活已改为每通道独立 60s + 2 次重试、chunked 读到 EOF 再算摘要——实测一次通过、38,082,710 字节与登记 sizeBytes 一致、摘要相符。通道保留（客户端有换源 + 慢速熔断）。",
           "operator": "github"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/SillyTavern/SillyTavern/archive/refs/tags/1.19.1.tar.gz",
+          "url": "https://gh-proxy.com/https://github.com/SillyTavern/SillyTavern/archive/refs/tags/1.20.1.tar.gz",
           "region": "cn",
           "note": "",
           "operator": "github"
         }
       ],
-      "sha256": "ea6f8a324055f787eeb6f9dfb5e7b012489ebb6905fb70f9dbf6e5cdfb0e04e4",
-      "sizeBytes": 38082710,
+      "sha256": "1b017901a81ced36926172a1636a95f5647e9fcb9ac11d468ce5c3cf5ac2e08d",
+      "sizeBytes": 38374974,
       "install": {
         "type": "script",
         "args": [
           "bash",
           "-lc",
-          "set -e; rm -rf \"$HOME/SillyTavern\"; mkdir -p \"$HOME/SillyTavern\"; tar -xzf \"$HOME/.aibox/cache/downloads/f63b2abb7943037d4e7e820ffc1e467ca042b1c5ac013bf59fd56c78bdb7a1b7.gz\" -C \"$HOME/SillyTavern\" --strip-components=1; cd \"$HOME/SillyTavern\"; npm install --no-audit --no-fund"
+          "set -e; rm -rf \"$HOME/SillyTavern\"; mkdir -p \"$HOME/SillyTavern\"; tar -xzf \"$HOME/.aibox/cache/downloads/0bf904403cbd1c1304ab81a209df405b2989a8fba32f686511382b249b3052a7.gz\" -C \"$HOME/SillyTavern\" --strip-components=1; cd \"$HOME/SillyTavern\"; npm install --no-audit --no-fund"
         ],
         "probe": {
           "cmd": "bash -lc \"cat $HOME/SillyTavern/package.json\"",
@@ -76,11 +76,11 @@
       },
       "name": "SillyTavern (source, tag 1.19.1, macOS)",
       "kind": "app",
-      "version": "1.19.1",
+      "version": "1.20.1",
       "arch": "any",
-      "hashSource": "GitHub tag source archive 1.19.1; content mode since 2026-12-06 (aibox-app v0.1.36 raised aibox-net::digest::MAX_GZIP_BYTES to 64 MiB). contentSha256 measured 2026-12-06; bytes sha256 kept for reference only. Cache name uses the content digest.",
+      "hashSource": "GitHub source archive pinned to commit 591f1ebe607ef8939317be695b4c6235b98ae4fc (measured 2026-12-21 UTC by auto-bump CI); contentSha256 = sha256 of the decompressed tar bytes, so gzip re-packaging upstream cannot break installed copies.",
       "hashMode": "content",
-      "contentSha256": "f63b2abb7943037d4e7e820ffc1e467ca042b1c5ac013bf59fd56c78bdb7a1b7"
+      "contentSha256": "0bf904403cbd1c1304ab81a209df405b2989a8fba32f686511382b249b3052a7"
     },
     {
       "id": "sillytavern-win",
@@ -90,28 +90,28 @@
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/SillyTavern/SillyTavern/archive/refs/tags/1.19.1.tar.gz",
+          "url": "https://github.com/SillyTavern/SillyTavern/archive/refs/tags/1.20.1.tar.gz",
           "region": "global",
           "note": "",
           "operator": "github"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/SillyTavern/SillyTavern/archive/refs/tags/1.19.1.tar.gz",
+          "url": "https://ghfast.top/https://github.com/SillyTavern/SillyTavern/archive/refs/tags/1.20.1.tar.gz",
           "region": "cn",
           "note": "2026-12-07 实测：该网关以 chunked（无 Content-Length）方式下发这个 36 MiB 源归档，耗时超过旧的 10s 测量预算，中途 abort 曾被误判成「通道失效」（issue #310）。探活已改为每通道独立 60s + 2 次重试、chunked 读到 EOF 再算摘要——实测一次通过、38,082,710 字节与登记 sizeBytes 一致、摘要相符。通道保留（客户端有换源 + 慢速熔断）。",
           "operator": "github"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/SillyTavern/SillyTavern/archive/refs/tags/1.19.1.tar.gz",
+          "url": "https://gh-proxy.com/https://github.com/SillyTavern/SillyTavern/archive/refs/tags/1.20.1.tar.gz",
           "region": "cn",
           "note": "",
           "operator": "github"
         }
       ],
-      "sha256": "ea6f8a324055f787eeb6f9dfb5e7b012489ebb6905fb70f9dbf6e5cdfb0e04e4",
-      "sizeBytes": 38082710,
+      "sha256": "1b017901a81ced36926172a1636a95f5647e9fcb9ac11d468ce5c3cf5ac2e08d",
+      "sizeBytes": 38374974,
       "install": {
         "type": "script",
         "args": [
@@ -120,7 +120,7 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "$ErrorActionPreference='Stop'; $dst=\"$env:USERPROFILE\\SillyTavern\"; if(Test-Path $dst){Remove-Item -Recurse -Force $dst}; New-Item -ItemType Directory -Force $dst | Out-Null; tar -xzf \"$env:USERPROFILE\\.aibox\\cache\\downloads\\f63b2abb7943037d4e7e820ffc1e467ca042b1c5ac013bf59fd56c78bdb7a1b7.gz\" -C $dst --strip-components 1; Set-Location $dst; npm install --no-audit --no-fund; exit $LASTEXITCODE"
+          "$ErrorActionPreference='Stop'; $dst=\"$env:USERPROFILE\\SillyTavern\"; if(Test-Path $dst){Remove-Item -Recurse -Force $dst}; New-Item -ItemType Directory -Force $dst | Out-Null; tar -xzf \"$env:USERPROFILE\\.aibox\\cache\\downloads\\0bf904403cbd1c1304ab81a209df405b2989a8fba32f686511382b249b3052a7.gz\" -C $dst --strip-components 1; Set-Location $dst; npm install --no-audit --no-fund; exit $LASTEXITCODE"
         ],
         "probe": {
           "cmd": "powershell -NoProfile -Command (ConvertFrom-Json (Get-Content -Raw '%USERPROFILE%\\SillyTavern\\package.json')).version",
@@ -133,11 +133,11 @@
       },
       "name": "SillyTavern (source, tag 1.19.1, Windows)",
       "kind": "app",
-      "version": "1.19.1",
+      "version": "1.20.1",
       "arch": "x64",
-      "hashSource": "GitHub tag source archive 1.19.1; content mode since 2026-12-06 (aibox-app v0.1.36 raised aibox-net::digest::MAX_GZIP_BYTES to 64 MiB). contentSha256 measured 2026-12-06; bytes sha256 kept for reference only. Cache name uses the content digest.",
+      "hashSource": "GitHub source archive pinned to commit 591f1ebe607ef8939317be695b4c6235b98ae4fc (measured 2026-12-21 UTC by auto-bump CI); contentSha256 = sha256 of the decompressed tar bytes, so gzip re-packaging upstream cannot break installed copies.",
       "hashMode": "content",
-      "contentSha256": "f63b2abb7943037d4e7e820ffc1e467ca042b1c5ac013bf59fd56c78bdb7a1b7"
+      "contentSha256": "0bf904403cbd1c1304ab81a209df405b2989a8fba32f686511382b249b3052a7"
     }
   ],
   "routes": {
