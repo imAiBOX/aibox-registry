@@ -2,17 +2,17 @@
   "id": "kilo-code",
   "name": "Kilo Code",
   "category": "coding",
-  "version": "7.10.0",
+  "version": "7.11.2",
   "description": {
     "zh-CN": "Kilo Code 是开源的强 AI 编程代理与 Copilot（VS Code 扩展）：Orchestrator/Architect/Code/Debug 多角色协作，支持自定义模式、检查点与多模型。",
     "en": "Kilo Code is an open-source AI coding agent and copilot for VS Code — Orchestrator / Architect / Code / Debug modes collaborate on multi-file changes, terminal commands and browser tasks with approval."
   },
-  "updatedAt": "2026-12-22T12:50:00Z",
+  "updatedAt": "2026-12-22T23:33:16Z",
   "upstream": {
     "github": [
       {
         "repo": "Kilo-Org/kilocode",
-        "tag": "v7.10.0"
+        "tag": "v7.11.2"
       }
     ]
   },
@@ -30,35 +30,35 @@
       "id": "kilo-code-win-x64",
       "name": "Kilo Code VS Code extension (VSIX, Windows x64)",
       "kind": "app",
-      "version": "7.10.0",
+      "version": "7.11.2",
       "platforms": [
         "windows"
       ],
       "arch": "x64",
-      "sha256": "3844fa15073c5228354c3750371a75befa2e29e9b0d0b4a9e9031e27177f554c",
-      "sizeBytes": 151978538,
-      "hashSource": "GitHub API release asset digest (measured 2026-12-22 UTC)",
+      "sha256": "2ffeed04c4d8946375af3f2d9eda33ab30cd722b5713e0c8a965c8a0c2acae47",
+      "sizeBytes": 152162530,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-22 UTC by auto-bump CI)",
       "requires": {
         "vscode": ">=1.105.1"
       },
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/Kilo-Org/kilocode/releases/download/v7.10.0/kilo-vscode-win32-x64.vsix",
+          "url": "https://github.com/Kilo-Org/kilocode/releases/download/v7.11.2/kilo-vscode-win32-x64.vsix",
           "region": "global",
           "operator": "github",
           "note": "GitHub Releases 官方直连（探活 CI 定期 HEAD）。"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/Kilo-Org/kilocode/releases/download/v7.10.0/kilo-vscode-win32-x64.vsix",
+          "url": "https://ghfast.top/https://github.com/Kilo-Org/kilocode/releases/download/v7.11.2/kilo-vscode-win32-x64.vsix",
           "region": "cn",
           "operator": "ghfast.top",
           "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/Kilo-Org/kilocode/releases/download/v7.10.0/kilo-vscode-win32-x64.vsix",
+          "url": "https://gh-proxy.com/https://github.com/Kilo-Org/kilocode/releases/download/v7.11.2/kilo-vscode-win32-x64.vsix",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
@@ -72,7 +72,7 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "$ErrorActionPreference='Stop'; try { code --install-extension \"$env:USERPROFILE\\.aibox\\cache\\downloads\\3844fa15073c5228354c3750371a75befa2e29e9b0d0b4a9e9031e27177f554c.vsix\" --force; if ($LASTEXITCODE) { exit $LASTEXITCODE } } catch { Write-Error $_; exit 1 }"
+          "$ErrorActionPreference='Stop'; try { code --install-extension \"$env:USERPROFILE\\.aibox\\cache\\downloads\\2ffeed04c4d8946375af3f2d9eda33ab30cd722b5713e0c8a965c8a0c2acae47.vsix\" --force; if ($LASTEXITCODE) { exit $LASTEXITCODE } } catch { Write-Error $_; exit 1 }"
         ],
         "notes": "Installs the hash-verified VSIX with VS Code's CLI (`code --install-extension`); per-user, zero admin. Prerequisite: VS Code installed and `code` on PATH.",
         "probe": {
@@ -85,35 +85,35 @@
       "id": "kilo-code-win-arm64",
       "name": "Kilo Code VS Code extension (VSIX, Windows ARM64)",
       "kind": "app",
-      "version": "7.10.0",
+      "version": "7.11.2",
       "platforms": [
         "windows"
       ],
       "arch": "arm64",
-      "sha256": "599724f85e8301bb6f907726a76610305ef7e332fa91a2c5e28c4d871244ff08",
-      "sizeBytes": 124152608,
-      "hashSource": "GitHub API release asset digest (measured 2026-12-22 UTC)",
+      "sha256": "b9a2ce9c91542462719dd018430fe59d8c91c3ffe59089979885833ec34c62d3",
+      "sizeBytes": 124326016,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-22 UTC by auto-bump CI)",
       "requires": {
         "vscode": ">=1.105.1"
       },
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/Kilo-Org/kilocode/releases/download/v7.10.0/kilo-vscode-win32-arm64.vsix",
+          "url": "https://github.com/Kilo-Org/kilocode/releases/download/v7.11.2/kilo-vscode-win32-arm64.vsix",
           "region": "global",
           "operator": "github",
           "note": "GitHub Releases 官方直连（探活 CI 定期 HEAD）。"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/Kilo-Org/kilocode/releases/download/v7.10.0/kilo-vscode-win32-arm64.vsix",
+          "url": "https://ghfast.top/https://github.com/Kilo-Org/kilocode/releases/download/v7.11.2/kilo-vscode-win32-arm64.vsix",
           "region": "cn",
           "operator": "ghfast.top",
           "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/Kilo-Org/kilocode/releases/download/v7.10.0/kilo-vscode-win32-arm64.vsix",
+          "url": "https://gh-proxy.com/https://github.com/Kilo-Org/kilocode/releases/download/v7.11.2/kilo-vscode-win32-arm64.vsix",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
@@ -127,7 +127,7 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "$ErrorActionPreference='Stop'; try { code --install-extension \"$env:USERPROFILE\\.aibox\\cache\\downloads\\599724f85e8301bb6f907726a76610305ef7e332fa91a2c5e28c4d871244ff08.vsix\" --force; if ($LASTEXITCODE) { exit $LASTEXITCODE } } catch { Write-Error $_; exit 1 }"
+          "$ErrorActionPreference='Stop'; try { code --install-extension \"$env:USERPROFILE\\.aibox\\cache\\downloads\\b9a2ce9c91542462719dd018430fe59d8c91c3ffe59089979885833ec34c62d3.vsix\" --force; if ($LASTEXITCODE) { exit $LASTEXITCODE } } catch { Write-Error $_; exit 1 }"
         ],
         "notes": "Installs the hash-verified VSIX with VS Code's CLI (`code --install-extension`); per-user, zero admin. Prerequisite: VS Code installed and `code` on PATH.",
         "probe": {
@@ -140,35 +140,35 @@
       "id": "kilo-code-mac-arm64",
       "name": "Kilo Code VS Code extension (VSIX, macOS Apple Silicon)",
       "kind": "app",
-      "version": "7.10.0",
+      "version": "7.11.2",
       "platforms": [
         "macos"
       ],
       "arch": "arm64",
-      "sha256": "b8cbebbf665af8ad66b9d1a16f84c9b49add07895c070b186d5ee9e44713150e",
-      "sizeBytes": 132372883,
-      "hashSource": "GitHub API release asset digest (measured 2026-12-22 UTC)",
+      "sha256": "2b7f69698cc656ea1dc0b4eef96a29b5b663f1907db38d68d907dd2521ef4b1b",
+      "sizeBytes": 132576704,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-22 UTC by auto-bump CI)",
       "requires": {
         "vscode": ">=1.105.1"
       },
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/Kilo-Org/kilocode/releases/download/v7.10.0/kilo-vscode-darwin-arm64.vsix",
+          "url": "https://github.com/Kilo-Org/kilocode/releases/download/v7.11.2/kilo-vscode-darwin-arm64.vsix",
           "region": "global",
           "operator": "github",
           "note": "GitHub Releases 官方直连（探活 CI 定期 HEAD）。"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/Kilo-Org/kilocode/releases/download/v7.10.0/kilo-vscode-darwin-arm64.vsix",
+          "url": "https://ghfast.top/https://github.com/Kilo-Org/kilocode/releases/download/v7.11.2/kilo-vscode-darwin-arm64.vsix",
           "region": "cn",
           "operator": "ghfast.top",
           "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/Kilo-Org/kilocode/releases/download/v7.10.0/kilo-vscode-darwin-arm64.vsix",
+          "url": "https://gh-proxy.com/https://github.com/Kilo-Org/kilocode/releases/download/v7.11.2/kilo-vscode-darwin-arm64.vsix",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
@@ -179,7 +179,7 @@
         "args": [
           "sh",
           "-c",
-          "set -e; code --install-extension \"$HOME/.aibox/cache/downloads/b8cbebbf665af8ad66b9d1a16f84c9b49add07895c070b186d5ee9e44713150e.vsix\" --force"
+          "set -e; code --install-extension \"$HOME/.aibox/cache/downloads/2b7f69698cc656ea1dc0b4eef96a29b5b663f1907db38d68d907dd2521ef4b1b.vsix\" --force"
         ],
         "notes": "Installs the hash-verified VSIX with VS Code's CLI (`code --install-extension`); per-user, zero admin. Prerequisite: VS Code installed and `code` on PATH.",
         "probe": {
@@ -192,35 +192,35 @@
       "id": "kilo-code-mac-x64",
       "name": "Kilo Code VS Code extension (VSIX, macOS Intel)",
       "kind": "app",
-      "version": "7.10.0",
+      "version": "7.11.2",
       "platforms": [
         "macos"
       ],
       "arch": "x64",
-      "sha256": "e6c60490212135957c8177c819a6306c992388393785b51943469e097d9e84cf",
-      "sizeBytes": 140687959,
-      "hashSource": "GitHub API release asset digest (measured 2026-12-22 UTC)",
+      "sha256": "d0154bfda1bf28ee8406c1fd96b0d3638fb6392937a92ce921fe9edee84402cd",
+      "sizeBytes": 140888872,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-22 UTC by auto-bump CI)",
       "requires": {
         "vscode": ">=1.105.1"
       },
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/Kilo-Org/kilocode/releases/download/v7.10.0/kilo-vscode-darwin-x64.vsix",
+          "url": "https://github.com/Kilo-Org/kilocode/releases/download/v7.11.2/kilo-vscode-darwin-x64.vsix",
           "region": "global",
           "operator": "github",
           "note": "GitHub Releases 官方直连（探活 CI 定期 HEAD）。"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/Kilo-Org/kilocode/releases/download/v7.10.0/kilo-vscode-darwin-x64.vsix",
+          "url": "https://ghfast.top/https://github.com/Kilo-Org/kilocode/releases/download/v7.11.2/kilo-vscode-darwin-x64.vsix",
           "region": "cn",
           "operator": "ghfast.top",
           "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/Kilo-Org/kilocode/releases/download/v7.10.0/kilo-vscode-darwin-x64.vsix",
+          "url": "https://gh-proxy.com/https://github.com/Kilo-Org/kilocode/releases/download/v7.11.2/kilo-vscode-darwin-x64.vsix",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
@@ -231,7 +231,7 @@
         "args": [
           "sh",
           "-c",
-          "set -e; code --install-extension \"$HOME/.aibox/cache/downloads/e6c60490212135957c8177c819a6306c992388393785b51943469e097d9e84cf.vsix\" --force"
+          "set -e; code --install-extension \"$HOME/.aibox/cache/downloads/d0154bfda1bf28ee8406c1fd96b0d3638fb6392937a92ce921fe9edee84402cd.vsix\" --force"
         ],
         "notes": "Installs the hash-verified VSIX with VS Code's CLI (`code --install-extension`); per-user, zero admin. Prerequisite: VS Code installed and `code` on PATH.",
         "probe": {
