@@ -1,0 +1,431 @@
+{
+  "id": "refact",
+  "name": "Refact",
+  "category": "coding",
+  "version": "8.0.4",
+  "description": {
+    "zh-CN": "Refact 是开源的 AI 编程代理、代码生成与聊天扩展（VS Code）：代码补全、重构、Agent 对话与仓库级上下文，支持自托管或云端模型。",
+    "en": "Refact is an open-source AI coding agent, code generator and chat extension for VS Code — completion, refactoring, agent chat and repo-wide context, with self-hosted or cloud models."
+  },
+  "updatedAt": "2026-12-22T12:50:00Z",
+  "upstream": {
+    "github": [
+      {
+        "repo": "smallcloudai/refact",
+        "tag": "release/v8.0.4"
+      }
+    ]
+  },
+  "runtime": {
+    "bundled": true,
+    "node": {
+      "recommended": "not required (runs inside VS Code's extension host)",
+      "supported": "not required (runs inside VS Code's extension host)"
+    },
+    "disallowed": [],
+    "note": "Hard prerequisite: Visual Studio Code >=1.69.0 (extension engines field). The AiBOX route calls the `code` CLI — on macOS run VS Code's \"Shell Command: Install 'code' command in PATH\" once; if VS Code is missing, install it first. Zero admin."
+  },
+  "packages": [
+    {
+      "id": "refact-win-x64",
+      "name": "Refact VS Code extension (VSIX, Windows x64)",
+      "kind": "app",
+      "version": "8.0.4",
+      "platforms": [
+        "windows"
+      ],
+      "arch": "x64",
+      "sha256": "144357ba1f7398eb03f8b8aa779355022011618987ef251340dee2556fbb8477",
+      "sizeBytes": 63004007,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-22 UTC)",
+      "requires": {
+        "vscode": ">=1.69.0"
+      },
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/smallcloudai/refact/releases/download/release/v8.0.4/codify-win32-x64-8.0.4.vsix",
+          "region": "global",
+          "operator": "github",
+          "note": "GitHub Releases 官方直连（探活 CI 定期 HEAD）。"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/smallcloudai/refact/releases/download/release/v8.0.4/codify-win32-x64-8.0.4.vsix",
+          "region": "cn",
+          "operator": "ghfast.top",
+          "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/smallcloudai/refact/releases/download/release/v8.0.4/codify-win32-x64-8.0.4.vsix",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
+        }
+      ],
+      "install": {
+        "type": "script",
+        "args": [
+          "powershell",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-Command",
+          "$ErrorActionPreference='Stop'; try { code --install-extension \"$env:USERPROFILE\\.aibox\\cache\\downloads\\144357ba1f7398eb03f8b8aa779355022011618987ef251340dee2556fbb8477.vsix\" --force; if ($LASTEXITCODE) { exit $LASTEXITCODE } } catch { Write-Error $_; exit 1 }"
+        ],
+        "notes": "Installs the hash-verified VSIX with VS Code's CLI (`code --install-extension`); per-user, zero admin. Prerequisite: VS Code installed and `code` on PATH.",
+        "probe": {
+          "cmd": "code --list-extensions --show-versions",
+          "expect": "smallcloud\\.codify@\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    },
+    {
+      "id": "refact-win-arm64",
+      "name": "Refact VS Code extension (VSIX, Windows ARM64)",
+      "kind": "app",
+      "version": "8.0.4",
+      "platforms": [
+        "windows"
+      ],
+      "arch": "arm64",
+      "sha256": "715065e19e5149e51a44d6eba8d4b269ecf71e50261e9e42d3dac738e61c3481",
+      "sizeBytes": 63004006,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-22 UTC)",
+      "requires": {
+        "vscode": ">=1.69.0"
+      },
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/smallcloudai/refact/releases/download/release/v8.0.4/codify-win32-arm64-8.0.4.vsix",
+          "region": "global",
+          "operator": "github",
+          "note": "GitHub Releases 官方直连（探活 CI 定期 HEAD）。"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/smallcloudai/refact/releases/download/release/v8.0.4/codify-win32-arm64-8.0.4.vsix",
+          "region": "cn",
+          "operator": "ghfast.top",
+          "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/smallcloudai/refact/releases/download/release/v8.0.4/codify-win32-arm64-8.0.4.vsix",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
+        }
+      ],
+      "install": {
+        "type": "script",
+        "args": [
+          "powershell",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-Command",
+          "$ErrorActionPreference='Stop'; try { code --install-extension \"$env:USERPROFILE\\.aibox\\cache\\downloads\\715065e19e5149e51a44d6eba8d4b269ecf71e50261e9e42d3dac738e61c3481.vsix\" --force; if ($LASTEXITCODE) { exit $LASTEXITCODE } } catch { Write-Error $_; exit 1 }"
+        ],
+        "notes": "Installs the hash-verified VSIX with VS Code's CLI (`code --install-extension`); per-user, zero admin. Prerequisite: VS Code installed and `code` on PATH.",
+        "probe": {
+          "cmd": "code --list-extensions --show-versions",
+          "expect": "smallcloud\\.codify@\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    },
+    {
+      "id": "refact-mac-arm64",
+      "name": "Refact VS Code extension (VSIX, macOS Apple Silicon)",
+      "kind": "app",
+      "version": "8.0.4",
+      "platforms": [
+        "macos"
+      ],
+      "arch": "arm64",
+      "sha256": "69da03ad88f589292d8e20aa1b72e25da47d49e65cf2fc323bd48e3d23a1a190",
+      "sizeBytes": 68294539,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-22 UTC)",
+      "requires": {
+        "vscode": ">=1.69.0"
+      },
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/smallcloudai/refact/releases/download/release/v8.0.4/codify-darwin-arm64-8.0.4.vsix",
+          "region": "global",
+          "operator": "github",
+          "note": "GitHub Releases 官方直连（探活 CI 定期 HEAD）。"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/smallcloudai/refact/releases/download/release/v8.0.4/codify-darwin-arm64-8.0.4.vsix",
+          "region": "cn",
+          "operator": "ghfast.top",
+          "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/smallcloudai/refact/releases/download/release/v8.0.4/codify-darwin-arm64-8.0.4.vsix",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
+        }
+      ],
+      "install": {
+        "type": "script",
+        "args": [
+          "sh",
+          "-c",
+          "set -e; code --install-extension \"$HOME/.aibox/cache/downloads/69da03ad88f589292d8e20aa1b72e25da47d49e65cf2fc323bd48e3d23a1a190.vsix\" --force"
+        ],
+        "notes": "Installs the hash-verified VSIX with VS Code's CLI (`code --install-extension`); per-user, zero admin. Prerequisite: VS Code installed and `code` on PATH.",
+        "probe": {
+          "cmd": "code --list-extensions --show-versions",
+          "expect": "smallcloud\\.codify@\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    },
+    {
+      "id": "refact-mac-x64",
+      "name": "Refact VS Code extension (VSIX, macOS Intel)",
+      "kind": "app",
+      "version": "8.0.4",
+      "platforms": [
+        "macos"
+      ],
+      "arch": "x64",
+      "sha256": "8eee59df8bacc46df0f3a5ba94ec67f90b432d6fe7e89121ddb3a881acfe1c6e",
+      "sizeBytes": 66898454,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-22 UTC)",
+      "requires": {
+        "vscode": ">=1.69.0"
+      },
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/smallcloudai/refact/releases/download/release/v8.0.4/codify-darwin-x64-8.0.4.vsix",
+          "region": "global",
+          "operator": "github",
+          "note": "GitHub Releases 官方直连（探活 CI 定期 HEAD）。"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/smallcloudai/refact/releases/download/release/v8.0.4/codify-darwin-x64-8.0.4.vsix",
+          "region": "cn",
+          "operator": "ghfast.top",
+          "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/smallcloudai/refact/releases/download/release/v8.0.4/codify-darwin-x64-8.0.4.vsix",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
+        }
+      ],
+      "install": {
+        "type": "script",
+        "args": [
+          "sh",
+          "-c",
+          "set -e; code --install-extension \"$HOME/.aibox/cache/downloads/8eee59df8bacc46df0f3a5ba94ec67f90b432d6fe7e89121ddb3a881acfe1c6e.vsix\" --force"
+        ],
+        "notes": "Installs the hash-verified VSIX with VS Code's CLI (`code --install-extension`); per-user, zero admin. Prerequisite: VS Code installed and `code` on PATH.",
+        "probe": {
+          "cmd": "code --list-extensions --show-versions",
+          "expect": "smallcloud\\.codify@\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    }
+  ],
+  "packageManagerOverrides": {},
+  "routes": {
+    "global": [
+      "direct-install"
+    ],
+    "cn": [
+      "proxy-install"
+    ]
+  },
+  "routePlans": {
+    "direct-install": {
+      "label": "Official direct install (GitHub release VSIX)",
+      "steps": [
+        "refact-win-x64",
+        "refact-win-arm64",
+        "refact-mac-arm64",
+        "refact-mac-x64"
+      ],
+      "note": "Platform/arch filtering selects one official VSIX; installed through `code --install-extension`."
+    },
+    "proxy-install": {
+      "label": "CN accelerated install (ghfast/gh-proxy channels)",
+      "steps": [
+        "refact-win-x64",
+        "refact-win-arm64",
+        "refact-mac-arm64",
+        "refact-mac-x64"
+      ],
+      "note": "Same VSIX packages; CN prefers proxy channels and falls back to direct."
+    }
+  },
+  "netConfig": {
+    "registrySources": [
+      "github-api",
+      "raw",
+      "jsdelivr"
+    ],
+    "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); hash acquisition only through these sources plus GitHub release metadata.",
+    "proxyGateways": [
+      {
+        "prefix": "https://ghfast.top/",
+        "status": "active",
+        "checkedAt": "2026-11-12T14:30:00Z",
+        "note": "Measured 200 / same size against GitHub VSIX assets"
+      },
+      {
+        "prefix": "https://gh-proxy.com/",
+        "status": "active",
+        "checkedAt": "2026-11-12T14:30:00Z",
+        "note": "Measured 200 / same size against GitHub VSIX assets"
+      }
+    ]
+  },
+  "modelProviders": {
+    "anthropic": {
+      "label": "Anthropic official API (Claude)",
+      "authType": "api-key",
+      "keyFormat": "^sk-ant-[A-Za-z0-9_-]{40,}$",
+      "configTarget": "~/AppData/Roaming/Code/User/globalStorage/smallcloud.codify",
+      "configFormat": "other",
+      "configWritable": false,
+      "getKeyUrl": "https://console.anthropic.com/settings/keys",
+      "recommendedModels": [
+        {
+          "id": "claude-sonnet-4-5",
+          "name": "Claude Sonnet 4.5",
+          "note": "Balanced everyday default",
+          "priceHint": "medium"
+        },
+        {
+          "id": "claude-haiku-4-5",
+          "name": "Claude Haiku 4.5",
+          "note": "Fast and cheap for small edits",
+          "priceHint": "low"
+        }
+      ],
+      "notes": "Keys are stored inside VS Code SecretStorage (encrypted, extension-owned) and pasted in the extension sidebar — AiBOX cannot write them to disk."
+    },
+    "openai": {
+      "label": "OpenAI official API",
+      "authType": "api-key",
+      "keyFormat": "^sk-(proj-)?[A-Za-z0-9_-]{20,}$",
+      "configTarget": "~/AppData/Roaming/Code/User/globalStorage/smallcloud.codify",
+      "configFormat": "other",
+      "configWritable": false,
+      "getKeyUrl": "https://platform.openai.com/api-keys",
+      "recommendedModels": [
+        {
+          "id": "gpt-5.1",
+          "name": "GPT-5.1",
+          "note": "Strong on complex tasks",
+          "priceHint": "medium"
+        }
+      ],
+      "notes": "Same storage model: SecretStorage, UI entry only."
+    },
+    "openrouter": {
+      "label": "OpenRouter (one key, every model)",
+      "authType": "api-key",
+      "keyFormat": "^sk-or-v1-[A-Za-z0-9]{64}$",
+      "configTarget": "~/AppData/Roaming/Code/User/globalStorage/smallcloud.codify",
+      "configFormat": "other",
+      "configWritable": false,
+      "getKeyUrl": "https://openrouter.ai/keys",
+      "recommendedModels": [
+        {
+          "id": "anthropic/claude-sonnet-4",
+          "name": "Claude Sonnet 4",
+          "note": "Smart and balanced",
+          "priceHint": "medium"
+        },
+        {
+          "id": "google/gemini-2.5-flash",
+          "name": "Gemini 2.5 Flash",
+          "note": "Cheap and fast",
+          "priceHint": "low"
+        }
+      ],
+      "notes": "Same storage model: SecretStorage, UI entry only."
+    },
+    "ollama": {
+      "label": "Local Ollama models (free, offline, no key)",
+      "authType": "local",
+      "configTarget": "~/AppData/Roaming/Code/User/globalStorage/smallcloud.codify",
+      "configFormat": "other",
+      "configWritable": false,
+      "recommendedModels": [
+        {
+          "id": "qwen2.5-coder:7b",
+          "name": "Qwen2.5 Coder 7B",
+          "note": "Good free coding model, 8GB RAM",
+          "priceHint": "free"
+        },
+        {
+          "id": "llama3.2:3b",
+          "name": "Llama 3.2 3B",
+          "note": "Low-spec starter",
+          "priceHint": "free"
+        }
+      ],
+      "notes": "Point the extension at a local Ollama endpoint in its settings; no key required."
+    }
+  },
+  "deepLinks": {
+    "console": "https://marketplace.visualstudio.com/items?itemName=smallcloud.codify",
+    "docs": "https://docs.refact.ai",
+    "tutorial": "https://docs.refact.ai/installation/"
+  },
+  "maintenance": {
+    "upgrade": {
+      "type": "rerun-dag",
+      "probe": {
+        "cmd": "code --list-extensions --show-versions",
+        "expect": "smallcloud\\.codify@\\d+\\.\\d+\\.\\d+"
+      },
+      "notes": "Check with `code --list-extensions --show-versions`; upgrade by re-running the install route with a newer VSIX (`--force`) or Update in the Extensions panel."
+    },
+    "uninstall": {
+      "steps": [
+        "VS Code → Extensions (Ctrl/Cmd+Shift+X) → Refact → Uninstall, or run `code --uninstall-extension smallcloud.codify`",
+        "Delete only the extension's own folder under ~/.vscode/extensions (name starts with smallcloud.codify-) — other extensions live there too",
+        "Stored keys are released from VS Code's credential store when the extension is removed"
+      ],
+      "residualPaths": [],
+      "notes": "Only the Refact extension folder belongs to this app; never delete the whole extensions directory."
+    },
+    "dataPaths": [
+      "~/.vscode/extensions",
+      "~/.vscode-oss/extensions"
+    ],
+    "risk": {
+      "onUninstall": "Extension settings and cached context stored under the extension folder are deleted, and keys held in VS Code's credential store are released — export/backup first. / 删除会清除扩展目录下的设置与缓存上下文，VS Code 凭据库中的 Key 也会失效——请先备份。",
+      "backupFirst": true
+    }
+  },
+  "locales": {
+    "base": "en",
+    "fallback": "en",
+    "packs": {
+      "en": "locales/en.json",
+      "zh-CN": "locales/zh-CN.json"
+    }
+  },
+  "guides": {
+    "en": "guides/en.md",
+    "zh-CN": "guides/zh-cn.md"
+  }
+}

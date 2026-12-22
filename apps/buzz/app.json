@@ -1,0 +1,413 @@
+{
+  "id": "buzz",
+  "name": "Buzz",
+  "category": "audio",
+  "version": "1.4.5",
+  "description": {
+    "zh-CN": "本地优先的音频/视频转写与字幕工具（Whisper）：会议录音、播客、课程视频离线转文字，导出 TXT/SRT/VTT。",
+    "en": "Local-first audio and video transcription with Whisper — turn meetings, podcasts and videos into TXT/SRT/VTT subtitles offline."
+  },
+  "updatedAt": "2026-12-22T12:55:00Z",
+  "upstream": {
+    "github": [
+      {
+        "repo": "chidiwilliams/buzz",
+        "tag": "v1.4.5"
+      }
+    ]
+  },
+  "runtime": {
+    "bundled": true,
+    "node": {
+      "recommended": "not required (bundled runtime)",
+      "supported": "not required (bundled runtime)"
+    },
+    "disallowed": [],
+    "note": "自带运行时的桌面应用；首次转写会在应用内下载 Whisper 模型（大小按模型选择，建议从 tiny/base 开始）。"
+  },
+  "packages": [
+    {
+      "id": "buzz-win-bin1",
+      "name": "Buzz Windows installer data part 1 (.bin)",
+      "kind": "dependency",
+      "version": "1.4.5",
+      "platforms": [
+        "windows"
+      ],
+      "arch": "x64",
+      "sha256": "3dfc9b57a6d37a4002f9ecb51b8658adb401ed595560d6b821e0c87a510e3633",
+      "sizeBytes": 2095607552,
+      "hashSource": "GitHub API release asset digest (v1.4.5, measured 2026-12-22 UTC)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/chidiwilliams/buzz/releases/download/v1.4.5/Buzz-1.4.5-windows-1.bin",
+          "region": "global",
+          "operator": "buzz",
+          "note": "GitHub Releases 官方直连（探活 CI 定期 HEAD）。"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/chidiwilliams/buzz/releases/download/v1.4.5/Buzz-1.4.5-windows-1.bin",
+          "region": "cn",
+          "operator": "ghfast.top",
+          "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/chidiwilliams/buzz/releases/download/v1.4.5/Buzz-1.4.5-windows-1.bin",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
+        }
+      ],
+      "install": {
+        "type": "script",
+        "args": [
+          "powershell",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-Command",
+          "$ErrorActionPreference='Stop'; $D=Join-Path $env:TEMP 'aibox-buzz-install'; New-Item -ItemType Directory -Force -Path $D | Out-Null; $Src=Join-Path $env:USERPROFILE \".aibox/cache/downloads/3dfc9b57a6d37a4002f9ecb51b8658adb401ed595560d6b821e0c87a510e3633.bin\"; $Dst=Join-Path $D 'Buzz-1.4.5-windows-1.bin'; Remove-Item -Force -ErrorAction SilentlyContinue $Dst; try { New-Item -ItemType HardLink -Path $Dst -Target $Src -Force | Out-Null } catch { Copy-Item -Force $Src $Dst }; Write-Output '1.4.5'"
+        ],
+        "notes": "官方 Windows 安装器需要同目录的 1/2 号 .bin 分卷：本步骤把已校验的 .bin 以硬链接（失败则复制）放到临时安装目录，保持原始文件名。",
+        "probe": {
+          "cmd": "powershell -NoProfile -Command \"Write-Output '1.4.5'\"",
+          "expect": "1\\.4\\.5"
+        }
+      }
+    },
+    {
+      "id": "buzz-win-bin2",
+      "name": "Buzz Windows installer data part 2 (.bin)",
+      "kind": "dependency",
+      "version": "1.4.5",
+      "platforms": [
+        "windows"
+      ],
+      "arch": "x64",
+      "sha256": "814b1fa89178cbb1917e000cc28f8355cd5f1228d1550124d034b4fd15f87eec",
+      "sizeBytes": 594799916,
+      "hashSource": "GitHub API release asset digest (v1.4.5, measured 2026-12-22 UTC)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/chidiwilliams/buzz/releases/download/v1.4.5/Buzz-1.4.5-windows-2.bin",
+          "region": "global",
+          "operator": "buzz",
+          "note": "GitHub Releases 官方直连（探活 CI 定期 HEAD）。"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/chidiwilliams/buzz/releases/download/v1.4.5/Buzz-1.4.5-windows-2.bin",
+          "region": "cn",
+          "operator": "ghfast.top",
+          "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/chidiwilliams/buzz/releases/download/v1.4.5/Buzz-1.4.5-windows-2.bin",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
+        }
+      ],
+      "install": {
+        "type": "script",
+        "args": [
+          "powershell",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-Command",
+          "$ErrorActionPreference='Stop'; $D=Join-Path $env:TEMP 'aibox-buzz-install'; New-Item -ItemType Directory -Force -Path $D | Out-Null; $Src=Join-Path $env:USERPROFILE \".aibox/cache/downloads/814b1fa89178cbb1917e000cc28f8355cd5f1228d1550124d034b4fd15f87eec.bin\"; $Dst=Join-Path $D 'Buzz-1.4.5-windows-2.bin'; Remove-Item -Force -ErrorAction SilentlyContinue $Dst; try { New-Item -ItemType HardLink -Path $Dst -Target $Src -Force | Out-Null } catch { Copy-Item -Force $Src $Dst }; Write-Output '1.4.5'"
+        ],
+        "notes": "官方 Windows 安装器需要同目录的 1/2 号 .bin 分卷：本步骤把已校验的 .bin 以硬链接（失败则复制）放到临时安装目录，保持原始文件名。",
+        "probe": {
+          "cmd": "powershell -NoProfile -Command \"Write-Output '1.4.5'\"",
+          "expect": "1\\.4\\.5"
+        }
+      }
+    },
+    {
+      "id": "buzz-win-x64",
+      "name": "Buzz Windows Installer (x64)",
+      "kind": "app",
+      "version": "1.4.5",
+      "platforms": [
+        "windows"
+      ],
+      "arch": "x64",
+      "sha256": "523f5b04e80bc45d44559fc689d8678a181e8837791aaca5722c3ec3dd1db2e1",
+      "sizeBytes": 4392262,
+      "hashSource": "GitHub API release asset digest (v1.4.5, measured 2026-12-22 UTC)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/chidiwilliams/buzz/releases/download/v1.4.5/Buzz-1.4.5-windows.exe",
+          "region": "global",
+          "operator": "buzz",
+          "note": "GitHub Releases 官方直连（探活 CI 定期 HEAD）。"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/chidiwilliams/buzz/releases/download/v1.4.5/Buzz-1.4.5-windows.exe",
+          "region": "cn",
+          "operator": "ghfast.top",
+          "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/chidiwilliams/buzz/releases/download/v1.4.5/Buzz-1.4.5-windows.exe",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
+        }
+      ],
+      "install": {
+        "type": "script",
+        "args": [
+          "powershell",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-Command",
+          "$ErrorActionPreference='Stop'; $D=Join-Path $env:TEMP 'aibox-buzz-install'; New-Item -ItemType Directory -Force -Path $D | Out-Null; $Src=Join-Path $env:USERPROFILE \".aibox/cache/downloads/523f5b04e80bc45d44559fc689d8678a181e8837791aaca5722c3ec3dd1db2e1.exe\"; $Exe=Join-Path $D 'Buzz-1.4.5-windows.exe'; Remove-Item -Force -ErrorAction SilentlyContinue $Exe; try { New-Item -ItemType HardLink -Path $Exe -Target $Src -Force | Out-Null } catch { Copy-Item -Force $Src $Exe }; if (-not (Test-Path (Join-Path $D 'Buzz-1.4.5-windows-1.bin')) -or -not (Test-Path (Join-Path $D 'Buzz-1.4.5-windows-2.bin'))) { Write-Error 'AIBOX_CACHE_MISS: Buzz Windows .bin parts missing'; exit 3 }; $p=Start-Process -FilePath $Exe -ArgumentList '/VERYSILENT','/NORESTART','/SUPPRESSMSGBOXES','/SP-' -Wait -PassThru; $code=$p.ExitCode; Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $D; exit $code"
+        ],
+        "notes": "官方 Windows 安装器（Inno Setup，asInvoker 免提权）。先把已校验的 exe 与两个 .bin 分卷以原文件名放进临时目录，再静默安装：/VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP-。安装完清理临时目录。",
+        "probe": {
+          "cmd": "powershell -NoProfile -Command \"(Get-Item (Join-Path $env:LOCALAPPDATA 'Programs/Buzz/Buzz.exe')).VersionInfo.ProductVersion\"",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    },
+    {
+      "id": "buzz-macos-arm64",
+      "name": "Buzz macOS dmg (Apple Silicon)",
+      "kind": "app",
+      "version": "1.4.5",
+      "platforms": [
+        "macos"
+      ],
+      "arch": "arm64",
+      "sha256": "db705058144c859e15d410e11a2b7a4b6faeb6994aab8e8101bd0bb5a05a06a8",
+      "sizeBytes": 469325527,
+      "hashSource": "GitHub API release asset digest (v1.4.5, measured 2026-12-22 UTC)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/chidiwilliams/buzz/releases/download/v1.4.5/Buzz-1.4.5-mac-ARM64.dmg",
+          "region": "global",
+          "operator": "buzz",
+          "note": "GitHub Releases 官方直连（探活 CI 定期 HEAD）。"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/chidiwilliams/buzz/releases/download/v1.4.5/Buzz-1.4.5-mac-ARM64.dmg",
+          "region": "cn",
+          "operator": "ghfast.top",
+          "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/chidiwilliams/buzz/releases/download/v1.4.5/Buzz-1.4.5-mac-ARM64.dmg",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
+        }
+      ],
+      "install": {
+        "type": "script",
+        "args": [
+          "sh",
+          "-c",
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/db705058144c859e15d410e11a2b7a4b6faeb6994aab8e8101bd0bb5a05a06a8.dmg\"; rm -rf /Applications/Buzz.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+        ],
+        "notes": "dmg 挂载 + 拷贝 Buzz.app 到 /Applications + 卸载（无需管理员权限）。应用未签名，首次打开如被 Gatekeeper 拦下：系统设置 → 隐私与安全性 → 仍要打开。",
+        "probe": {
+          "cmd": "defaults read /Applications/Buzz.app/Contents/Info.plist CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    },
+    {
+      "id": "buzz-macos-x64",
+      "name": "Buzz macOS dmg (Intel)",
+      "kind": "app",
+      "version": "1.4.5",
+      "platforms": [
+        "macos"
+      ],
+      "arch": "x64",
+      "sha256": "14de05e47eabcf8a183baa2890b11eb2cde2369bfff992fd1375a8f051491e8d",
+      "sizeBytes": 540127994,
+      "hashSource": "GitHub API release asset digest (v1.4.5, measured 2026-12-22 UTC)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/chidiwilliams/buzz/releases/download/v1.4.5/Buzz-1.4.5-mac-X64.dmg",
+          "region": "global",
+          "operator": "buzz",
+          "note": "GitHub Releases 官方直连（探活 CI 定期 HEAD）。"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/chidiwilliams/buzz/releases/download/v1.4.5/Buzz-1.4.5-mac-X64.dmg",
+          "region": "cn",
+          "operator": "ghfast.top",
+          "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/chidiwilliams/buzz/releases/download/v1.4.5/Buzz-1.4.5-mac-X64.dmg",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
+        }
+      ],
+      "install": {
+        "type": "script",
+        "args": [
+          "sh",
+          "-c",
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/14de05e47eabcf8a183baa2890b11eb2cde2369bfff992fd1375a8f051491e8d.dmg\"; rm -rf /Applications/Buzz.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+        ],
+        "notes": "dmg 挂载 + 拷贝 Buzz.app 到 /Applications + 卸载（无需管理员权限）。应用未签名，首次打开如被 Gatekeeper 拦下：系统设置 → 隐私与安全性 → 仍要打开。",
+        "probe": {
+          "cmd": "defaults read /Applications/Buzz.app/Contents/Info.plist CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    }
+  ],
+  "packageManagerOverrides": {},
+  "routes": {
+    "global": [
+      "direct-install"
+    ],
+    "cn": [
+      "proxy-install"
+    ]
+  },
+  "routePlans": {
+    "direct-install": {
+      "label": "Official direct install (GitHub release assets)",
+      "steps": [
+        "buzz-win-bin1",
+        "buzz-win-bin2",
+        "buzz-win-x64",
+        "buzz-macos-arm64",
+        "buzz-macos-x64"
+      ],
+      "note": "Windows 先准备两个 .bin 分卷再静默安装 exe；macOS 挂载 dmg 拷入 /Applications。"
+    },
+    "proxy-install": {
+      "label": "CN accelerated install (ghfast/gh-proxy channels)",
+      "steps": [
+        "buzz-win-bin1",
+        "buzz-win-bin2",
+        "buzz-win-x64",
+        "buzz-macos-arm64",
+        "buzz-macos-x64"
+      ],
+      "note": "Same packages; CN prefers proxy channels and falls back to direct automatically."
+    }
+  },
+  "netConfig": {
+    "registrySources": [
+      "github-api",
+      "raw",
+      "jsdelivr"
+    ],
+    "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); hash acquisition only through these sources plus GitHub release metadata.",
+    "proxyGateways": [
+      {
+        "prefix": "https://ghfast.top/",
+        "status": "active",
+        "checkedAt": "2026-11-12T14:30:00Z",
+        "note": "Community GitHub acceleration gateway"
+      },
+      {
+        "prefix": "https://gh-proxy.com/",
+        "status": "active",
+        "checkedAt": "2026-11-12T14:30:00Z",
+        "note": "Community GitHub acceleration gateway"
+      }
+    ]
+  },
+  "modelProviders": {
+    "local": {
+      "label": "Local Whisper models (offline, no key)",
+      "authType": "local",
+      "configTarget": "~/Library/Application Support/Buzz",
+      "configFormat": "other",
+      "configWritable": false,
+      "notes": "Buzz 本地 Whisper 模型完全离线，无需 API key；首次转写时在应用内下载模型。"
+    },
+    "openai": {
+      "label": "OpenAI Whisper API (optional cloud transcription)",
+      "authType": "api-key",
+      "keyFormat": "^sk-(proj-)?[A-Za-z0-9_-]{20,}$",
+      "configTarget": "~/Library/Application Support/Buzz",
+      "configFormat": "other",
+      "configWritable": false,
+      "getKeyUrl": "https://platform.openai.com/api-keys",
+      "recommendedModels": [
+        {
+          "id": "whisper-1",
+          "name": "Whisper API",
+          "note": "Cloud transcription when local models are too slow",
+          "priceHint": "low"
+        }
+      ],
+      "notes": "Optional: paste an OpenAI API key in Buzz Preferences; AiBOX does not write it to disk (config layout not verified)."
+    }
+  },
+  "deepLinks": {
+    "console": "https://github.com/chidiwilliams/buzz",
+    "docs": "https://github.com/chidiwilliams/buzz",
+    "tutorial": "https://github.com/chidiwilliams/buzz#installation"
+  },
+  "maintenance": {
+    "upgrade": {
+      "type": "rerun-dag",
+      "probe": {
+        "cmd": "defaults read /Applications/Buzz.app/Contents/Info.plist CFBundleShortVersionString",
+        "expect": "\\d+\\.\\d+\\.\\d+"
+      },
+      "notes": "Re-run the install route with the newer version. Windows probe uses PowerShell (Get-Item ...).VersionInfo.ProductVersion; not all clients auto-check the same path — update via the registry route."
+    },
+    "uninstall": {
+      "steps": [
+        "Windows: Settings → Apps → Buzz → Uninstall (or run the uninstaller in %LOCALAPPDATA%\\Programs\\Buzz)",
+        "macOS: drag /Applications/Buzz.app to Trash",
+        "Remove leftover models/cache under the app data folder if you no longer need them (large Whisper model files)"
+      ],
+      "residualPaths": [],
+      "notes": "Windows/ macOS 都不写系统目录权限以外的东西；移除应用不会自动删已下载的 Whisper 模型，需手动清理。"
+    },
+    "dataPaths": [
+      "~/.aibox/cache/downloads",
+      "~/Library/Application Support/Buzz",
+      "~/AppData/Local/Buzz",
+      "~/AppData/Roaming/Buzz"
+    ],
+    "risk": {
+      "onUninstall": "Downloaded Whisper models and app settings may remain on disk and can be several GB — remove them manually if needed. / 已下载的 Whisper 模型与应用设置可能留在磁盘（可达数 GB）——如不需要请手动清理。",
+      "backupFirst": false
+    }
+  },
+  "locales": {
+    "base": "en",
+    "fallback": "en",
+    "packs": {
+      "en": "locales/en.json",
+      "zh-CN": "locales/zh-CN.json"
+    }
+  },
+  "guides": {
+    "en": "guides/en.md",
+    "zh-CN": "guides/zh-cn.md"
+  }
+}
