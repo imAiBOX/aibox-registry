@@ -22,7 +22,9 @@
     "other"
   ],
   "recommend": {
-    "pin": [],
+    "pin": [
+      "aidog"
+    ],
     "hide": []
   },
   "apps": [
