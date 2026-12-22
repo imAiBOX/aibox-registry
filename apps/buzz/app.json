@@ -177,7 +177,7 @@
         ],
         "notes": "官方 Windows 安装器（Inno Setup，asInvoker 免提权）。先把已校验的 exe 与两个 .bin 分卷以原文件名放进临时目录，再静默安装：/VERYSILENT /NORESTART /SUPPRESSMSGBOXES /SP-。安装完清理临时目录。",
         "probe": {
-          "cmd": "powershell -NoProfile -Command \"(Get-Item (Join-Path $env:LOCALAPPDATA 'Programs/Buzz/Buzz.exe')).VersionInfo.ProductVersion\"",
+          "cmd": "powershell -NoProfile -Command \"$c=@((Join-Path $env:LOCALAPPDATA 'Programs\\Buzz\\Buzz.exe'),(Join-Path $env:ProgramFiles 'Buzz\\Buzz.exe'));$p=$c | Where-Object { Test-Path $_ } | Select-Object -First 1; if ($p) { (Get-Item $p).VersionInfo.ProductVersion } else { '' }\"",
           "expect": "\\d+\\.\\d+\\.\\d+"
         }
       }
