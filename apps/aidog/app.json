@@ -2,17 +2,17 @@
   "id": "aidog",
   "name": "AiDog",
   "category": "agent",
-  "version": "0.5.197",
+  "version": "0.5.198",
   "description": {
     "zh-CN": "本地运行的私人具身 AI：一个命令装好，通过 Telegram、飞书、钉钉、网页控制台和你聊天，自带技能、定时任务与自我进化记忆，密钥只留在你自己电脑上。",
     "en": "A self-hosted personal embodied AI: one-command install, talks to you over Telegram, Feishu, DingTalk and a loopback web console, with skills, scheduling and self-evolution memory — credentials never leave your machine."
   },
-  "updatedAt": "2026-12-21T06:06:12Z",
+  "updatedAt": "2026-12-23T23:25:00Z",
   "upstream": {
     "github": [
       {
         "repo": "AiDog-im/AiDog",
-        "tag": "v0.5.197"
+        "tag": "v0.5.198"
       }
     ]
   },
@@ -29,27 +29,27 @@
       "id": "aidog-win",
       "name": "AiDog source archive (Windows via WSL2)",
       "kind": "app",
-      "version": "0.5.197",
+      "version": "0.5.198",
       "platforms": [
         "windows"
       ],
       "arch": "any",
-      "sha256": "d017dc911069cd50cf81fb8624c8e6ef200f3fffbaaf0ff5832290430eefd3bd",
-      "sizeBytes": 7232151,
-      "hashSource": "GitHub source archive pinned to commit 8b7d59667dd3c74d5fa3d2e408a82dd1956855c5 (measured 2026-12-21 UTC by auto-bump CI); contentSha256 = sha256 of the decompressed tar bytes, so gzip re-packaging upstream cannot break installed copies.",
+      "sha256": "2599e1425c069c472752b92652b1527d6af15a694fa36d3a42a6c2d2048f0869",
+      "sizeBytes": 7242602,
+      "hashSource": "GitHub source archive pinned to commit 56b573d49243e94b4d5c1d7fc3b84c5c868845c4 (measured 2026-12-23 UTC by auto-bump CI); contentSha256 = sha256 of the decompressed tar bytes, so gzip re-packaging upstream cannot break installed copies.",
       "hashMode": "content",
-      "contentSha256": "1945dcb3391f2de35aca7acff4678f5d6974e3ac398828732c8443bb73814031",
+      "contentSha256": "e04ca4445538ffd30bc85014d3456d588d56beb506e5367a11bc65d0c2b135b7",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/AiDog-im/AiDog/archive/8b7d59667dd3c74d5fa3d2e408a82dd1956855c5.tar.gz",
+          "url": "https://github.com/AiDog-im/AiDog/archive/56b573d49243e94b4d5c1d7fc3b84c5c868845c4.tar.gz",
           "region": "global",
           "operator": "GitHub",
           "note": "Official source archive pinned to a Git commit."
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/AiDog-im/AiDog/archive/8b7d59667dd3c74d5fa3d2e408a82dd1956855c5.tar.gz",
+          "url": "https://gh-proxy.com/https://github.com/AiDog-im/AiDog/archive/56b573d49243e94b4d5c1d7fc3b84c5c868845c4.tar.gz",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community accelerator for the same commit-pinned archive."
@@ -61,7 +61,7 @@
           "wsl",
           "bash",
           "-lc",
-          "set -e; S=$(mktemp -d); if [ \"${AIBOX_PACKAGE_FROM_STDIN:-}\" = \"1\" ]; then tar -xzf - -C \"$S\"; else P=\"\"; if [ -n \"${AIBOX_CACHE_WIN:-}\" ]; then case \"$AIBOX_CACHE_WIN\" in [A-Za-z]:*) C=$(wslpath -u \"$AIBOX_CACHE_WIN\" 2>/dev/null || true);; *) C=\"$AIBOX_CACHE_WIN\";; esac; for cand in \"$C\" \"$C/.aibox/cache/downloads/1945dcb3391f2de35aca7acff4678f5d6974e3ac398828732c8443bb73814031.gz\" \"$C/1945dcb3391f2de35aca7acff4678f5d6974e3ac398828732c8443bb73814031.gz\" \"$C/downloads/1945dcb3391f2de35aca7acff4678f5d6974e3ac398828732c8443bb73814031.gz\"; do if [ -f \"$cand\" ]; then P=\"$cand\"; break; fi; done; fi; if [ ! -f \"$P\" ]; then W=$(wslpath \"$(cmd.exe /c echo %USERPROFILE% 2>/dev/null | tr -d '\\r')\" 2>/dev/null || true); if [ -n \"$W\" ] && [ -f \"$W/.aibox/cache/downloads/1945dcb3391f2de35aca7acff4678f5d6974e3ac398828732c8443bb73814031.gz\" ]; then P=\"$W/.aibox/cache/downloads/1945dcb3391f2de35aca7acff4678f5d6974e3ac398828732c8443bb73814031.gz\"; fi; fi; if [ ! -f \"$P\" ]; then for c in /mnt/*/Users/*/.aibox/cache/downloads/1945dcb3391f2de35aca7acff4678f5d6974e3ac398828732c8443bb73814031.gz /mnt/*/.aibox/cache/downloads/1945dcb3391f2de35aca7acff4678f5d6974e3ac398828732c8443bb73814031.gz; do if [ -f \"$c\" ]; then P=\"$c\"; break; fi; done; fi; if [ ! -f \"$P\" ]; then echo \"AIBOX_CACHE_MISS: 找不到已下载的安装包 1945dcb3391f2de35aca7acff4678f5d6974e3ac398828732c8443bb73814031.gz（WSL 看不到 Windows 用户目录，或缓存已被清理）。请在 AiBOX 里重新安装一次；仍失败请点一键上报。\" >&2; echo \"diag: AIBOX_CACHE_WIN=${AIBOX_CACHE_WIN:-none} HOME=$HOME mounts=$(ls -d /mnt/* 2>/dev/null | tr '\\n' ' ')\" >&2; exit 3; fi; tar -xzf \"$P\" -C \"$S\"; fi; mkdir -p \"$HOME/aidog\"; cp -a \"$S\"/AiDog-8b7d59667dd3c74d5fa3d2e408a82dd1956855c5/. \"$HOME/aidog/\"; rm -rf \"$S\"; bash \"$HOME/aidog/deploy/install.sh\" || { rc=$?; [ \"$rc\" -eq 2 ]; }"
+          "set -e; S=$(mktemp -d); if [ \"${AIBOX_PACKAGE_FROM_STDIN:-}\" = \"1\" ]; then tar -xzf - -C \"$S\"; else P=\"\"; if [ -n \"${AIBOX_CACHE_WIN:-}\" ]; then case \"$AIBOX_CACHE_WIN\" in [A-Za-z]:*) C=$(wslpath -u \"$AIBOX_CACHE_WIN\" 2>/dev/null || true);; *) C=\"$AIBOX_CACHE_WIN\";; esac; for cand in \"$C\" \"$C/.aibox/cache/downloads/e04ca4445538ffd30bc85014d3456d588d56beb506e5367a11bc65d0c2b135b7.gz\" \"$C/e04ca4445538ffd30bc85014d3456d588d56beb506e5367a11bc65d0c2b135b7.gz\" \"$C/downloads/e04ca4445538ffd30bc85014d3456d588d56beb506e5367a11bc65d0c2b135b7.gz\"; do if [ -f \"$cand\" ]; then P=\"$cand\"; break; fi; done; fi; if [ ! -f \"$P\" ]; then W=$(wslpath \"$(cmd.exe /c echo %USERPROFILE% 2>/dev/null | tr -d '\\r')\" 2>/dev/null || true); if [ -n \"$W\" ] && [ -f \"$W/.aibox/cache/downloads/e04ca4445538ffd30bc85014d3456d588d56beb506e5367a11bc65d0c2b135b7.gz\" ]; then P=\"$W/.aibox/cache/downloads/e04ca4445538ffd30bc85014d3456d588d56beb506e5367a11bc65d0c2b135b7.gz\"; fi; fi; if [ ! -f \"$P\" ]; then for c in /mnt/*/Users/*/.aibox/cache/downloads/e04ca4445538ffd30bc85014d3456d588d56beb506e5367a11bc65d0c2b135b7.gz /mnt/*/.aibox/cache/downloads/e04ca4445538ffd30bc85014d3456d588d56beb506e5367a11bc65d0c2b135b7.gz; do if [ -f \"$c\" ]; then P=\"$c\"; break; fi; done; fi; if [ ! -f \"$P\" ]; then echo \"AIBOX_CACHE_MISS: 找不到已下载的安装包 e04ca4445538ffd30bc85014d3456d588d56beb506e5367a11bc65d0c2b135b7.gz（WSL 看不到 Windows 用户目录，或缓存已被清理）。请在 AiBOX 里重新安装一次；仍失败请点一键上报。\" >&2; echo \"diag: AIBOX_CACHE_WIN=${AIBOX_CACHE_WIN:-none} HOME=$HOME mounts=$(ls -d /mnt/* 2>/dev/null | tr '\\n' ' ')\" >&2; exit 3; fi; tar -xzf \"$P\" -C \"$S\"; fi; mkdir -p \"$HOME/aidog\"; cp -a \"$S\"/AiDog-56b573d49243e94b4d5c1d7fc3b84c5c868845c4/. \"$HOME/aidog/\"; rm -rf \"$S\"; bash \"$HOME/aidog/deploy/install.sh\" || { rc=$?; [ \"$rc\" -eq 2 ]; }"
         ],
         "notes": "Windows route = WSL2 (official reference platform). The script locates the AiBOX-cached source archive from inside WSL, unpacks it to ~/aidog (official Quick Start path) and runs the official one-command installer `deploy/install.sh` (provision + boot + verify, idempotent). Prerequisites inside WSL: Python 3.10+, tmux (manual, admin), a free port 19167. Re-running merges the new version over an existing checkout. 缓存包定位不依赖 cmd.exe interop（覆盖 appendWindowsPath=false、非 ASCII 用户名/GBK 输出、策略屏蔽 Windows 路径）：依次尝试 AIBOX_CACHE_WIN 环境变量 → cmd.exe 取 %USERPROFILE% → /mnt/*/Users/* 兜底；三路都找不到时退出码 3 并打印 AIBOX_CACHE_MISS。 AIBOX_CACHE_WIN 由客户端在启动 wsl 时注入（家目录形态，经 WSLENV 的 `/p` 预先翻成 /mnt/… 路径）；脚本对该变量的三种形态都接受：家目录、缓存目录、直指文件，各自补全后逐个 test -f。",
         "probe": {
@@ -75,30 +75,30 @@
       "id": "aidog-mac",
       "name": "AiDog source archive (macOS)",
       "kind": "app",
-      "version": "0.5.197",
+      "version": "0.5.198",
       "platforms": [
         "macos"
       ],
       "arch": "any",
-      "sha256": "d017dc911069cd50cf81fb8624c8e6ef200f3fffbaaf0ff5832290430eefd3bd",
-      "sizeBytes": 7232151,
-      "hashSource": "GitHub source archive pinned to commit 8b7d59667dd3c74d5fa3d2e408a82dd1956855c5 (measured 2026-12-21 UTC by auto-bump CI); contentSha256 = sha256 of the decompressed tar bytes, so gzip re-packaging upstream cannot break installed copies.",
+      "sha256": "2599e1425c069c472752b92652b1527d6af15a694fa36d3a42a6c2d2048f0869",
+      "sizeBytes": 7242602,
+      "hashSource": "GitHub source archive pinned to commit 56b573d49243e94b4d5c1d7fc3b84c5c868845c4 (measured 2026-12-23 UTC by auto-bump CI); contentSha256 = sha256 of the decompressed tar bytes, so gzip re-packaging upstream cannot break installed copies.",
       "hashMode": "content",
-      "contentSha256": "1945dcb3391f2de35aca7acff4678f5d6974e3ac398828732c8443bb73814031",
+      "contentSha256": "e04ca4445538ffd30bc85014d3456d588d56beb506e5367a11bc65d0c2b135b7",
       "requires": {
         "python": ">=3.10"
       },
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/AiDog-im/AiDog/archive/8b7d59667dd3c74d5fa3d2e408a82dd1956855c5.tar.gz",
+          "url": "https://github.com/AiDog-im/AiDog/archive/56b573d49243e94b4d5c1d7fc3b84c5c868845c4.tar.gz",
           "region": "global",
           "operator": "GitHub",
           "note": "Official source archive pinned to a Git commit."
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/AiDog-im/AiDog/archive/8b7d59667dd3c74d5fa3d2e408a82dd1956855c5.tar.gz",
+          "url": "https://gh-proxy.com/https://github.com/AiDog-im/AiDog/archive/56b573d49243e94b4d5c1d7fc3b84c5c868845c4.tar.gz",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community accelerator for the same commit-pinned archive."
@@ -109,7 +109,7 @@
         "args": [
           "sh",
           "-c",
-          "set -e; S=$(mktemp -d); tar -xzf \"$HOME/.aibox/cache/downloads/1945dcb3391f2de35aca7acff4678f5d6974e3ac398828732c8443bb73814031.gz\" -C \"$S\"; mkdir -p \"$HOME/aidog\"; cp -a \"$S\"/AiDog-8b7d59667dd3c74d5fa3d2e408a82dd1956855c5/. \"$HOME/aidog/\"; rm -rf \"$S\"; bash \"$HOME/aidog/deploy/install.sh\" || { rc=$?; [ \"$rc\" -eq 2 ]; }"
+          "set -e; S=$(mktemp -d); tar -xzf \"$HOME/.aibox/cache/downloads/e04ca4445538ffd30bc85014d3456d588d56beb506e5367a11bc65d0c2b135b7.gz\" -C \"$S\"; mkdir -p \"$HOME/aidog\"; cp -a \"$S\"/AiDog-56b573d49243e94b4d5c1d7fc3b84c5c868845c4/. \"$HOME/aidog/\"; rm -rf \"$S\"; bash \"$HOME/aidog/deploy/install.sh\" || { rc=$?; [ \"$rc\" -eq 2 ]; }"
         ],
         "notes": "Unpack the cached, hash-verified source archive to ~/aidog and run the official installer (provision + boot + verify; idempotent, safe to re-run). Needs Python 3.10+ and tmux (brew install tmux) — installed manually beforehand, AiBOX never escalates. Upstream marks macOS as expected-but-untested.",
         "probe": {
