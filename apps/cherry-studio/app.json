@@ -2,17 +2,17 @@
   "id": "cherry-studio",
   "name": "Cherry Studio",
   "category": "chat",
-  "version": "2.2.10",
+  "version": "2.2.11",
   "description": {
     "zh-CN": "颜值与功能兼顾的桌面 AI 工作台：一个客户端同时连接 OpenAI、Anthropic、谷歌、TokensHubs、OpenRouter 等多家模型，聊天、编程助手、翻译开箱即用。",
     "en": "Polished desktop AI workspace that connects to many model providers at once (OpenAI, Anthropic, Google, TokensHubs, OpenRouter) — chat, coding help and translation out of the box."
   },
-  "updatedAt": "2026-12-22T01:01:50Z",
+  "updatedAt": "2026-12-23T06:29:52Z",
   "upstream": {
     "github": [
       {
         "repo": "CherryHQ/cherry-studio",
-        "tag": "v2.2.10"
+        "tag": "v2.2.11"
       }
     ]
   },
@@ -30,32 +30,32 @@
       "id": "cherry-win-x64",
       "name": "Cherry Studio Windows Installer (x64)",
       "kind": "app",
-      "version": "2.2.10",
+      "version": "2.2.11",
       "platforms": [
         "windows"
       ],
       "arch": "x64",
-      "sha256": "b91b8166553246f3770ec6a899ee4f5ca437db5cde9ccda72ea2cb038db54edc",
-      "sizeBytes": 323083296,
-      "hashSource": "GitHub API release asset digest (measured 2026-12-22 UTC by auto-bump CI)",
+      "sha256": "b749422a1b7897372a15dd14702f97de73652bc87f67e52835d01358210ac88a",
+      "sizeBytes": 323782928,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-23 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.10/Cherry-Studio-2.2.10-win-x64-setup.exe",
+          "url": "https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.11/Cherry-Studio-2.2.11-win-x64-setup.exe",
           "region": "global",
           "operator": "cherryhq",
           "note": "GitHub Releases 直连（探活 CI 每日 HEAD）"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.10/Cherry-Studio-2.2.10-win-x64-setup.exe",
+          "url": "https://ghfast.top/https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.11/Cherry-Studio-2.2.11-win-x64-setup.exe",
           "region": "cn",
           "operator": "ghfast.top",
           "note": "社区 GitHub 加速网关（2026-11-11 实测 200/同大小）"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.10/Cherry-Studio-2.2.10-win-x64-setup.exe",
+          "url": "https://gh-proxy.com/https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.11/Cherry-Studio-2.2.11-win-x64-setup.exe",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "社区 GitHub 加速网关（2026-11-11 实测 200/同大小）"
@@ -77,32 +77,32 @@
       "id": "cherry-win-arm64",
       "name": "Cherry Studio Windows Installer (ARM64)",
       "kind": "app",
-      "version": "2.2.10",
+      "version": "2.2.11",
       "platforms": [
         "windows"
       ],
       "arch": "arm64",
-      "sha256": "d53c5a0fbd835bdf1bb1c45efc74f573fae6d97fc0643d5231403aced50983b9",
-      "sizeBytes": 298074360,
-      "hashSource": "GitHub API release asset digest (measured 2026-12-22 UTC by auto-bump CI)",
+      "sha256": "ae37ef66ca2848a1cbc8cebacb39d7e21a2e958f9a6853e68083a18290c2acf8",
+      "sizeBytes": 298772664,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-23 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.10/Cherry-Studio-2.2.10-win-arm64-setup.exe",
+          "url": "https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.11/Cherry-Studio-2.2.11-win-arm64-setup.exe",
           "region": "global",
           "operator": "cherryhq",
           "note": "GitHub Releases 直连（探活 CI 每日 HEAD）"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.10/Cherry-Studio-2.2.10-win-arm64-setup.exe",
+          "url": "https://ghfast.top/https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.11/Cherry-Studio-2.2.11-win-arm64-setup.exe",
           "region": "cn",
           "operator": "ghfast.top",
           "note": "社区 GitHub 加速网关"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.10/Cherry-Studio-2.2.10-win-arm64-setup.exe",
+          "url": "https://gh-proxy.com/https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.11/Cherry-Studio-2.2.11-win-arm64-setup.exe",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "社区 GitHub 加速网关"
@@ -124,32 +124,32 @@
       "id": "cherry-mac-x64",
       "name": "Cherry Studio macOS dmg (Intel)",
       "kind": "app",
-      "version": "2.2.10",
+      "version": "2.2.11",
       "platforms": [
         "macos"
       ],
       "arch": "x64",
-      "sha256": "cd6feee18f98d405b314ed675190da13638641e820947716869fb38745430690",
-      "sizeBytes": 269314462,
-      "hashSource": "GitHub API release asset digest (measured 2026-12-22 UTC by auto-bump CI)",
+      "sha256": "f63862411046af975f7309284d45738b778dda124bd83706588d44c81d0ff217",
+      "sizeBytes": 270514407,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-23 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.10/Cherry-Studio-2.2.10-mac-x64.dmg",
+          "url": "https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.11/Cherry-Studio-2.2.11-mac-x64.dmg",
           "region": "global",
           "operator": "cherryhq",
           "note": "GitHub Releases 直连（探活 CI 每日 HEAD）"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.10/Cherry-Studio-2.2.10-mac-x64.dmg",
+          "url": "https://ghfast.top/https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.11/Cherry-Studio-2.2.11-mac-x64.dmg",
           "region": "cn",
           "operator": "ghfast.top",
           "note": "社区 GitHub 加速网关"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.10/Cherry-Studio-2.2.10-mac-x64.dmg",
+          "url": "https://gh-proxy.com/https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.11/Cherry-Studio-2.2.11-mac-x64.dmg",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "社区 GitHub 加速网关"
@@ -160,7 +160,7 @@
         "args": [
           "sh",
           "-c",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/cd6feee18f98d405b314ed675190da13638641e820947716869fb38745430690.dmg\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/f63862411046af975f7309284d45738b778dda124bd83706588d44c81d0ff217.dmg\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "dmg 挂载 + 拷贝 Cherry Studio.app + 卸载（hdiutil 惯例，destName=URL 末段）。",
         "probe": {
@@ -173,32 +173,32 @@
       "id": "cherry-mac-arm64",
       "name": "Cherry Studio macOS dmg (Apple Silicon)",
       "kind": "app",
-      "version": "2.2.10",
+      "version": "2.2.11",
       "platforms": [
         "macos"
       ],
       "arch": "arm64",
-      "sha256": "855b1202c4b3d2f348867f4229e6848d8a8766136788a258f0277ec30f5ff376",
-      "sizeBytes": 236769252,
-      "hashSource": "GitHub API release asset digest (measured 2026-12-22 UTC by auto-bump CI)",
+      "sha256": "09818c2dbf96013a3b0be54d8bf98e54716acd8047f773a94ac92bab98cd65f8",
+      "sizeBytes": 237634202,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-23 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.10/Cherry-Studio-2.2.10-mac-arm64.dmg",
+          "url": "https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.11/Cherry-Studio-2.2.11-mac-arm64.dmg",
           "region": "global",
           "operator": "cherryhq",
           "note": "GitHub Releases 直连（探活 CI 每日 HEAD）"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.10/Cherry-Studio-2.2.10-mac-arm64.dmg",
+          "url": "https://ghfast.top/https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.11/Cherry-Studio-2.2.11-mac-arm64.dmg",
           "region": "cn",
           "operator": "ghfast.top",
           "note": "社区 GitHub 加速网关（2026-11-11 实测 200/同大小）"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.10/Cherry-Studio-2.2.10-mac-arm64.dmg",
+          "url": "https://gh-proxy.com/https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.11/Cherry-Studio-2.2.11-mac-arm64.dmg",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "社区 GitHub 加速网关"
@@ -209,7 +209,7 @@
         "args": [
           "sh",
           "-c",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/855b1202c4b3d2f348867f4229e6848d8a8766136788a258f0277ec30f5ff376.dmg\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/09818c2dbf96013a3b0be54d8bf98e54716acd8047f773a94ac92bab98cd65f8.dmg\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "dmg 挂载 + 拷贝 Cherry Studio.app + 卸载（hdiutil 惯例，destName=URL 末段）。",
         "probe": {
