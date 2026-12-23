@@ -1,17 +1,17 @@
 {
   "id": "codex",
   "name": "Codex",
-  "version": "0.179.0",
+  "version": "0.180.0",
   "description": {
     "zh-CN": "Codex 是 OpenAI 开源的编码智能体（Apache-2.0）。自包含单文件，下载即用：在终端里交给它任务，它会自己改代码、执行命令并汇报。需 ChatGPT 账号或 OpenAI API key。",
     "en": "Codex is OpenAI’s open-source coding agent (Apache-2.0). One self-contained executable — download and run: hand it a task and it edits code, executes commands and reports back. Needs a ChatGPT account or OpenAI API key."
   },
-  "updatedAt": "2026-12-21T06:07:58Z",
+  "updatedAt": "2026-12-23T06:30:35Z",
   "upstream": {
     "github": [
       {
         "repo": "openai/codex",
-        "tag": "rust-v0.179.0"
+        "tag": "rust-v0.180.0"
       }
     ]
   },
@@ -29,37 +29,37 @@
       "id": "codex-win-x64",
       "name": "Codex CLI (self-contained, win32-x64)",
       "kind": "app",
-      "version": "rust-v0.179.0",
+      "version": "rust-v0.180.0",
       "arch": "x64",
       "platforms": [
         "windows"
       ],
-      "hashSource": "GitHub API release asset digest (measured 2026-12-21 UTC by auto-bump CI)",
+      "hashSource": "GitHub API release asset digest (measured 2026-12-23 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-x86_64-pc-windows-msvc.exe",
+          "url": "https://github.com/openai/codex/releases/download/rust-v0.180.0/codex-x86_64-pc-windows-msvc.exe",
           "region": "global",
           "operator": "github",
           "note": "Official standalone binary"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-x86_64-pc-windows-msvc.exe",
+          "url": "https://ghfast.top/https://github.com/openai/codex/releases/download/rust-v0.180.0/codex-x86_64-pc-windows-msvc.exe",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-x86_64-pc-windows-msvc.exe",
+          "url": "https://gh-proxy.com/https://github.com/openai/codex/releases/download/rust-v0.180.0/codex-x86_64-pc-windows-msvc.exe",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
         }
       ],
-      "sha256": "a6820f2e507da17ca63f7d27b0ab1dae8481895f99f8f3192924c6c0fddd2213",
-      "sizeBytes": 406134576,
+      "sha256": "1ced3037c27ab68bd7e53e7ef5801293fea743ec7474b6318d2788c8d0bbf9a2",
+      "sizeBytes": 412357936,
       "install": {
         "type": "script",
         "args": [
@@ -81,43 +81,43 @@
       "id": "codex-mac-arm64",
       "name": "Codex CLI (dmg, arm64)",
       "kind": "app",
-      "version": "rust-v0.179.0",
+      "version": "rust-v0.180.0",
       "arch": "arm64",
       "platforms": [
         "macos"
       ],
-      "hashSource": "GitHub API release asset digest (measured 2026-12-21 UTC by auto-bump CI)",
+      "hashSource": "GitHub API release asset digest (measured 2026-12-23 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-aarch64-apple-darwin.dmg",
+          "url": "https://github.com/openai/codex/releases/download/rust-v0.180.0/codex-aarch64-apple-darwin.dmg",
           "region": "global",
           "operator": "github",
           "note": "Official dmg (flattened bin/codex + symlink, verified in upstream CI)"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-aarch64-apple-darwin.dmg",
+          "url": "https://ghfast.top/https://github.com/openai/codex/releases/download/rust-v0.180.0/codex-aarch64-apple-darwin.dmg",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-aarch64-apple-darwin.dmg",
+          "url": "https://gh-proxy.com/https://github.com/openai/codex/releases/download/rust-v0.180.0/codex-aarch64-apple-darwin.dmg",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
         }
       ],
-      "sha256": "afc24b70c7020ef93158f86c25a6fe47865540d9bfc66cb2d37e2f19827df7e7",
-      "sizeBytes": 246858826,
+      "sha256": "9fd91062420683a5997ab0129490d937ac957629b94e2c7bd9976d413abbf6f8",
+      "sizeBytes": 249290840,
       "install": {
         "type": "script",
         "args": [
           "bash",
           "-lc",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -readonly -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/afc24b70c7020ef93158f86c25a6fe47865540d9bfc66cb2d37e2f19827df7e7.dmg\"; D=\"/Applications/Codex\"; mkdir -p \"$D\"; ditto \"$M\" \"$D\"; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -readonly -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/9fd91062420683a5997ab0129490d937ac957629b94e2c7bd9976d413abbf6f8.dmg\"; D=\"/Applications/Codex\"; mkdir -p \"$D\"; ditto \"$M\" \"$D\"; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "Mount dmg and ditto its contents into /Applications/Codex (upstream layout: bin/codex + relative codex symlink + codex-resources). Run as /Applications/Codex/codex.",
         "probe": {
@@ -130,43 +130,43 @@
       "id": "codex-mac-x64",
       "name": "Codex CLI (dmg, x64)",
       "kind": "app",
-      "version": "rust-v0.179.0",
+      "version": "rust-v0.180.0",
       "arch": "x64",
       "platforms": [
         "macos"
       ],
-      "hashSource": "GitHub API release asset digest (measured 2026-12-21 UTC by auto-bump CI)",
+      "hashSource": "GitHub API release asset digest (measured 2026-12-23 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-x86_64-apple-darwin.dmg",
+          "url": "https://github.com/openai/codex/releases/download/rust-v0.180.0/codex-x86_64-apple-darwin.dmg",
           "region": "global",
           "operator": "github",
           "note": "Official dmg (flattened bin/codex + symlink, verified in upstream CI)"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-x86_64-apple-darwin.dmg",
+          "url": "https://ghfast.top/https://github.com/openai/codex/releases/download/rust-v0.180.0/codex-x86_64-apple-darwin.dmg",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-x86_64-apple-darwin.dmg",
+          "url": "https://gh-proxy.com/https://github.com/openai/codex/releases/download/rust-v0.180.0/codex-x86_64-apple-darwin.dmg",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
         }
       ],
-      "sha256": "8f743324cae201b3a3f9c0cbeeefcd82c114ba263c5c6a457307c02316ebb8d3",
-      "sizeBytes": 269219760,
+      "sha256": "a468fe4ab790e79f76de025d4fc5ed9f2c4365ab19ec9c7d757da92f4265480d",
+      "sizeBytes": 271727772,
       "install": {
         "type": "script",
         "args": [
           "bash",
           "-lc",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -readonly -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/8f743324cae201b3a3f9c0cbeeefcd82c114ba263c5c6a457307c02316ebb8d3.dmg\"; D=\"/Applications/Codex\"; mkdir -p \"$D\"; ditto \"$M\" \"$D\"; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -readonly -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/a468fe4ab790e79f76de025d4fc5ed9f2c4365ab19ec9c7d757da92f4265480d.dmg\"; D=\"/Applications/Codex\"; mkdir -p \"$D\"; ditto \"$M\" \"$D\"; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "Mount dmg and ditto its contents into /Applications/Codex (upstream layout: bin/codex + relative codex symlink + codex-resources). Run as /Applications/Codex/codex.",
         "probe": {
