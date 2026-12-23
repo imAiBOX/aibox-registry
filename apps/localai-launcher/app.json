@@ -2,12 +2,12 @@
   "id": "localai-launcher",
   "name": "LocalAI Launcher",
   "category": "local-server",
-  "version": "5.3.0",
+  "version": "5.3.1",
   "description": {
     "zh-CN": "LocalAI 的桌面启动器：点几下就把本地模型服务装上、跑起来，并直接打开它的 Web 界面。服务对外是 OpenAI 和 Anthropic 兼容接口，别的软件（Cursor、Continue、各种客户端）都能直接连它，模型按需下载，全部跑在本机。",
     "en": "Desktop launcher for LocalAI: install and start the local model server in a few clicks and open its web UI. The server speaks OpenAI- and Anthropic-compatible APIs, so other tools (Cursor, Continue, any client) can point at it — models are pulled on demand and everything runs on your machine."
   },
-  "updatedAt": "2026-12-21T06:11:07Z",
+  "updatedAt": "2026-12-23T23:25:05Z",
   "tagline": {
     "zh-CN": "本地模型服务：OpenAI/Anthropic 兼容接口，装完就能给别的软件当后端",
     "en": "A local model server with OpenAI/Anthropic-compatible APIs for your other tools"
@@ -17,7 +17,7 @@
     "github": [
       {
         "repo": "mudler/LocalAI",
-        "tag": "v5.3.0"
+        "tag": "v5.3.1"
       }
     ]
   },
@@ -35,7 +35,7 @@
       "id": "localai-launcher-win-x64",
       "name": "LocalAI Launcher (NSIS, win32-x64)",
       "kind": "app",
-      "version": "5.3.0",
+      "version": "5.3.1",
       "arch": "x64",
       "platforms": [
         "windows"
@@ -50,32 +50,32 @@
         "~/AppData/Local/LocalAI/launcher",
         "~/AppData/Roaming/localai-launcher"
       ],
-      "hashSource": "GitHub API release asset digest (measured 2026-12-21 UTC by auto-bump CI)",
+      "hashSource": "GitHub API release asset digest (measured 2026-12-23 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/mudler/LocalAI/releases/download/v5.3.0/LocalAI-Launcher-Setup-x64.exe",
+          "url": "https://github.com/mudler/LocalAI/releases/download/v5.3.1/LocalAI-Launcher-Setup-x64.exe",
           "region": "global",
           "operator": "github",
           "note": "Official electron-builder NSIS launcher installer"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/mudler/LocalAI/releases/download/v5.3.0/LocalAI-Launcher-Setup-x64.exe",
+          "url": "https://ghfast.top/https://github.com/mudler/LocalAI/releases/download/v5.3.1/LocalAI-Launcher-Setup-x64.exe",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway (measured 2026-12-08 from the build network: connect timeout on this app's assets — the client falls back to the next channel)"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/mudler/LocalAI/releases/download/v5.3.0/LocalAI-Launcher-Setup-x64.exe",
+          "url": "https://gh-proxy.com/https://github.com/mudler/LocalAI/releases/download/v5.3.1/LocalAI-Launcher-Setup-x64.exe",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway (measured 206 + matching bytes on 2026-12-08)"
         }
       ],
-      "sha256": "448187d1795c47a31ad32c3d1d71b359b535fa0ed444f9f6fc89e9c869d9a74e",
-      "sizeBytes": 121985115,
+      "sha256": "e99904fb2acc774c7879f5dc3d052242e699aa93c473c88d62ac18f83ab29b52",
+      "sizeBytes": 121985143,
       "install": {
         "type": "nsis-silent",
         "args": [
@@ -92,7 +92,7 @@
       "id": "localai-launcher-mac-arm64",
       "name": "LocalAI Launcher (dmg, arm64)",
       "kind": "app",
-      "version": "5.3.0",
+      "version": "5.3.1",
       "arch": "arm64",
       "platforms": [
         "macos"
@@ -105,38 +105,38 @@
         "~/.localai",
         "~/Library/Application Support/LocalAI"
       ],
-      "hashSource": "GitHub API release asset digest (measured 2026-12-21 UTC by auto-bump CI)",
+      "hashSource": "GitHub API release asset digest (measured 2026-12-23 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/mudler/LocalAI/releases/download/v5.3.0/LocalAI.dmg",
+          "url": "https://github.com/mudler/LocalAI/releases/download/v5.3.1/LocalAI.dmg",
           "region": "global",
           "operator": "github",
           "note": "Official dmg (contains LocalAI.app) — Apple silicon only"
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/mudler/LocalAI/releases/download/v5.3.0/LocalAI.dmg",
+          "url": "https://ghfast.top/https://github.com/mudler/LocalAI/releases/download/v5.3.1/LocalAI.dmg",
           "region": "cn",
           "operator": "ghfast",
           "note": "CN gateway (measured 2026-12-08 from the build network: connect timeout on this app's assets — the client falls back to the next channel)"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/mudler/LocalAI/releases/download/v5.3.0/LocalAI.dmg",
+          "url": "https://gh-proxy.com/https://github.com/mudler/LocalAI/releases/download/v5.3.1/LocalAI.dmg",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway (measured 206 + matching bytes on 2026-12-08)"
         }
       ],
-      "sha256": "d95200fe06ca400499e5c4f13214561f103d0ca4d2c20e89e5553ced2ee3f414",
-      "sizeBytes": 120863221,
+      "sha256": "15b7874f896b92d4efdbb3ed708054e8fb71af3a59b7bb174821d20dbcd06408",
+      "sizeBytes": 120870746,
       "install": {
         "type": "script",
         "args": [
           "bash",
           "-lc",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/d95200fe06ca400499e5c4f13214561f103d0ca4d2c20e89e5553ced2ee3f414.dmg\"; rm -rf \"/Applications/LocalAI.app\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/15b7874f896b92d4efdbb3ed708054e8fb71af3a59b7bb174821d20dbcd06408.dmg\"; rm -rf \"/Applications/LocalAI.app\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "dmg built by electron-builder with mac.executableName override, so the bundle is LocalAI.app (not local-ai-launcher.app) and the executable inside is LocalAI: mount at a temp mountpoint, drop any previous copy, copy the bundle into /Applications (user-writable), detach. The dmg is notarized upstream in CI when the Apple credentials are present.",
         "probe": {
