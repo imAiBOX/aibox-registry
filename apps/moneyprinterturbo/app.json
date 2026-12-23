@@ -225,6 +225,16 @@
           {
             "path": "app.anthropic_api_key",
             "value": "<apiKey>"
+          },
+          {
+            "path": "app.anthropic_base_url",
+            "value": "<baseUrl>",
+            "optional": true
+          },
+          {
+            "path": "app.anthropic_model_name",
+            "value": "<model>",
+            "optional": true
           }
         ]
       }
@@ -256,6 +266,16 @@
           {
             "path": "app.openai_api_key",
             "value": "<apiKey>"
+          },
+          {
+            "path": "app.openai_base_url",
+            "value": "<baseUrl>",
+            "optional": true
+          },
+          {
+            "path": "app.openai_model_name",
+            "value": "<model>",
+            "optional": true
           }
         ]
       }
@@ -293,6 +313,16 @@
           {
             "path": "app.openrouter_api_key",
             "value": "<apiKey>"
+          },
+          {
+            "path": "app.openrouter_base_url",
+            "value": "<baseUrl>",
+            "optional": true
+          },
+          {
+            "path": "app.openrouter_model_name",
+            "value": "<model>",
+            "optional": true
           }
         ]
       }

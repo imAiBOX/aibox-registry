@@ -212,6 +212,11 @@
           {
             "path": "settings.providers.openrouter.apiKey",
             "value": "<apiKey>"
+          },
+          {
+            "path": "settings.providers.openrouter.apiHost",
+            "value": "<baseUrl>",
+            "optional": true
           }
         ]
       }
@@ -245,6 +250,11 @@
           {
             "path": "settings.providers.claude.apiKey",
             "value": "<apiKey>"
+          },
+          {
+            "path": "settings.providers.claude.apiHost",
+            "value": "<baseUrl>",
+            "optional": true
           }
         ]
       }
@@ -278,6 +288,11 @@
           {
             "path": "settings.providers.openai.apiKey",
             "value": "<apiKey>"
+          },
+          {
+            "path": "settings.providers.openai.apiHost",
+            "value": "<baseUrl>",
+            "optional": true
           }
         ]
       }
@@ -311,6 +326,11 @@
           {
             "path": "settings.providers.gemini.apiKey",
             "value": "<apiKey>"
+          },
+          {
+            "path": "settings.providers.gemini.apiHost",
+            "value": "<baseUrl>",
+            "optional": true
           }
         ]
       }

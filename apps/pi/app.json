@@ -299,6 +299,16 @@
           {
             "path": "providers.openrouter.apiKey",
             "value": "<apiKey>"
+          },
+          {
+            "path": "providers.openrouter.baseUrl",
+            "value": "<baseUrl>",
+            "optional": true
+          },
+          {
+            "path": "providers.openrouter.model",
+            "value": "<model>",
+            "optional": true
           }
         ]
       }
@@ -326,6 +336,16 @@
           {
             "path": "providers.anthropic.apiKey",
             "value": "<apiKey>"
+          },
+          {
+            "path": "providers.anthropic.baseUrl",
+            "value": "<baseUrl>",
+            "optional": true
+          },
+          {
+            "path": "providers.anthropic.model",
+            "value": "<model>",
+            "optional": true
           }
         ]
       }

@@ -170,6 +170,11 @@
           {
             "path": "openai-api-key",
             "value": "<apiKey>"
+          },
+          {
+            "path": "openai-api-base",
+            "value": "<baseUrl>",
+            "optional": true
           }
         ]
       }

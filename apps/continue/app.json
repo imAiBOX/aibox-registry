@@ -221,6 +221,17 @@
             "set": {
               "apiKey": "<apiKey>"
             }
+          },
+          {
+            "path": "models",
+            "kind": "arrayItem",
+            "match": {
+              "provider": "anthropic"
+            },
+            "set": {
+              "apiBase": "<baseUrl>"
+            },
+            "optional": true
           }
         ]
       }
@@ -254,6 +265,17 @@
             "set": {
               "apiKey": "<apiKey>"
             }
+          },
+          {
+            "path": "models",
+            "kind": "arrayItem",
+            "match": {
+              "provider": "openai"
+            },
+            "set": {
+              "apiBase": "<baseUrl>"
+            },
+            "optional": true
           }
         ]
       }
@@ -293,6 +315,17 @@
             "set": {
               "apiKey": "<apiKey>"
             }
+          },
+          {
+            "path": "models",
+            "kind": "arrayItem",
+            "match": {
+              "provider": "openrouter"
+            },
+            "set": {
+              "apiBase": "<baseUrl>"
+            },
+            "optional": true
           }
         ]
       }

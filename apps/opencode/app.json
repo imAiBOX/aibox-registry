@@ -287,8 +287,13 @@
         "format": "json",
         "fields": [
           {
-            "path": "provider.openrouter.options.apiKey",
+            "path": "providers.openrouter.settings.apiKey",
             "value": "<apiKey>"
+          },
+          {
+            "path": "providers.openrouter.settings.baseURL",
+            "value": "<baseUrl>",
+            "optional": true
           }
         ]
       }
@@ -314,8 +319,13 @@
         "format": "json",
         "fields": [
           {
-            "path": "provider.anthropic.options.apiKey",
+            "path": "providers.anthropic.settings.apiKey",
             "value": "<apiKey>"
+          },
+          {
+            "path": "providers.anthropic.settings.baseURL",
+            "value": "<baseUrl>",
+            "optional": true
           }
         ]
       }
@@ -340,8 +350,13 @@
         "format": "json",
         "fields": [
           {
-            "path": "provider.ollama.options.apiKey",
+            "path": "providers.ollama.settings.apiKey",
             "value": "<apiKey>",
+            "optional": true
+          },
+          {
+            "path": "providers.ollama.settings.baseURL",
+            "value": "<baseUrl>",
             "optional": true
           }
         ]

@@ -260,6 +260,11 @@
           {
             "path": "providers.openai.api_key",
             "value": "<apiKey>"
+          },
+          {
+            "path": "providers.openai.apiBase",
+            "value": "<baseUrl>",
+            "optional": true
           }
         ]
       }
@@ -287,6 +292,11 @@
           {
             "path": "providers.anthropic.api_key",
             "value": "<apiKey>"
+          },
+          {
+            "path": "providers.anthropic.apiBase",
+            "value": "<baseUrl>",
+            "optional": true
           }
         ]
       }
@@ -319,6 +329,11 @@
           {
             "path": "providers.ollama.api_key",
             "value": "<apiKey>",
+            "optional": true
+          },
+          {
+            "path": "providers.ollama.apiBase",
+            "value": "<baseUrl>",
             "optional": true
           }
         ]

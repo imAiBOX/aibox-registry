@@ -253,6 +253,11 @@
           {
             "path": "open_ai_api_key",
             "value": "<apiKey>"
+          },
+          {
+            "path": "open_ai_api_base",
+            "value": "<baseUrl>",
+            "optional": true
           }
         ]
       }
@@ -286,6 +291,11 @@
           {
             "path": "claude_api_key",
             "value": "<apiKey>"
+          },
+          {
+            "path": "claude_api_base",
+            "value": "<baseUrl>",
+            "optional": true
           }
         ]
       }
@@ -313,6 +323,11 @@
           {
             "path": "gemini_api_key",
             "value": "<apiKey>"
+          },
+          {
+            "path": "gemini_api_base",
+            "value": "<baseUrl>",
+            "optional": true
           }
         ]
       }
