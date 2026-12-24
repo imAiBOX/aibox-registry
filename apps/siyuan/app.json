@@ -1,17 +1,17 @@
 {
   "id": "siyuan",
   "name": "SiYuan",
-  "version": "3.9.0",
+  "version": "3.9.1",
   "description": {
     "zh-CN": "本地优先的块存储笔记与知识库：Markdown 双向链、大纲、数据库与看板，内置 AI 助手（可接 OpenAI 兼容接口、OpenRouter 或本地 Ollama/LM Studio），数据全部在自己电脑。",
     "en": "Local-first block-storage notes and knowledge base: Markdown backlinks, outliner, databases and kanban, with a built-in AI assistant (OpenAI-compatible endpoint, OpenRouter or local Ollama/LM Studio). Everything stays on your machine."
   },
-  "updatedAt": "2026-12-10T03:17:48Z",
+  "updatedAt": "2026-12-24T23:23:16Z",
   "upstream": {
     "github": [
       {
         "repo": "siyuan-note/siyuan",
-        "tag": "v3.9.0"
+        "tag": "v3.9.1"
       }
     ]
   },
@@ -29,25 +29,25 @@
       "id": "siyuan-win-x64",
       "name": "SiYuan Windows installer (x64)",
       "kind": "app",
-      "version": "3.9.0",
+      "version": "3.9.1",
       "arch": "x64",
       "platforms": [
         "windows"
       ],
-      "sha256": "99f23d0cfc768d8661e8996d21325b2d5f0962157c842661fbb376fb79c08aa0",
-      "sizeBytes": 247121080,
-      "hashSource": "GitHub API release asset digest (measured 2026-12-10 UTC by auto-bump CI)",
+      "sha256": "9f7627cfcb6d19ff504c75f47c6c46606a118a2a8d7b0a363cf059c699bba5fd",
+      "sizeBytes": 249340896,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-24 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/siyuan-note/siyuan/releases/download/v3.9.0/siyuan-3.9.0-win.exe",
+          "url": "https://github.com/siyuan-note/siyuan/releases/download/v3.9.1/siyuan-3.9.1-win.exe",
           "region": "global",
           "operator": "siyuan-note",
           "note": "GitHub Releases 直连（探活 CI 每日 HEAD；2026-12-04 实测 200 / 243737040 字节）"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/siyuan-note/siyuan/releases/download/v3.9.0/siyuan-3.9.0-win.exe",
+          "url": "https://gh-proxy.com/https://github.com/siyuan-note/siyuan/releases/download/v3.9.1/siyuan-3.9.1-win.exe",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）；ghfast.top 对本仓库资产实测 403，故不发 ghfast 通道"
@@ -69,25 +69,25 @@
       "id": "siyuan-win-arm64",
       "name": "SiYuan Windows installer (ARM64)",
       "kind": "app",
-      "version": "3.9.0",
+      "version": "3.9.1",
       "arch": "arm64",
       "platforms": [
         "windows"
       ],
-      "sha256": "6e6ad27ea80cce84ef106c793280817e25efe07290551e1f74da246568032d27",
-      "sizeBytes": 210312584,
-      "hashSource": "GitHub API release asset digest (measured 2026-12-10 UTC by auto-bump CI)",
+      "sha256": "46a1dbfd0e41d8b324bb5d735d0330a35d716079e545b7b102e5dde5e1d65534",
+      "sizeBytes": 238585304,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-24 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/siyuan-note/siyuan/releases/download/v3.9.0/siyuan-3.9.0-win-arm64.exe",
+          "url": "https://github.com/siyuan-note/siyuan/releases/download/v3.9.1/siyuan-3.9.1-win-arm64.exe",
           "region": "global",
           "operator": "siyuan-note",
           "note": "GitHub Releases 直连（2026-12-04 实测 200 / 同大小）"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/siyuan-note/siyuan/releases/download/v3.9.0/siyuan-3.9.0-win-arm64.exe",
+          "url": "https://gh-proxy.com/https://github.com/siyuan-note/siyuan/releases/download/v3.9.1/siyuan-3.9.1-win-arm64.exe",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）"
@@ -109,25 +109,25 @@
       "id": "siyuan-mac-x64",
       "name": "SiYuan macOS dmg (Intel)",
       "kind": "app",
-      "version": "3.9.0",
+      "version": "3.9.1",
       "arch": "x64",
       "platforms": [
         "macos"
       ],
-      "sha256": "86170dfa4d8b7f6d211613a3a2995383d9eb02cdd63fd6fa0e83fffd5303a918",
-      "sizeBytes": 291661950,
-      "hashSource": "GitHub API release asset digest (measured 2026-12-10 UTC by auto-bump CI)",
+      "sha256": "4759a984cf135e88fb95c9e25397cfee1c567615b4d773dac9049d1bd6a9f647",
+      "sizeBytes": 291698078,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-24 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/siyuan-note/siyuan/releases/download/v3.9.0/siyuan-3.9.0-mac.dmg",
+          "url": "https://github.com/siyuan-note/siyuan/releases/download/v3.9.1/siyuan-3.9.1-mac.dmg",
           "region": "global",
           "operator": "siyuan-note",
           "note": "GitHub Releases 直连（2026-12-04 实测 200 / 同大小）"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/siyuan-note/siyuan/releases/download/v3.9.0/siyuan-3.9.0-mac.dmg",
+          "url": "https://gh-proxy.com/https://github.com/siyuan-note/siyuan/releases/download/v3.9.1/siyuan-3.9.1-mac.dmg",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）；ghfast.top 对本仓库资产实测 403，故不发 ghfast 通道"
@@ -138,7 +138,7 @@
         "args": [
           "sh",
           "-c",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/86170dfa4d8b7f6d211613a3a2995383d9eb02cdd63fd6fa0e83fffd5303a918.dmg\"; rm -rf /Applications/SiYuan.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/4759a984cf135e88fb95c9e25397cfee1c567615b4d773dac9049d1bd6a9f647.dmg\"; rm -rf /Applications/SiYuan.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "dmg 挂载 → 删除旧的 SiYuan.app → 拷贝 dmg 内 .app（electron-builder productName=SiYuan → SiYuan.app）到 /Applications（用户可写，零提权）→ 卸载挂载点；缓存文件名 = 内容寻址 <sha256>.dmg（destName=URL 末段）。上游要求 macOS 12.0+（electron-builder-darwin.yml minimumSystemVersion）。",
         "probe": {
@@ -151,25 +151,25 @@
       "id": "siyuan-mac-arm64",
       "name": "SiYuan macOS dmg (Apple Silicon)",
       "kind": "app",
-      "version": "3.9.0",
+      "version": "3.9.1",
       "arch": "arm64",
       "platforms": [
         "macos"
       ],
-      "sha256": "a3cb855432725b1cbec8a7fe74bb9c61b11fcffc62933f7f59a03154cea62817",
-      "sizeBytes": 293205322,
-      "hashSource": "GitHub API release asset digest (measured 2026-12-10 UTC by auto-bump CI)",
+      "sha256": "6945c3aa89147ba2cc01785dede496058b1e134617bfd2d849e6dadd9be154f1",
+      "sizeBytes": 292438354,
+      "hashSource": "GitHub API release asset digest (measured 2026-12-24 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/siyuan-note/siyuan/releases/download/v3.9.0/siyuan-3.9.0-mac-arm64.dmg",
+          "url": "https://github.com/siyuan-note/siyuan/releases/download/v3.9.1/siyuan-3.9.1-mac-arm64.dmg",
           "region": "global",
           "operator": "siyuan-note",
           "note": "GitHub Releases 直连（2026-12-04 实测 200 / 同大小）"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/siyuan-note/siyuan/releases/download/v3.9.0/siyuan-3.9.0-mac-arm64.dmg",
+          "url": "https://gh-proxy.com/https://github.com/siyuan-note/siyuan/releases/download/v3.9.1/siyuan-3.9.1-mac-arm64.dmg",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）；ghfast.top 对本仓库资产实测 403，故不发 ghfast 通道"
@@ -180,7 +180,7 @@
         "args": [
           "sh",
           "-c",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/a3cb855432725b1cbec8a7fe74bb9c61b11fcffc62933f7f59a03154cea62817.dmg\"; rm -rf /Applications/SiYuan.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/6945c3aa89147ba2cc01785dede496058b1e134617bfd2d849e6dadd9be154f1.dmg\"; rm -rf /Applications/SiYuan.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "同 x64 变体（dmg 挂载 + 拷贝 SiYuan.app），缓存名 = 内容寻址 <sha256>.dmg。",
         "probe": {
