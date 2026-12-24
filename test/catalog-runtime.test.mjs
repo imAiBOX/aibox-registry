@@ -93,9 +93,9 @@ test('runtime spec + catalog are accepted by the JSON schema', () => {
   assert.ok(!run(app).some((e) => e.includes('on windows')), JSON.stringify(run(app)));
 });
 
-test('legacy 48 recipes still pass V6 (backward compatible)', () => {
+test('all recipes (including legacy 48) pass V6', () => {
   const dirs = fs.readdirSync(path.join(ROOT, 'apps'));
-  assert.equal(dirs.length, 48);
+  assert.ok(dirs.length >= 48);
   for (const dir of dirs) {
     const app = JSON.parse(fs.readFileSync(path.join(ROOT, 'apps', dir, 'app.json'), 'utf8'));
     assert.deepEqual(run(app), [], `${dir} must pass V6`);

@@ -1,0 +1,397 @@
+{
+  "id": "qwen-code",
+  "name": "Qwen Code",
+  "category": "coding",
+  "version": "0.31.1",
+  "description": {
+    "zh-CN": "通义千问团队开源的终端 AI 编程代理：兼容 Qwen 模型与 OpenAI 兼容接口，支持代码读写、命令执行和长上下文任务；登录通义千问账号或填写模型 API Key 即可使用。",
+    "en": "Open-source terminal coding agent from the Qwen team: works with Qwen models and OpenAI-compatible endpoints for code edits, command execution and long-context tasks; sign in with a Qwen account or add a model API key."
+  },
+  "updatedAt": "2026-12-24T16:29:05Z",
+  "upstream": {
+    "github": [
+      {
+        "repo": "QwenLM/qwen-code",
+        "tag": "v0.31.1"
+      }
+    ]
+  },
+  "runtime": {
+    "bundled": false,
+    "node": {
+      "recommended": "managed Node.js 22 (installed automatically)",
+      "supported": ">=18 (Claude Code >=18; Gemini CLI >=20; Qwen Code >=22)"
+    },
+    "disallowed": [],
+    "note": "CLI app. AiBOX installs a managed Node.js 22 runtime under ~/.aibox/runtimes/ and installs the CLI into ~/.aibox/prefix (child-process env only, never system PATH)."
+  },
+  "catalog": {
+    "kind": "cli",
+    "tier": "green",
+    "requiresExternal": [],
+    "firstRun": {
+      "networkRequired": true,
+      "downloadHint": "Installs into ~/.aibox/prefix with managed Node.js 22; dependencies/native binaries may download from npm during install. Requires a Qwen account sign-in or a compatible model API key.",
+      "credentials": "required"
+    },
+    "platforms": {
+      "windows": {
+        "tier": "green",
+        "arch": [
+          "x64"
+        ],
+        "blockers": []
+      },
+      "macos": {
+        "tier": "green",
+        "arch": [
+          "arm64",
+          "x64"
+        ],
+        "blockers": []
+      }
+    }
+  },
+  "packages": [
+    {
+      "id": "runtime-node-22-win-x64",
+      "name": "Managed Node.js 22.24.0 (Windows x64)",
+      "kind": "runtime",
+      "version": "22.24.0",
+      "platforms": [
+        "windows"
+      ],
+      "arch": "x64",
+      "sha256": "4263b6f719b291ceec663d4416100e745429f3981e76eb97d362409e635e3366",
+      "sizeBytes": 35732120,
+      "hashSource": "nodejs.org SHASUMS256.txt for v22.24.0; full download hashed locally (2026-12-24)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-win-x64.zip",
+          "region": "global",
+          "operator": "nodejs.org",
+          "note": "Official nodejs.org binary archive (measured 2026-12-24; sha256 matches SHASUMS256.txt)."
+        }
+      ],
+      "runtime": {
+        "id": "node",
+        "version": "22.24.0",
+        "binDirs": [
+          ""
+        ],
+        "env": {
+          "AIBOX_NODE": "node.exe",
+          "AIBOX_NPM": "npm.cmd"
+        },
+        "satisfies": {
+          "node": ">=18,<25"
+        }
+      },
+      "install": {
+        "type": "runtime-archive",
+        "args": [],
+        "probe": {
+          "cmd": "node --version",
+          "expect": "v22\\.\\d+\\.\\d+"
+        },
+        "notes": "Extracted by the AiBOX Runtime Manager under ~/.aibox/runtimes/; injected into child processes only, never added to the system PATH."
+      }
+    },
+    {
+      "id": "runtime-node-22-mac-arm64",
+      "name": "Managed Node.js 22.24.0 (macOS Apple Silicon)",
+      "kind": "runtime",
+      "version": "22.24.0",
+      "platforms": [
+        "macos"
+      ],
+      "arch": "arm64",
+      "sha256": "3c50870c74752340f1413be9b5005f1b1d71dbbe8e1a890a9425568614a75b5b",
+      "sizeBytes": 50034294,
+      "hashSource": "nodejs.org SHASUMS256.txt for v22.24.0; full download hashed locally (2026-12-24)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-darwin-arm64.tar.gz",
+          "region": "global",
+          "operator": "nodejs.org",
+          "note": "Official nodejs.org binary archive (measured 2026-12-24; sha256 matches SHASUMS256.txt)."
+        }
+      ],
+      "runtime": {
+        "id": "node",
+        "version": "22.24.0",
+        "binDirs": [
+          "bin"
+        ],
+        "env": {
+          "AIBOX_NODE": "bin/node",
+          "AIBOX_NPM": "bin/npm"
+        },
+        "satisfies": {
+          "node": ">=18,<25"
+        }
+      },
+      "install": {
+        "type": "runtime-archive",
+        "args": [],
+        "probe": {
+          "cmd": "node --version",
+          "expect": "v22\\.\\d+\\.\\d+"
+        },
+        "notes": "Extracted by the AiBOX Runtime Manager under ~/.aibox/runtimes/; injected into child processes only, never added to the system PATH."
+      }
+    },
+    {
+      "id": "runtime-node-22-mac-x64",
+      "name": "Managed Node.js 22.24.0 (macOS Intel)",
+      "kind": "runtime",
+      "version": "22.24.0",
+      "platforms": [
+        "macos"
+      ],
+      "arch": "x64",
+      "sha256": "c31d8e8e0312aa534472f9bbc08745cc00df11ec32038a29a52c34a486478741",
+      "sizeBytes": 51311203,
+      "hashSource": "nodejs.org SHASUMS256.txt for v22.24.0; full download hashed locally (2026-12-24)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-darwin-x64.tar.gz",
+          "region": "global",
+          "operator": "nodejs.org",
+          "note": "Official nodejs.org binary archive (measured 2026-12-24; sha256 matches SHASUMS256.txt)."
+        }
+      ],
+      "runtime": {
+        "id": "node",
+        "version": "22.24.0",
+        "binDirs": [
+          "bin"
+        ],
+        "env": {
+          "AIBOX_NODE": "bin/node",
+          "AIBOX_NPM": "bin/npm"
+        },
+        "satisfies": {
+          "node": ">=18,<25"
+        }
+      },
+      "install": {
+        "type": "runtime-archive",
+        "args": [],
+        "probe": {
+          "cmd": "node --version",
+          "expect": "v22\\.\\d+\\.\\d+"
+        },
+        "notes": "Extracted by the AiBOX Runtime Manager under ~/.aibox/runtimes/; injected into child processes only, never added to the system PATH."
+      }
+    },
+    {
+      "id": "qwen-code-win",
+      "name": "Qwen Code CLI (Windows)",
+      "kind": "app",
+      "version": "0.31.1",
+      "platforms": [
+        "windows"
+      ],
+      "arch": "any",
+      "sha256": "4f87e295c47d63850b1701df295c63acfef92e892d777821415c6813a6a4d2ed",
+      "sizeBytes": 54752053,
+      "hashSource": "Official npm registry tarball; full download hashed locally (2026-12-25)",
+      "requires": {
+        "node": ">=22"
+      },
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://registry.npmjs.org/@qwen-code/qwen-code/-/qwen-code-0.31.1.tgz",
+          "region": "global",
+          "operator": "registry.npmjs.org",
+          "note": "Official npm registry tarball (integrity cross-checked at publish time)."
+        }
+      ],
+      "install": {
+        "type": "script",
+        "args": [
+          "powershell",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-Command",
+          "$ErrorActionPreference='Stop'; try { $p=Join-Path $env:USERPROFILE '.aibox\\prefix'; New-Item -ItemType Directory -Force $p | Out-Null; $env:npm_config_prefix=$p; & $env:AIBOX_NPM install -g --no-audit --no-fund \"$env:USERPROFILE\\.aibox\\cache\\downloads\\4f87e295c47d63850b1701df295c63acfef92e892d777821415c6813a6a4d2ed.tgz\"; if ($LASTEXITCODE) { exit $LASTEXITCODE } } catch { Write-Error $_; exit 1 }"
+        ],
+        "notes": "Installs into ~/.aibox/prefix with the managed Node.js 22 runtime injected for this task only (npm_config_prefix is command-local; no global npm config/PATH changes, zero admin). Requires a Qwen account sign-in or a compatible model API key.",
+        "probe": {
+          "cmd": "qwen --version",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    },
+    {
+      "id": "qwen-code-mac",
+      "name": "Qwen Code CLI (macOS)",
+      "kind": "app",
+      "version": "0.31.1",
+      "platforms": [
+        "macos"
+      ],
+      "arch": "any",
+      "sha256": "4f87e295c47d63850b1701df295c63acfef92e892d777821415c6813a6a4d2ed",
+      "sizeBytes": 54752053,
+      "hashSource": "Official npm registry tarball; full download hashed locally (2026-12-25)",
+      "requires": {
+        "node": ">=22"
+      },
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://registry.npmjs.org/@qwen-code/qwen-code/-/qwen-code-0.31.1.tgz",
+          "region": "global",
+          "operator": "registry.npmjs.org",
+          "note": "Official npm registry tarball (integrity cross-checked at publish time)."
+        }
+      ],
+      "install": {
+        "type": "script",
+        "args": [
+          "sh",
+          "-c",
+          "set -e; P=\"$HOME/.aibox/prefix\"; mkdir -p \"$P\"; export npm_config_prefix=\"$P\"; \"$AIBOX_NPM\" install -g --no-audit --no-fund \"$HOME/.aibox/cache/downloads/4f87e295c47d63850b1701df295c63acfef92e892d777821415c6813a6a4d2ed.tgz\""
+        ],
+        "notes": "Installs into ~/.aibox/prefix with the managed Node.js 22 runtime injected for this task only (npm_config_prefix is command-local; no global npm config/PATH changes, zero admin). Requires a Qwen account sign-in or a compatible model API key.",
+        "probe": {
+          "cmd": "qwen --version",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    }
+  ],
+  "packageManagerOverrides": {},
+  "routes": {
+    "global": [
+      "direct-install"
+    ],
+    "cn": [
+      "proxy-install"
+    ]
+  },
+  "routePlans": {
+    "direct-install": {
+      "label": "Official npm tarball + managed Node.js 22 (user prefix)",
+      "steps": [
+        "runtime-node-22-win-x64",
+        "runtime-node-22-mac-arm64",
+        "runtime-node-22-mac-x64",
+        "qwen-code-win",
+        "qwen-code-mac"
+      ],
+      "note": "Runtime Manager installs managed Node.js 22 under ~/.aibox/runtimes/; npm installs the hash-verified tarball into ~/.aibox/prefix. Steps are filtered by machine platform."
+    },
+    "proxy-install": {
+      "label": "Same npm tarball via direct registry (no CN proxy needed for npm)",
+      "steps": [
+        "runtime-node-22-win-x64",
+        "runtime-node-22-mac-arm64",
+        "runtime-node-22-mac-x64",
+        "qwen-code-win",
+        "qwen-code-mac"
+      ],
+      "note": "npm registry is reachable globally; same packages and hashes."
+    }
+  },
+  "netConfig": {
+    "registrySources": [
+      "github-api",
+      "raw",
+      "jsdelivr"
+    ],
+    "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); package hash measured from the official npm tarball.",
+    "proxyGateways": [
+      {
+        "prefix": "https://gh-proxy.com/",
+        "status": "active",
+        "checkedAt": "2026-12-24T16:00:00Z",
+        "note": "Repo-wide gateway list (S3)."
+      },
+      {
+        "prefix": "https://ghfast.top/",
+        "status": "active",
+        "checkedAt": "2026-12-24T16:00:00Z",
+        "note": "Repo-wide gateway list (S3)."
+      }
+    ]
+  },
+  "modelProviders": {
+    "qwen": {
+      "label": "Qwen account / API key",
+      "authType": "oauth",
+      "configTarget": "~/.qwen/settings.json",
+      "configFormat": "json",
+      "configWritable": false,
+      "getKeyUrl": "https://github.com/QwenLM/qwen-code",
+      "notes": "Requires a Qwen account sign-in or a compatible model API key."
+    }
+  },
+  "deepLinks": {
+    "console": "https://github.com/QwenLM/qwen-code",
+    "docs": "https://github.com/QwenLM/qwen-code#readme",
+    "tutorial": "https://aibox.im/en/apps/qwen-code/"
+  },
+  "maintenance": {
+    "upgrade": {
+      "type": "rerun-dag",
+      "probe": {
+        "cmd": "qwen --version",
+        "expect": "\\d+\\.\\d+\\.\\d+"
+      },
+      "notes": "Re-run the AiBOX install route: the managed Node.js runtime is reused and the newer npm tarball installs into ~/.aibox/prefix; user config is preserved."
+    },
+    "uninstall": {
+      "steps": [
+        "Remove the CLI from the shared prefix: delete its launcher under ~/.aibox/prefix (Windows: %USERPROFILE%\\.aibox\\prefix) if you no longer use any AiBOX CLI",
+        "Delete the config folder ~/.qwen if you no longer need settings or login data",
+        "The managed Node.js runtime is kept while other apps reference it"
+      ],
+      "stepsByPlatform": {
+        "windows": [
+          "Delete %USERPROFILE%\\.aibox\\prefix\\qwen.cmd (and related shim files) if unused",
+          "Delete ~/.qwen (settings and login data)",
+          "The managed Node.js runtime is kept while other apps reference it"
+        ],
+        "macos": [
+          "Delete ~/.aibox/prefix/bin/qwen if unused",
+          "Delete ~/.qwen (settings and login data)",
+          "The managed Node.js runtime is kept while other apps reference it"
+        ]
+      },
+      "residualPaths": [
+        "~/.qwen"
+      ],
+      "notes": "The shared prefix ~/.aibox/prefix is also used by other AiBOX CLI apps; remove it only when empty."
+    },
+    "dataPaths": [
+      "~/.qwen"
+    ],
+    "risk": {
+      "onUninstall": "Deletes ~/.qwen — sign-in state, settings and local session history in that folder are lost (the CLI itself can be reinstalled). / 会删除 ~/.qwen（登录状态、设置与本地会话记录）——请先备份。",
+      "backupFirst": true
+    },
+    "restore": {
+      "supported": false
+    }
+  },
+  "locales": {
+    "base": "en",
+    "fallback": "en",
+    "packs": {
+      "en": "locales/en.json",
+      "zh-CN": "locales/zh-CN.json"
+    }
+  },
+  "guides": {
+    "en": "guides/en.md",
+    "zh-CN": "guides/zh-cn.md"
+  }
+}

@@ -1,0 +1,397 @@
+{
+  "id": "claude-code",
+  "name": "Claude Code",
+  "category": "coding",
+  "version": "2.1.358",
+  "description": {
+    "zh-CN": "Anthropic 官方的终端 AI 编程代理：在项目目录里用自然语言让它读代码、改文件、跑测试并完成多步任务；登录 Claude 账号或填 API Key 即可开始。",
+    "en": "Anthropic’s official terminal coding agent: describe a task in your project and it reads code, edits files, runs tests and completes multi-step work; sign in with a Claude account or add an API key."
+  },
+  "updatedAt": "2026-12-24T16:29:05Z",
+  "upstream": {
+    "github": [
+      {
+        "repo": "anthropics/claude-code",
+        "tag": "v2.1.358"
+      }
+    ]
+  },
+  "runtime": {
+    "bundled": false,
+    "node": {
+      "recommended": "managed Node.js 22 (installed automatically)",
+      "supported": ">=18 (Claude Code >=18; Gemini CLI >=20; Qwen Code >=22)"
+    },
+    "disallowed": [],
+    "note": "CLI app. AiBOX installs a managed Node.js 22 runtime under ~/.aibox/runtimes/ and installs the CLI into ~/.aibox/prefix (child-process env only, never system PATH)."
+  },
+  "catalog": {
+    "kind": "cli",
+    "tier": "green",
+    "requiresExternal": [],
+    "firstRun": {
+      "networkRequired": true,
+      "downloadHint": "Installs into ~/.aibox/prefix with managed Node.js 22; dependencies/native binaries may download from npm during install. Requires a Claude account sign-in or Anthropic API key; follow the sign-in prompt on first run.",
+      "credentials": "required"
+    },
+    "platforms": {
+      "windows": {
+        "tier": "green",
+        "arch": [
+          "x64"
+        ],
+        "blockers": []
+      },
+      "macos": {
+        "tier": "green",
+        "arch": [
+          "arm64",
+          "x64"
+        ],
+        "blockers": []
+      }
+    }
+  },
+  "packages": [
+    {
+      "id": "runtime-node-22-win-x64",
+      "name": "Managed Node.js 22.24.0 (Windows x64)",
+      "kind": "runtime",
+      "version": "22.24.0",
+      "platforms": [
+        "windows"
+      ],
+      "arch": "x64",
+      "sha256": "4263b6f719b291ceec663d4416100e745429f3981e76eb97d362409e635e3366",
+      "sizeBytes": 35732120,
+      "hashSource": "nodejs.org SHASUMS256.txt for v22.24.0; full download hashed locally (2026-12-24)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-win-x64.zip",
+          "region": "global",
+          "operator": "nodejs.org",
+          "note": "Official nodejs.org binary archive (measured 2026-12-24; sha256 matches SHASUMS256.txt)."
+        }
+      ],
+      "runtime": {
+        "id": "node",
+        "version": "22.24.0",
+        "binDirs": [
+          ""
+        ],
+        "env": {
+          "AIBOX_NODE": "node.exe",
+          "AIBOX_NPM": "npm.cmd"
+        },
+        "satisfies": {
+          "node": ">=18,<25"
+        }
+      },
+      "install": {
+        "type": "runtime-archive",
+        "args": [],
+        "probe": {
+          "cmd": "node --version",
+          "expect": "v22\\.\\d+\\.\\d+"
+        },
+        "notes": "Extracted by the AiBOX Runtime Manager under ~/.aibox/runtimes/; injected into child processes only, never added to the system PATH."
+      }
+    },
+    {
+      "id": "runtime-node-22-mac-arm64",
+      "name": "Managed Node.js 22.24.0 (macOS Apple Silicon)",
+      "kind": "runtime",
+      "version": "22.24.0",
+      "platforms": [
+        "macos"
+      ],
+      "arch": "arm64",
+      "sha256": "3c50870c74752340f1413be9b5005f1b1d71dbbe8e1a890a9425568614a75b5b",
+      "sizeBytes": 50034294,
+      "hashSource": "nodejs.org SHASUMS256.txt for v22.24.0; full download hashed locally (2026-12-24)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-darwin-arm64.tar.gz",
+          "region": "global",
+          "operator": "nodejs.org",
+          "note": "Official nodejs.org binary archive (measured 2026-12-24; sha256 matches SHASUMS256.txt)."
+        }
+      ],
+      "runtime": {
+        "id": "node",
+        "version": "22.24.0",
+        "binDirs": [
+          "bin"
+        ],
+        "env": {
+          "AIBOX_NODE": "bin/node",
+          "AIBOX_NPM": "bin/npm"
+        },
+        "satisfies": {
+          "node": ">=18,<25"
+        }
+      },
+      "install": {
+        "type": "runtime-archive",
+        "args": [],
+        "probe": {
+          "cmd": "node --version",
+          "expect": "v22\\.\\d+\\.\\d+"
+        },
+        "notes": "Extracted by the AiBOX Runtime Manager under ~/.aibox/runtimes/; injected into child processes only, never added to the system PATH."
+      }
+    },
+    {
+      "id": "runtime-node-22-mac-x64",
+      "name": "Managed Node.js 22.24.0 (macOS Intel)",
+      "kind": "runtime",
+      "version": "22.24.0",
+      "platforms": [
+        "macos"
+      ],
+      "arch": "x64",
+      "sha256": "c31d8e8e0312aa534472f9bbc08745cc00df11ec32038a29a52c34a486478741",
+      "sizeBytes": 51311203,
+      "hashSource": "nodejs.org SHASUMS256.txt for v22.24.0; full download hashed locally (2026-12-24)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-darwin-x64.tar.gz",
+          "region": "global",
+          "operator": "nodejs.org",
+          "note": "Official nodejs.org binary archive (measured 2026-12-24; sha256 matches SHASUMS256.txt)."
+        }
+      ],
+      "runtime": {
+        "id": "node",
+        "version": "22.24.0",
+        "binDirs": [
+          "bin"
+        ],
+        "env": {
+          "AIBOX_NODE": "bin/node",
+          "AIBOX_NPM": "bin/npm"
+        },
+        "satisfies": {
+          "node": ">=18,<25"
+        }
+      },
+      "install": {
+        "type": "runtime-archive",
+        "args": [],
+        "probe": {
+          "cmd": "node --version",
+          "expect": "v22\\.\\d+\\.\\d+"
+        },
+        "notes": "Extracted by the AiBOX Runtime Manager under ~/.aibox/runtimes/; injected into child processes only, never added to the system PATH."
+      }
+    },
+    {
+      "id": "claude-code-win",
+      "name": "Claude Code CLI (Windows)",
+      "kind": "app",
+      "version": "2.1.358",
+      "platforms": [
+        "windows"
+      ],
+      "arch": "any",
+      "sha256": "8c491c68645552103b19e25fd00d91250093c1b658503db0d6de2b71d83004ae",
+      "sizeBytes": 33179,
+      "hashSource": "Official npm registry tarball; full download hashed locally (2026-12-25)",
+      "requires": {
+        "node": ">=18"
+      },
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-2.1.358.tgz",
+          "region": "global",
+          "operator": "registry.npmjs.org",
+          "note": "Official npm registry tarball (integrity cross-checked at publish time)."
+        }
+      ],
+      "install": {
+        "type": "script",
+        "args": [
+          "powershell",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-Command",
+          "$ErrorActionPreference='Stop'; try { $p=Join-Path $env:USERPROFILE '.aibox\\prefix'; New-Item -ItemType Directory -Force $p | Out-Null; $env:npm_config_prefix=$p; & $env:AIBOX_NPM install -g --no-audit --no-fund \"$env:USERPROFILE\\.aibox\\cache\\downloads\\8c491c68645552103b19e25fd00d91250093c1b658503db0d6de2b71d83004ae.tgz\"; if ($LASTEXITCODE) { exit $LASTEXITCODE } } catch { Write-Error $_; exit 1 }"
+        ],
+        "notes": "Installs into ~/.aibox/prefix with the managed Node.js 22 runtime injected for this task only (npm_config_prefix is command-local; no global npm config/PATH changes, zero admin). Requires a Claude account sign-in or Anthropic API key; follow the sign-in prompt on first run.",
+        "probe": {
+          "cmd": "claude --version",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    },
+    {
+      "id": "claude-code-mac",
+      "name": "Claude Code CLI (macOS)",
+      "kind": "app",
+      "version": "2.1.358",
+      "platforms": [
+        "macos"
+      ],
+      "arch": "any",
+      "sha256": "8c491c68645552103b19e25fd00d91250093c1b658503db0d6de2b71d83004ae",
+      "sizeBytes": 33179,
+      "hashSource": "Official npm registry tarball; full download hashed locally (2026-12-25)",
+      "requires": {
+        "node": ">=18"
+      },
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-2.1.358.tgz",
+          "region": "global",
+          "operator": "registry.npmjs.org",
+          "note": "Official npm registry tarball (integrity cross-checked at publish time)."
+        }
+      ],
+      "install": {
+        "type": "script",
+        "args": [
+          "sh",
+          "-c",
+          "set -e; P=\"$HOME/.aibox/prefix\"; mkdir -p \"$P\"; export npm_config_prefix=\"$P\"; \"$AIBOX_NPM\" install -g --no-audit --no-fund \"$HOME/.aibox/cache/downloads/8c491c68645552103b19e25fd00d91250093c1b658503db0d6de2b71d83004ae.tgz\""
+        ],
+        "notes": "Installs into ~/.aibox/prefix with the managed Node.js 22 runtime injected for this task only (npm_config_prefix is command-local; no global npm config/PATH changes, zero admin). Requires a Claude account sign-in or Anthropic API key; follow the sign-in prompt on first run.",
+        "probe": {
+          "cmd": "claude --version",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    }
+  ],
+  "packageManagerOverrides": {},
+  "routes": {
+    "global": [
+      "direct-install"
+    ],
+    "cn": [
+      "proxy-install"
+    ]
+  },
+  "routePlans": {
+    "direct-install": {
+      "label": "Official npm tarball + managed Node.js 22 (user prefix)",
+      "steps": [
+        "runtime-node-22-win-x64",
+        "runtime-node-22-mac-arm64",
+        "runtime-node-22-mac-x64",
+        "claude-code-win",
+        "claude-code-mac"
+      ],
+      "note": "Runtime Manager installs managed Node.js 22 under ~/.aibox/runtimes/; npm installs the hash-verified tarball into ~/.aibox/prefix. Steps are filtered by machine platform."
+    },
+    "proxy-install": {
+      "label": "Same npm tarball via direct registry (no CN proxy needed for npm)",
+      "steps": [
+        "runtime-node-22-win-x64",
+        "runtime-node-22-mac-arm64",
+        "runtime-node-22-mac-x64",
+        "claude-code-win",
+        "claude-code-mac"
+      ],
+      "note": "npm registry is reachable globally; same packages and hashes."
+    }
+  },
+  "netConfig": {
+    "registrySources": [
+      "github-api",
+      "raw",
+      "jsdelivr"
+    ],
+    "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); package hash measured from the official npm tarball.",
+    "proxyGateways": [
+      {
+        "prefix": "https://gh-proxy.com/",
+        "status": "active",
+        "checkedAt": "2026-12-24T16:00:00Z",
+        "note": "Repo-wide gateway list (S3)."
+      },
+      {
+        "prefix": "https://ghfast.top/",
+        "status": "active",
+        "checkedAt": "2026-12-24T16:00:00Z",
+        "note": "Repo-wide gateway list (S3)."
+      }
+    ]
+  },
+  "modelProviders": {
+    "anthropic": {
+      "label": "Claude account / Anthropic API",
+      "authType": "oauth",
+      "configTarget": "~/.claude/settings.json",
+      "configFormat": "json",
+      "configWritable": false,
+      "getKeyUrl": "https://claude.com/product/claude-code",
+      "notes": "Requires a Claude account sign-in or Anthropic API key; follow the sign-in prompt on first run."
+    }
+  },
+  "deepLinks": {
+    "console": "https://claude.com/product/claude-code",
+    "docs": "https://docs.anthropic.com/en/docs/claude-code/overview",
+    "tutorial": "https://aibox.im/en/apps/claude-code/"
+  },
+  "maintenance": {
+    "upgrade": {
+      "type": "rerun-dag",
+      "probe": {
+        "cmd": "claude --version",
+        "expect": "\\d+\\.\\d+\\.\\d+"
+      },
+      "notes": "Re-run the AiBOX install route: the managed Node.js runtime is reused and the newer npm tarball installs into ~/.aibox/prefix; user config is preserved."
+    },
+    "uninstall": {
+      "steps": [
+        "Remove the CLI from the shared prefix: delete its launcher under ~/.aibox/prefix (Windows: %USERPROFILE%\\.aibox\\prefix) if you no longer use any AiBOX CLI",
+        "Delete the config folder ~/.claude if you no longer need settings or login data",
+        "The managed Node.js runtime is kept while other apps reference it"
+      ],
+      "stepsByPlatform": {
+        "windows": [
+          "Delete %USERPROFILE%\\.aibox\\prefix\\claude.cmd (and related shim files) if unused",
+          "Delete ~/.claude (settings and login data)",
+          "The managed Node.js runtime is kept while other apps reference it"
+        ],
+        "macos": [
+          "Delete ~/.aibox/prefix/bin/claude if unused",
+          "Delete ~/.claude (settings and login data)",
+          "The managed Node.js runtime is kept while other apps reference it"
+        ]
+      },
+      "residualPaths": [
+        "~/.claude"
+      ],
+      "notes": "The shared prefix ~/.aibox/prefix is also used by other AiBOX CLI apps; remove it only when empty."
+    },
+    "dataPaths": [
+      "~/.claude"
+    ],
+    "risk": {
+      "onUninstall": "Deletes ~/.claude — sign-in state, settings and local session history in that folder are lost (the CLI itself can be reinstalled). / 会删除 ~/.claude（登录状态、设置与本地会话记录）——请先备份。",
+      "backupFirst": true
+    },
+    "restore": {
+      "supported": false
+    }
+  },
+  "locales": {
+    "base": "en",
+    "fallback": "en",
+    "packs": {
+      "en": "locales/en.json",
+      "zh-CN": "locales/zh-CN.json"
+    }
+  },
+  "guides": {
+    "en": "guides/en.md",
+    "zh-CN": "guides/zh-cn.md"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "registryVersion": "2026.12.22.1",
+  "registryVersion": "2026.12.25.1",
   "generatedAt": "2026-12-22T12:55:00Z",
   "note": "SSOT for AiBOX.im (aibox-site + AiBOX installer both read this repo). Data baselines were live-verified on 2026-11-09/11/12/14 (see README).",
   "categoriesOrder": [
@@ -1340,6 +1340,78 @@
         "openai"
       ],
       "updatedAt": "2026-12-22T12:55:00Z"
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "category": "coding",
+      "tagline": {
+        "zh-CN": "终端里的 Claude AI 编程代理（需登录 Claude 账号或 API Key）",
+        "en": "Claude coding agent in your terminal (Claude account or API key required)"
+      },
+      "icon": "icons/claude-code.png",
+      "difficulty": 2,
+      "popularity": 2,
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "status": "stable",
+      "providers": [
+        "anthropic"
+      ],
+      "keyProviders": [
+        "anthropic"
+      ],
+      "updatedAt": "2026-12-24T16:29:05Z"
+    },
+    {
+      "id": "gemini-cli",
+      "name": "Gemini CLI",
+      "category": "coding",
+      "tagline": {
+        "zh-CN": "Google 开源终端 AI 代理（Gemini 模型，支持本地文件与 MCP）",
+        "en": "Google’s open-source terminal AI agent (Gemini models, local files and MCP)"
+      },
+      "icon": "icons/gemini-cli.png",
+      "difficulty": 2,
+      "popularity": 2,
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "status": "stable",
+      "providers": [
+        "google"
+      ],
+      "keyProviders": [
+        "google"
+      ],
+      "updatedAt": "2026-12-24T16:29:05Z"
+    },
+    {
+      "id": "qwen-code",
+      "name": "Qwen Code",
+      "category": "coding",
+      "tagline": {
+        "zh-CN": "通义千问开源终端 AI 编程代理（支持 Qwen / OpenAI 兼容接口）",
+        "en": "Open-source Qwen terminal coding agent (Qwen / OpenAI-compatible endpoints)"
+      },
+      "icon": "icons/qwen-code.png",
+      "difficulty": 2,
+      "popularity": 2,
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "status": "stable",
+      "providers": [
+        "qwen"
+      ],
+      "keyProviders": [
+        "qwen"
+      ],
+      "updatedAt": "2026-12-24T16:29:05Z"
     }
   ]
 }

@@ -42,127 +42,6 @@
   },
   "packages": [
     {
-      "id": "node-win-x64",
-      "name": "Node.js v26.13.0 (Windows x64 MSI)",
-      "kind": "runtime",
-      "version": "v26.13.0",
-      "platforms": [
-        "windows"
-      ],
-      "arch": "x64",
-      "sha256": "0e5ee99c7cbf922887f04af268e3665990748945336a44956f47cc0df695b6df",
-      "sizeBytes": 36564992,
-      "hashSource": "https://nodejs.org/dist/v26.13.0/SHASUMS256.txt（本地已实测：direct 与 mirror 全量下载比对，均与 SHASUMS 一致）",
-      "channels": [
-        {
-          "type": "direct",
-          "url": "https://nodejs.org/dist/v26.13.0/node-v26.13.0-x64.msi",
-          "region": "global",
-          "operator": "Node.js Foundation",
-          "note": "官方源（5.9.4 矩阵 Node GLOBAL 主）"
-        },
-        {
-          "type": "mirror",
-          "url": "https://npmmirror.com/mirrors/node/v26.13.0/node-v26.13.0-x64.msi",
-          "region": "cn",
-          "operator": "alibaba",
-          "note": "阿里 npmmirror 镜像（5.9.4 矩阵 Node CN 主）"
-        }
-      ],
-      "install": {
-        "type": "msi-silent",
-        "args": [
-          "/qn",
-          "/norestart"
-        ],
-        "probe": {
-          "cmd": "node --version",
-          "expect": "^v26\\."
-        }
-      }
-    },
-    {
-      "id": "node-win-arm64",
-      "name": "Node.js v26.13.0 (Windows ARM64 MSI)",
-      "kind": "runtime",
-      "version": "v26.13.0",
-      "platforms": [
-        "windows"
-      ],
-      "arch": "arm64",
-      "sha256": "a9d7e34eaeeadd4ecbd9f0795f49f9d2c2625e63fc4e2f77709f039497f57033",
-      "sizeBytes": 32624640,
-      "hashSource": "https://nodejs.org/dist/v26.13.0/SHASUMS256.txt",
-      "channels": [
-        {
-          "type": "direct",
-          "url": "https://nodejs.org/dist/v26.13.0/node-v26.13.0-arm64.msi",
-          "region": "global",
-          "operator": "Node.js Foundation",
-          "note": "官方源"
-        },
-        {
-          "type": "mirror",
-          "url": "https://npmmirror.com/mirrors/node/v26.13.0/node-v26.13.0-arm64.msi",
-          "region": "cn",
-          "operator": "alibaba",
-          "note": "阿里 npmmirror 镜像"
-        }
-      ],
-      "install": {
-        "type": "msi-silent",
-        "args": [
-          "/qn",
-          "/norestart"
-        ],
-        "probe": {
-          "cmd": "node --version",
-          "expect": "^v26\\."
-        }
-      }
-    },
-    {
-      "id": "node-macos",
-      "name": "Node.js v26.13.0 (macOS PKG)",
-      "kind": "runtime",
-      "version": "v26.13.0",
-      "platforms": [
-        "macos"
-      ],
-      "arch": "universal",
-      "sha256": "445b202997c959dddbd54ad8c82956371b495b03c73d56044a6f82dfb3249c46",
-      "sizeBytes": 105205394,
-      "hashSource": "https://nodejs.org/dist/v26.13.0/SHASUMS256.txt",
-      "channels": [
-        {
-          "type": "direct",
-          "url": "https://nodejs.org/dist/v26.13.0/node-v26.13.0.pkg",
-          "region": "global",
-          "operator": "Node.js Foundation",
-          "note": "官方源（macOS 通用 pkg）"
-        },
-        {
-          "type": "mirror",
-          "url": "https://npmmirror.com/mirrors/node/v26.13.0/node-v26.13.0.pkg",
-          "region": "cn",
-          "operator": "alibaba",
-          "note": "阿里 npmmirror 镜像"
-        }
-      ],
-      "install": {
-        "type": "pkg",
-        "args": [
-          "-target",
-          "CurrentUserHomeDirectory"
-        ],
-        "notes": "安装到用户目录，无需管理员权限。",
-        "probe": {
-          "cmd": "node --version",
-          "expect": "^v26\\."
-        }
-      }
-    },
-    {
       "id": "openclaw-cli",
       "name": "OpenClaw CLI (npm package)",
       "kind": "app",
@@ -198,11 +77,14 @@
           "-g",
           "openclaw@2026.12.8"
         ],
-        "notes": "CN 序时 EXECUTE 自动追加 --registry=https://registry.npmmirror.com 与本地 prefix（~/.aibox/prefix），退出即还原，不污染用户全局 npmrc。",
+        "notes": "CN 序时 EXECUTE 自动追加 --registry=https://registry.npmmirror.com 与本地 prefix（~/.aibox/prefix），退出即还原，不污染用户全局 npmrc。 Uses the managed Node.js 26 runtime injected for this task only; npm prefix stays in ~/.aibox/prefix (no global npm config, no system Node.js required).",
         "probe": {
           "cmd": "openclaw --version",
           "expect": "2026\\.\\d+\\.\\d+"
         }
+      },
+      "requires": {
+        "node": ">=26.12.1"
       }
     },
     {
@@ -493,6 +375,186 @@
           "expect": "\\d+\\.\\d+\\.\\d+"
         }
       }
+    },
+    {
+      "id": "runtime-node-26-win-x64",
+      "name": "Managed Node.js 26.13.0 (Windows x64)",
+      "kind": "runtime",
+      "version": "26.13.0",
+      "platforms": [
+        "windows"
+      ],
+      "arch": "x64",
+      "sha256": "dcc60d59a0746999f99064a01c020445d54d84228c691cdbf25b49ac3b59150a",
+      "sizeBytes": 41157375,
+      "hashSource": "nodejs.org SHASUMS256.txt for v26.13.0; size from official server (2026-12-25)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://nodejs.org/dist/v26.13.0/node-v26.13.0-win-x64.zip",
+          "region": "global",
+          "operator": "nodejs.org",
+          "note": "Official nodejs.org binary archive."
+        }
+      ],
+      "runtime": {
+        "id": "node",
+        "version": "26.13.0",
+        "binDirs": [
+          ""
+        ],
+        "env": {
+          "AIBOX_NODE": "node.exe",
+          "AIBOX_NPM": "npm.cmd"
+        },
+        "satisfies": {
+          "node": ">=26.12.1"
+        }
+      },
+      "install": {
+        "type": "runtime-archive",
+        "args": [],
+        "probe": {
+          "cmd": "node --version",
+          "expect": "v26\\.\\d+\\.\\d+"
+        },
+        "notes": "Extracted by the AiBOX Runtime Manager under ~/.aibox/runtimes/; child-process env only, never added to system PATH."
+      }
+    },
+    {
+      "id": "runtime-node-26-win-arm64",
+      "name": "Managed Node.js 26.13.0 (Windows arm64)",
+      "kind": "runtime",
+      "version": "26.13.0",
+      "platforms": [
+        "windows"
+      ],
+      "arch": "arm64",
+      "sha256": "a9427139595156ef484e1fb08957676e09d4232368dd1743a2a9f93f3d241b14",
+      "sizeBytes": 37005985,
+      "hashSource": "nodejs.org SHASUMS256.txt for v26.13.0; size from official server (2026-12-25)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://nodejs.org/dist/v26.13.0/node-v26.13.0-win-arm64.zip",
+          "region": "global",
+          "operator": "nodejs.org",
+          "note": "Official nodejs.org binary archive."
+        }
+      ],
+      "runtime": {
+        "id": "node",
+        "version": "26.13.0",
+        "binDirs": [
+          ""
+        ],
+        "env": {
+          "AIBOX_NODE": "node.exe",
+          "AIBOX_NPM": "npm.cmd"
+        },
+        "satisfies": {
+          "node": ">=26.12.1"
+        }
+      },
+      "install": {
+        "type": "runtime-archive",
+        "args": [],
+        "probe": {
+          "cmd": "node --version",
+          "expect": "v26\\.\\d+\\.\\d+"
+        },
+        "notes": "Extracted by the AiBOX Runtime Manager under ~/.aibox/runtimes/; child-process env only, never added to system PATH."
+      }
+    },
+    {
+      "id": "runtime-node-26-mac-arm64",
+      "name": "Managed Node.js 26.13.0 (macOS arm64)",
+      "kind": "runtime",
+      "version": "26.13.0",
+      "platforms": [
+        "macos"
+      ],
+      "arch": "arm64",
+      "sha256": "d38bd5e5a2ddce6bbb5ce45e46e208337da4d51fffe611e567fd32073d6439f6",
+      "sizeBytes": 58334661,
+      "hashSource": "nodejs.org SHASUMS256.txt for v26.13.0; size from official server (2026-12-25)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://nodejs.org/dist/v26.13.0/node-v26.13.0-darwin-arm64.tar.gz",
+          "region": "global",
+          "operator": "nodejs.org",
+          "note": "Official nodejs.org binary archive."
+        }
+      ],
+      "runtime": {
+        "id": "node",
+        "version": "26.13.0",
+        "binDirs": [
+          "bin"
+        ],
+        "env": {
+          "AIBOX_NODE": "bin/node",
+          "AIBOX_NPM": "bin/npm"
+        },
+        "satisfies": {
+          "node": ">=26.12.1"
+        }
+      },
+      "install": {
+        "type": "runtime-archive",
+        "args": [],
+        "probe": {
+          "cmd": "node --version",
+          "expect": "v26\\.\\d+\\.\\d+"
+        },
+        "notes": "Extracted by the AiBOX Runtime Manager under ~/.aibox/runtimes/; child-process env only, never added to system PATH."
+      }
+    },
+    {
+      "id": "runtime-node-26-mac-x64",
+      "name": "Managed Node.js 26.13.0 (macOS x64)",
+      "kind": "runtime",
+      "version": "26.13.0",
+      "platforms": [
+        "macos"
+      ],
+      "arch": "x64",
+      "sha256": "525c9b29bb0263d687de60a4cec0e2a6db876a8eb032369e5795eca71e7c358e",
+      "sizeBytes": 59802926,
+      "hashSource": "nodejs.org SHASUMS256.txt for v26.13.0; size from official server (2026-12-25)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://nodejs.org/dist/v26.13.0/node-v26.13.0-darwin-x64.tar.gz",
+          "region": "global",
+          "operator": "nodejs.org",
+          "note": "Official nodejs.org binary archive."
+        }
+      ],
+      "runtime": {
+        "id": "node",
+        "version": "26.13.0",
+        "binDirs": [
+          "bin"
+        ],
+        "env": {
+          "AIBOX_NODE": "bin/node",
+          "AIBOX_NPM": "bin/npm"
+        },
+        "satisfies": {
+          "node": ">=26.12.1"
+        }
+      },
+      "install": {
+        "type": "runtime-archive",
+        "args": [],
+        "probe": {
+          "cmd": "node --version",
+          "expect": "v26\\.\\d+\\.\\d+"
+        },
+        "notes": "Extracted by the AiBOX Runtime Manager under ~/.aibox/runtimes/; child-process env only, never added to system PATH."
+      }
     }
   ],
   "packageManagerOverrides": {
@@ -515,18 +577,19 @@
     "nsis-hub": {
       "label": "Official Windows Hub (GLOBAL route, 5.9.5)",
       "steps": [
+        "runtime-node-26-win-x64",
         "openclaw-hub-win-x64",
         "openclaw-cli"
       ],
-      "note": "GLOBAL 序首选：GitHub 直连快。ARM64 用 openclaw-hub-win-arm64 替换同名步骤；git-win-* 按需（skills 克隆）作为可选依赖。两路线 probe/verify 完全一致（5.9.5）。"
+      "note": "GLOBAL 序首选：GitHub 直连快。ARM64 用 openclaw-hub-win-arm64 替换同名步骤；git-win-* 按需（skills 克隆）作为可选依赖。两路线 probe/verify 完全一致（5.9.5）。 Windows steps install the managed Node.js 26 runtime first (arm64 swaps -x64 to -arm64) under ~/.aibox/runtimes/."
     },
     "npm-prefix": {
       "label": "CN npm-prefix route (全链国内 CDN, 5.9.5)",
       "steps": [
-        "node-win-x64",
+        "runtime-node-26-win-x64",
         "openclaw-cli"
       ],
-      "note": "CN 序首选：Node 从 npmmirror 装本地前缀（~/.aibox/prefix）+ openclaw CLI 经 --registry=npmmirror 安装，避开 GitHub 大文件。ARM64 用 node-win-arm64；macOS 不走本路线（routes.macos → mac-app 桌面应用路线）。"
+      "note": "CN 序首选：Node 从 npmmirror 装本地前缀（~/.aibox/prefix）+ openclaw CLI 经 --registry=npmmirror 安装，避开 GitHub 大文件。ARM64 用 node-win-arm64；macOS 不走本路线（routes.macos → mac-app 桌面应用路线）。 Windows steps install the managed Node.js 26 runtime first (arm64 swaps -x64 to -arm64) under ~/.aibox/runtimes/."
     },
     "mac-app": {
       "label": "macOS desktop app (dmg → /Applications)",
@@ -854,7 +917,7 @@
     "requiresExternal": [],
     "firstRun": {
       "networkRequired": true,
-      "downloadHint": "Legacy routes install Node.js (system package/per-user) and the companion app; sign in / configure a provider after launch.",
+      "downloadHint": "Windows routes install a managed Node.js 26 runtime per-user; configure a model provider or sign in after launching.",
       "credentials": "required"
     },
     "platforms": {
@@ -865,20 +928,17 @@
           "arm64"
         ],
         "blockers": [
-          "Windows route installs system Node.js and git packages (administrator may be required); managed-runtime migration pending"
-        ],
-        "requiresExternal": [
-          "admin"
+          "Windows Hub installer and CLI install are pending real-device verification with the managed Node.js 26 runtime"
         ]
       },
       "macos": {
         "tier": "guided",
         "arch": [
-          "x64",
-          "arm64"
+          "arm64",
+          "x64"
         ],
         "blockers": [
-          "Legacy route installs a per-user Node.js package and copies the app to /Applications; managed-runtime migration pending"
+          "Legacy dmg route copies OpenClaw.app to /Applications; managed-runtime migration pending"
         ]
       }
     }
