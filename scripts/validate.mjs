@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { badScriptRefs } from './lib/cache-name.mjs';
+import { checkCatalogAndRuntime } from './lib/catalog-rules.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const errors = [];
@@ -172,6 +173,9 @@ for (const dir of appDirs) {
     // list means "this platform leaves nothing behind" — still a user-home/vetting matter).
     checkResidualPaths(pkg.residualPaths, `${label}: package "${pkg.id}".residualPaths`);
   }
+
+  // V6: catalog tiers + managed runtime packages / routing
+  checkCatalogAndRuntime(app, label, fail);
 
   // routes ↔ routePlans ↔ packages cross-reference
   for (const order of Object.values(app.routes || {})) {

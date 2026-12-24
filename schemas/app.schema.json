@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://aibox.im/schemas/app.schema.json",
   "title": "aibox-registry app profile",
-  "description": "Per-application profile. Enforces validation invariants V1-V4: V1 any package exposing channel URLs must carry a package-level sha256 (channel-invariant, S1); V2 every package install must declare a probe (V2); V3 every configTarget / data path must live under the user home, never a system directory; V4 hash acquisition only via declared registrySources + GitHub API (structural here: netConfig.registrySources must declare >= 2 cross-checkable sources). V5 every app declares a category from the shared taxonomy (a missing category silently drops the app out of the aibox.im directory grouping).",
+  "description": "Per-application profile. Enforces validation invariants V1-V4: V1 any package exposing channel URLs must carry a package-level sha256 (channel-invariant, S1); V2 every package install must declare a probe (V2); V3 every configTarget / data path must live under the user home, never a system directory; V4 hash acquisition only via declared registrySources + GitHub API (structural here: netConfig.registrySources must declare >= 2 cross-checkable sources). V5 every app declares a category from the shared taxonomy (a missing category silently drops the app out of the aibox.im directory grouping). V6 catalog/runtime invariants: managed runtime packages, tier honesty and runtime routing are checked by scripts/validate.mjs (lib/catalog-rules.mjs).",
   "type": "object",
   "required": [
     "id",
@@ -208,7 +208,8 @@
                 "npm-prefix",
                 "script",
                 "msi-silent",
-                "pkg"
+                "pkg",
+                "runtime-archive"
               ]
             },
             "args": {
@@ -262,6 +263,9 @@
               "description": "主机 Node.js 版本要求（`node --version` 首行，v 前缀会自动剥掉）：比较符+版本号，逗号分隔可写多个条件。如 `>=18`、`>=18,<25`。只给**自带 npm 安装脚本、且不自带运行时**的包用（Electron 自带 runtime、安装器自举工具链、路由里自带 node 步骤的都不写）。用户级 node 不在 PATH 是常见失败——提示里给出下一步，不阻断。"
             }
           }
+        },
+        "runtime": {
+          "$ref": "#/definitions/runtimeSpec"
         }
       },
       "allOf": [
@@ -472,6 +476,179 @@
           }
         }
       ]
+    },
+    "runtimeSpec": {
+      "type": "object",
+      "description": "V6: managed runtime package metadata (only on kind=runtime + install.type=runtime-archive packages). The Rust Runtime Manager extracts the archive under ~/.aibox/runtimes/<id>/<version>/ and injects binDirs/env into child processes only (never global PATH).",
+      "required": [
+        "id",
+        "version",
+        "binDirs",
+        "env"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "description": "Runtime family id: python | node | git …"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Must equal the package version."
+        },
+        "binDirs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^(|\\.|[^/\\\\][^/\\\\]*)$"
+          },
+          "description": "Relative directories inside the extracted runtime root prepended to the child PATH."
+        },
+        "env": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Absolute path placeholders: values are relative paths expanded against the runtime root (e.g. AIBOX_PYTHON=bin/python3)."
+        },
+        "satisfies": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Declares which host requirements this runtime can satisfy (compared to the package's concrete version at validation time).",
+          "properties": {
+            "python": {
+              "type": "string",
+              "pattern": "^(>=|<=|>|<|=)\\d+(\\.\\d+){0,2}(\\s*,\\s*(>=|<=|>|<|=)\\d+(\\.\\d+){0,2})*$"
+            },
+            "node": {
+              "type": "string",
+              "pattern": "^(>=|<=|>|<|=)\\d+(\\.\\d+){0,2}(\\s*,\\s*(>=|<=|>|<|=)\\d+(\\.\\d+){0,2})*$"
+            }
+          }
+        }
+      }
+    },
+    "catalog": {
+      "type": "object",
+      "description": "V6: public catalog grading for this app. Absent on legacy recipes (still valid); required for every newly added or migrated recipe.",
+      "required": [
+        "kind",
+        "tier"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "app",
+            "cli",
+            "ide-extension",
+            "plugin"
+          ]
+        },
+        "tier": {
+          "type": "string",
+          "enum": [
+            "green",
+            "guided",
+            "unsupported"
+          ]
+        },
+        "requiresExternal": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "vscode",
+              "admin",
+              "gpu",
+              "cuda",
+              "wsl2",
+              "xcode-clt",
+              "login-account",
+              "docker",
+              "none"
+            ]
+          },
+          "description": "External prerequisites AiBOX never installs silently. Any non-none entry forbids tier=green (V6.4)."
+        },
+        "firstRun": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "networkRequired": {
+              "type": "boolean"
+            },
+            "downloadHint": {
+              "type": "string"
+            },
+            "credentials": {
+              "type": "string",
+              "enum": [
+                "none",
+                "optional",
+                "required"
+              ]
+            }
+          }
+        },
+        "platforms": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "windows": {
+              "$ref": "#/definitions/catalogPlatform"
+            },
+            "macos": {
+              "$ref": "#/definitions/catalogPlatform"
+            }
+          }
+        }
+      }
+    },
+    "catalogPlatform": {
+      "type": "object",
+      "required": [
+        "tier"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "tier": {
+          "type": "string",
+          "enum": [
+            "green",
+            "guided",
+            "unsupported"
+          ]
+        },
+        "arch": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "x64",
+              "arm64",
+              "universal"
+            ]
+          }
+        },
+        "blockers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
     }
   },
   "properties": {
@@ -994,6 +1171,14 @@
         "type": "string",
         "pattern": "^guides/[a-zA-Z0-9-]+\\.md$"
       }
+    },
+    "catalog": {
+      "$ref": "#/definitions/catalog"
+    },
+    "minClientVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Optional release gate: older clients must hide/decline this recipe instead of executing unknown step types."
     }
   }
 }

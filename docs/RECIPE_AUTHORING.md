@@ -54,3 +54,55 @@ npm test
 ## Schema evolution
 
 If a new field is needed, update `schemas/app.schema.json` and the validator tests in the same PR, and explain backwards compatibility in the PR description.
+
+## Catalog tiers and managed runtimes (V6)
+
+Every **new or migrated** app declares a `catalog` object and every hard runtime dependency is a managed `runtime-archive` package instead of relying on the machine's Python/Node:
+
+```json
+{
+  "catalog": {
+    "kind": "app",
+    "tier": "green",
+    "requiresExternal": [],
+    "firstRun": { "networkRequired": true, "downloadHint": "models download on first run", "credentials": "required" },
+    "platforms": {
+      "windows": { "tier": "green", "arch": ["x64"], "blockers": [] },
+      "macos": { "tier": "green", "arch": ["arm64", "x64"], "blockers": [] }
+    }
+  },
+  "packages": [
+    {
+      "id": "runtime-python-win-x64",
+      "kind": "runtime",
+      "version": "3.12.10",
+      "platforms": ["windows"],
+      "arch": "x64",
+      "sha256": "<64 hex>",
+      "sizeBytes": 45000000,
+      "channels": [{ "type": "direct", "url": "https://official.example/python-3.12.10-win-x64.zip", "region": "global" }],
+      "runtime": {
+        "id": "python",
+        "version": "3.12.10",
+        "binDirs": ["", "Scripts"],
+        "env": { "AIBOX_PYTHON": "python.exe" },
+        "satisfies": { "python": ">=3.10,<3.13" }
+      },
+      "install": {
+        "type": "runtime-archive",
+        "args": [],
+        "probe": { "cmd": "python --version", "expect": "Python \\d+\\.\\d+\\.\\d+" }
+      }
+    }
+  ]
+}
+```
+
+Rules enforced by `scripts/validate.mjs` (V6, see `scripts/lib/catalog-rules.mjs`):
+
+- `tier: "green"` means AiBOX can install it without admin/UAC, external hosts, WSL2 or GPU/system drivers. Declaring any non-`none` `requiresExternal` forbids `green`; `ide-extension`/`plugin` must include `"vscode"` in `requiresExternal`.
+- A `green` platform's route steps must not invoke a WSL installer or admin installers.
+- `install.type: "runtime-archive"` is only valid on `kind: "runtime"` packages, requires a `runtime` spec, fixed `https` `.zip`/`.tar.gz` channels (no URL templates), empty `install.args`, and `runtime.version === package.version`.
+- `runtime.binDirs` and `runtime.env` values are safe relative paths under the runtime root (no absolute paths, no `..`); env keys are uppercase identifiers. AiBOX injects them into child processes only — never the global PATH.
+- An app with a `catalog` whose package declares `requires.python` or `requires.node` must route a managed runtime package for that platform/arch **before** the app package, and the runtime's concrete version must satisfy the declared constraint.
+- **Backward compatibility**: apps without `catalog` stay valid during migration; newly added recipes must not omit it.
