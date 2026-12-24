@@ -12,7 +12,7 @@
 
 | 需要 | 说明 |
 |---|---|
-| **Python 3.11+** | `python --version` 检查；没有就先去 [python.org](https://www.python.org/downloads/) 装一个（Windows 记得勾选 "Add to PATH"） |
+| **Python 3.11+** | AiBOX 会自动装好受管 Python 3.12 运行环境，无需系统 Python；手动安装才需要 `python --version` 检查，没有就先去 [python.org](https://www.python.org/downloads/) 装一个 |
 | 一个模型 | 服务商 Key（OpenAI/Claude/DeepSeek…），或者本地跑 [Ollama](https://ollama.com)（免费离线） |
 | 系统 | Windows x64（需 SSE4.2）/ macOS 13+（Intel 与 Apple Silicon 都支持） |
 
@@ -23,7 +23,7 @@
 ### 路线 A：用 AiBOX 安装（推荐）
 
 1. 打开 AiBOX → 应用目录 → **nanobot** → 点「安装」
-2. AiBOX 下载官方发布轮子（wheel，带 sha256 校验，国内自动走加速通道），在 `~/.nanobot/venv` 里完成安装——和官方安装器同一布局
+2. AiBOX 先补齐受管 Python 3.12 运行环境（`~/.aibox/runtimes/`，不改系统 Python/PATH），再下载官方发布轮子（wheel，带 sha256 校验，国内自动走加速通道）装进 `~/.nanobot/venv`——和官方安装器同一布局
 3. 装完打开终端运行 `nanobot webui` 进入配置
 
 ### 路线 B：手动安装（官方命令）
@@ -69,7 +69,7 @@ nanobot webui     # 浏览器打开 WebUI（终端里会打印登录链接，带
 - **pip 报 `externally-managed-environment`**：别加 `--break-system-packages`——改用官方安装器或 `uv tool install nanobot-ai`
 - **国内下载 PyPI 慢**：手动给 pip 配国内镜像（如清华 TUNA），或用 AiBOX 路线（下载层已走国内加速）
 - **端口被占 / WebUI 打不开**：终端打印的登录链接是权威入口；服务器场景用 SSH 隧道转发 8765 端口
-- **升级**：和安装方式保持一致——`uv tool upgrade nanobot-ai` 或 `python -m pip install -U nanobot-ai`，升级前先停网关并备份 `~/.nanobot`
+- **升级**：AiBOX 路线重跑安装即可（复用受管运行环境，保留 `~/.nanobot`）；手动安装和原方式保持一致——`uv tool upgrade nanobot-ai` 或 `python -m pip install -U nanobot-ai`，升级前先停网关并备份 `~/.nanobot`
 
 ## 卸载
 

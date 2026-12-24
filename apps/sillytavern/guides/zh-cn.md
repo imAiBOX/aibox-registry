@@ -13,8 +13,8 @@
 | 需要 | 说明 |
 |---|---|
 | **Windows 10/11 或 macOS 12+** | Linux 同样支持；全程**免管理员**，程序在你的用户目录 |
-| **Node.js 18+** | [nodejs.org](https://nodejs.org) 下载 LTS 版；`node --version` 检查 |
-| **Git** | 装扩展 / 更新都要用它；Windows 装 [git-scm.com](https://git-scm.com/download/win) 版 |
+| **Node.js 18+** | AiBOX 会自动装好受管 Node.js 22 运行环境，无需系统 Node.js；手动安装才需要从 [nodejs.org](https://nodejs.org) 下载 LTS 版 |
+| **Git** | 只有装扩展 / 手动更新才需要（AiBOX 一键安装不依赖它）；Windows 装 [git-scm.com](https://git-scm.com/download/win) 版 |
 | 一个模型来源 | 云端 API key，或本地 Ollama / KoboldCpp；**零成本试玩**可用 AI Horde（key 填 `0000000000`） |
 
 ## 安装
@@ -22,8 +22,8 @@
 ### 路线 A：用 AiBOX 安装（推荐）
 
 1. 打开 AiBOX → 应用目录 → **SillyTavern** → 点「安装」
-2. AiBOX 克隆官方源码到 `~/SillyTavern`（哈希校验，国内自动走代理通道），首次启动自动执行 `start.sh` 装依赖
-3. 完成后浏览器打开 `http://127.0.0.1:8000` 即可
+2. AiBOX 先补齐受管 Node.js 22 运行环境（`~/.aibox/runtimes/`，不改系统 Node.js/PATH），再下载官方源码包（哈希校验，国内自动走代理通道）解压到 `~/SillyTavern`，并用用户目录缓存执行 `npm install`
+3. 完成后用受管运行环境启动，浏览器打开 `http://127.0.0.1:8000` 即可
 
 ### 路线 B：手动安装（官方命令）
 
@@ -77,7 +77,7 @@ cd ~/SillyTavern && ./start.sh        # Windows 双击 Start.bat 或在 Git Bash
 
 ## 常见问题
 
-- **`npm could not be found`**：装 Node.js 18+ 后**重开终端**再跑 `./start.sh`
+- **`npm could not be found`**：只影响手动安装——装 Node.js 18+ 后**重开终端**再跑 `./start.sh`；AiBOX 路线使用自带的受管 Node.js 22
 - **端口被占**：`./start.sh --port 8001` 换端口（参数原样透传给服务端，`--listen` 可让局域网访问，`--browserLaunchEnabled false` 关闭自动开浏览器）
 - **装到一半失败**：直接重跑 `./start.sh` 即可续装；`node_modules` 已装好的部分不会重来
 - **扩展装不上**：装扩展**必须有 git**；面板 → Extensions → Download Extensions & Assets → Load Asset List → Download
@@ -92,6 +92,6 @@ rm -rf ~/AppData/Roaming/SillyTavern                  # Windows 全局模式残�
 rm -rf ~/Library/Application\ Support/SillyTavern     # macOS 全局模式残留
 ```
 
-AiBOX「管理 → 卸载」可代劳；卸载前记得导出你的角色卡和聊天记录。
+AiBOX「管理 → 卸载」可代劳（同时清理 `~/.aibox/apps/sillytavern` 的 npm 缓存/前缀）；卸载前记得导出你的角色卡和聊天记录。
 
 更多：[官方文档](https://docs.sillytavern.app/) · [快速开始](https://docs.sillytavern.app/usage/quick-start/) · [GitHub](https://github.com/SillyTavern/SillyTavern)

@@ -13,8 +13,8 @@ One line: **SillyTavern is a roleplay-focused AI chat frontend that runs on your
 | Need | Notes |
 |---|---|
 | **Windows 10/11 or macOS 12+** | Linux works too; **no admin rights**, everything lives in your home folder |
-| **Node.js 18+** | LTS from [nodejs.org](https://nodejs.org); check with `node --version` |
-| **Git** | Required for extensions and updates ([git-scm.com](https://git-scm.com/download/win) on Windows) |
+| **Node.js 18+** | AiBOX installs a managed Node.js 22 runtime automatically — no system Node.js needed. Manual installs: LTS from [nodejs.org](https://nodejs.org), check with `node --version` |
+| **Git** | Only needed for extensions and manual updates (AiBOX's managed install does not require it) |
 | A model source | A cloud API key, or local Ollama / KoboldCpp. **Zero-cost trial**: AI Horde with key `0000000000` |
 
 ## Install
@@ -22,8 +22,8 @@ One line: **SillyTavern is a roleplay-focused AI chat frontend that runs on your
 ### Route A: install with AiBOX (recommended)
 
 1. Open AiBOX → app directory → **SillyTavern** → **Install**
-2. AiBOX clones the official source into `~/SillyTavern` (hash-verified, CN traffic auto-routes through a proxy channel) and runs `start.sh` to fetch dependencies
-3. When it finishes, open `http://127.0.0.1:8000` in your browser
+2. AiBOX adds its managed Node.js 22 runtime (`~/.aibox/runtimes/`, system Node.js/PATH untouched), downloads the official source archive (hash-verified, CN traffic auto-routes through a proxy channel), extracts it into `~/SillyTavern` and runs `npm install` with a user-local cache
+3. When it finishes, start SillyTavern with the managed runtime (or open `http://127.0.0.1:8000` once running)
 
 ### Route B: manual install (official commands)
 
@@ -77,7 +77,7 @@ Top bar → **API Connections** → pick the **type** in the first dropdown, the
 
 ## FAQ
 
-- **`npm could not be found`**: install Node.js 18+ and **open a fresh terminal** before rerunning `./start.sh`
+- **`npm could not be found`**: only affects manual installs — install Node.js 18+ and **open a fresh terminal** before rerunning `./start.sh`. The AiBOX route uses its managed Node.js 22 runtime
 - **Port already in use**: `./start.sh --port 8001` (arguments are passed straight through to the server; `--listen` exposes it on your LAN, `--browserLaunchEnabled false` skips auto-opening the browser)
 - **Install failed halfway**: rerun `./start.sh` to resume — finished `node_modules` work is not redone
 - **Extensions won't install**: git is **required**; use Extensions → Download Extensions & Assets → Load Asset List → Download
@@ -92,6 +92,6 @@ rm -rf ~/AppData/Roaming/SillyTavern                  # Windows global-mode left
 rm -rf ~/Library/Application\ Support/SillyTavern     # macOS global-mode leftovers
 ```
 
-AiBOX's **Manage → Uninstall** does this for you. Export your characters and chats before deleting.
+AiBOX's **Manage → Uninstall** does this for you (it also removes `~/.aibox/apps/sillytavern` npm cache/prefix). Export your characters and chats before deleting.
 
 More: [official docs](https://docs.sillytavern.app/) · [quick start](https://docs.sillytavern.app/usage/quick-start/) · [GitHub](https://github.com/SillyTavern/SillyTavern)

@@ -52,7 +52,8 @@ for (const pkg of [mac, win]) {
   test(`[${pkg.id}] 脚本不启服务（start.sh / server.js 一律不出现）`, () => {
     assert.ok(!script.includes('start.sh'), 'start.sh 永不退出 → 15 分钟超时假失败');
     assert.ok(!script.includes('server.js'), '不许顺手起服务');
-    assert.ok(script.includes('npm install'), '依赖安装留在脚本里（退出即结束）');
+    // Managed Node runtime: install runs through AIBOX_NPM (absolute path) instead of a bare npm.
+    assert.match(script, /(?:\$env:)?AIBOX_NPM["']?\s+install|npm install/, '依赖安装留在脚本里（退出即结束）');
   });
 
   test(`[${pkg.id}] probe expect 通配版本（auto-bump 不更新 expect，写死必失谐）`, () => {

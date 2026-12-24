@@ -11,10 +11,10 @@ One line: **Aider (50k+ stars on GitHub) is an AI pair programmer that lives in 
 
 ## Before you start (2 minutes)
 
-- **Python 3.10 – 3.12** (hard requirement: PyPI `requires_python >=3.10,<3.13`, measured) — check with `python --version` / `python3 --version`
+- **Python 3.10 – 3.12**: AiBOX now installs a **managed Python 3.12 runtime** into `~/.aibox/runtimes/` automatically, so you do **not** need Python on your system. (Manual installs below still need Python 3.10–3.12.)
 - A git repo to work in (aider is built around git; it can run outside one, but auto-commit needs git)
 - One model source: an API key (OPENAI_API_KEY / ANTHROPIC_API_KEY / …) or a local Ollama server
-- Not needed: administrator rights (install is `pip install --user`, fully inside your profile), Docker, Node.js
+- Not needed: administrator rights, a system Python install, Docker, Node.js
 - Cost: aider itself is free and open source (Apache-2.0, PyPI package `aider-chat`) — you only pay your model provider (or nothing, with Ollama)
 
 ## Install
@@ -22,7 +22,7 @@ One line: **Aider (50k+ stars on GitHub) is an AI pair programmer that lives in 
 ### Route A: install with AiBOX (recommended)
 
 1. Open AiBOX → app directory → **Aider** → **Install**
-2. AiBOX downloads the official `aider-chat` wheel from PyPI (sha256-verified) and runs `pip install --user` — **zero admin rights**
+2. AiBOX first adds its managed Python 3.12 runtime (about 23–48 MB, stored in `~/.aibox/runtimes/`; your system Python and PATH stay untouched), then downloads the official `aider-chat` wheel from PyPI (sha256-verified) and installs it into its own virtualenv at `~/.aibox/apps/aider/venv` — **zero admin rights**
 3. Verification command below printing your version means it's installed
 
 ### Route B: manual install (official channels)
@@ -55,17 +55,17 @@ dark-theme: true
 
 ## FAQ
 
-- **`aider: command not found`**: the `--user` scripts directory may not be on PATH — run `python -m pip show aider-chat` to confirm the install, then either add the user Scripts dir to PATH or launch with `python -m aider`
-- **`python` opens the Microsoft Store (Windows)**: install Python 3.10–3.12 from python.org (per-user, no admin) and tick "Add to PATH"
-- **Version errors / unsupported Python**: aider needs 3.10–3.12; create a venv with one of those and pip-install inside it
+- **`aider: command not found`**: the AiBOX build lives in its own virtualenv — run `~/.aibox/apps/aider/venv/bin/aider` (macOS) or `%USERPROFILE%\.aibox\apps\aider\venv\Scripts\aider.exe` (Windows), or check it with `~/.aibox/apps/aider/venv/bin/python -m pip show aider-chat`
+- **`python` opens the Microsoft Store (Windows)**: only affects manual installs — the AiBOX route uses its managed runtime. For manual installs, install Python 3.10–3.12 from python.org (per-user, no admin) and tick "Add to PATH"
+- **Version errors / unsupported Python**: aider needs 3.10–3.12; the AiBOX route pins 3.12 automatically
 - **CN dependency downloads are slow**: `PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple`
 - **Model warnings**: aider tells you when a model is untested or weak for edit formats — switch with `--model` or in the config file
 - **Auto-commit worries**: aider commits each change with a generated message; turn it off with `auto-commits: false` in `~/.aider.conf.yml`
-- **Upgrade**: `python -m pip install --upgrade --user aider-chat`
+- **Upgrade**: re-run the AiBOX install route (reuses the managed runtime and upgrades the app-local venv); manual installs: `python -m pip install --upgrade --user aider-chat`
 
 ## Uninstall
 
-- `python -m pip uninstall -y aider-chat` (macOS: `python3 -m pip ...`); delete `~/.aider.conf.yml` if you created it
+- AiBOX install: delete `~/.aibox/apps/aider`; manual install: `python -m pip uninstall -y aider-chat` (macOS: `python3 -m pip ...`); delete `~/.aider.conf.yml` if you created it
 - Project files `.aider.input.history` / `.aider.chat.history.md` stay in your repositories — remove them yourself if unwanted
 - ⚠️ If you pasted API keys into `~/.aider.conf.yml`, export them before deleting — back up first
 

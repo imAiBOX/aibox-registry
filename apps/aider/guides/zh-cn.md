@@ -12,17 +12,17 @@
 
 ## 准备（2 分钟）
 
-- **Python 3.10 – 3.12**（硬性要求：PyPI `requires_python >=3.10,<3.13` 实测）——用 `python --version` / `python3 --version` 确认
+- **Python 3.10 – 3.12**：AiBOX 会自动装好**受管 Python 3.12 运行环境**（放在 `~/.aibox/runtimes/`），你**不需要**系统里预装 Python；只有下面手动安装路线仍需要 Python 3.10–3.12
 - 一个 git 仓库（aider 围绕 git 设计；脱离仓库也能用，但自动提交需要 git）
 - 一个模型来源：API Key（OPENAI_API_KEY / ANTHROPIC_API_KEY …）或本地 Ollama
-- 不需要：管理员权限（安装就是 `pip install --user`，全在用户目录）、Docker、Node.js
+- 不需要：管理员权限、系统 Python、Docker、Node.js
 
 ## 安装
 
 ### 路线 A：用 AiBOX 安装（推荐）
 
 1. 打开 AiBOX → 应用目录 → **Aider** → 点「安装」
-2. AiBOX 从 PyPI 下载官方 `aider-chat` wheel（带 sha256 校验），执行 `pip install --user`——**全程无需管理员**
+2. AiBOX 先补齐受管 Python 3.12 运行环境（约 23–48 MB，装在 `~/.aibox/runtimes/`，不改你的系统 Python 和 PATH），再从 PyPI 下载官方 `aider-chat` wheel（带 sha256 校验）装进独立虚拟环境 `~/.aibox/apps/aider/venv`——**全程无需管理员**
 3. 下面"验证"一节能打印版本号即装好
 
 ### 路线 B：手动安装（官方渠道）
@@ -57,17 +57,16 @@ dark-theme: true
 
 ## 常见问题
 
-- **提示 `aider: command not found`**：`--user` 的脚本目录可能不在 PATH——先用
-  `python -m pip show aider-chat` 确认装上了，再把用户 Scripts 目录加进 PATH，或改用 `python -m aider` 启动
-- **Windows 敲 `python` 弹出应用商店**：去 python.org 装 Python 3.10–3.12（按用户安装、无需管理员），勾选 "Add to PATH"
-- **报版本不支持 / Python 不对**：aider 需要 3.10–3.12；可用这些版本建 venv 后在 venv 里安装
+- **提示 `aider: command not found`**：AiBOX 版本装在独立虚拟环境里——用 `~/.aibox/apps/aider/venv/bin/aider`（macOS）或 `%USERPROFILE%\.aibox\apps\aider\venv\Scripts\aider.exe`（Windows）启动，或用 `~/.aibox/apps/aider/venv/bin/python -m pip show aider-chat` 确认装好了
+- **Windows 敲 `python` 弹出应用商店**：只影响手动安装路线；AiBOX 路线用自带的受管运行环境。手动安装请去 python.org 装 Python 3.10–3.12（按用户安装、无需管理员）并勾选 "Add to PATH"
+- **报版本不支持 / Python 不对**：aider 需要 3.10–3.12；AiBOX 路线已自动固定 3.12
 - **国内依赖下载慢**：`PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple`
 - **模型告警**：aider 会提示某模型对编辑格式支持不佳——用 `--model` 或配置文件换模型
-- **升级**：`python -m pip install --upgrade --user aider-chat`
+- **升级**：重新跑一次 AiBOX 安装路线（复用受管运行环境并升级应用内虚拟环境）；手动安装用 `python -m pip install --upgrade --user aider-chat`
 
 ## 卸载
 
-- `python -m pip uninstall -y aider-chat`（macOS 用 `python3 -m pip ...`）；建过 `~/.aider.conf.yml` 就一并删除
+- AiBOX 安装版：删除 `~/.aibox/apps/aider`；手动安装版：`python -m pip uninstall -y aider-chat`（macOS 用 `python3 -m pip ...`）；建过 `~/.aider.conf.yml` 就一并删除
 - 项目里的 `.aider.input.history` / `.aider.chat.history.md` 留在仓库中——不需要就自己删
 - ⚠️ 如果把 API Key 写进了 `~/.aider.conf.yml`，删除前先导出——先备份
 

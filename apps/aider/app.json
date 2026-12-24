@@ -57,11 +57,11 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "$ErrorActionPreference='Stop'; try { $c=\"$env:USERPROFILE\\.aibox\\cache\\downloads\\64f6a0c66c9f4633ad9f479bca3e64ebcba02b9da03c6b604b74a44736b2416e.whl\"; $t=Join-Path $env:TEMP \"aider_chat-0.86.2-py3-none-any.whl\"; Copy-Item $c $t -Force; python -m pip install --user $t; if ($LASTEXITCODE) { exit $LASTEXITCODE } } catch { Write-Error $_; exit 1 }"
+          "$ErrorActionPreference='Stop'; try { $root=\"$env:USERPROFILE\\.aibox\\apps\\aider\"; $v=\"$root\\venv\"; if (!(Test-Path $v)) { New-Item -ItemType Directory -Force $root | Out-Null; & $env:AIBOX_PYTHON -m venv $v; if ($LASTEXITCODE) { exit $LASTEXITCODE } }; $py=\"$v\\Scripts\\python.exe\"; $c=\"$env:USERPROFILE\\.aibox\\cache\\downloads\\64f6a0c66c9f4633ad9f479bca3e64ebcba02b9da03c6b604b74a44736b2416e.whl\"; $t=Join-Path $env:TEMP 'aider_chat-0.86.2-py3-none-any.whl'; Copy-Item $c $t -Force; & $py -m pip install --disable-pip-version-check --retries 3 --timeout 60 -q $t; if ($LASTEXITCODE) { exit $LASTEXITCODE } } catch { Write-Error $_; exit 1 }"
         ],
-        "notes": "Installs the hash-verified wheel into the per-user site-packages (`--user`, zero admin). Dependencies (litellm, etc.) are resolved from PyPI at install time — in CN, prefix with `PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple` if the default index is slow. The `aider` console script lands in the user Scripts directory; if it is not on PATH, run `python -m aider`.",
+        "notes": "Uses the managed Python 3.12 runtime to create an app-local virtualenv at ~/.aibox/apps/aider/venv and installs the hash-verified wheel there (zero admin, system Python untouched). Dependencies resolve from PyPI at install time; set PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple for a faster CN mirror.",
         "probe": {
-          "cmd": "python -m pip show aider-chat",
+          "cmd": "\"%USERPROFILE%\\.aibox\\apps\\aider\\venv\\Scripts\\python.exe\" -m pip show aider-chat",
           "expect": "Name:\\s*aider-chat\\s+Version:\\s*\\d+\\.\\d+\\.\\d+"
         }
       }
@@ -95,13 +95,167 @@
         "args": [
           "sh",
           "-c",
-          "set -e; D=\"$HOME/.aibox/cache/downloads\"; T=\"$(mktemp -d)/aider_chat-0.86.2-py3-none-any.whl\"; cp \"$D/64f6a0c66c9f4633ad9f479bca3e64ebcba02b9da03c6b604b74a44736b2416e.whl\" \"$T\"; python3 -m pip install --user \"$T\""
+          "set -e; R=\"$HOME/.aibox/apps/aider\"; V=\"$R/venv\"; if [ ! -x \"$V/bin/python\" ]; then mkdir -p \"$R\"; \"$AIBOX_PYTHON\" -m venv \"$V\"; fi; \"$V/bin/python\" -m pip install --disable-pip-version-check --retries 3 --timeout 60 -q \"$HOME/.aibox/cache/downloads/64f6a0c66c9f4633ad9f479bca3e64ebcba02b9da03c6b604b74a44736b2416e.whl\""
         ],
-        "notes": "Same hash-verified wheel via `pip3 --user` (zero admin; lands in ~/Library/Python/<ver>/lib/python/site-packages). Requires Python 3.10–3.12 (`python3 --version`); deps resolve from PyPI (TUNA: export PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple). If `aider` is not on PATH, run `python3 -m aider`.",
+        "notes": "Same layout: managed Python 3.12 creates ~/.aibox/apps/aider/venv and pip-installs the hash-verified wheel (zero admin, system Python untouched). Set PIP_INDEX_URL for a CN mirror if PyPI is slow.",
         "probe": {
-          "cmd": "python3 -m pip show aider-chat",
+          "cmd": "\"$HOME/.aibox/apps/aider/venv/bin/python\" -m pip show aider-chat",
           "expect": "Name:\\s*aider-chat\\s+Version:\\s*\\d+\\.\\d+\\.\\d+"
         }
+      }
+    },
+    {
+      "id": "runtime-python-312-win-x64",
+      "name": "Managed Python 3.12.16 (Windows x64)",
+      "kind": "runtime",
+      "version": "3.12.16",
+      "platforms": [
+        "windows"
+      ],
+      "arch": "x64",
+      "sha256": "b5bd28026facbca690b9bd546d98e638a1fa9351298de0896f0d31073c4e7a81",
+      "sizeBytes": 47572318,
+      "hashSource": "python-build-standalone 20261215 official release digest; full download hashed locally (2026-12-24)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-pc-windows-msvc-install_only.tar.gz",
+          "region": "global",
+          "operator": "astral-sh/python-build-standalone",
+          "note": "Official python-build-standalone install_only archive (measured 2026-12-24; sha256 matches the release digest)."
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-pc-windows-msvc-install_only.tar.gz",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "Community GitHub accelerator (same bytes; fallback channel)."
+        }
+      ],
+      "runtime": {
+        "id": "python",
+        "version": "3.12.16",
+        "binDirs": [
+          "",
+          "Scripts"
+        ],
+        "env": {
+          "AIBOX_PYTHON": "python.exe"
+        },
+        "satisfies": {
+          "python": ">=3.10,<3.13"
+        }
+      },
+      "install": {
+        "type": "runtime-archive",
+        "args": [],
+        "probe": {
+          "cmd": "python --version",
+          "expect": "Python \\d+\\.\\d+\\.\\d+"
+        },
+        "notes": "Extracted by the AiBOX Runtime Manager under ~/.aibox/runtimes/; injected into child processes only, never added to the system PATH."
+      }
+    },
+    {
+      "id": "runtime-python-312-mac-arm64",
+      "name": "Managed Python 3.12.16 (macOS Apple Silicon)",
+      "kind": "runtime",
+      "version": "3.12.16",
+      "platforms": [
+        "macos"
+      ],
+      "arch": "arm64",
+      "sha256": "8f49cf65aeaf5f9e412ba809c8fd298bdd062e51995dcbe68fc566d70495ead4",
+      "sizeBytes": 22885300,
+      "hashSource": "python-build-standalone 20261215 official release digest; full download hashed locally (2026-12-24)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-aarch64-apple-darwin-install_only.tar.gz",
+          "region": "global",
+          "operator": "astral-sh/python-build-standalone",
+          "note": "Official python-build-standalone install_only archive (measured 2026-12-24; sha256 matches the release digest)."
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-aarch64-apple-darwin-install_only.tar.gz",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "Community GitHub accelerator (same bytes; fallback channel)."
+        }
+      ],
+      "runtime": {
+        "id": "python",
+        "version": "3.12.16",
+        "binDirs": [
+          "bin"
+        ],
+        "env": {
+          "AIBOX_PYTHON": "bin/python3"
+        },
+        "satisfies": {
+          "python": ">=3.10,<3.13"
+        }
+      },
+      "install": {
+        "type": "runtime-archive",
+        "args": [],
+        "probe": {
+          "cmd": "python3 --version",
+          "expect": "Python \\d+\\.\\d+\\.\\d+"
+        },
+        "notes": "Extracted by the AiBOX Runtime Manager under ~/.aibox/runtimes/; injected into child processes only, never added to the system PATH."
+      }
+    },
+    {
+      "id": "runtime-python-312-mac-x64",
+      "name": "Managed Python 3.12.16 (macOS Intel)",
+      "kind": "runtime",
+      "version": "3.12.16",
+      "platforms": [
+        "macos"
+      ],
+      "arch": "x64",
+      "sha256": "b97d29d167d50b9e266b853edfcf8a2ff7923fb063cdf72c7e8f62e4ea9fc2f6",
+      "sizeBytes": 22417057,
+      "hashSource": "python-build-standalone 20261215 official release digest; full download hashed locally (2026-12-24)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-apple-darwin-install_only.tar.gz",
+          "region": "global",
+          "operator": "astral-sh/python-build-standalone",
+          "note": "Official python-build-standalone install_only archive (measured 2026-12-24; sha256 matches the release digest)."
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-apple-darwin-install_only.tar.gz",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "Community GitHub accelerator (same bytes; fallback channel)."
+        }
+      ],
+      "runtime": {
+        "id": "python",
+        "version": "3.12.16",
+        "binDirs": [
+          "bin"
+        ],
+        "env": {
+          "AIBOX_PYTHON": "bin/python3"
+        },
+        "satisfies": {
+          "python": ">=3.10,<3.13"
+        }
+      },
+      "install": {
+        "type": "runtime-archive",
+        "args": [],
+        "probe": {
+          "cmd": "python3 --version",
+          "expect": "Python \\d+\\.\\d+\\.\\d+"
+        },
+        "notes": "Extracted by the AiBOX Runtime Manager under ~/.aibox/runtimes/; injected into child processes only, never added to the system PATH."
       }
     }
   ],
@@ -116,12 +270,15 @@
   },
   "routePlans": {
     "direct-install": {
-      "label": "Official PyPI install (hash-verified wheel, user-level pip)",
+      "label": "Official PyPI wheel + managed Python 3.12 (hash-verified, app-local venv)",
       "steps": [
+        "runtime-python-312-win-x64",
+        "runtime-python-312-mac-arm64",
+        "runtime-python-312-mac-x64",
         "aider-win",
         "aider-mac"
       ],
-      "note": "Downloads the official PyPI wheel and installs it with `pip install --user`; steps contain both platform packages and are filtered by machine arch. No CN gateway applies (PyPI asset, not GitHub) — CN users get fast dependency resolution by exporting PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple at install time."
+      "note": "Runtime Manager installs managed Python 3.12 under ~/.aibox/runtimes/, then aider installs from the hash-verified PyPI wheel into ~/.aibox/apps/aider/venv. No system Python or administrator rights required; steps contain all platform packages and are filtered by machine platform/arch."
     }
   },
   "netConfig": {
@@ -270,23 +427,24 @@
   },
   "maintenance": {
     "upgrade": {
-      "type": "self-update-cmd",
+      "type": "rerun-dag",
       "probe": {
-        "cmd": "python -m pip show aider-chat",
+        "cmd": "\"$HOME/.aibox/apps/aider/venv/bin/python\" -m pip show aider-chat",
         "expect": "Name:\\s*aider-chat\\s+Version:\\s*\\d+\\.\\d+\\.\\d+"
       },
-      "notes": "Upgrade = `python -m pip install --upgrade --user aider-chat` (Windows: `python`), or re-run the AiBOX install route with the newer wheel. Check = `python -m pip show aider-chat` against the version the daily probe records. macOS uses `python3`."
+      "notes": "Upgrade re-runs the install route: the managed Python runtime is reused and the new wheel installs into ~/.aibox/apps/aider/venv; ~/.aider.conf.yml is preserved."
     },
     "uninstall": {
       "steps": [
-        "Uninstall the package: `python -m pip uninstall -y aider-chat` (macOS: `python3 -m pip ...`)",
+        "Remove the app-local virtualenv: delete the folder ~/.aibox/apps/aider",
         "Delete the global config if you created one: ~/.aider.conf.yml",
         "Optional: remove history/log files inside your repositories — .aider.input.history, .aider.chat.history.md (they live in the project, not the home directory, so AiBOX never touches them)"
       ],
       "residualPaths": [
+        "~/.aibox/apps/aider",
         "~/.aider.conf.yml"
       ],
-      "notes": "pip --user only removes what it installed; virtualenvs created by other tools are unaffected. If you installed aider yourself into a venv, uninstall inside that venv instead."
+      "notes": "The managed Python runtime lives in ~/.aibox/runtimes/python and is kept while other apps reference it; it is never added to PATH."
     },
     "risk": {
       "onUninstall": "The tool and its global config (~/.aider.conf.yml) are removed — if you pasted API keys or model settings there, export them first; chat history files inside your repositories are not touched by AiBOX. / 会删除 aider 程序本体与全局配置 ~/.aider.conf.yml——如果里面写了 API Key 或模型设置请先导出；各仓库里的对话历史文件 AiBOX 不会动。",
@@ -307,5 +465,32 @@
   "guides": {
     "en": "guides/en.md",
     "zh-CN": "guides/zh-cn.md"
+  },
+  "catalog": {
+    "kind": "app",
+    "tier": "green",
+    "requiresExternal": [],
+    "firstRun": {
+      "networkRequired": true,
+      "downloadHint": "Python dependencies resolve from PyPI on first install; a model provider key or local Ollama is needed to use it.",
+      "credentials": "required"
+    },
+    "platforms": {
+      "windows": {
+        "tier": "green",
+        "arch": [
+          "x64"
+        ],
+        "blockers": []
+      },
+      "macos": {
+        "tier": "green",
+        "arch": [
+          "arm64",
+          "x64"
+        ],
+        "blockers": []
+      }
+    }
   }
 }

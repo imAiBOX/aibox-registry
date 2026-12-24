@@ -71,9 +71,9 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "$ErrorActionPreference='Stop'; try { $v=\"$env:USERPROFILE\\.nanobot\\venv\"; if (!(Test-Path $v)) { py -3 -m venv $v }; & \"$v\\Scripts\\python\" -m pip install -q --upgrade pip; $c=\"$env:USERPROFILE\\.aibox\\cache\\downloads\\6f972f7e70bf521c155eec1869c4e034acded2f77beaf15274b2030300ba3824.whl\"; $t=Join-Path $env:TEMP \"nanobot_ai-0.5.1-py3-none-win_amd64.whl\"; Copy-Item $c $t -Force; & \"$v\\Scripts\\python\" -m pip install -q $t; if ($LASTEXITCODE) { exit $LASTEXITCODE } } catch { Write-Error $_; exit 1 }"
+          "$ErrorActionPreference='Stop'; try { $v=\"$env:USERPROFILE\\.nanobot\\venv\"; if (!(Test-Path $v)) { New-Item -ItemType Directory -Force (Split-Path $v) | Out-Null; & $env:AIBOX_PYTHON -m venv $v; if ($LASTEXITCODE) { exit $LASTEXITCODE } }; $c=\"$env:USERPROFILE\\.aibox\\cache\\downloads\\6f972f7e70bf521c155eec1869c4e034acded2f77beaf15274b2030300ba3824.whl\"; $t=Join-Path $env:TEMP 'nanobot_ai-0.5.1-py3-none-win_amd64.whl'; Copy-Item $c $t -Force; & \"$v\\Scripts\\python.exe\" -m pip install --disable-pip-version-check --retries 3 --timeout 60 -q $t; if ($LASTEXITCODE) { exit $LASTEXITCODE } } catch { Write-Error $_; exit 1 }"
         ],
-        "notes": "Mirrors the official installer's layout: dedicated virtualenv at ~/.nanobot/venv, installed from the hash-verified release wheel — no admin, no system pip (avoids PEP 668 issues). Prerequisite: Python 3.11+ (`py -3`) installed manually first; if absent, use the official one-liner route from the guide. Dependencies resolve from PyPI (pip); on CN networks a pip mirror can be set manually.",
+        "notes": "Uses the managed Python 3.12 runtime to create ~/.nanobot/venv and install the hash-verified wheel there (zero admin, system Python untouched). Dependencies resolve from PyPI; set PIP_INDEX_URL for a CN mirror.",
         "probe": {
           "cmd": "\"%USERPROFILE%\\.nanobot\\venv\\Scripts\\nanobot.exe\" --version",
           "expect": "\\d+\\.\\d+\\.\\d+"
@@ -123,11 +123,11 @@
         "args": [
           "sh",
           "-c",
-          "set -e; V=\"$HOME/.nanobot/venv\"; python3 -m venv \"$V\"; \"$V/bin/python\" -m pip install -q --upgrade pip; CACHE=\"$HOME/.aibox/cache/downloads/b76cfd88f9a3119a12cd25d8f45bf09092afe3a7d42ecf452a70dc278e82eee0.whl\"; T=\"$(mktemp -d)/nanobot_ai-0.5.1-py3-none-macosx_13_0_arm64.whl\"; cp \"$CACHE\" \"$T\"; \"$V/bin/python\" -m pip install -q \"$T\""
+          "set -e; V=\"$HOME/.nanobot/venv\"; if [ ! -x \"$V/bin/python\" ]; then mkdir -p \"$(dirname \"$V\")\"; \"$AIBOX_PYTHON\" -m venv \"$V\"; fi; \"$V/bin/python\" -m pip install --disable-pip-version-check --retries 3 --timeout 60 -q \"$HOME/.aibox/cache/downloads/b76cfd88f9a3119a12cd25d8f45bf09092afe3a7d42ecf452a70dc278e82eee0.whl\""
         ],
-        "notes": "Same layout as the official installer (~/.nanobot/venv) but installed from the hash-verified release wheel — user directory only, zero admin. Prerequisite: Python 3.11+ (`python3`) on the machine; otherwise use the official one-liner from the guide.",
+        "notes": "Uses the managed Python 3.12 runtime to create ~/.nanobot/venv and install the hash-verified wheel there (zero admin, system Python untouched).",
         "probe": {
-          "cmd": "~/.nanobot/venv/bin/nanobot --version",
+          "cmd": "\"$HOME/.nanobot/venv/bin/nanobot\" --version",
           "expect": "\\d+\\.\\d+\\.\\d+"
         }
       }
@@ -175,13 +175,167 @@
         "args": [
           "sh",
           "-c",
-          "set -e; V=\"$HOME/.nanobot/venv\"; python3 -m venv \"$V\"; \"$V/bin/python\" -m pip install -q --upgrade pip; CACHE=\"$HOME/.aibox/cache/downloads/c0ed8d93ee3e8165e1f955e1847ba97308f0f46752002b0bd972d40fe252eac6.whl\"; T=\"$(mktemp -d)/nanobot_ai-0.5.1-py3-none-macosx_13_0_x86_64.whl\"; cp \"$CACHE\" \"$T\"; \"$V/bin/python\" -m pip install -q \"$T\""
+          "set -e; V=\"$HOME/.nanobot/venv\"; if [ ! -x \"$V/bin/python\" ]; then mkdir -p \"$(dirname \"$V\")\"; \"$AIBOX_PYTHON\" -m venv \"$V\"; fi; \"$V/bin/python\" -m pip install --disable-pip-version-check --retries 3 --timeout 60 -q \"$HOME/.aibox/cache/downloads/c0ed8d93ee3e8165e1f955e1847ba97308f0f46752002b0bd972d40fe252eac6.whl\""
         ],
-        "notes": "Intel build of the same release; identical flow to the arm64 package (venv at ~/.nanobot/venv, hash-verified wheel, zero admin).",
+        "notes": "Uses the managed Python 3.12 runtime to create ~/.nanobot/venv and install the hash-verified wheel there (zero admin, system Python untouched).",
         "probe": {
-          "cmd": "~/.nanobot/venv/bin/nanobot --version",
+          "cmd": "\"$HOME/.nanobot/venv/bin/nanobot\" --version",
           "expect": "\\d+\\.\\d+\\.\\d+"
         }
+      }
+    },
+    {
+      "id": "runtime-python-312-win-x64",
+      "name": "Managed Python 3.12.16 (Windows x64)",
+      "kind": "runtime",
+      "version": "3.12.16",
+      "platforms": [
+        "windows"
+      ],
+      "arch": "x64",
+      "sha256": "b5bd28026facbca690b9bd546d98e638a1fa9351298de0896f0d31073c4e7a81",
+      "sizeBytes": 47572318,
+      "hashSource": "python-build-standalone 20261215 official release digest; full download hashed locally (2026-12-24)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-pc-windows-msvc-install_only.tar.gz",
+          "region": "global",
+          "operator": "astral-sh/python-build-standalone",
+          "note": "Official python-build-standalone install_only archive (measured 2026-12-24; sha256 matches the release digest)."
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-pc-windows-msvc-install_only.tar.gz",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "Community GitHub accelerator (same bytes; fallback channel)."
+        }
+      ],
+      "runtime": {
+        "id": "python",
+        "version": "3.12.16",
+        "binDirs": [
+          "",
+          "Scripts"
+        ],
+        "env": {
+          "AIBOX_PYTHON": "python.exe"
+        },
+        "satisfies": {
+          "python": ">=3.10,<3.13"
+        }
+      },
+      "install": {
+        "type": "runtime-archive",
+        "args": [],
+        "probe": {
+          "cmd": "python --version",
+          "expect": "Python \\d+\\.\\d+\\.\\d+"
+        },
+        "notes": "Extracted by the AiBOX Runtime Manager under ~/.aibox/runtimes/; injected into child processes only, never added to the system PATH."
+      }
+    },
+    {
+      "id": "runtime-python-312-mac-arm64",
+      "name": "Managed Python 3.12.16 (macOS Apple Silicon)",
+      "kind": "runtime",
+      "version": "3.12.16",
+      "platforms": [
+        "macos"
+      ],
+      "arch": "arm64",
+      "sha256": "8f49cf65aeaf5f9e412ba809c8fd298bdd062e51995dcbe68fc566d70495ead4",
+      "sizeBytes": 22885300,
+      "hashSource": "python-build-standalone 20261215 official release digest; full download hashed locally (2026-12-24)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-aarch64-apple-darwin-install_only.tar.gz",
+          "region": "global",
+          "operator": "astral-sh/python-build-standalone",
+          "note": "Official python-build-standalone install_only archive (measured 2026-12-24; sha256 matches the release digest)."
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-aarch64-apple-darwin-install_only.tar.gz",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "Community GitHub accelerator (same bytes; fallback channel)."
+        }
+      ],
+      "runtime": {
+        "id": "python",
+        "version": "3.12.16",
+        "binDirs": [
+          "bin"
+        ],
+        "env": {
+          "AIBOX_PYTHON": "bin/python3"
+        },
+        "satisfies": {
+          "python": ">=3.10,<3.13"
+        }
+      },
+      "install": {
+        "type": "runtime-archive",
+        "args": [],
+        "probe": {
+          "cmd": "python3 --version",
+          "expect": "Python \\d+\\.\\d+\\.\\d+"
+        },
+        "notes": "Extracted by the AiBOX Runtime Manager under ~/.aibox/runtimes/; injected into child processes only, never added to the system PATH."
+      }
+    },
+    {
+      "id": "runtime-python-312-mac-x64",
+      "name": "Managed Python 3.12.16 (macOS Intel)",
+      "kind": "runtime",
+      "version": "3.12.16",
+      "platforms": [
+        "macos"
+      ],
+      "arch": "x64",
+      "sha256": "b97d29d167d50b9e266b853edfcf8a2ff7923fb063cdf72c7e8f62e4ea9fc2f6",
+      "sizeBytes": 22417057,
+      "hashSource": "python-build-standalone 20261215 official release digest; full download hashed locally (2026-12-24)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-apple-darwin-install_only.tar.gz",
+          "region": "global",
+          "operator": "astral-sh/python-build-standalone",
+          "note": "Official python-build-standalone install_only archive (measured 2026-12-24; sha256 matches the release digest)."
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-apple-darwin-install_only.tar.gz",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "Community GitHub accelerator (same bytes; fallback channel)."
+        }
+      ],
+      "runtime": {
+        "id": "python",
+        "version": "3.12.16",
+        "binDirs": [
+          "bin"
+        ],
+        "env": {
+          "AIBOX_PYTHON": "bin/python3"
+        },
+        "satisfies": {
+          "python": ">=3.10,<3.13"
+        }
+      },
+      "install": {
+        "type": "runtime-archive",
+        "args": [],
+        "probe": {
+          "cmd": "python3 --version",
+          "expect": "Python \\d+\\.\\d+\\.\\d+"
+        },
+        "notes": "Extracted by the AiBOX Runtime Manager under ~/.aibox/runtimes/; injected into child processes only, never added to the system PATH."
       }
     }
   ],
@@ -196,22 +350,28 @@
   },
   "routePlans": {
     "direct-install": {
-      "label": "Official wheel install (GitHub release, direct)",
+      "label": "Official wheel + managed Python 3.12 (app-local venv at ~/.nanobot/venv)",
       "steps": [
+        "runtime-python-312-win-x64",
+        "runtime-python-312-mac-arm64",
+        "runtime-python-312-mac-x64",
         "nanobot-win-x64",
         "nanobot-mac-arm64",
         "nanobot-mac-x64"
       ],
-      "note": "Three platform packages; PLAN filters steps by machine (Windows x64 / macOS arm64 / macOS Intel)."
+      "note": "Runtime Manager installs managed Python 3.12 under ~/.aibox/runtimes/; the hash-verified nanobot wheel installs into ~/.nanobot/venv. No system Python or administrator rights required; steps are filtered by machine platform/arch."
     },
     "proxy-install": {
-      "label": "China-accelerated wheel install (gh-proxy / ghfast channels)",
+      "label": "Official wheel + managed Python 3.12 (app-local venv at ~/.nanobot/venv)",
       "steps": [
+        "runtime-python-312-win-x64",
+        "runtime-python-312-mac-arm64",
+        "runtime-python-312-mac-x64",
         "nanobot-win-x64",
         "nanobot-mac-arm64",
         "nanobot-mac-x64"
       ],
-      "note": "Same packages; in the CN region the download layer prefers the accelerator channels and falls back to direct automatically (both gateways measured 200 / identical size on 2026-11-12)."
+      "note": "Runtime Manager installs managed Python 3.12 under ~/.aibox/runtimes/; the hash-verified nanobot wheel installs into ~/.nanobot/venv. No system Python or administrator rights required; steps are filtered by machine platform/arch."
     }
   },
   "netConfig": {
@@ -349,16 +509,15 @@
     "upgrade": {
       "type": "rerun-dag",
       "probe": {
-        "cmd": "\"%USERPROFILE%\\.nanobot\\venv\\Scripts\\nanobot.exe\" --version",
+        "cmd": "\"$HOME/.nanobot/venv/bin/nanobot\" --version",
         "expect": "\\d+\\.\\d+\\.\\d+"
       },
-      "notes": "Check = local probe vs the upstream latest tag the daily probe records; upgrade = re-run the same install flow (pip installs the newer wheel into the same venv), matching the project's \"upgrade through your original installation method\" rule — stop the gateway first and back up ~/.nanobot."
+      "notes": "Upgrade re-runs the install route with the managed Python runtime; ~/.nanobot data and config are preserved."
     },
     "uninstall": {
       "steps": [
-        "Stop the gateway (`gateway stop` or Ctrl+C in the launcher terminal)",
-        "Delete the install + data directory ~/.nanobot (venv, config.json, session history)",
-        "Optional: clear the pip download cache if you need the disk space"
+        "Delete the virtualenv and app data: ~/.nanobot (config, history and venv live there)",
+        "Remove ~/.aibox/apps/nanobot if you used the legacy pip --user install route"
       ],
       "residualPaths": [],
       "notes": "Everything the product owns lives under ~/.nanobot; only generic pip caches can remain outside it."
@@ -382,5 +541,32 @@
   "guides": {
     "en": "guides/en.md",
     "zh-CN": "guides/zh-cn.md"
+  },
+  "catalog": {
+    "kind": "app",
+    "tier": "green",
+    "requiresExternal": [],
+    "firstRun": {
+      "networkRequired": true,
+      "downloadHint": "Python dependencies resolve from PyPI on first install; a model provider key is needed to chat.",
+      "credentials": "required"
+    },
+    "platforms": {
+      "windows": {
+        "tier": "green",
+        "arch": [
+          "x64"
+        ],
+        "blockers": []
+      },
+      "macos": {
+        "tier": "green",
+        "arch": [
+          "arm64",
+          "x64"
+        ],
+        "blockers": []
+      }
+    }
   }
 }

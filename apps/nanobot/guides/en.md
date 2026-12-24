@@ -12,7 +12,7 @@ One line: **nanobot (HKUDS, 50k+ stars) is an ultra-lightweight open-source pers
 
 | Need | Notes |
 |---|---|
-| **Python 3.11+** | Check with `python --version`; grab it from [python.org](https://www.python.org/downloads/) if missing (Windows: tick "Add to PATH") |
+| **Python 3.11+** | AiBOX installs a managed Python 3.12 runtime automatically — no system Python needed. Manual installs: check `python --version`, or get it from [python.org](https://www.python.org/downloads/) |
 | A model | A provider key (OpenAI/Claude/DeepSeek…) or local [Ollama](https://ollama.com) (free, offline) |
 | System | Windows x64 (SSE4.2 required) / macOS 13+ (Intel and Apple Silicon) |
 
@@ -23,7 +23,7 @@ Not needed: administrator rights, Docker, a server. The install target is an iso
 ### Route A: install with AiBOX (recommended)
 
 1. Open AiBOX → app directory → **nanobot** → **Install**
-2. AiBOX downloads the official release wheel (sha256-verified, accelerated automatically in CN) and installs it into `~/.nanobot/venv` — the same layout as the official installer
+2. AiBOX first adds its managed Python 3.12 runtime (`~/.aibox/runtimes/`, system Python/PATH untouched), then downloads the official release wheel (sha256-verified, accelerated automatically in CN) and installs it into `~/.nanobot/venv` — the same layout as the official installer
 3. When it finishes, run `nanobot webui` in a terminal to configure it
 
 ### Route B: manual install (official commands)
@@ -69,7 +69,7 @@ nanobot webui     # opens the WebUI (copy the full login link from the terminal,
 - **pip says `externally-managed-environment`**: do not add `--break-system-packages` — use the official installer or `uv tool install nanobot-ai` instead
 - **PyPI downloads are slow in CN**: point pip at a domestic mirror (e.g. TUNA), or use the AiBOX route (its download layer is already accelerated)
 - **Port in use / WebUI won't open**: the login link printed in the terminal is authoritative; for remote servers forward port 8765 over SSH
-- **Upgrading**: stick to your install method — `uv tool upgrade nanobot-ai` or `python -m pip install -U nanobot-ai`; stop the gateway and back up `~/.nanobot` first
+- **Upgrading**: AiBOX route re-runs the install (managed runtime reused, `~/.nanobot` preserved); manual installs stick to their method — `uv tool upgrade nanobot-ai` or `python -m pip install -U nanobot-ai`; stop the gateway and back up `~/.nanobot` first
 
 ## Uninstall
 
