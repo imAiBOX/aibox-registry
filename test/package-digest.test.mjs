@@ -176,6 +176,12 @@ test('registry schema requires contentSha256 specifically in content mode', () =
   const ajv = new Ajv({ strict: false }); addFormats(ajv);
   const validate = ajv.compile(schema);
   const app = JSON.parse(fs.readFileSync(new URL('../apps/aidog/app.json', import.meta.url)));
+  app.packages = [{
+    id: 'content-fixture', name: 'fixture', kind: 'app', version: '1.0.0', platforms: ['windows'],
+    sha256: 'a'.repeat(64), hashMode: 'content', contentSha256: 'b'.repeat(64), sizeBytes: 10,
+    channels: [{ type: 'direct', url: 'https://example.com/a.tar.gz', region: 'global' }],
+    install: { type: 'script', args: ['echo'], probe: { cmd: 'echo ok', expect: 'ok' } },
+  }];
   assert.equal(validate(app), true);
   delete app.packages[0].contentSha256;
   assert.equal(validate(app), false);

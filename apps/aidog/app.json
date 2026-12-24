@@ -4,10 +4,10 @@
   "category": "agent",
   "version": "0.5.200",
   "description": {
-    "zh-CN": "本地运行的私人具身 AI：一个命令装好，通过 Telegram、飞书、钉钉、网页控制台和你聊天，自带技能、定时任务与自我进化记忆，密钥只留在你自己电脑上。",
-    "en": "A self-hosted personal embodied AI: one-command install, talks to you over Telegram, Feishu, DingTalk and a loopback web console, with skills, scheduling and self-evolution memory — credentials never leave your machine."
+    "zh-CN": "本地运行的私人 AI 伙伴：常驻电脑，自带技能、定时任务与持续记忆，可通过 Telegram、飞书、钉钉和本机网页控制台随时对话，密钥与数据只留在自己电脑上。",
+    "en": "A private AI companion that runs on your computer: built-in skills, scheduled tasks and evolving memory, reachable from its local web console and Telegram, Feishu or DingTalk — with keys and data kept on your machine."
   },
-  "updatedAt": "2026-12-24T14:25:24Z",
+  "updatedAt": "2026-12-24T14:17:01Z",
   "upstream": {
     "github": [
       {
@@ -22,86 +22,138 @@
       "supported": "not required (no Node dependency)"
     },
     "disallowed": [],
-    "note": "Python 3.10+ / bash 为官方前置条件（docs/installation.md）。Windows 的正式路线是 WSL2（控制台与服务跑在 WSL 内，原生 shell 仅 attach-only）；macOS 已在 macOS 26 (arm64) 端到端实测（2026-11-12，Miniconda 提供 Python 3.10+ 与 tmux）。tmux 自 v0.5.91 起由 install.sh 自动配到用户态（apt-get download + dpkg -x，无需管理员权限）；AiBOX 安装脚本不提权，缺失时回退为安装前手动步骤。"
+    "note": "Windows 10/11 x64 与 macOS（Apple Silicon / Intel）均使用官方便携包：包内自带 Python 运行时，Windows 另含语音运行时，无需 WSL、系统 Python、Node、tmux 或管理员权限。安装后在本机控制台（默认 http://127.0.0.1:19167/，端口占用时自动改用空闲端口）即可使用。"
   },
   "packages": [
     {
-      "id": "aidog-win",
-      "name": "AiDog source archive (Windows via WSL2)",
-      "kind": "app",
+      "id": "aidog-win-install-script",
+      "name": "AiDog Windows native installer script (official install.ps1)",
+      "kind": "dependency",
       "version": "0.5.200",
       "platforms": [
         "windows"
       ],
       "arch": "any",
-      "sha256": "65b0ef0cec1c94ef6bd8cea3178ecbb9bb09eec67a324a32b7c6dd775aab6394",
-      "sizeBytes": 7245668,
-      "hashSource": "GitHub source archive pinned to commit db678dd7ac5cddecb8c9b0666b2745a3eb0241ba (measured 2026-12-24 UTC by auto-bump CI); contentSha256 = sha256 of the decompressed tar bytes, so gzip re-packaging upstream cannot break installed copies.",
-      "hashMode": "content",
-      "contentSha256": "92feb2e9e069fb10163bad041eab8bb25f1d9f389c64e9c3e5cd4152608e3c7a",
+      "sha256": "8ca7d2ea8edb600c4e9125c9b237807ceecadb3c05a1275d33406ba9c83be18b",
+      "sizeBytes": 10749,
+      "hashSource": "Official deploy/install.ps1 pinned to tag v0.5.200 (raw.githubusercontent.com/AiDog-im/AiDog/v0.5.200/deploy/install.ps1), SHA-256 measured locally 2026-12-24 and identical via gh-proxy.",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/AiDog-im/AiDog/archive/db678dd7ac5cddecb8c9b0666b2745a3eb0241ba.tar.gz",
+          "url": "https://raw.githubusercontent.com/AiDog-im/AiDog/v0.5.200/deploy/install.ps1",
           "region": "global",
-          "operator": "GitHub",
-          "note": "Official source archive pinned to a Git commit."
+          "operator": "GitHub raw",
+          "note": "Immutable script pinned to tag v0.5.200."
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/AiDog-im/AiDog/archive/db678dd7ac5cddecb8c9b0666b2745a3eb0241ba.tar.gz",
+          "url": "https://gh-proxy.com/https://raw.githubusercontent.com/AiDog-im/AiDog/v0.5.200/deploy/install.ps1",
           "region": "cn",
           "operator": "gh-proxy.com",
-          "note": "Community accelerator for the same commit-pinned archive."
+          "note": "Community accelerator; byte-identical (verified SHA-256)."
         }
       ],
       "install": {
         "type": "script",
         "args": [
-          "wsl",
-          "bash",
-          "-lc",
-          "set -e; S=$(mktemp -d); if [ \"${AIBOX_PACKAGE_FROM_STDIN:-}\" = \"1\" ]; then tar -xzf - -C \"$S\"; else P=\"\"; if [ -n \"${AIBOX_CACHE_WIN:-}\" ]; then case \"$AIBOX_CACHE_WIN\" in [A-Za-z]:*) C=$(wslpath -u \"$AIBOX_CACHE_WIN\" 2>/dev/null || true);; *) C=\"$AIBOX_CACHE_WIN\";; esac; for cand in \"$C\" \"$C/.aibox/cache/downloads/92feb2e9e069fb10163bad041eab8bb25f1d9f389c64e9c3e5cd4152608e3c7a.gz\" \"$C/92feb2e9e069fb10163bad041eab8bb25f1d9f389c64e9c3e5cd4152608e3c7a.gz\" \"$C/downloads/92feb2e9e069fb10163bad041eab8bb25f1d9f389c64e9c3e5cd4152608e3c7a.gz\"; do if [ -f \"$cand\" ]; then P=\"$cand\"; break; fi; done; fi; if [ ! -f \"$P\" ]; then W=$(wslpath \"$(cmd.exe /c echo %USERPROFILE% 2>/dev/null | tr -d '\\r')\" 2>/dev/null || true); if [ -n \"$W\" ] && [ -f \"$W/.aibox/cache/downloads/92feb2e9e069fb10163bad041eab8bb25f1d9f389c64e9c3e5cd4152608e3c7a.gz\" ]; then P=\"$W/.aibox/cache/downloads/92feb2e9e069fb10163bad041eab8bb25f1d9f389c64e9c3e5cd4152608e3c7a.gz\"; fi; fi; if [ ! -f \"$P\" ]; then for c in /mnt/*/Users/*/.aibox/cache/downloads/92feb2e9e069fb10163bad041eab8bb25f1d9f389c64e9c3e5cd4152608e3c7a.gz /mnt/*/.aibox/cache/downloads/92feb2e9e069fb10163bad041eab8bb25f1d9f389c64e9c3e5cd4152608e3c7a.gz; do if [ -f \"$c\" ]; then P=\"$c\"; break; fi; done; fi; if [ ! -f \"$P\" ]; then echo \"AIBOX_CACHE_MISS: 找不到已下载的安装包 92feb2e9e069fb10163bad041eab8bb25f1d9f389c64e9c3e5cd4152608e3c7a.gz（WSL 看不到 Windows 用户目录，或缓存已被清理）。请在 AiBOX 里重新安装一次；仍失败请点一键上报。\" >&2; echo \"diag: AIBOX_CACHE_WIN=${AIBOX_CACHE_WIN:-none} HOME=$HOME mounts=$(ls -d /mnt/* 2>/dev/null | tr '\\n' ' ')\" >&2; exit 3; fi; tar -xzf \"$P\" -C \"$S\"; fi; mkdir -p \"$HOME/aidog\"; cp -a \"$S\"/AiDog-db678dd7ac5cddecb8c9b0666b2745a3eb0241ba/. \"$HOME/aidog/\"; rm -rf \"$S\"; bash \"$HOME/aidog/deploy/install.sh\" || { rc=$?; [ \"$rc\" -eq 2 ]; }"
+          "powershell",
+          "-NoProfile",
+          "-Command",
+          "exit 0"
         ],
-        "notes": "Windows route = WSL2 (official reference platform). The script locates the AiBOX-cached source archive from inside WSL, unpacks it to ~/aidog (official Quick Start path) and runs the official one-command installer `deploy/install.sh` (provision + boot + verify, idempotent). Prerequisites inside WSL: Python 3.10+, tmux (manual, admin), a free port 19167. Re-running merges the new version over an existing checkout. 缓存包定位不依赖 cmd.exe interop（覆盖 appendWindowsPath=false、非 ASCII 用户名/GBK 输出、策略屏蔽 Windows 路径）：依次尝试 AIBOX_CACHE_WIN 环境变量 → cmd.exe 取 %USERPROFILE% → /mnt/*/Users/* 兜底；三路都找不到时退出码 3 并打印 AIBOX_CACHE_MISS。 AIBOX_CACHE_WIN 由客户端在启动 wsl 时注入（家目录形态，经 WSLENV 的 `/p` 预先翻成 /mnt/… 路径）；脚本对该变量的三种形态都接受：家目录、缓存目录、直指文件，各自补全后逐个 test -f。",
+        "notes": "Hash-verified official install.ps1 downloaded into AiBOX cache; consumed by the aidog-win target package. Makes no system change on its own.",
         "probe": {
-          "cmd": "wsl cat ~/aidog/VERSION",
-          "expect": "\\d+\\.\\d+\\.\\d+"
+          "cmd": "powershell -NoProfile -Command \"Test-Path $env:USERPROFILE\\.aibox\\cache\\downloads\\8ca7d2ea8edb600c4e9125c9b237807ceecadb3c05a1275d33406ba9c83be18b.ps1\"",
+          "expect": "True"
         }
-      },
-      "notes": " 退出码 2 表示“已安装但有待填配置（如 Bot token/allowlist）”——客户端包装器将其视为安装成功，后续由 probe（~/aidog/VERSION）判定安装完成。 Probe 用 `wsl cat ~/aidog/VERSION`：Windows cmd 的引号剥离会破坏 `bash -lc \"…\"` 中的引号（PROBE_EXIT 2）；该写法不依赖嵌套引号。"
+      }
     },
     {
-      "id": "aidog-mac",
-      "name": "AiDog source archive (macOS)",
+      "id": "aidog-win",
+      "name": "AiDog portable (Windows 10/11 x64, native, bundled runtime)",
+      "kind": "app",
+      "version": "0.5.200",
+      "platforms": [
+        "windows"
+      ],
+      "arch": "x64",
+      "configTarget": "~/AppData/Local/Programs/AiDog/web/settings.json",
+      "dataPaths": [
+        "~/AppData/Local/Programs/AiDog"
+      ],
+      "residualPaths": [
+        "~/AppData/Local/Programs/AiDog"
+      ],
+      "sha256": "38ae54cec7c228800d9ebae487d3b0e6fec87a99fbddecd1acd5c12b1a27dcd2",
+      "sizeBytes": 81854598,
+      "hashSource": "Official aidog-portable-windows.zip release asset v0.5.200 (GitHub API digest, matches user-supplied SHA-256 38ae54ce…). Portable zip with embedded Python + voice runtime.",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/AiDog-im/AiDog/releases/download/v0.5.200/aidog-portable-windows.zip",
+          "region": "global",
+          "operator": "GitHub",
+          "note": "Official release asset."
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/AiDog-im/AiDog/releases/download/v0.5.200/aidog-portable-windows.zip",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "Community accelerator for the same release asset."
+        }
+      ],
+      "install": {
+        "type": "script",
+        "args": [
+          "powershell",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-Command",
+          "$ErrorActionPreference='Stop'; try { & \"$env:USERPROFILE\\.aibox\\cache\\downloads\\8ca7d2ea8edb600c4e9125c9b237807ceecadb3c05a1275d33406ba9c83be18b.ps1\" -Version 0.5.200 -ZipPath \"$env:USERPROFILE\\.aibox\\cache\\downloads\\38ae54cec7c228800d9ebae487d3b0e6fec87a99fbddecd1acd5c12b1a27dcd2.zip\" -Sha256 38ae54cec7c228800d9ebae487d3b0e6fec87a99fbddecd1acd5c12b1a27dcd2; if ($LASTEXITCODE) { exit $LASTEXITCODE } } catch { Write-Error $_; exit 1 }"
+        ],
+        "notes": "Runs the official deploy/install.ps1 (hash-verified in AiBOX cache) against the already-downloaded portable zip with matching SHA-256. Installs per-user to %LOCALAPPDATA%\\Programs\\AiDog (no admin rights, no WSL2, no system Python/Node, no reboot), preserves state/profiles/data/secrets.env/web/settings.json on upgrade, creates Start Menu shortcut and self-checks the bundled console.",
+        "probe": {
+          "cmd": "powershell -NoProfile -Command \"$d=Join-Path $env:LOCALAPPDATA 'Programs\\AiDog'; $v=Join-Path $d 'VERSION'; if ((Test-Path (Join-Path $d 'runtime\\python.exe')) -and (Test-Path (Join-Path $d 'web\\server.py')) -and (Test-Path $v)) { (Get-Content -LiteralPath $v -Raw).Trim() } else { 'missing' }\"",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        },
+        "preservesData": true
+      }
+    },
+    {
+      "id": "aidog-mac-arm64",
+      "name": "AiDog portable (macOS Apple Silicon, bundled runtime)",
       "kind": "app",
       "version": "0.5.200",
       "platforms": [
         "macos"
       ],
-      "arch": "any",
-      "sha256": "65b0ef0cec1c94ef6bd8cea3178ecbb9bb09eec67a324a32b7c6dd775aab6394",
-      "sizeBytes": 7245668,
-      "hashSource": "GitHub source archive pinned to commit db678dd7ac5cddecb8c9b0666b2745a3eb0241ba (measured 2026-12-24 UTC by auto-bump CI); contentSha256 = sha256 of the decompressed tar bytes, so gzip re-packaging upstream cannot break installed copies.",
-      "hashMode": "content",
-      "contentSha256": "92feb2e9e069fb10163bad041eab8bb25f1d9f389c64e9c3e5cd4152608e3c7a",
-      "requires": {
-        "python": ">=3.10"
-      },
+      "arch": "arm64",
+      "configTarget": "~/Applications/AiDog/web/settings.json",
+      "dataPaths": [
+        "~/Applications/AiDog"
+      ],
+      "residualPaths": [
+        "~/Applications/AiDog"
+      ],
+      "sha256": "368f5362604c05e17cf39d1128f5d2083f4ab7f53ef8a512909eab83c0d68ed5",
+      "sizeBytes": 72552037,
+      "hashSource": "GitHub API release asset digest (v0.5.200, 2026-12-24); official portable macOS zip with embedded Python 3.12 runtime; arm64 asset verified locally by download/SHA-256 and Mach-O cputype check.",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/AiDog-im/AiDog/archive/db678dd7ac5cddecb8c9b0666b2745a3eb0241ba.tar.gz",
+          "url": "https://github.com/AiDog-im/AiDog/releases/download/v0.5.200/aidog-portable-macos.zip",
           "region": "global",
           "operator": "GitHub",
-          "note": "Official source archive pinned to a Git commit."
+          "note": "Official release asset."
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/AiDog-im/AiDog/archive/db678dd7ac5cddecb8c9b0666b2745a3eb0241ba.tar.gz",
+          "url": "https://gh-proxy.com/https://github.com/AiDog-im/AiDog/releases/download/v0.5.200/aidog-portable-macos.zip",
           "region": "cn",
           "operator": "gh-proxy.com",
-          "note": "Community accelerator for the same commit-pinned archive."
+          "note": "Community accelerator for the same release asset."
         }
       ],
       "install": {
@@ -109,15 +161,65 @@
         "args": [
           "sh",
           "-c",
-          "set -e; S=$(mktemp -d); tar -xzf \"$HOME/.aibox/cache/downloads/92feb2e9e069fb10163bad041eab8bb25f1d9f389c64e9c3e5cd4152608e3c7a.gz\" -C \"$S\"; mkdir -p \"$HOME/aidog\"; cp -a \"$S\"/AiDog-db678dd7ac5cddecb8c9b0666b2745a3eb0241ba/. \"$HOME/aidog/\"; rm -rf \"$S\"; bash \"$HOME/aidog/deploy/install.sh\" || { rc=$?; [ \"$rc\" -eq 2 ]; }"
+          "set -e; Z=\"$HOME/.aibox/cache/downloads/368f5362604c05e17cf39d1128f5d2083f4ab7f53ef8a512909eab83c0d68ed5.zip\"; D=\"$HOME/Applications/AiDog\"; P=\"$(dirname \"$D\")\"; mkdir -p \"$P\"; S=\"$(mktemp -d)\"; trap 'rm -rf \"$S\"' EXIT; /usr/bin/ditto -x -k \"$Z\" \"$S\"; R=\"$S/aidog-portable-macos\"; if [ ! -d \"$R\" ]; then R=\"$(find \"$S\" -maxdepth 2 -type f -name VERSION -exec dirname {} \\; | head -n 1)\"; fi; test -d \"$R\"; test -f \"$R/VERSION\"; test -f \"$R/web/server.py\"; test -f \"$R/runtime/bin/python3\"; [ \"$(tr -d ' \\r\\n' < \"$R/VERSION\")\" = \"0.5.200\" ]; if [ -d \"$D\" ]; then pkill -f \"$D/\" 2>/dev/null || true; for x in state profiles data; do if [ -d \"$D/$x\" ]; then mkdir -p \"$R/$x\"; cp -R \"$D/$x/.\" \"$R/$x/\" 2>/dev/null || true; fi; done; for x in secrets.env web/settings.json; do if [ -f \"$D/$x\" ]; then mkdir -p \"$R/$(dirname \"$x\")\"; cp \"$D/$x\" \"$R/$x\"; fi; done; for x in \"$D\"/*.local \"$D\"/deploy/*.local; do if [ -f \"$x\" ]; then rel=\"${x#$D/}\"; mkdir -p \"$R/$(dirname \"$rel\")\"; cp \"$x\" \"$R/$rel\"; fi; done; B=\"$P/.aidog-backup-$$\"; mv \"$D\" \"$B\"; if mv \"$R\" \"$D\"; then rm -rf \"$B\"; else mv \"$B\" \"$D\"; exit 1; fi; else mv \"$R\" \"$D\"; fi; chmod +x \"$D/Start AiDog.command\" \"$D/start-aidog.sh\" \"$D/runtime/bin/python3\" \"$D/runtime/bin/python3.12\" 2>/dev/null || true; \"$D/runtime/bin/python3\" \"$D/launch.py\" --check --no-browser"
         ],
-        "notes": "Unpack the cached, hash-verified source archive to ~/aidog and run the official installer (provision + boot + verify; idempotent, safe to re-run). Needs Python 3.10+ and tmux (brew install tmux) — installed manually beforehand, AiBOX never escalates. Upstream marks macOS as expected-but-untested.",
+        "notes": "Extracts the official portable macOS zip (embedded Python runtime) to ~/Applications/AiDog, preserves state/profiles/data/secrets.env/web/settings.json/*.local on upgrade, marks launchers executable and runs the bundled launch.py --check --no-browser health check. No admin rights, Homebrew, system Python or tmux needed.",
         "probe": {
-          "cmd": "cat ~/aidog/VERSION",
+          "cmd": "test -x \"$HOME/Applications/AiDog/runtime/bin/python3\" && cat \"$HOME/Applications/AiDog/VERSION\"",
           "expect": "\\d+\\.\\d+\\.\\d+"
+        },
+        "preservesData": true
+      }
+    },
+    {
+      "id": "aidog-mac-x64",
+      "name": "AiDog portable (macOS Intel, bundled runtime)",
+      "kind": "app",
+      "version": "0.5.200",
+      "platforms": [
+        "macos"
+      ],
+      "arch": "x64",
+      "configTarget": "~/Applications/AiDog/web/settings.json",
+      "dataPaths": [
+        "~/Applications/AiDog"
+      ],
+      "residualPaths": [
+        "~/Applications/AiDog"
+      ],
+      "sha256": "a708461d8514ed8640169c439eddb9f824c54299f417dba5e930c74782390a66",
+      "sizeBytes": 86786822,
+      "hashSource": "GitHub API release asset digest (v0.5.200, 2026-12-24); official portable macOS zip with embedded Python 3.12 runtime; arm64 asset verified locally by download/SHA-256 and Mach-O cputype check.",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/AiDog-im/AiDog/releases/download/v0.5.200/aidog-portable-macos-x64.zip",
+          "region": "global",
+          "operator": "GitHub",
+          "note": "Official release asset."
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/AiDog-im/AiDog/releases/download/v0.5.200/aidog-portable-macos-x64.zip",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "Community accelerator for the same release asset."
         }
-      },
-      "notes": " 退出码 2 表示“已安装但有待填配置（如 Bot token/allowlist）”——客户端包装器将其视为安装成功，后续由 probe（~/aidog/VERSION）判定安装完成。"
+      ],
+      "install": {
+        "type": "script",
+        "args": [
+          "sh",
+          "-c",
+          "set -e; Z=\"$HOME/.aibox/cache/downloads/a708461d8514ed8640169c439eddb9f824c54299f417dba5e930c74782390a66.zip\"; D=\"$HOME/Applications/AiDog\"; P=\"$(dirname \"$D\")\"; mkdir -p \"$P\"; S=\"$(mktemp -d)\"; trap 'rm -rf \"$S\"' EXIT; /usr/bin/ditto -x -k \"$Z\" \"$S\"; R=\"$S/aidog-portable-macos\"; if [ ! -d \"$R\" ]; then R=\"$(find \"$S\" -maxdepth 2 -type f -name VERSION -exec dirname {} \\; | head -n 1)\"; fi; test -d \"$R\"; test -f \"$R/VERSION\"; test -f \"$R/web/server.py\"; test -f \"$R/runtime/bin/python3\"; [ \"$(tr -d ' \\r\\n' < \"$R/VERSION\")\" = \"0.5.200\" ]; if [ -d \"$D\" ]; then pkill -f \"$D/\" 2>/dev/null || true; for x in state profiles data; do if [ -d \"$D/$x\" ]; then mkdir -p \"$R/$x\"; cp -R \"$D/$x/.\" \"$R/$x/\" 2>/dev/null || true; fi; done; for x in secrets.env web/settings.json; do if [ -f \"$D/$x\" ]; then mkdir -p \"$R/$(dirname \"$x\")\"; cp \"$D/$x\" \"$R/$x\"; fi; done; for x in \"$D\"/*.local \"$D\"/deploy/*.local; do if [ -f \"$x\" ]; then rel=\"${x#$D/}\"; mkdir -p \"$R/$(dirname \"$rel\")\"; cp \"$x\" \"$R/$rel\"; fi; done; B=\"$P/.aidog-backup-$$\"; mv \"$D\" \"$B\"; if mv \"$R\" \"$D\"; then rm -rf \"$B\"; else mv \"$B\" \"$D\"; exit 1; fi; else mv \"$R\" \"$D\"; fi; chmod +x \"$D/Start AiDog.command\" \"$D/start-aidog.sh\" \"$D/runtime/bin/python3\" \"$D/runtime/bin/python3.12\" 2>/dev/null || true; \"$D/runtime/bin/python3\" \"$D/launch.py\" --check --no-browser"
+        ],
+        "notes": "Extracts the official portable macOS zip (embedded Python runtime) to ~/Applications/AiDog, preserves state/profiles/data/secrets.env/web/settings.json/*.local on upgrade, marks launchers executable and runs the bundled launch.py --check --no-browser health check. No admin rights, Homebrew, system Python or tmux needed.",
+        "probe": {
+          "cmd": "test -x \"$HOME/Applications/AiDog/runtime/bin/python3\" && cat \"$HOME/Applications/AiDog/VERSION\"",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        },
+        "preservesData": true
+      }
     }
   ],
   "packageManagerOverrides": {},
@@ -131,20 +233,22 @@
   },
   "routePlans": {
     "direct-install": {
-      "label": "Official source install (commit-pinned archive)",
+      "label": "官方原生便携版安装（Windows 10/11 x64 + macOS 自带运行时）",
       "steps": [
+        "aidog-win-install-script",
         "aidog-win",
-        "aidog-mac"
+        "aidog-mac-x64"
       ],
-      "note": "Both platforms share the same commit-pinned archive. Windows runs inside WSL2."
+      "note": "Windows 使用官方 aidog-portable-windows.zip（内置 Python 与语音运行时）并由官方 install.ps1 安装到 %LOCALAPPDATA%\\Programs\\AiDog；macOS 使用官方 aidog-portable-macos(-x64).zip（内置 Python 3.12 运行时）解压到 ~/Applications/AiDog。两端均无需 WSL、系统 Python、Node、tmux 或管理员权限。"
     },
     "proxy-install": {
-      "label": "China-accelerated install (gh-proxy channel)",
+      "label": "China-accelerated install (gh-proxy)",
       "steps": [
+        "aidog-win-install-script",
         "aidog-win",
-        "aidog-mac"
+        "aidog-mac-x64"
       ],
-      "note": "Same package, download layer prefers the gh-proxy channel in the CN region and falls back to direct automatically."
+      "note": "同一组官方便携包与安装器脚本；CN 网络优先 gh-proxy 通道，失败自动回退直连。"
     }
   },
   "netConfig": {
@@ -171,10 +275,10 @@
   },
   "modelProviders": {
     "openrouter": {
-      "label": "OpenRouter（主推 TokensHubs；一个 key 通吃所有模型；支持 OpenAI 兼容协议）",
+      "label": "OpenRouter（OpenAI 兼容；一个 key 使用多家模型）",
       "authType": "api-key",
       "keyFormat": "^sk-or-v1-[A-Za-z0-9]{64}$",
-      "configTarget": "~/aidog/web/settings.json",
+      "configTarget": "~/AppData/Local/Programs/AiDog/web/settings.json",
       "configFormat": "json",
       "configWritable": false,
       "getKeyUrl": "https://openrouter.ai/keys",
@@ -194,9 +298,9 @@
       ]
     },
     "openai-compatible": {
-      "label": "任意 OpenAI 兼容端点（本地网关默认零配置；云端服务商填 base_url + MODEL_API_KEY）",
+      "label": "任意 OpenAI 兼容端点（可填 AiBOX 本地网关 http://127.0.0.1:19266/v1）",
       "authType": "api-key",
-      "configTarget": "~/aidog/web/settings.json",
+      "configTarget": "~/AppData/Local/Programs/AiDog/web/settings.json",
       "configFormat": "json",
       "configWritable": false,
       "getKeyUrl": "https://platform.openai.com/api-keys",
@@ -213,7 +317,7 @@
     "ollama": {
       "label": "Ollama 本地模型（完全免费离线；提醒需 8GB+ 内存与模型下载耗时）",
       "authType": "local",
-      "configTarget": "~/aidog/web/settings.json",
+      "configTarget": "~/AppData/Local/Programs/AiDog/web/settings.json",
       "configFormat": "json",
       "configWritable": false,
       "getKeyUrl": "https://ollama.com/download",
@@ -236,29 +340,37 @@
     "upgrade": {
       "type": "rerun-dag",
       "probe": {
-        "cmd": "wsl bash -lc \"cat ~/aidog/VERSION\"",
-        "expect": "\\d+\\.\\d+\\.\\d+"
+        "cmd": "curl -fsS http://127.0.0.1:19167/api/health",
+        "expect": "\"version\"\\s*:\\s*\"\\d+\\.\\d+\\.\\d+\""
       },
-      "notes": "Update check = local probe (installed VERSION) vs the upstream latest tag recorded by the daily probe (same data source). Official upgrade inside a git clone: `aidog update apply` (dirty-tree guard, ff-only, restart); archive installs upgrade by re-running the AiBOX install (merge-over) or re-cloning."
+      "notes": "升级 = 重新运行安装路线：Windows 官方 install.ps1 / macOS 解压脚本都会保留 state、profiles、data、secrets.env、web/settings.json 与 *.local。检查更新读取本机安装版本与控制台健康状态。",
+      "preservesData": true
     },
     "uninstall": {
-      "steps": [
-        "Stop the runtime: `bash ~/aidog/deploy/boot_services.sh stop` (inside WSL on Windows)",
-        "Delete the install directory ~/aidog — machine-local state (secrets.env, web/settings.json, deploy/*.local, data/) lives beside the code",
-        "Remove the CLI wrapper at ~/.local/bin/aidog",
-        "Optionally remove tmux inside WSL if you installed it only for AiDog (needs admin, done manually)"
-      ],
+      "stepsByPlatform": {
+        "windows": [
+          "退出 AiDog 控制台或从开始菜单移除快捷方式（如正在运行）",
+          "先备份 %LOCALAPPDATA%\\Programs\\AiDog\\secrets.env 与 data/、profiles/（如需要）",
+          "删除整个目录 %LOCALAPPDATA%\\Programs\\AiDog",
+          "删除开始菜单快捷方式 %APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\AiDog.lnk"
+        ],
+        "macos": [
+          "关闭 AiDog 控制台（Start AiDog.command 窗口或进程）",
+          "先备份 ~/Applications/AiDog/secrets.env 与 data/、profiles/（如需要）",
+          "删除整个目录 ~/Applications/AiDog"
+        ]
+      },
       "residualPaths": [
-        "~/aidog",
-        "~/.local/bin/aidog"
+        "~/AppData/Local/Programs/AiDog",
+        "~/Applications/AiDog"
       ],
-      "notes": "Upstream design: removing the directory removes everything (docs/installation.md §Uninstall). No system services outside the checkout; the watchdog/tmux sessions must be stopped first."
+      "notes": "便携目录即全部数据：删除安装目录会同时移除密钥、记忆与配置；需要保留请先备份 secrets.env、data/、profiles/ 与 web/settings.json。"
     },
     "dataPaths": [
-      "~/aidog"
+      "~/AppData/Local/Programs/AiDog"
     ],
     "risk": {
-      "onUninstall": "密钥（secrets.env）、聊天会话记忆与控制台配置全都存在安装目录 ~/aidog 里，删除后全部消失——请先备份 secrets.env 和 data/ / Your credentials (secrets.env), chat memory and console settings all live in ~/aidog — deleting it wipes them; back up secrets.env and data/ first.",
+      "onUninstall": "密钥（secrets.env）、聊天会话记忆、状态与控制台配置全部位于安装目录内，删除后全部消失——请先备份 secrets.env、data/、profiles/ 与 web/settings.json。",
       "backupFirst": true
     }
   },

@@ -78,7 +78,7 @@
         ],
         "notes": "This is an Inno Setup installer, not NSIS (assets/windows/concat.iss in the repo), so the silent switches are Inno's own: /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-. The .iss sets PrivilegesRequired=lowest with DefaultDirName={autopf}\\Concat, which resolves to %LOCALAPPDATA%\\Programs\\Concat for a non-admin install (per-user, no UAC); the binary is concat.exe ([Icons] concat.exe). Start-Process -Wait -PassThru is used because PowerShell does not wait for a GUI-subsystem child started with '&'.",
         "probe": {
-          "cmd": "powershell -NoProfile -Command Test-Path '%LOCALAPPDATA%\\Programs\\Concat\\concat.exe'",
+          "cmd": "powershell -NoProfile -Command \"Test-Path $env:LOCALAPPDATA\\Programs\\Concat\\concat.exe\"",
           "expect": "True"
         }
       },
@@ -284,7 +284,7 @@
     "upgrade": {
       "type": "rerun-dag",
       "probe": {
-        "cmd": "powershell -NoProfile -Command Test-Path '%LOCALAPPDATA%\\Programs\\Concat\\concat.exe'",
+        "cmd": "powershell -NoProfile -Command \"Test-Path $env:LOCALAPPDATA\\Programs\\Concat\\concat.exe\"",
         "expect": "True"
       },
       "notes": "Check = local version against the tag the daily probe records; upgrade = run the newer installer over the existing install (Inno keeps one AppId for the life of the product, so an install over an older one is an upgrade, not a second copy). Projects, settings and downloaded models survive. This shared probe mirrors the Windows form; per-platform verification uses each package's install.probe."

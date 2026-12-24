@@ -33,11 +33,11 @@
       "name": "AiDog",
       "category": "agent",
       "tagline": {
-        "zh-CN": "本地运行的个人 AI 伙伴：接 Telegram、飞书、钉钉，网页控制台自己管",
-        "en": "Self-hosted personal AI companion — talks to you on Telegram, Feishu and DingTalk, managed from a local web console"
+        "zh-CN": "本地运行的私人 AI 伙伴：自带技能、定时任务与记忆，可接入 Telegram、飞书、钉钉",
+        "en": "A private AI companion that runs on your computer — skills, scheduled tasks and memory, with Telegram, Feishu and DingTalk channels"
       },
       "icon": "icons/aidog.png",
-      "difficulty": 2,
+      "difficulty": 1,
       "popularity": 1,
       "platforms": [
         "windows",
@@ -50,11 +50,11 @@
         "ollama"
       ],
       "keyProviders": [
-        "TokensHubs",
+        "openai-compatible",
         "openrouter",
-        "openai-compatible"
+        "ollama"
       ],
-      "updatedAt": "2026-12-03T11:04:00Z"
+      "updatedAt": "2026-12-24T14:17:25Z"
     },
     {
       "id": "openclaw",

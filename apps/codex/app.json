@@ -68,11 +68,11 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "$ErrorActionPreference='Stop'; try { $d=\"$env:LOCALAPPDATA\\Programs\\Codex\"; New-Item -ItemType Directory -Force -Path $d | Out-Null; Copy-Item \"$env:USERPROFILE\\.aibox\\cache\\downloads\\ce1945eb440b5481ed1233ebaf32b7056ee7e4e452fa62ffe1cbfb26103cdee0.exe\" \"$d\\codex.exe\" -Force; if ($LASTEXITCODE) { exit $LASTEXITCODE } } catch { Write-Error $_; exit 1 }"
+          "$ErrorActionPreference='Stop'; try { $d=\"$env:LOCALAPPDATA\\Programs\\Codex\"; New-Item -ItemType Directory -Force -Path $d | Out-Null; Copy-Item \"$env:USERPROFILE\\.aibox\\cache\\downloads\\1ced3037c27ab68bd7e53e7ef5801293fea743ec7474b6318d2788c8d0bbf9a2.exe\" \"$d\\codex.exe\" -Force; if ($LASTEXITCODE) { exit $LASTEXITCODE } } catch { Write-Error $_; exit 1 }"
         ],
         "notes": "Copies the hash-verified binary into the user directory (same pattern as llamafile). No admin, no PATH mutation; launch from any terminal at %LOCALAPPDATA%\\Programs\\Codex\\codex.exe.",
         "probe": {
-          "cmd": "powershell -NoProfile -Command \"& \\\"$env:LOCALAPPDATA\\Programs\\Codex\\codex.exe\\\" --version\"",
+          "cmd": "powershell -NoProfile -Command \"& (Join-Path $env:LOCALAPPDATA 'Programs\\Codex\\codex.exe') --version\"",
           "expect": "[cC]odex"
         }
       }

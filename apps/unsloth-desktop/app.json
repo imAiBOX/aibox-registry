@@ -73,8 +73,8 @@
         ],
         "notes": "Tauri v2 NSIS with installMode currentUser (studio/src-tauri/tauri.conf.json) → per-user install, no UAC; /S is the NSIS/Tauri silent switch. Upstream replaces Tauri's default template (studio/src-tauri/windows/installer.nsi), and that template installs into %LOCALAPPDATA%\\Unsloth Studio (Desktop) (INSTALLIDENTITY, not PRODUCTNAME) with the Cargo binary unsloth-studio.exe. Because the directory and binary name come from a custom template rather than Tauri defaults, the probe accepts either evidence of the install (the uninstall registry key defined by that template, or an .exe inside the same folder) instead of pinning one path — and neither form has been measured on a real Windows machine yet.",
         "probe": {
-          "cmd": "powershell -NoProfile -Command \"$k='HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Unsloth Studio (Desktop)'; $d=Join-Path $env:LOCALAPPDATA 'Unsloth Studio (Desktop)'; if ((Test-Path $k) -or (Test-Path (Join-Path $d '*.exe'))) {'installed'} else {'missing'}\"",
-          "expect": "installed"
+          "cmd": "powershell -NoProfile -Command \"$k='HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Unsloth Studio (Desktop)'; $d=Join-Path $env:LOCALAPPDATA 'Unsloth Studio (Desktop)'; if (Test-Path $k) { (Get-ItemProperty $k).DisplayVersion } elseif (Test-Path $d) { (Get-ChildItem $d -Filter *.exe | Select-Object -First 1).VersionInfo.FileVersion } else { 'missing' }\"",
+          "expect": "\\d+\\.\\d+\\.\\d+"
         }
       }
     },
@@ -215,8 +215,8 @@
     "upgrade": {
       "type": "rerun-dag",
       "probe": {
-        "cmd": "powershell -NoProfile -Command \"$k='HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Unsloth Studio (Desktop)'; $d=Join-Path $env:LOCALAPPDATA 'Unsloth Studio (Desktop)'; if ((Test-Path $k) -or (Test-Path (Join-Path $d '*.exe'))) {'installed'} else {'missing'}\"",
-        "expect": "installed"
+        "cmd": "powershell -NoProfile -Command \"$k='HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Unsloth Studio (Desktop)'; $d=Join-Path $env:LOCALAPPDATA 'Unsloth Studio (Desktop)'; if (Test-Path $k) { (Get-ItemProperty $k).DisplayVersion } elseif (Test-Path $d) { (Get-ChildItem $d -Filter *.exe | Select-Object -First 1).VersionInfo.FileVersion } else { 'missing' }\"",
+        "expect": "\\d+\\.\\d+\\.\\d+"
       },
       "notes": "Install the newer build over the old one (NSIS currentUser target, no admin); downloaded runtime and models stay. This single probe mirrors the Windows form — macOS uses defaults read \"/Applications/Unsloth.app/Contents/Info.plist\" CFBundleShortVersionString. The app also carries its own updater against the same GitHub release feed."
     },

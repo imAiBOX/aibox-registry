@@ -233,7 +233,8 @@
       "label": "Official direct install (GitHub Releases)",
       "steps": [
         "anyllm-win-x64",
-        "anyllm-mac-arm64"
+        "anyllm-mac-arm64",
+        "anyllm-mac-x64"
       ],
       "note": "Installer route: Windows runs the official NSIS silent mode (/S, current user), macOS mounts the dmg and copies AnythingLLM.app; steps contain both platform packages and are filtered by machine arch (arm64 machines pick the -Arm64/-Silicon variants)."
     },
@@ -241,7 +242,8 @@
       "label": "CN accelerated install (ghfast/gh-proxy channels)",
       "steps": [
         "anyllm-win-x64",
-        "anyllm-mac-arm64"
+        "anyllm-mac-arm64",
+        "anyllm-mac-x64"
       ],
       "note": "Same packages; the download layer prefers proxy channels in CN and falls back to direct automatically."
     }

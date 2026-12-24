@@ -345,8 +345,8 @@
     "upgrade": {
       "type": "rerun-dag",
       "probe": {
-        "cmd": "\"%LOCALAPPDATA%\\Programs\\Chatbox\\Chatbox.exe\" --version",
-        "expect": "(\\d+\\.\\d+\\.\\d+)"
+        "cmd": "powershell -NoProfile -Command (Get-Item '%LOCALAPPDATA%\\Programs\\Chatbox\\Chatbox.exe').VersionInfo.ProductVersion -replace '\\.\\d+$',''",
+        "expect": "\\d+\\.\\d+\\.\\d+"
       },
       "notes": "检查更新 = 本地 probe 版本 vs 探活 CI 记录的上游 latest（同一数据源）；升级 = 按路线重跑下载与静默安装（覆盖安装）。"
     },

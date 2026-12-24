@@ -73,7 +73,7 @@
         ],
         "notes": "Tauri NSIS build (tauri.conf.json: productName Handy) with the default current-user install mode → %LOCALAPPDATA%\\Handy, no admin, no UAC. /S is NSIS's silent switch.",
         "probe": {
-          "cmd": "powershell -NoProfile -Command Test-Path '%LOCALAPPDATA%\\Handy\\Handy.exe'",
+          "cmd": "powershell -NoProfile -Command \"Test-Path $env:LOCALAPPDATA\\Handy\\Handy.exe\"",
           "expect": "True"
         }
       },
@@ -281,7 +281,7 @@
     "upgrade": {
       "type": "rerun-dag",
       "probe": {
-        "cmd": "powershell -NoProfile -Command Test-Path '%LOCALAPPDATA%\\Handy\\Handy.exe'",
+        "cmd": "powershell -NoProfile -Command \"Test-Path $env:LOCALAPPDATA\\Handy\\Handy.exe\"",
         "expect": "True"
       },
       "notes": "Check = local version against the tag the daily probe records; upgrade = run the newer installer over the existing one (NSIS on Windows, dmg copy on macOS), downloaded models and transcripts survive. This shared probe mirrors the Windows form; per-platform verification uses each package's install.probe. Handy also ships its own Tauri updater, which is independent of this route."

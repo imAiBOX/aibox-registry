@@ -73,7 +73,7 @@
         ],
         "notes": "Tauri NSIS build with the default current-user install mode → %LOCALAPPDATA%\\meetily (productName is lowercase 'meetily' in tauri.conf.json), no admin, no UAC. /S is NSIS's silent switch.",
         "probe": {
-          "cmd": "powershell -NoProfile -Command Test-Path '%LOCALAPPDATA%\\meetily\\meetily.exe'",
+          "cmd": "powershell -NoProfile -Command \"Test-Path $env:LOCALAPPDATA\\meetily\\meetily.exe\"",
           "expect": "True"
         }
       },
@@ -246,7 +246,7 @@
     "upgrade": {
       "type": "rerun-dag",
       "probe": {
-        "cmd": "powershell -NoProfile -Command Test-Path '%LOCALAPPDATA%\\meetily\\meetily.exe'",
+        "cmd": "powershell -NoProfile -Command \"Test-Path $env:LOCALAPPDATA\\meetily\\meetily.exe\"",
         "expect": "True"
       },
       "notes": "Check = local version against the tag the daily probe records; upgrade = run the newer installer over the existing one (NSIS on Windows, dmg copy on macOS); meetings, transcripts and settings survive. This shared probe mirrors the Windows form; per-platform verification uses each package's install.probe."

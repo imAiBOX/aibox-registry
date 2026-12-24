@@ -83,7 +83,7 @@
         ],
         "notes": "electron-builder NSIS with oneClick true / perMachine false (launcher/electron-builder.yml) → per-user install under %LOCALAPPDATA%\\Programs\\LocalAI Launcher, no UAC; the executable keeps the upstream name local-ai-launcher.exe (the manifest deliberately never reuses 'local-ai', which is the server binary). /S is the electron-builder NSIS silent flag. Upstream notes the Windows launcher as experimental, and the probe path is derived from electron-builder's install directory rule (productName carries a space) rather than measured on a real Windows machine yet.",
         "probe": {
-          "cmd": "powershell -NoProfile -Command \"Test-Path \\\"$env:LOCALAPPDATA\\Programs\\LocalAI Launcher\\local-ai-launcher.exe\\\"\"",
+          "cmd": "powershell -NoProfile -Command \"Test-Path $env:LOCALAPPDATA\\Programs\\LocalAI Launcher\\local-ai-launcher.exe\"",
           "expect": "True"
         }
       }
@@ -243,7 +243,7 @@
     "upgrade": {
       "type": "rerun-dag",
       "probe": {
-        "cmd": "powershell -NoProfile -Command \"Test-Path \\\"$env:LOCALAPPDATA\\Programs\\LocalAI Launcher\\local-ai-launcher.exe\\\"\"",
+        "cmd": "powershell -NoProfile -Command \"Test-Path $env:LOCALAPPDATA\\Programs\\LocalAI Launcher\\local-ai-launcher.exe\"",
         "expect": "True"
       },
       "notes": "Install the new launcher over the old one; downloaded models and launcher.json stay in place (the NSIS uninstaller is configured with deleteAppDataOnUninstall false). This single probe mirrors the Windows form — macOS uses defaults read \"/Applications/LocalAI.app/Contents/Info.plist\" CFBundleShortVersionString. The launcher can also update itself through electron-updater."
