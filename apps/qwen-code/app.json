@@ -2,17 +2,17 @@
   "id": "qwen-code",
   "name": "Qwen Code",
   "category": "coding",
-  "version": "0.31.1",
+  "version": "sdk-typescript-v0.1.61",
   "description": {
     "zh-CN": "通义千问团队开源的终端 AI 编程代理：兼容 Qwen 模型与 OpenAI 兼容接口，支持代码读写、命令执行和长上下文任务；登录通义千问账号或填写模型 API Key 即可使用。",
     "en": "Open-source terminal coding agent from the Qwen team: works with Qwen models and OpenAI-compatible endpoints for code edits, command execution and long-context tasks; sign in with a Qwen account or add a model API key."
   },
-  "updatedAt": "2026-12-24T16:29:05Z",
+  "updatedAt": "2026-12-24T23:23:11Z",
   "upstream": {
     "github": [
       {
         "repo": "QwenLM/qwen-code",
-        "tag": "v0.31.1"
+        "tag": "sdk-typescript-v0.1.61"
       }
     ]
   },
