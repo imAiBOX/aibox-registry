@@ -18,35 +18,37 @@ function app(name) {
 
 for (const name of ['fooocus', 'stable-diffusion-webui']) {
   const a = app(name);
-  const pkg = a.packages.find((p) => p.install?.type === 'script' && p.install.args.join(' ').includes('bash'));
-  const script = pkg.install.args.join(' ');
+  const pkgs = a.packages.filter((p) => p.install?.type === 'script' && p.install.args.join(' ').includes('tar -xzf'));
+  assert.equal(pkgs.length, 2, `${name} must ship separate Windows/macOS script packages`);
 
-  test(`${name}: install 脚本解包内容寻址缓存 tarball，不 git clone`, () => {
-    const expected = expectedCacheName(pkg);
-    assert.ok(expected, 'channels + sha256 必须能算出缓存名');
-    assert.ok(
-      script.includes(`cache/downloads/${expected}`),
-      `脚本必须引用缓存名 ${expected}（下载步已 sha 校验）`,
-    );
-    assert.ok(!script.includes('git clone'), '不许 git clone（github 直连/代理 git 协议均不可靠）');
-    assert.ok(script.includes('tar -xzf'), '解包缓存 tarball');
-    assert.ok(script.includes('--strip-components=1'), '顶层目录 <repo>-<tag>/ 要剥掉');
-  });
+  for (const pkg of pkgs) {
+    const script = pkg.install.args.join(' ');
 
-  test(`${name}: probe 不依赖 .git（tarball 树无 .git 也能出版本）`, () => {
-    const { cmd, expect } = pkg.install.probe;
-    assert.ok(!/\bgit\b/.test(cmd), `probe 不许调 git: ${cmd}`);
-    assert.doesNotThrow(() => new RegExp(expect), 'expect 必须能编译');
-    // expect 不能写死当前版本（auto-bump 只改 sha 不改 expect，写死必失谐）
-    const current = String(pkg.version).replace(/\./g, '\\.');
-    assert.ok(!expect.includes(current), `expect 不许钉死当前版本 ${pkg.version}`);
-  });
+    test(`${name}/${pkg.id}: install 脚本解包内容寻址缓存 tarball，不 git clone`, () => {
+      const expected = expectedCacheName(pkg);
+      assert.ok(expected, 'channels + sha256 必须能算出缓存名');
+      assert.ok(
+        script.includes(`cache/downloads/${expected}`) || script.includes(`cache\\downloads\\${expected}`),
+        `脚本必须引用缓存名 ${expected}（下载步已 sha 校验）`,
+      );
+      assert.ok(!script.includes('git clone'), '不许 git clone（github 直连/代理 git 协议均不可靠）');
+      assert.ok(script.includes('tar -xzf'), '解包缓存 tarball');
+      assert.match(script, /--strip-components[= ]1/, '顶层目录 <repo>-<tag>/ 要剥掉');
+    });
+
+    test(`${name}/${pkg.id}: probe 不依赖 .git（tarball 树无 .git 也能出版本）`, () => {
+      const { cmd, expect } = pkg.install.probe;
+      assert.ok(!/\bgit\b/.test(cmd), `probe 不许调 git: ${cmd}`);
+      assert.doesNotThrow(() => new RegExp(expect), 'expect 必须能编译');
+      const current = String(pkg.version).replace(/\./g, '\\.');
+      assert.ok(!expect.includes(current), `expect 不许钉死当前版本 ${pkg.version}`);
+    });
+  }
 }
 
-test('stable-diffusion-webui: upgrade probe 与 install probe 同源（都不依赖 .git）', () => {
+test('stable-diffusion-webui: upgrade probe 不依赖 .git 且 expect 可编译', () => {
   const a = app('stable-diffusion-webui');
-  const install = a.packages[0].install.probe;
   const upgrade = a.maintenance.upgrade.probe;
-  assert.equal(upgrade.cmd, install.cmd, '升级 probe 必须与 install probe 同一条命令');
   assert.ok(!/\bgit\b/.test(upgrade.cmd), 'upgrade probe 不许调 git');
+  assert.doesNotThrow(() => new RegExp(upgrade.expect));
 });

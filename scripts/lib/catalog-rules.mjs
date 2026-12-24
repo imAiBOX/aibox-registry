@@ -183,8 +183,10 @@ export function checkCatalogAndRuntime(app, label, fail) {
   }
   for (const [platform, info] of Object.entries(platforms)) {
     if (!info || typeof info !== 'object') continue;
-    if (info.tier === 'green' && blockers.length > 0) {
-      fail(`${label}: catalog.platforms.${platform}.tier=green cannot declare external blocker(s) ${blockers.join(', ')} (V6.4)`);
+    const platExternal = Array.isArray(info.requiresExternal) ? info.requiresExternal : external;
+    const platBlockers = platExternal.filter((e) => GREEN_BLOCKERS.includes(e));
+    if (info.tier === 'green' && platBlockers.length > 0) {
+      fail(`${label}: catalog.platforms.${platform}.tier=green cannot declare external blocker(s) ${platBlockers.join(', ')} (V6.4)`);
     }
   }
 

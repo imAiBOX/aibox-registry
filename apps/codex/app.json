@@ -311,5 +311,32 @@
   "icon": "icons/codex.png",
   "dataPaths": [
     "~/.codex"
-  ]
+  ],
+  "catalog": {
+    "kind": "cli",
+    "tier": "green",
+    "requiresExternal": [],
+    "firstRun": {
+      "networkRequired": true,
+      "downloadHint": "Sign in with ChatGPT or configure an API key after installation.",
+      "credentials": "required"
+    },
+    "platforms": {
+      "windows": {
+        "tier": "green",
+        "arch": [
+          "x64"
+        ],
+        "blockers": []
+      },
+      "macos": {
+        "tier": "green",
+        "arch": [
+          "x64",
+          "arm64"
+        ],
+        "blockers": []
+      }
+    }
+  }
 }

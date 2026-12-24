@@ -377,5 +377,32 @@
     "~/AppData/Roaming/Goose",
     "~/.config/goose",
     "~/Library/Application Support/Goose"
-  ]
+  ],
+  "catalog": {
+    "kind": "app",
+    "tier": "green",
+    "requiresExternal": [],
+    "firstRun": {
+      "networkRequired": false,
+      "downloadHint": "Configure a model provider key or local model after installation.",
+      "credentials": "required"
+    },
+    "platforms": {
+      "windows": {
+        "tier": "green",
+        "arch": [
+          "x64"
+        ],
+        "blockers": []
+      },
+      "macos": {
+        "tier": "green",
+        "arch": [
+          "x64",
+          "arm64"
+        ],
+        "blockers": []
+      }
+    }
+  }
 }

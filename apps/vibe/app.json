@@ -346,5 +346,33 @@
     "zh-CN": "离线音视频转文字：拖进去就转，字幕/纪要一步出，数据不出本机",
     "en": "Offline audio-to-text: drop a file, get a transcript or subtitles — nothing leaves your machine"
   },
-  "icon": "icons/vibe.png"
+  "icon": "icons/vibe.png",
+  "catalog": {
+    "kind": "app",
+    "tier": "green",
+    "requiresExternal": [],
+    "firstRun": {
+      "networkRequired": false,
+      "downloadHint": "",
+      "credentials": "optional"
+    },
+    "platforms": {
+      "windows": {
+        "tier": "green",
+        "arch": [
+          "x64",
+          "arm64"
+        ],
+        "blockers": []
+      },
+      "macos": {
+        "tier": "green",
+        "arch": [
+          "x64",
+          "arm64"
+        ],
+        "blockers": []
+      }
+    }
+  }
 }

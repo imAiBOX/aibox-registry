@@ -95,7 +95,7 @@
         "args": [
           "sh",
           "-c",
-          "set -e; R=\"$HOME/.aibox/apps/aider\"; V=\"$R/venv\"; if [ ! -x \"$V/bin/python\" ]; then mkdir -p \"$R\"; \"$AIBOX_PYTHON\" -m venv \"$V\"; fi; \"$V/bin/python\" -m pip install --disable-pip-version-check --retries 3 --timeout 60 -q \"$HOME/.aibox/cache/downloads/64f6a0c66c9f4633ad9f479bca3e64ebcba02b9da03c6b604b74a44736b2416e.whl\""
+          "set -e; R=\"$HOME/.aibox/apps/aider\"; V=\"$R/venv\"; if [ ! -x \"$V/bin/python\" ]; then mkdir -p \"$R\"; \"$AIBOX_PYTHON\" -m venv \"$V\"; fi; T=\"$(mktemp -d)/aider_chat-0.86.2-py3-none-any.whl\"; cp \"$HOME/.aibox/cache/downloads/64f6a0c66c9f4633ad9f479bca3e64ebcba02b9da03c6b604b74a44736b2416e.whl\" \"$T\"; \"$V/bin/python\" -m pip install --disable-pip-version-check --retries 3 --timeout 60 -q \"$T\""
         ],
         "notes": "Same layout: managed Python 3.12 creates ~/.aibox/apps/aider/venv and pip-installs the hash-verified wheel (zero admin, system Python untouched). Set PIP_INDEX_URL for a CN mirror if PyPI is slow.",
         "probe": {

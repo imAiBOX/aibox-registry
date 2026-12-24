@@ -410,5 +410,33 @@
   "icon": "icons/moneyprinterturbo.png",
   "dataPaths": [
     "~/AppData/Local/MoneyPrinterTurbo"
-  ]
+  ],
+  "catalog": {
+    "kind": "app",
+    "tier": "green",
+    "requiresExternal": [],
+    "firstRun": {
+      "networkRequired": false,
+      "downloadHint": "",
+      "credentials": "optional"
+    },
+    "platforms": {
+      "windows": {
+        "tier": "green",
+        "arch": [
+          "x64"
+        ],
+        "blockers": []
+      },
+      "macos": {
+        "tier": "green",
+        "arch": [
+          "arm64"
+        ],
+        "blockers": [
+          "Intel (x64) macOS unsupported — upstream ships arm64 only"
+        ]
+      }
+    }
+  }
 }

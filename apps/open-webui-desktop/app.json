@@ -343,5 +343,36 @@
   },
   "dataPaths": [
     "~/AppData/Roaming/open-webui"
-  ]
+  ],
+  "catalog": {
+    "kind": "app",
+    "tier": "green",
+    "requiresExternal": [],
+    "firstRun": {
+      "networkRequired": true,
+      "downloadHint": "First launch downloads its backend (hundreds of MB to GB); models come from Ollama or a cloud API.",
+      "credentials": "optional"
+    },
+    "platforms": {
+      "windows": {
+        "tier": "green",
+        "arch": [
+          "x64"
+        ],
+        "blockers": [
+          "First launch requires network access to download the backend"
+        ]
+      },
+      "macos": {
+        "tier": "green",
+        "arch": [
+          "x64",
+          "arm64"
+        ],
+        "blockers": [
+          "First launch requires network access to download the backend"
+        ]
+      }
+    }
+  }
 }

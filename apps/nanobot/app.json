@@ -123,7 +123,7 @@
         "args": [
           "sh",
           "-c",
-          "set -e; V=\"$HOME/.nanobot/venv\"; if [ ! -x \"$V/bin/python\" ]; then mkdir -p \"$(dirname \"$V\")\"; \"$AIBOX_PYTHON\" -m venv \"$V\"; fi; \"$V/bin/python\" -m pip install --disable-pip-version-check --retries 3 --timeout 60 -q \"$HOME/.aibox/cache/downloads/b76cfd88f9a3119a12cd25d8f45bf09092afe3a7d42ecf452a70dc278e82eee0.whl\""
+          "set -e; V=\"$HOME/.nanobot/venv\"; if [ ! -x \"$V/bin/python\" ]; then mkdir -p \"$(dirname \"$V\")\"; \"$AIBOX_PYTHON\" -m venv \"$V\"; fi; T=\"$(mktemp -d)/nanobot_ai-0.5.1-py3-none-macosx_13_0_arm64.whl\"; cp \"$HOME/.aibox/cache/downloads/b76cfd88f9a3119a12cd25d8f45bf09092afe3a7d42ecf452a70dc278e82eee0.whl\" \"$T\"; \"$V/bin/python\" -m pip install --disable-pip-version-check --retries 3 --timeout 60 -q \"$T\""
         ],
         "notes": "Uses the managed Python 3.12 runtime to create ~/.nanobot/venv and install the hash-verified wheel there (zero admin, system Python untouched).",
         "probe": {
@@ -175,7 +175,7 @@
         "args": [
           "sh",
           "-c",
-          "set -e; V=\"$HOME/.nanobot/venv\"; if [ ! -x \"$V/bin/python\" ]; then mkdir -p \"$(dirname \"$V\")\"; \"$AIBOX_PYTHON\" -m venv \"$V\"; fi; \"$V/bin/python\" -m pip install --disable-pip-version-check --retries 3 --timeout 60 -q \"$HOME/.aibox/cache/downloads/c0ed8d93ee3e8165e1f955e1847ba97308f0f46752002b0bd972d40fe252eac6.whl\""
+          "set -e; V=\"$HOME/.nanobot/venv\"; if [ ! -x \"$V/bin/python\" ]; then mkdir -p \"$(dirname \"$V\")\"; \"$AIBOX_PYTHON\" -m venv \"$V\"; fi; T=\"$(mktemp -d)/nanobot_ai-0.5.1-py3-none-macosx_13_0_x86_64.whl\"; cp \"$HOME/.aibox/cache/downloads/c0ed8d93ee3e8165e1f955e1847ba97308f0f46752002b0bd972d40fe252eac6.whl\" \"$T\"; \"$V/bin/python\" -m pip install --disable-pip-version-check --retries 3 --timeout 60 -q \"$T\""
         ],
         "notes": "Uses the managed Python 3.12 runtime to create ~/.nanobot/venv and install the hash-verified wheel there (zero admin, system Python untouched).",
         "probe": {

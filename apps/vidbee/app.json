@@ -331,5 +331,32 @@
   },
   "dataPaths": [
     "~/AppData/Roaming/vidbee"
-  ]
+  ],
+  "catalog": {
+    "kind": "app",
+    "tier": "green",
+    "requiresExternal": [],
+    "firstRun": {
+      "networkRequired": false,
+      "downloadHint": "",
+      "credentials": "optional"
+    },
+    "platforms": {
+      "windows": {
+        "tier": "green",
+        "arch": [
+          "x64"
+        ],
+        "blockers": []
+      },
+      "macos": {
+        "tier": "green",
+        "arch": [
+          "x64",
+          "arm64"
+        ],
+        "blockers": []
+      }
+    }
+  }
 }

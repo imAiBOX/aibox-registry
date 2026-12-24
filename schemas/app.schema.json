@@ -647,6 +647,25 @@
             "type": "string",
             "minLength": 1
           }
+        },
+        "requiresExternal": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "vscode",
+              "admin",
+              "gpu",
+              "cuda",
+              "wsl2",
+              "xcode-clt",
+              "login-account",
+              "docker",
+              "none"
+            ]
+          },
+          "description": "Optional per-platform override of catalog.requiresExternal (e.g. a Windows-only admin installer in an otherwise green app)."
         }
       }
     }

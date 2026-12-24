@@ -108,13 +108,167 @@
         "args": [
           "sh",
           "-c",
-          "set -e; S=$(mktemp -d); tar -xzf \"$HOME/.aibox/cache/downloads/814cf18c717833cb7bb826fd9fab4f8e5e562681ba57baaf46c2a3d8f0db067c.gz\" -C \"$S\"; NEW=\"$S/ComfyUI-0.49.0\"; DEST=\"$HOME/ComfyUI\"; if [ -d \"$DEST\" ]; then mkdir -p \"$HOME/.aibox/tmp\"; OLD=\"$HOME/.aibox/tmp/comfyui-old-$(date +%s)\"; mv \"$DEST\" \"$OLD\"; mv \"$NEW\" \"$DEST\"; for k in models output input user custom_nodes extra_model_paths.yaml; do if [ -e \"$OLD/$k\" ]; then if [ -e \"$DEST/$k\" ]; then rm -rf \"$DEST/$k\"; fi; mv \"$OLD/$k\" \"$DEST/$k\"; fi; done; rm -rf \"$OLD\"; else mv \"$NEW\" \"$DEST\"; fi; rm -rf \"$S\"; cd \"$DEST\"; python3 -m venv .venv; .venv/bin/pip install -r requirements.txt"
+          "set -e; S=$(mktemp -d); tar -xzf \"$HOME/.aibox/cache/downloads/814cf18c717833cb7bb826fd9fab4f8e5e562681ba57baaf46c2a3d8f0db067c.gz\" -C \"$S\"; NEW=\"$S/ComfyUI-0.49.0\"; DEST=\"$HOME/ComfyUI\"; if [ -d \"$DEST\" ]; then mkdir -p \"$HOME/.aibox/tmp\"; OLD=\"$HOME/.aibox/tmp/comfyui-old-$(date +%s)\"; mv \"$DEST\" \"$OLD\"; mv \"$NEW\" \"$DEST\"; for k in models output input user custom_nodes extra_model_paths.yaml; do if [ -e \"$OLD/$k\" ]; then if [ -e \"$DEST/$k\" ]; then rm -rf \"$DEST/$k\"; fi; mv \"$OLD/$k\" \"$DEST/$k\"; fi; done; rm -rf \"$OLD\"; else mv \"$NEW\" \"$DEST\"; fi; rm -rf \"$S\"; cd \"$DEST\"; if [ ! -x \"$DEST/.venv/bin/python\" ]; then \"$AIBOX_PYTHON\" -m venv \"$DEST/.venv\"; fi; \"$DEST/.venv/bin/python\" -m pip install --disable-pip-version-check --retries 3 --timeout 120 -r requirements.txt"
         ],
-        "notes": "Unpacks the hash-verified source archive to ~/ComfyUI (official manual-install layout), creates a venv inside it and installs requirements — everything under the user home, zero admin. UPGRADE-SAFE: on an existing install the old tree is first renamed into ~/.aibox/tmp/comfyui-old-<ts>, the new tree is unpacked in its place, then models/ output/ input/ user/ custom_nodes/ extra_model_paths.yaml are moved back in and only then is the old tree deleted — a failure at any step leaves the old tree on disk, so multi-GB models are never at risk and no backup copy is needed (see maintenance.upgrade.preservesData). Prerequisites: Python 3.10–3.13 (`python3 --version`) and several GB of disk; the dependency pull includes PyTorch (~1–2 GB, PyPI default index — CN: PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple). First run: `cd ~/ComfyUI && .venv/bin/python main.py` → http://127.0.0.1:8188 (port measured in main.py).",
+        "notes": "Uses the managed Python 3.12 runtime to create ~/ComfyUI/.venv and install requirements.txt; preserves models/output/input/user/custom_nodes on upgrade. Models download on first use (several GB).",
         "probe": {
-          "cmd": "cat ~/ComfyUI/comfyui_version.py",
+          "cmd": "sh -c \"cat \\\"$HOME/ComfyUI/comfyui_version.py\\\"\"",
           "expect": "__version__\\s*=\\s*['\"]?\\d+\\.\\d+\\.\\d+"
         }
+      }
+    },
+    {
+      "id": "runtime-python-312-win-x64",
+      "name": "Managed Python 3.12.16 (Windows x64)",
+      "kind": "runtime",
+      "version": "3.12.16",
+      "platforms": [
+        "windows"
+      ],
+      "arch": "x64",
+      "sha256": "b5bd28026facbca690b9bd546d98e638a1fa9351298de0896f0d31073c4e7a81",
+      "sizeBytes": 47572318,
+      "hashSource": "python-build-standalone 20261215 official release digest; full download hashed locally (2026-12-24)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-pc-windows-msvc-install_only.tar.gz",
+          "region": "global",
+          "operator": "astral-sh/python-build-standalone",
+          "note": "Official python-build-standalone install_only archive (measured 2026-12-24; sha256 matches the release digest)."
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-pc-windows-msvc-install_only.tar.gz",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "Community GitHub accelerator (same bytes; fallback channel)."
+        }
+      ],
+      "runtime": {
+        "id": "python",
+        "version": "3.12.16",
+        "binDirs": [
+          "",
+          "Scripts"
+        ],
+        "env": {
+          "AIBOX_PYTHON": "python.exe"
+        },
+        "satisfies": {
+          "python": ">=3.10,<3.13"
+        }
+      },
+      "install": {
+        "type": "runtime-archive",
+        "args": [],
+        "probe": {
+          "cmd": "python --version",
+          "expect": "Python \\d+\\.\\d+\\.\\d+"
+        },
+        "notes": "Extracted by the AiBOX Runtime Manager under ~/.aibox/runtimes/; injected into child processes only, never added to the system PATH."
+      }
+    },
+    {
+      "id": "runtime-python-312-mac-arm64",
+      "name": "Managed Python 3.12.16 (macOS Apple Silicon)",
+      "kind": "runtime",
+      "version": "3.12.16",
+      "platforms": [
+        "macos"
+      ],
+      "arch": "arm64",
+      "sha256": "8f49cf65aeaf5f9e412ba809c8fd298bdd062e51995dcbe68fc566d70495ead4",
+      "sizeBytes": 22885300,
+      "hashSource": "python-build-standalone 20261215 official release digest; full download hashed locally (2026-12-24)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-aarch64-apple-darwin-install_only.tar.gz",
+          "region": "global",
+          "operator": "astral-sh/python-build-standalone",
+          "note": "Official python-build-standalone install_only archive (measured 2026-12-24; sha256 matches the release digest)."
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-aarch64-apple-darwin-install_only.tar.gz",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "Community GitHub accelerator (same bytes; fallback channel)."
+        }
+      ],
+      "runtime": {
+        "id": "python",
+        "version": "3.12.16",
+        "binDirs": [
+          "bin"
+        ],
+        "env": {
+          "AIBOX_PYTHON": "bin/python3"
+        },
+        "satisfies": {
+          "python": ">=3.10,<3.13"
+        }
+      },
+      "install": {
+        "type": "runtime-archive",
+        "args": [],
+        "probe": {
+          "cmd": "python3 --version",
+          "expect": "Python \\d+\\.\\d+\\.\\d+"
+        },
+        "notes": "Extracted by the AiBOX Runtime Manager under ~/.aibox/runtimes/; injected into child processes only, never added to the system PATH."
+      }
+    },
+    {
+      "id": "runtime-python-312-mac-x64",
+      "name": "Managed Python 3.12.16 (macOS Intel)",
+      "kind": "runtime",
+      "version": "3.12.16",
+      "platforms": [
+        "macos"
+      ],
+      "arch": "x64",
+      "sha256": "b97d29d167d50b9e266b853edfcf8a2ff7923fb063cdf72c7e8f62e4ea9fc2f6",
+      "sizeBytes": 22417057,
+      "hashSource": "python-build-standalone 20261215 official release digest; full download hashed locally (2026-12-24)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-apple-darwin-install_only.tar.gz",
+          "region": "global",
+          "operator": "astral-sh/python-build-standalone",
+          "note": "Official python-build-standalone install_only archive (measured 2026-12-24; sha256 matches the release digest)."
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-apple-darwin-install_only.tar.gz",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "Community GitHub accelerator (same bytes; fallback channel)."
+        }
+      ],
+      "runtime": {
+        "id": "python",
+        "version": "3.12.16",
+        "binDirs": [
+          "bin"
+        ],
+        "env": {
+          "AIBOX_PYTHON": "bin/python3"
+        },
+        "satisfies": {
+          "python": ">=3.10,<3.13"
+        }
+      },
+      "install": {
+        "type": "runtime-archive",
+        "args": [],
+        "probe": {
+          "cmd": "python3 --version",
+          "expect": "Python \\d+\\.\\d+\\.\\d+"
+        },
+        "notes": "Extracted by the AiBOX Runtime Manager under ~/.aibox/runtimes/; injected into child processes only, never added to the system PATH."
       }
     }
   ],
@@ -131,18 +285,22 @@
     "direct-install": {
       "label": "Official direct install (portable 7z / source archive)",
       "steps": [
+        "runtime-python-312-mac-arm64",
+        "runtime-python-312-mac-x64",
         "comfyui-win",
         "comfyui-mac"
       ],
-      "note": "Windows: extract the official portable with the built-in tar (no admin, no Python install). macOS: unpack the tag archive into ~/ComfyUI and install requirements into a local venv. Steps contain both platform packages and are filtered by machine arch."
+      "note": "Runtime Manager installs managed Python 3.12 for the macOS package under ~/.aibox/runtimes/; Windows ships the self-contained portable build. No system Python or administrator rights required on either platform."
     },
     "proxy-install": {
       "label": "CN accelerated install (gh-proxy channel)",
       "steps": [
+        "runtime-python-312-mac-arm64",
+        "runtime-python-312-mac-x64",
         "comfyui-win",
         "comfyui-mac"
       ],
-      "note": "Same packages; the download layer prefers the gh-proxy channel in CN and falls back to direct automatically (ghfast.top does not serve Comfy-Org assets — measured 403 on 2026-11-14)."
+      "note": "Runtime Manager installs managed Python 3.12 for the macOS package under ~/.aibox/runtimes/; Windows ships the self-contained portable build. No system Python or administrator rights required on either platform."
     }
   },
   "netConfig": {
@@ -262,5 +420,34 @@
   "guides": {
     "en": "guides/en.md",
     "zh-CN": "guides/zh-cn.md"
+  },
+  "catalog": {
+    "kind": "app",
+    "tier": "green",
+    "requiresExternal": [],
+    "firstRun": {
+      "networkRequired": true,
+      "downloadHint": "Windows portable already bundles Python; macOS installs Python requirements (several GB) and ComfyUI downloads models on first use (several GB more).",
+      "credentials": "none"
+    },
+    "platforms": {
+      "windows": {
+        "tier": "green",
+        "arch": [
+          "x64"
+        ],
+        "blockers": []
+      },
+      "macos": {
+        "tier": "green",
+        "arch": [
+          "arm64",
+          "x64"
+        ],
+        "blockers": [
+          "Large dependency and model downloads on first launch"
+        ]
+      }
+    }
   }
 }

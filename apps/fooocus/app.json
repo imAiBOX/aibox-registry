@@ -27,13 +27,223 @@
   },
   "packages": [
     {
-      "id": "fooocus-src",
-      "name": "Fooocus (source, tag 2.5.5)",
+      "id": "runtime-python-312-win-x64",
+      "name": "Managed Python 3.12.16 (Windows x64)",
+      "kind": "runtime",
+      "version": "3.12.16",
+      "platforms": [
+        "windows"
+      ],
+      "arch": "x64",
+      "sha256": "b5bd28026facbca690b9bd546d98e638a1fa9351298de0896f0d31073c4e7a81",
+      "sizeBytes": 47572318,
+      "hashSource": "python-build-standalone 20261215 official release digest; full download hashed locally (2026-12-24)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-pc-windows-msvc-install_only.tar.gz",
+          "region": "global",
+          "operator": "astral-sh/python-build-standalone",
+          "note": "Official python-build-standalone install_only archive (measured 2026-12-24; sha256 matches the release digest)."
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-pc-windows-msvc-install_only.tar.gz",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "Community GitHub accelerator (same bytes; fallback channel)."
+        }
+      ],
+      "runtime": {
+        "id": "python",
+        "version": "3.12.16",
+        "binDirs": [
+          "",
+          "Scripts"
+        ],
+        "env": {
+          "AIBOX_PYTHON": "python.exe"
+        },
+        "satisfies": {
+          "python": ">=3.10,<3.13"
+        }
+      },
+      "install": {
+        "type": "runtime-archive",
+        "args": [],
+        "probe": {
+          "cmd": "python --version",
+          "expect": "Python \\d+\\.\\d+\\.\\d+"
+        },
+        "notes": "Extracted by the AiBOX Runtime Manager under ~/.aibox/runtimes/; injected into child processes only, never added to the system PATH."
+      }
+    },
+    {
+      "id": "runtime-python-312-mac-arm64",
+      "name": "Managed Python 3.12.16 (macOS Apple Silicon)",
+      "kind": "runtime",
+      "version": "3.12.16",
+      "platforms": [
+        "macos"
+      ],
+      "arch": "arm64",
+      "sha256": "8f49cf65aeaf5f9e412ba809c8fd298bdd062e51995dcbe68fc566d70495ead4",
+      "sizeBytes": 22885300,
+      "hashSource": "python-build-standalone 20261215 official release digest; full download hashed locally (2026-12-24)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-aarch64-apple-darwin-install_only.tar.gz",
+          "region": "global",
+          "operator": "astral-sh/python-build-standalone",
+          "note": "Official python-build-standalone install_only archive (measured 2026-12-24; sha256 matches the release digest)."
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-aarch64-apple-darwin-install_only.tar.gz",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "Community GitHub accelerator (same bytes; fallback channel)."
+        }
+      ],
+      "runtime": {
+        "id": "python",
+        "version": "3.12.16",
+        "binDirs": [
+          "bin"
+        ],
+        "env": {
+          "AIBOX_PYTHON": "bin/python3"
+        },
+        "satisfies": {
+          "python": ">=3.10,<3.13"
+        }
+      },
+      "install": {
+        "type": "runtime-archive",
+        "args": [],
+        "probe": {
+          "cmd": "python3 --version",
+          "expect": "Python \\d+\\.\\d+\\.\\d+"
+        },
+        "notes": "Extracted by the AiBOX Runtime Manager under ~/.aibox/runtimes/; injected into child processes only, never added to the system PATH."
+      }
+    },
+    {
+      "id": "runtime-python-312-mac-x64",
+      "name": "Managed Python 3.12.16 (macOS Intel)",
+      "kind": "runtime",
+      "version": "3.12.16",
+      "platforms": [
+        "macos"
+      ],
+      "arch": "x64",
+      "sha256": "b97d29d167d50b9e266b853edfcf8a2ff7923fb063cdf72c7e8f62e4ea9fc2f6",
+      "sizeBytes": 22417057,
+      "hashSource": "python-build-standalone 20261215 official release digest; full download hashed locally (2026-12-24)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-apple-darwin-install_only.tar.gz",
+          "region": "global",
+          "operator": "astral-sh/python-build-standalone",
+          "note": "Official python-build-standalone install_only archive (measured 2026-12-24; sha256 matches the release digest)."
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-apple-darwin-install_only.tar.gz",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "Community GitHub accelerator (same bytes; fallback channel)."
+        }
+      ],
+      "runtime": {
+        "id": "python",
+        "version": "3.12.16",
+        "binDirs": [
+          "bin"
+        ],
+        "env": {
+          "AIBOX_PYTHON": "bin/python3"
+        },
+        "satisfies": {
+          "python": ">=3.10,<3.13"
+        }
+      },
+      "install": {
+        "type": "runtime-archive",
+        "args": [],
+        "probe": {
+          "cmd": "python3 --version",
+          "expect": "Python \\d+\\.\\d+\\.\\d+"
+        },
+        "notes": "Extracted by the AiBOX Runtime Manager under ~/.aibox/runtimes/; injected into child processes only, never added to the system PATH."
+      }
+    },
+    {
+      "id": "fooocus-win-x64",
+      "name": "Fooocus source (Windows x64)",
       "kind": "app",
       "version": "2.5.5",
       "arch": "any",
       "platforms": [
-        "windows",
+        "windows"
+      ],
+      "hashSource": "GitHub tag source archive v2.5.5 (measured 2026-12-06): byte sha256 + contentSha256 = sha256 of the decompressed tar bytes. Content mode because GitHub re-gzips source archives at will — a re-gzip changes the byte sha256 without any content change.",
+      "hashMode": "content",
+      "contentSha256": "e69131fd6d3f365724fae2d9546757637fb10f41c75307ea3c2dd0447fbe3081",
+      "requires": {
+        "python": ">=3.10"
+      },
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/lllyasviel/Fooocus/archive/refs/tags/v2.5.5.tar.gz",
+          "region": "global",
+          "operator": "github",
+          "note": "Tag source archive"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/lllyasviel/Fooocus/archive/refs/tags/v2.5.5.tar.gz",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/lllyasviel/Fooocus/archive/refs/tags/v2.5.5.tar.gz",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway"
+        }
+      ],
+      "sha256": "a5f05c4888178428e250e07fd1163f7c372deeed057482c5da9cd75de36ad89d",
+      "sizeBytes": 10302076,
+      "install": {
+        "type": "script",
+        "args": [
+          "powershell",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-Command",
+          "$ErrorActionPreference='Stop'; try { $d=Join-Path $env:USERPROFILE 'Fooocus'; New-Item -ItemType Directory -Force $d | Out-Null; tar -xzf \"$env:USERPROFILE\\.aibox\\cache\\downloads\\e69131fd6d3f365724fae2d9546757637fb10f41c75307ea3c2dd0447fbe3081.gz\" -C $d --strip-components 1; if ($LASTEXITCODE) { exit $LASTEXITCODE }; $v=Join-Path $d 'venv'; if (!(Test-Path (Join-Path $v 'Scripts\\python.exe'))) { & $env:AIBOX_PYTHON -m venv $v; if ($LASTEXITCODE) { exit $LASTEXITCODE } }; & (Join-Path $v 'Scripts\\python.exe') -m pip install --disable-pip-version-check --retries 3 --timeout 120 -r (Join-Path $d 'requirements_versions.txt'); if ($LASTEXITCODE) { exit $LASTEXITCODE } } catch { Write-Error $_; exit 1 }"
+        ],
+        "notes": "Uses the managed Python 3.12 runtime to create ~/Fooocus/venv and install requirements_versions.txt (zero admin, system Python untouched). PyTorch and model weights are large (~several GB) and download from the network; models are not fetched by the installer.",
+        "probe": {
+          "cmd": "powershell -NoProfile -Command \"Select-String -Path (Join-Path $env:USERPROFILE 'Fooocus\\fooocus_version.py') -Pattern '^version' | ForEach-Object { $_.Line }\"",
+          "expect": "version\\s*=\\s*['\"]?\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    },
+    {
+      "id": "fooocus-mac",
+      "name": "Fooocus source (macOS)",
+      "kind": "app",
+      "version": "2.5.5",
+      "arch": "any",
+      "platforms": [
         "macos"
       ],
       "hashSource": "GitHub tag source archive v2.5.5 (measured 2026-12-06): byte sha256 + contentSha256 = sha256 of the decompressed tar bytes. Content mode because GitHub re-gzips source archives at will — a re-gzip changes the byte sha256 without any content change.",
@@ -70,13 +280,13 @@
       "install": {
         "type": "script",
         "args": [
-          "bash",
-          "-lc",
-          "set -e; mkdir -p \"$HOME/Fooocus\"; tar -xzf \"$HOME/.aibox/cache/downloads/e69131fd6d3f365724fae2d9546757637fb10f41c75307ea3c2dd0447fbe3081.gz\" -C \"$HOME/Fooocus\" --strip-components=1; cd \"$HOME/Fooocus\"; python -m venv venv && ./venv/bin/pip install -r requirements_versions.txt"
+          "sh",
+          "-c",
+          "set -e; D=\"$HOME/Fooocus\"; mkdir -p \"$D\"; tar -xzf \"$HOME/.aibox/cache/downloads/e69131fd6d3f365724fae2d9546757637fb10f41c75307ea3c2dd0447fbe3081.gz\" -C \"$D\" --strip-components=1; if [ ! -x \"$D/venv/bin/python\" ]; then \"$AIBOX_PYTHON\" -m venv \"$D/venv\"; fi; \"$D/venv/bin/python\" -m pip install --disable-pip-version-check --retries 3 --timeout 120 -r \"$D/requirements_versions.txt\""
         ],
-        "notes": "Unpacks the download step's hash-verified tarball (content-addressed `<contentSha256>.gz`, no git needed) into `~/Fooocus`, then builds a user-level venv (zero admin). Prerequisites: Python 3.10+. First run fetches large ML deps — set PIP_INDEX_URL to a CN mirror if slow.",
+        "notes": "Uses the managed Python 3.12 runtime to create ~/Fooocus/venv and install requirements_versions.txt (zero admin, system Python untouched). PyTorch and model weights are large (~several GB) and download from the network; models are not fetched by the installer.",
         "probe": {
-          "cmd": "bash -lc \"grep -m1 '^version' $HOME/Fooocus/fooocus_version.py || echo no-version-file\"",
+          "cmd": "sh -c \"grep -m1 '^version' \\\"$HOME/Fooocus/fooocus_version.py\\\" || echo no-version-file\"",
           "expect": "version\\s*=\\s*['\"]?\\d+\\.\\d+\\.\\d+"
         }
       }
@@ -92,16 +302,26 @@
   },
   "routePlans": {
     "direct-install": {
-      "label": "Direct install",
+      "label": "Official source + managed Python 3.12 (app-local venv)",
       "steps": [
-        "fooocus-src"
-      ]
+        "runtime-python-312-win-x64",
+        "runtime-python-312-mac-arm64",
+        "runtime-python-312-mac-x64",
+        "fooocus-win-x64",
+        "fooocus-mac"
+      ],
+      "note": "Runtime Manager installs managed Python 3.12 under ~/.aibox/runtimes/; Fooocus extracts to ~/Fooocus and installs Python requirements into ~/Fooocus/venv. No system Python or administrator rights required. Platform packages are filtered by machine platform."
     },
     "proxy-install": {
-      "label": "Proxy install (CN)",
+      "label": "Official source + managed Python 3.12 (app-local venv)",
       "steps": [
-        "fooocus-src"
-      ]
+        "runtime-python-312-win-x64",
+        "runtime-python-312-mac-arm64",
+        "runtime-python-312-mac-x64",
+        "fooocus-win-x64",
+        "fooocus-mac"
+      ],
+      "note": "Runtime Manager installs managed Python 3.12 under ~/.aibox/runtimes/; Fooocus extracts to ~/Fooocus and installs Python requirements into ~/Fooocus/venv. No system Python or administrator rights required. Platform packages are filtered by machine platform."
     }
   },
   "modelProviders": {
@@ -275,7 +495,6 @@
       "notes": "Folder removal is a full uninstall; generated images/models live there."
     },
     "dataPaths": [
-      "~/Fooocus",
       "~/Fooocus"
     ],
     "risk": {
@@ -326,5 +545,34 @@
         "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL. This app's channels are on open-vsx.org and do not route through it."
       }
     ]
+  },
+  "catalog": {
+    "kind": "app",
+    "tier": "green",
+    "requiresExternal": [],
+    "firstRun": {
+      "networkRequired": true,
+      "downloadHint": "Installing PyTorch and Python dependencies takes several GB of downloads/disk, and models download on first use (several GB more).",
+      "credentials": "none"
+    },
+    "platforms": {
+      "windows": {
+        "tier": "green",
+        "arch": [
+          "x64"
+        ],
+        "blockers": []
+      },
+      "macos": {
+        "tier": "green",
+        "arch": [
+          "arm64",
+          "x64"
+        ],
+        "blockers": [
+          "Apple Silicon / Intel both use the managed Python runtime; expect large model downloads on first launch"
+        ]
+      }
+    }
   }
 }

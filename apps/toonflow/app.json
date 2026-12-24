@@ -227,5 +227,36 @@
   },
   "dataPaths": [
     "~/AppData/Local/local.toonflow.desktop/stable"
-  ]
+  ],
+  "catalog": {
+    "kind": "app",
+    "tier": "guided",
+    "requiresExternal": [],
+    "firstRun": {
+      "networkRequired": false,
+      "downloadHint": "Requires Microsoft Edge WebView2 (preinstalled on Windows 11).",
+      "credentials": "optional"
+    },
+    "platforms": {
+      "windows": {
+        "tier": "green",
+        "arch": [
+          "x64"
+        ],
+        "blockers": [
+          "Needs Microsoft Edge WebView2 runtime (preinstalled on Windows 11)"
+        ]
+      },
+      "macos": {
+        "tier": "unsupported",
+        "arch": [],
+        "blockers": [
+          "No user-level macOS build: upstream pkg requires administrator privileges"
+        ],
+        "requiresExternal": [
+          "admin"
+        ]
+      }
+    }
+  }
 }

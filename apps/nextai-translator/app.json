@@ -293,5 +293,33 @@
   "guides": {
     "en": "guides/en.md",
     "zh-CN": "guides/zh-cn.md"
+  },
+  "catalog": {
+    "kind": "app",
+    "tier": "green",
+    "requiresExternal": [],
+    "firstRun": {
+      "networkRequired": false,
+      "downloadHint": "Configure a translation model provider key after installation.",
+      "credentials": "required"
+    },
+    "platforms": {
+      "windows": {
+        "tier": "green",
+        "arch": [
+          "x64"
+        ],
+        "blockers": []
+      },
+      "macos": {
+        "tier": "green",
+        "arch": [
+          "arm64"
+        ],
+        "blockers": [
+          "Intel (x64) macOS unsupported — upstream ships arm64 only"
+        ]
+      }
+    }
   }
 }

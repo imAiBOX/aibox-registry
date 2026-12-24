@@ -247,5 +247,31 @@
   "guides": {
     "en": "guides/en.md",
     "zh-CN": "guides/zh-cn.md"
+  },
+  "catalog": {
+    "kind": "app",
+    "tier": "green",
+    "requiresExternal": [],
+    "firstRun": {
+      "networkRequired": true,
+      "downloadHint": "Ships the runner only; you download a model file separately (several GB).",
+      "credentials": "none"
+    },
+    "platforms": {
+      "windows": {
+        "tier": "green",
+        "arch": [
+          "x64"
+        ],
+        "blockers": []
+      },
+      "macos": {
+        "tier": "green",
+        "arch": [
+          "universal"
+        ],
+        "blockers": []
+      }
+    }
   }
 }

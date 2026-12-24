@@ -136,6 +136,22 @@ test('green tier cannot declare external blockers or route a WSL installer', () 
   assert.ok(run(wsl).some((e) => /uses a WSL installer/.test(e)));
 });
 
+test('per-platform requiresExternal override allows a Windows-only blocker with a green macOS tier', () => {
+  const app = baseApp();
+  app.catalog = {
+    kind: 'app',
+    tier: 'guided',
+    requiresExternal: [],
+    platforms: {
+      windows: { tier: 'guided', requiresExternal: ['admin'], blockers: ['Installer needs administrator'] },
+      macos: { tier: 'green', arch: ['arm64'] },
+    },
+  };
+  assert.deepEqual(run(app), []);
+  app.catalog.platforms.macos.requiresExternal = ['admin'];
+  assert.ok(run(app).some((e) => /platforms\.macos\.tier=green cannot declare external blocker/.test(e)));
+});
+
 test('ide-extension/plugin must declare vscode host', () => {
   const app = baseApp();
   app.catalog = { kind: 'ide-extension', tier: 'guided', requiresExternal: [], platforms: { windows: { tier: 'guided' } } };

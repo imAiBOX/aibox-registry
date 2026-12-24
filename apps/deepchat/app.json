@@ -445,5 +445,33 @@
     "zh-CN": "开源本地优先 AI 智能体客户端：一家家模型 + 本地 Ollama 都装进一个应用",
     "en": "Open-source local-first AI agent client — cloud models and local Ollama in one app"
   },
-  "icon": "icons/deepchat.png"
+  "icon": "icons/deepchat.png",
+  "catalog": {
+    "kind": "app",
+    "tier": "green",
+    "requiresExternal": [],
+    "firstRun": {
+      "networkRequired": false,
+      "downloadHint": "Add a model provider key or connect a local model after installation.",
+      "credentials": "required"
+    },
+    "platforms": {
+      "windows": {
+        "tier": "green",
+        "arch": [
+          "x64",
+          "arm64"
+        ],
+        "blockers": []
+      },
+      "macos": {
+        "tier": "green",
+        "arch": [
+          "x64",
+          "arm64"
+        ],
+        "blockers": []
+      }
+    }
+  }
 }

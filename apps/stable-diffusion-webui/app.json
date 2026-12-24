@@ -27,13 +27,223 @@
   },
   "packages": [
     {
-      "id": "sdwebui-src",
-      "name": "Stable Diffusion WebUI (source, tag 1.10.1)",
+      "id": "runtime-python-312-win-x64",
+      "name": "Managed Python 3.12.16 (Windows x64)",
+      "kind": "runtime",
+      "version": "3.12.16",
+      "platforms": [
+        "windows"
+      ],
+      "arch": "x64",
+      "sha256": "b5bd28026facbca690b9bd546d98e638a1fa9351298de0896f0d31073c4e7a81",
+      "sizeBytes": 47572318,
+      "hashSource": "python-build-standalone 20261215 official release digest; full download hashed locally (2026-12-24)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-pc-windows-msvc-install_only.tar.gz",
+          "region": "global",
+          "operator": "astral-sh/python-build-standalone",
+          "note": "Official python-build-standalone install_only archive (measured 2026-12-24; sha256 matches the release digest)."
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-pc-windows-msvc-install_only.tar.gz",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "Community GitHub accelerator (same bytes; fallback channel)."
+        }
+      ],
+      "runtime": {
+        "id": "python",
+        "version": "3.12.16",
+        "binDirs": [
+          "",
+          "Scripts"
+        ],
+        "env": {
+          "AIBOX_PYTHON": "python.exe"
+        },
+        "satisfies": {
+          "python": ">=3.10,<3.13"
+        }
+      },
+      "install": {
+        "type": "runtime-archive",
+        "args": [],
+        "probe": {
+          "cmd": "python --version",
+          "expect": "Python \\d+\\.\\d+\\.\\d+"
+        },
+        "notes": "Extracted by the AiBOX Runtime Manager under ~/.aibox/runtimes/; injected into child processes only, never added to the system PATH."
+      }
+    },
+    {
+      "id": "runtime-python-312-mac-arm64",
+      "name": "Managed Python 3.12.16 (macOS Apple Silicon)",
+      "kind": "runtime",
+      "version": "3.12.16",
+      "platforms": [
+        "macos"
+      ],
+      "arch": "arm64",
+      "sha256": "8f49cf65aeaf5f9e412ba809c8fd298bdd062e51995dcbe68fc566d70495ead4",
+      "sizeBytes": 22885300,
+      "hashSource": "python-build-standalone 20261215 official release digest; full download hashed locally (2026-12-24)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-aarch64-apple-darwin-install_only.tar.gz",
+          "region": "global",
+          "operator": "astral-sh/python-build-standalone",
+          "note": "Official python-build-standalone install_only archive (measured 2026-12-24; sha256 matches the release digest)."
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-aarch64-apple-darwin-install_only.tar.gz",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "Community GitHub accelerator (same bytes; fallback channel)."
+        }
+      ],
+      "runtime": {
+        "id": "python",
+        "version": "3.12.16",
+        "binDirs": [
+          "bin"
+        ],
+        "env": {
+          "AIBOX_PYTHON": "bin/python3"
+        },
+        "satisfies": {
+          "python": ">=3.10,<3.13"
+        }
+      },
+      "install": {
+        "type": "runtime-archive",
+        "args": [],
+        "probe": {
+          "cmd": "python3 --version",
+          "expect": "Python \\d+\\.\\d+\\.\\d+"
+        },
+        "notes": "Extracted by the AiBOX Runtime Manager under ~/.aibox/runtimes/; injected into child processes only, never added to the system PATH."
+      }
+    },
+    {
+      "id": "runtime-python-312-mac-x64",
+      "name": "Managed Python 3.12.16 (macOS Intel)",
+      "kind": "runtime",
+      "version": "3.12.16",
+      "platforms": [
+        "macos"
+      ],
+      "arch": "x64",
+      "sha256": "b97d29d167d50b9e266b853edfcf8a2ff7923fb063cdf72c7e8f62e4ea9fc2f6",
+      "sizeBytes": 22417057,
+      "hashSource": "python-build-standalone 20261215 official release digest; full download hashed locally (2026-12-24)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-apple-darwin-install_only.tar.gz",
+          "region": "global",
+          "operator": "astral-sh/python-build-standalone",
+          "note": "Official python-build-standalone install_only archive (measured 2026-12-24; sha256 matches the release digest)."
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-apple-darwin-install_only.tar.gz",
+          "region": "cn",
+          "operator": "gh-proxy.com",
+          "note": "Community GitHub accelerator (same bytes; fallback channel)."
+        }
+      ],
+      "runtime": {
+        "id": "python",
+        "version": "3.12.16",
+        "binDirs": [
+          "bin"
+        ],
+        "env": {
+          "AIBOX_PYTHON": "bin/python3"
+        },
+        "satisfies": {
+          "python": ">=3.10,<3.13"
+        }
+      },
+      "install": {
+        "type": "runtime-archive",
+        "args": [],
+        "probe": {
+          "cmd": "python3 --version",
+          "expect": "Python \\d+\\.\\d+\\.\\d+"
+        },
+        "notes": "Extracted by the AiBOX Runtime Manager under ~/.aibox/runtimes/; injected into child processes only, never added to the system PATH."
+      }
+    },
+    {
+      "id": "sdwebui-win-x64",
+      "name": "Stable Diffusion WebUI source (Windows x64)",
       "kind": "app",
       "version": "1.10.1",
       "arch": "any",
       "platforms": [
-        "windows",
+        "windows"
+      ],
+      "hashSource": "GitHub tag source archive v1.10.1 (measured 2026-12-06): byte sha256 + contentSha256 = sha256 of the decompressed tar bytes. Content mode because GitHub re-gzips source archives at will — a re-gzip changes the byte sha256 without any content change.",
+      "hashMode": "content",
+      "contentSha256": "11aeea1f54a7400623df49ac08c6f5dd7b4ae70bd85694181f827005bbcf31ce",
+      "requires": {
+        "python": ">=3.10"
+      },
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://github.com/AUTOMATIC1111/stable-diffusion-webui/archive/refs/tags/v1.10.1.tar.gz",
+          "region": "global",
+          "operator": "github",
+          "note": "Tag source archive"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghfast.top/https://github.com/AUTOMATIC1111/stable-diffusion-webui/archive/refs/tags/v1.10.1.tar.gz",
+          "region": "cn",
+          "operator": "ghfast",
+          "note": "CN gateway"
+        },
+        {
+          "type": "proxy",
+          "url": "https://gh-proxy.com/https://github.com/AUTOMATIC1111/stable-diffusion-webui/archive/refs/tags/v1.10.1.tar.gz",
+          "region": "cn",
+          "operator": "gh-proxy",
+          "note": "CN gateway"
+        }
+      ],
+      "sha256": "8c8584a5566098f64e92b4e42061dfe0fb2fb4746aa7a47fce6cf569acda84b8",
+      "sizeBytes": 1841263,
+      "install": {
+        "type": "script",
+        "args": [
+          "powershell",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-Command",
+          "$ErrorActionPreference='Stop'; try { $d=Join-Path $env:USERPROFILE 'sd-webui'; New-Item -ItemType Directory -Force $d | Out-Null; tar -xzf \"$env:USERPROFILE\\.aibox\\cache\\downloads\\11aeea1f54a7400623df49ac08c6f5dd7b4ae70bd85694181f827005bbcf31ce.gz\" -C $d --strip-components 1; if ($LASTEXITCODE) { exit $LASTEXITCODE }; $v=Join-Path $d 'venv'; if (!(Test-Path (Join-Path $v 'Scripts\\python.exe'))) { & $env:AIBOX_PYTHON -m venv $v; if ($LASTEXITCODE) { exit $LASTEXITCODE } }; & (Join-Path $v 'Scripts\\python.exe') -m pip install --disable-pip-version-check --retries 3 --timeout 120 -r (Join-Path $d 'requirements.txt'); if ($LASTEXITCODE) { exit $LASTEXITCODE } } catch { Write-Error $_; exit 1 }"
+        ],
+        "notes": "Uses the managed Python 3.12 runtime to create ~/sd-webui/venv and install requirements.txt (zero admin, system Python untouched). PyTorch and model weights are large; models are downloaded on first use, not by the installer.",
+        "probe": {
+          "cmd": "findstr /B \"## \" \"%USERPROFILE%\\sd-webui\\CHANGELOG.md\"",
+          "expect": "^##\\s+v?\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    },
+    {
+      "id": "sdwebui-mac",
+      "name": "Stable Diffusion WebUI source (macOS)",
+      "kind": "app",
+      "version": "1.10.1",
+      "arch": "any",
+      "platforms": [
         "macos"
       ],
       "hashSource": "GitHub tag source archive v1.10.1 (measured 2026-12-06): byte sha256 + contentSha256 = sha256 of the decompressed tar bytes. Content mode because GitHub re-gzips source archives at will — a re-gzip changes the byte sha256 without any content change.",
@@ -70,13 +280,13 @@
       "install": {
         "type": "script",
         "args": [
-          "bash",
-          "-lc",
-          "set -e; mkdir -p \"$HOME/sd-webui\"; tar -xzf \"$HOME/.aibox/cache/downloads/11aeea1f54a7400623df49ac08c6f5dd7b4ae70bd85694181f827005bbcf31ce.gz\" -C \"$HOME/sd-webui\" --strip-components=1; cd \"$HOME/sd-webui\"; python -m venv venv && ./venv/bin/pip install -r requirements.txt"
+          "sh",
+          "-c",
+          "set -e; D=\"$HOME/sd-webui\"; mkdir -p \"$D\"; tar -xzf \"$HOME/.aibox/cache/downloads/11aeea1f54a7400623df49ac08c6f5dd7b4ae70bd85694181f827005bbcf31ce.gz\" -C \"$D\" --strip-components=1; if [ ! -x \"$D/venv/bin/python\" ]; then \"$AIBOX_PYTHON\" -m venv \"$D/venv\"; fi; \"$D/venv/bin/python\" -m pip install --disable-pip-version-check --retries 3 --timeout 120 -r \"$D/requirements.txt\""
         ],
-        "notes": "Unpacks the download step's hash-verified tarball (content-addressed `<contentSha256>.gz`, no git needed) into `~/sd-webui`, then builds a user-level venv (zero admin). Prerequisites: Python 3.10+ (git only needed at first launch: upstream pulls its bundled sub-repositories then). First run fetches large ML deps — set PIP_INDEX_URL to a CN mirror if slow.",
+        "notes": "Uses the managed Python 3.12 runtime to create ~/sd-webui/venv and install requirements.txt (zero admin, system Python untouched). PyTorch and model weights are large; models are downloaded on first use, not by the installer.",
         "probe": {
-          "cmd": "bash -lc \"grep -m1 '^## ' $HOME/sd-webui/CHANGELOG.md || echo no-version-line\"",
+          "cmd": "sh -c \"grep -m1 '^## ' \\\"$HOME/sd-webui/CHANGELOG.md\\\" || echo no-version-line\"",
           "expect": "^##\\s+v?\\d+\\.\\d+\\.\\d+"
         }
       }
@@ -92,16 +302,26 @@
   },
   "routePlans": {
     "direct-install": {
-      "label": "Direct install",
+      "label": "Official source + managed Python 3.12 (app-local venv)",
       "steps": [
-        "sdwebui-src"
-      ]
+        "runtime-python-312-win-x64",
+        "runtime-python-312-mac-arm64",
+        "runtime-python-312-mac-x64",
+        "sdwebui-win-x64",
+        "sdwebui-mac"
+      ],
+      "note": "Runtime Manager installs managed Python 3.12 under ~/.aibox/runtimes/; SD WebUI extracts to ~/sd-webui and installs Python requirements into ~/sd-webui/venv. No system Python or administrator rights required."
     },
     "proxy-install": {
-      "label": "Proxy install (CN)",
+      "label": "Official source + managed Python 3.12 (app-local venv)",
       "steps": [
-        "sdwebui-src"
-      ]
+        "runtime-python-312-win-x64",
+        "runtime-python-312-mac-arm64",
+        "runtime-python-312-mac-x64",
+        "sdwebui-win-x64",
+        "sdwebui-mac"
+      ],
+      "note": "Runtime Manager installs managed Python 3.12 under ~/.aibox/runtimes/; SD WebUI extracts to ~/sd-webui and installs Python requirements into ~/sd-webui/venv. No system Python or administrator rights required."
     }
   },
   "modelProviders": {
@@ -275,7 +495,6 @@
       "notes": "Folder removal is a full uninstall; generated images/models live there."
     },
     "dataPaths": [
-      "~/sd-webui",
       "~/sd-webui"
     ],
     "risk": {
@@ -326,5 +545,34 @@
         "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL. This app's channels are on open-vsx.org and do not route through it."
       }
     ]
+  },
+  "catalog": {
+    "kind": "app",
+    "tier": "green",
+    "requiresExternal": [],
+    "firstRun": {
+      "networkRequired": true,
+      "downloadHint": "Installing PyTorch and Python dependencies takes several GB of downloads/disk, and model weights download on first use (several GB more).",
+      "credentials": "none"
+    },
+    "platforms": {
+      "windows": {
+        "tier": "green",
+        "arch": [
+          "x64"
+        ],
+        "blockers": []
+      },
+      "macos": {
+        "tier": "green",
+        "arch": [
+          "arm64",
+          "x64"
+        ],
+        "blockers": [
+          "Expect large model downloads on first launch"
+        ]
+      }
+    }
   }
 }
