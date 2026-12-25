@@ -724,9 +724,6 @@
     },
     "upstream": {
       "type": "object",
-      "required": [
-        "github"
-      ],
       "properties": {
         "npm": {
           "type": "object",
@@ -765,8 +762,39 @@
               }
             }
           }
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Non-GitHub upstream identity for closed-source apps that publish only via a vendor download API/page (e.g. cursor.com/api/download). Used for manual freshness review; GitHub/npm drift checks skip this app."
+        },
+        "versionSource": {
+          "type": "object",
+          "required": [
+            "kind",
+            "url"
+          ],
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "vendor-api",
+                "vendor-page",
+                "manual"
+              ]
+            },
+            "url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "description": "Where the pinned app.version is checked when there is no GitHub release/npm stream."
         }
-      }
+      },
+      "minProperties": 1
     },
     "runtime": {
       "type": "object",

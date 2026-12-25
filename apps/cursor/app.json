@@ -1,0 +1,301 @@
+{
+  "id": "cursor",
+  "name": "Cursor",
+  "category": "coding",
+  "version": "3.36.4",
+  "description": {
+    "zh-CN": "AI 原生代码编辑器（VS Code 分支）：内置 Agent 读写项目、跑终端与多文件修改，支持补全、对话和 Composer；使用需登录 Cursor 账号（官方闭源安装包）。",
+    "en": "AI-native code editor (VS Code fork): built-in agents read and edit projects, run terminal commands and make multi-file changes, plus completion, chat and Composer; requires a Cursor account sign-in (official closed-source installer)."
+  },
+  "updatedAt": "2026-12-25T01:35:00Z",
+  "upstream": {
+    "source": "cursor.com official downloads API",
+    "versionSource": {
+      "kind": "vendor-api",
+      "url": "https://www.cursor.com/api/download?platform=win32-x64-user&releaseTrack=stable",
+      "note": "Closed-source vendor app without GitHub Releases/npm artifacts; version and official installer digests are pinned here after downloading from the vendor API (2026-12-25: 3.36.4)."
+    }
+  },
+  "runtime": {
+    "bundled": true,
+    "node": {
+      "recommended": "not required (Electron bundle ships its own runtime)",
+      "supported": "not required (Electron bundle ships its own runtime)"
+    },
+    "disallowed": [],
+    "note": "Electron desktop app; official vendor installers only (not repackaged). Windows user-setup is an Inno Setup per-user installer (no admin); macOS ships a .dmg with the app bundle. Requires a Cursor account sign-in after launch."
+  },
+  "packages": [
+    {
+      "id": "cursor-win-x64",
+      "name": "Cursor user setup (Windows x64)",
+      "kind": "app",
+      "version": "3.36.4",
+      "arch": "x64",
+      "platforms": [
+        "windows"
+      ],
+      "sha256": "358bfa0992d0e9e1a7ae93104bf9b71db448ea0a2c4d0aacb4e47dff4099745a",
+      "sizeBytes": 182629744,
+      "hashSource": "Official cursor.com download API asset; full download hashed locally (2026-12-25)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://downloads.cursor.com/production/5bc9968f8fd296fb222e9752a5194c9ae05aa76c/win32/x64/user-setup/GrokBuildUserSetup-x64-3.36.4.exe",
+          "region": "global",
+          "operator": "cursor.com",
+          "note": "Official Cursor/Anysphere Windows x64 user installer (measured 2026-12-25; sha256/size verified locally)."
+        }
+      ],
+      "install": {
+        "type": "script",
+        "args": [
+          "powershell",
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-Command",
+          "$p = Start-Process -Wait -PassThru -FilePath \"$env:USERPROFILE\\.aibox\\cache\\downloads\\358bfa0992d0e9e1a7ae93104bf9b71db448ea0a2c4d0aacb4e47dff4099745a.exe\" -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/SP-'; exit $p.ExitCode"
+        ],
+        "notes": "Official installer is Inno Setup (the older /S NSIS flag exits 1), so use Inno's silent switches: /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-. Verified on a standard user profile 2026-12-25: exit 0, no UAC, default per-user install at %LOCALAPPDATA%\\Programs\\cursor\\Cursor.exe. Start-Process -Wait -PassThru is required because PowerShell does not wait for a GUI-subsystem child started with '&'.",
+        "probe": {
+          "cmd": "powershell -NoProfile -Command \"$p=Join-Path $env:LOCALAPPDATA 'Programs\\cursor\\Cursor.exe'; if (Test-Path $p) { (Get-Item $p).VersionInfo.ProductVersion } else { '' }\"",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    },
+    {
+      "id": "cursor-mac-arm64",
+      "name": "Cursor macOS dmg (Apple Silicon)",
+      "kind": "app",
+      "version": "3.36.4",
+      "arch": "arm64",
+      "platforms": [
+        "macos"
+      ],
+      "sha256": "5fb1815bd76e71106cb54533896ac74566e1cac9769f61bd2077b103e7ba7fb0",
+      "sizeBytes": 192027199,
+      "hashSource": "Official cursor.com download API asset; full download hashed locally (2026-12-25)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://downloads.cursor.com/production/5bc9968f8fd296fb222e9752a5194c9ae05aa76c/darwin/arm64/GrokBuild-darwin-arm64.dmg",
+          "region": "global",
+          "operator": "cursor.com",
+          "note": "Official Cursor/Anysphere macOS arm64 dmg (measured 2026-12-25; sha256/size verified locally)."
+        }
+      ],
+      "install": {
+        "type": "script",
+        "args": [
+          "sh",
+          "-c",
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/5fb1815bd76e71106cb54533896ac74566e1cac9769f61bd2077b103e7ba7fb0.dmg\" >/dev/null; rm -rf /Applications/Cursor.app; cp -R \"$M\"/*.app /Applications/Cursor.app; hdiutil detach \"$M\" >/dev/null; rmdir \"$M\""
+        ],
+        "notes": "Mount the official dmg, copy the app bundle to /Applications as Cursor.app (the dmg's bundle folder is named \"Grok Build.app\" while its CFBundleName/DisplayName is Cursor and executable is Cursor), then detach. Verified on macOS 26.5.2 arm64 2026-12-25 (bundle id com.todesktop.230313mzl4w4u92, version 3.36.4).",
+        "probe": {
+          "cmd": "defaults read \"/Applications/Cursor.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    },
+    {
+      "id": "cursor-mac-x64",
+      "name": "Cursor macOS dmg (Intel)",
+      "kind": "app",
+      "version": "3.36.4",
+      "arch": "x64",
+      "platforms": [
+        "macos"
+      ],
+      "sha256": "be28dee2dc899bba383424e4a17b59781647477659b2457ff4456be23824584b",
+      "sizeBytes": 213910193,
+      "hashSource": "Official cursor.com download API asset digest (measured 2026-12-25)",
+      "channels": [
+        {
+          "type": "direct",
+          "url": "https://downloads.cursor.com/production/5bc9968f8fd296fb222e9752a5194c9ae05aa76c/darwin/x64/GrokBuild-darwin-x64.dmg",
+          "region": "global",
+          "operator": "cursor.com",
+          "note": "Official Cursor/Anysphere macOS x64 dmg (measured 2026-12-25)."
+        }
+      ],
+      "install": {
+        "type": "script",
+        "args": [
+          "sh",
+          "-c",
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/be28dee2dc899bba383424e4a17b59781647477659b2457ff4456be23824584b.dmg\" >/dev/null; rm -rf /Applications/Cursor.app; cp -R \"$M\"/*.app /Applications/Cursor.app; hdiutil detach \"$M\" >/dev/null; rmdir \"$M\""
+        ],
+        "notes": "Same dmg flow as Apple Silicon. The Intel dmg digest/size were read from the official download API; arm64 was verified on device 2026-12-25.",
+        "probe": {
+          "cmd": "defaults read \"/Applications/Cursor.app/Contents/Info.plist\" CFBundleShortVersionString",
+          "expect": "\\d+\\.\\d+\\.\\d+"
+        }
+      }
+    }
+  ],
+  "packageManagerOverrides": {},
+  "routes": {
+    "global": [
+      "direct-install"
+    ],
+    "cn": [
+      "proxy-install"
+    ]
+  },
+  "routePlans": {
+    "direct-install": {
+      "label": "Official Cursor installer (vendor download URL)",
+      "steps": [
+        "cursor-win-x64",
+        "cursor-mac-x64",
+        "cursor-mac-arm64"
+      ],
+      "note": "Steps list both macOS architectures; the plan filter keeps only the machine's own arch. Windows uses the official Inno Setup user installer; macOS mounts the official dmg and copies Cursor.app to /Applications."
+    },
+    "proxy-install": {
+      "label": "Same official vendor installer (no mirror for vendor CDN)",
+      "steps": [
+        "cursor-win-x64",
+        "cursor-mac-x64",
+        "cursor-mac-arm64"
+      ],
+      "note": "Official downloads.cursor.com CDN only; no third-party mirror is used."
+    }
+  },
+  "netConfig": {
+    "registrySources": [
+      "github-api",
+      "raw",
+      "jsdelivr"
+    ],
+    "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); package hash measured from the official vendor download.",
+    "proxyGateways": [
+      {
+        "prefix": "https://ghfast.top/",
+        "status": "active",
+        "checkedAt": "2026-12-24T16:00:00Z",
+        "note": "Repo-wide gateway list (S3)."
+      },
+      {
+        "prefix": "https://gh-proxy.com/",
+        "status": "active",
+        "checkedAt": "2026-12-24T16:00:00Z",
+        "note": "Repo-wide gateway list (S3)."
+      }
+    ]
+  },
+  "modelProviders": {
+    "cursor-account": {
+      "label": "Cursor account (official subscription / models)",
+      "authType": "oauth",
+      "configTarget": "~/.cursor",
+      "configFormat": "dir",
+      "configWritable": false,
+      "getKeyUrl": "https://cursor.com/pricing",
+      "notes": "Cursor requires a Cursor account sign-in; model access is part of the Cursor plan (or bring your own provider keys in Cursor Settings → Models, configured inside the app)."
+    }
+  },
+  "deepLinks": {
+    "console": "https://cursor.com",
+    "docs": "https://cursor.com/docs",
+    "tutorial": "https://aibox.im/en/apps/cursor/"
+  },
+  "maintenance": {
+    "upgrade": {
+      "type": "rerun-dag",
+      "probe": {
+        "cmd": "powershell -NoProfile -Command \"$p=Join-Path $env:LOCALAPPDATA 'Programs\\cursor\\Cursor.exe'; if (Test-Path $p) { (Get-Item $p).VersionInfo.ProductVersion } else { '' }\"",
+        "expect": "\\d+\\.\\d+\\.\\d+"
+      },
+      "notes": "Upgrade = run the newer official installer over the existing install (Windows Inno Setup keeps one AppId; macOS replaces /Applications/Cursor.app). Settings, chats and extensions live in the user data folders and are preserved."
+    },
+    "uninstall": {
+      "steps": [
+        "Quit Cursor, then remove the app (Windows: Apps settings → Cursor → Uninstall; macOS: move Cursor.app from /Applications to the Trash)",
+        "Delete the user data folders under maintenance.dataPaths if you no longer need chats, settings or login state (back up first)",
+        "Remove ~/.cursor if you no longer use the Cursor CLI/agent data"
+      ],
+      "stepsByPlatform": {
+        "windows": [
+          "Quit Cursor, then uninstall from Windows Settings → Apps → Cursor (per-user uninstaller, no admin)",
+          "Delete %APPDATA%\\Cursor and %USERPROFILE%\\.cursor if you no longer need chats, settings or login state (back up first)"
+        ],
+        "macos": [
+          "Quit Cursor, then move /Applications/Cursor.app to the Trash",
+          "Delete ~/Library/Application Support/Cursor and ~/.cursor if you no longer need chats, settings or login state (back up first)"
+        ]
+      },
+      "residualPaths": [
+        "~/AppData/Roaming/Cursor",
+        "~/Library/Application Support/Cursor",
+        "~/.cursor"
+      ],
+      "notes": "The Windows installer creates a per-user uninstaller (no admin). Uninstalling the app does not remove chats, extensions or sign-in state."
+    },
+    "dataPaths": [
+      "~/AppData/Roaming/Cursor",
+      "~/Library/Application Support/Cursor",
+      "~/.cursor"
+    ],
+    "risk": {
+      "onUninstall": "Chats, workspace storage, extensions and Cursor sign-in state live in these folders — deleting them loses local history. Back up first. / 这些目录存着会话历史、扩展与登录状态，删除即丢失，建议先备份。",
+      "backupFirst": true
+    },
+    "restore": {
+      "supported": false
+    }
+  },
+  "locales": {
+    "base": "en",
+    "fallback": "en",
+    "packs": {
+      "en": "locales/en.json",
+      "zh-CN": "locales/zh-CN.json"
+    }
+  },
+  "guides": {
+    "en": "guides/en.md",
+    "zh-CN": "guides/zh-cn.md"
+  },
+  "catalog": {
+    "kind": "app",
+    "tier": "guided",
+    "requiresExternal": [
+      "login-account"
+    ],
+    "firstRun": {
+      "networkRequired": true,
+      "downloadHint": "Closed-source official installer; sign in with a Cursor account after first launch (or add your own model provider keys in Settings → Models).",
+      "credentials": "required"
+    },
+    "platforms": {
+      "windows": {
+        "tier": "guided",
+        "arch": [
+          "x64"
+        ],
+        "blockers": [
+          "Closed-source vendor app; requires a Cursor account sign-in"
+        ]
+      },
+      "macos": {
+        "tier": "guided",
+        "arch": [
+          "arm64",
+          "x64"
+        ],
+        "blockers": [
+          "Closed-source vendor app; requires a Cursor account sign-in"
+        ]
+      }
+    }
+  },
+  "category": "coding",
+  "tagline": {
+    "zh-CN": "AI 原生代码编辑器：内置 Agent 读写项目、跑终端、多文件改动",
+    "en": "AI-native code editor with a built-in agent for edits and terminal work"
+  },
+  "icon": "icons/cursor.png"
+}
