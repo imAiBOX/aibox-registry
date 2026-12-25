@@ -360,5 +360,10 @@
         "blockers": []
       }
     }
+  },
+  "license": {
+    "spdx": "NOASSERTION",
+    "source": "GitHub repository license metadata (checked 2026-12-25)",
+    "note": "GitHub license detection returned NOASSERTION; confirm the upstream LICENSE before redistribution."
   }
 }

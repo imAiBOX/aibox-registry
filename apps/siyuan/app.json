@@ -411,5 +411,9 @@
         "blockers": []
       }
     }
+  },
+  "license": {
+    "spdx": "AGPL-3.0",
+    "source": "GitHub repository license metadata (checked 2026-12-25)"
   }
 }

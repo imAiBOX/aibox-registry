@@ -292,10 +292,14 @@
       }
     }
   },
-  "category": "coding",
   "tagline": {
     "zh-CN": "AI 原生代码编辑器：内置 Agent 读写项目、跑终端、多文件改动",
     "en": "AI-native code editor with a built-in agent for edits and terminal work"
   },
-  "icon": "icons/cursor.png"
+  "icon": "icons/cursor.png",
+  "license": {
+    "spdx": "NOASSERTION",
+    "source": "Closed-source vendor app; distributed only as the official installer",
+    "note": "No redistribution or repackaging."
+  }
 }

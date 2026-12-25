@@ -351,5 +351,9 @@
         "blockers": []
       }
     }
+  },
+  "license": {
+    "spdx": "MIT",
+    "source": "GitHub repository license metadata (checked 2026-12-25)"
   }
 }

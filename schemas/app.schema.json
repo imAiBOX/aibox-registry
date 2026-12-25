@@ -1226,6 +1226,28 @@
       "type": "string",
       "pattern": "^\\d+\\.\\d+\\.\\d+$",
       "description": "Optional release gate: older clients must hide/decline this recipe instead of executing unknown step types."
+    },
+    "license": {
+      "type": "object",
+      "required": [
+        "spdx"
+      ],
+      "properties": {
+        "spdx": {
+          "type": "string",
+          "minLength": 1,
+          "description": "SPDX license identifier(s) reported by the official upstream repository; NOASSERTION when GitHub cannot classify it — verify the upstream LICENSE before redistribution."
+        },
+        "source": {
+          "type": "string",
+          "description": "Where this license value came from (e.g. GitHub repository license metadata checked on a date)."
+        },
+        "note": {
+          "type": "string",
+          "description": "Clarification for proprietary/vendor apps or upstream repos with custom/multiple licenses."
+        }
+      },
+      "description": "Upstream license metadata for audit and app-detail display (does not replace reading the upstream LICENSE file)."
     }
   }
 }

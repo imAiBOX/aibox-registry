@@ -943,5 +943,9 @@
       }
     }
   },
-  "minClientVersion": "0.2.26"
+  "minClientVersion": "0.2.26",
+  "license": {
+    "spdx": "MIT",
+    "source": "GitHub repository license metadata (checked 2026-12-25)"
+  }
 }

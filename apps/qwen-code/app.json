@@ -394,5 +394,9 @@
     "en": "guides/en.md",
     "zh-CN": "guides/zh-cn.md"
   },
-  "minClientVersion": "0.2.26"
+  "minClientVersion": "0.2.26",
+  "license": {
+    "spdx": "Apache-2.0",
+    "source": "GitHub repository license metadata (checked 2026-12-25)"
+  }
 }

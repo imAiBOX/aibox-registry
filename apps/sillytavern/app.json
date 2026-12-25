@@ -549,5 +549,9 @@
       }
     }
   },
-  "minClientVersion": "0.2.26"
+  "minClientVersion": "0.2.26",
+  "license": {
+    "spdx": "AGPL-3.0",
+    "source": "GitHub repository license metadata (checked 2026-12-25)"
+  }
 }
