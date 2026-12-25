@@ -1,6 +1,6 @@
 {
   "kid": "release-k1",
   "alg": "Ed25519",
-  "sha256": "b7956b12fc7c573b3a07b958ad9c7ff0723878106bfc39cbcd21989b60d50d0b",
-  "signature": "14EQ_hBLErGXVTVleN0hTnPA-o2QIU8Q7KuXmpfz2iHzt10yG9m5WTCJXc4zCGw8Alb7jdLap_EISunLfLcRCg"
+  "sha256": "a7d524e6a7d2699ef52a55c934acc741c33c7ebbc2fc60e7404380266718f114",
+  "signature": "NxmHi6iae4hqtjQXhgxAd2HcD9wbNh9K75cQtJr8jLAOReuEte6LGk6MhvCXYK6vr7TwmgmmUTU0ukMqmWVfDQ"
 }

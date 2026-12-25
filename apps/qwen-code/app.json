@@ -393,5 +393,6 @@
   "guides": {
     "en": "guides/en.md",
     "zh-CN": "guides/zh-cn.md"
-  }
+  },
+  "minClientVersion": "0.2.26"
 }
