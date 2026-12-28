@@ -48,9 +48,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/chidiwilliams/buzz/releases/download/v1.4.5/Buzz-1.4.5-windows-1.bin",
+          "url": "https://ghproxy.net/https://github.com/chidiwilliams/buzz/releases/download/v1.4.5/Buzz-1.4.5-windows-1.bin",
           "region": "cn",
-          "operator": "ghfast.top",
+          "operator": "ghproxy.net",
           "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
         },
         {
@@ -100,9 +100,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/chidiwilliams/buzz/releases/download/v1.4.5/Buzz-1.4.5-windows-2.bin",
+          "url": "https://ghproxy.net/https://github.com/chidiwilliams/buzz/releases/download/v1.4.5/Buzz-1.4.5-windows-2.bin",
           "region": "cn",
-          "operator": "ghfast.top",
+          "operator": "ghproxy.net",
           "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
         },
         {
@@ -152,9 +152,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/chidiwilliams/buzz/releases/download/v1.4.5/Buzz-1.4.5-windows.exe",
+          "url": "https://ghproxy.net/https://github.com/chidiwilliams/buzz/releases/download/v1.4.5/Buzz-1.4.5-windows.exe",
           "region": "cn",
-          "operator": "ghfast.top",
+          "operator": "ghproxy.net",
           "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
         },
         {
@@ -204,9 +204,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/chidiwilliams/buzz/releases/download/v1.4.5/Buzz-1.4.5-mac-ARM64.dmg",
+          "url": "https://ghproxy.net/https://github.com/chidiwilliams/buzz/releases/download/v1.4.5/Buzz-1.4.5-mac-ARM64.dmg",
           "region": "cn",
-          "operator": "ghfast.top",
+          "operator": "ghproxy.net",
           "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
         },
         {
@@ -253,9 +253,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/chidiwilliams/buzz/releases/download/v1.4.5/Buzz-1.4.5-mac-X64.dmg",
+          "url": "https://ghproxy.net/https://github.com/chidiwilliams/buzz/releases/download/v1.4.5/Buzz-1.4.5-mac-X64.dmg",
           "region": "cn",
-          "operator": "ghfast.top",
+          "operator": "ghproxy.net",
           "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
         },
         {
@@ -323,7 +323,7 @@
     "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); hash acquisition only through these sources plus GitHub release metadata.",
     "proxyGateways": [
       {
-        "prefix": "https://ghfast.top/",
+        "prefix": "https://ghproxy.net/",
         "status": "active",
         "checkedAt": "2026-11-12T14:30:00Z",
         "note": "Community GitHub acceleration gateway"

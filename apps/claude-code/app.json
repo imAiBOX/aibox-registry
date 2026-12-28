@@ -72,6 +72,13 @@
           "region": "global",
           "operator": "nodejs.org",
           "note": "Official nodejs.org binary archive (measured 2026-12-24; sha256 matches SHASUMS256.txt)."
+        },
+        {
+          "type": "mirror",
+          "url": "https://cdn.npmmirror.com/binaries/node/v22.24.0/node-v22.24.0-win-x64.zip",
+          "region": "cn",
+          "operator": "npmmirror",
+          "note": "Domestic Node.js binary mirror; byte-identical checked by SHA-256."
         }
       ],
       "runtime": {
@@ -117,6 +124,13 @@
           "region": "global",
           "operator": "nodejs.org",
           "note": "Official nodejs.org binary archive (measured 2026-12-24; sha256 matches SHASUMS256.txt)."
+        },
+        {
+          "type": "mirror",
+          "url": "https://cdn.npmmirror.com/binaries/node/v22.24.0/node-v22.24.0-darwin-arm64.tar.gz",
+          "region": "cn",
+          "operator": "npmmirror",
+          "note": "Domestic Node.js binary mirror; byte-identical checked by SHA-256."
         }
       ],
       "runtime": {
@@ -162,6 +176,13 @@
           "region": "global",
           "operator": "nodejs.org",
           "note": "Official nodejs.org binary archive (measured 2026-12-24; sha256 matches SHASUMS256.txt)."
+        },
+        {
+          "type": "mirror",
+          "url": "https://cdn.npmmirror.com/binaries/node/v22.24.0/node-v22.24.0-darwin-x64.tar.gz",
+          "region": "cn",
+          "operator": "npmmirror",
+          "note": "Domestic Node.js binary mirror; byte-identical checked by SHA-256."
         }
       ],
       "runtime": {
@@ -210,6 +231,13 @@
           "region": "global",
           "operator": "registry.npmjs.org",
           "note": "Official npm registry tarball (integrity cross-checked at publish time)."
+        },
+        {
+          "type": "mirror",
+          "url": "https://registry.npmmirror.com/@anthropic-ai/claude-code/-/claude-code-2.1.358.tgz",
+          "region": "cn",
+          "operator": "npmmirror",
+          "note": "Domestic npm registry mirror; tarball verified by SHA-256."
         }
       ],
       "install": {
@@ -251,6 +279,13 @@
           "region": "global",
           "operator": "registry.npmjs.org",
           "note": "Official npm registry tarball (integrity cross-checked at publish time)."
+        },
+        {
+          "type": "mirror",
+          "url": "https://registry.npmmirror.com/@anthropic-ai/claude-code/-/claude-code-2.1.358.tgz",
+          "region": "cn",
+          "operator": "npmmirror",
+          "note": "Domestic npm registry mirror; tarball verified by SHA-256."
         }
       ],
       "install": {
@@ -316,7 +351,7 @@
         "note": "Repo-wide gateway list (S3)."
       },
       {
-        "prefix": "https://ghfast.top/",
+        "prefix": "https://ghproxy.net/",
         "status": "active",
         "checkedAt": "2026-12-24T16:00:00Z",
         "note": "Repo-wide gateway list (S3)."

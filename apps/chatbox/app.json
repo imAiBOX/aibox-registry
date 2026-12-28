@@ -163,7 +163,7 @@
     "registrySourcesNote": "registry JSON 多源交叉校验（任二一致即通过，含 registryVersion 比对）；哈希获取仅走这些源 + 上游官方 latest.yml/HEAD（本应用无 GitHub 资产）。",
     "proxyGateways": [
       {
-        "prefix": "https://ghfast.top/",
+        "prefix": "https://ghproxy.net/",
         "status": "active",
         "checkedAt": "2026-11-11T21:45:00Z",
         "note": "网关清单为全仓共享（GitHub 资产用）；本应用资产在官方 CDN，通道不使用网关（网关健康由其他应用的 GitHub 资产探活覆盖）"

@@ -48,9 +48,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/janhq/jan/releases/download/v0.8.8/Jan_0.8.8_x64-setup.exe",
+          "url": "https://ghproxy.net/https://github.com/janhq/jan/releases/download/v0.8.8/Jan_0.8.8_x64-setup.exe",
           "region": "cn",
-          "operator": "ghfast.top",
+          "operator": "ghproxy.net",
           "note": "社区 GitHub 加速网关（2026-11-11 实测 200/同大小）"
         },
         {
@@ -95,9 +95,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/janhq/jan/releases/download/v0.8.8/Jan_0.8.8_arm64-setup.exe",
+          "url": "https://ghproxy.net/https://github.com/janhq/jan/releases/download/v0.8.8/Jan_0.8.8_arm64-setup.exe",
           "region": "cn",
-          "operator": "ghfast.top",
+          "operator": "ghproxy.net",
           "note": "社区 GitHub 加速网关"
         },
         {
@@ -142,9 +142,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/janhq/jan/releases/download/v0.8.8/Jan_0.8.8_universal.dmg",
+          "url": "https://ghproxy.net/https://github.com/janhq/jan/releases/download/v0.8.8/Jan_0.8.8_universal.dmg",
           "region": "cn",
-          "operator": "ghfast.top",
+          "operator": "ghproxy.net",
           "note": "社区 GitHub 加速网关（2026-11-11 实测 200/同大小）"
         },
         {
@@ -206,7 +206,7 @@
     "registrySourcesNote": "registry JSON 多源交叉校验（任二一致即通过，含 registryVersion 比对）；哈希获取仅走这些源 + GitHub API release 元数据。",
     "proxyGateways": [
       {
-        "prefix": "https://ghfast.top/",
+        "prefix": "https://ghproxy.net/",
         "status": "active",
         "checkedAt": "2026-11-11T21:45:00Z",
         "note": "社区 GitHub 加速网关（2026-11-11 本应用资产实测 200/同大小）"

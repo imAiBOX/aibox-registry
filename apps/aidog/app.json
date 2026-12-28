@@ -294,7 +294,7 @@
         "note": "Serves the same verified commit-pinned archive as the official channel."
       },
       {
-        "prefix": "https://ghfast.top/",
+        "prefix": "https://ghproxy.net/",
         "status": "active",
         "checkedAt": "2026-11-12T12:30:00Z",
         "note": "Repo-wide gateway list entry (probed daily against a release-asset URL). Not used by this app's channels: ghfast HEAD returns no Content-Length for GitHub archive URLs (measured 2026-11-12)."

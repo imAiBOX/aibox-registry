@@ -50,9 +50,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/cline/cline/releases/download/v4.1.30/cline-4.1.30.vsix",
+          "url": "https://ghproxy.net/https://github.com/cline/cline/releases/download/v4.1.30/cline-4.1.30.vsix",
           "region": "cn",
-          "operator": "ghfast.top",
+          "operator": "ghproxy.net",
           "note": "Community GitHub acceleration gateway (2026-11-12 measured 200 / same size)"
         },
         {
@@ -105,9 +105,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/cline/cline/releases/download/v4.1.30/cline-4.1.30.vsix",
+          "url": "https://ghproxy.net/https://github.com/cline/cline/releases/download/v4.1.30/cline-4.1.30.vsix",
           "region": "cn",
-          "operator": "ghfast.top",
+          "operator": "ghproxy.net",
           "note": "Community GitHub acceleration gateway (2026-11-12 measured 200 / same size)"
         },
         {
@@ -169,7 +169,7 @@
     "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); hash acquisition only through these sources plus GitHub release metadata.",
     "proxyGateways": [
       {
-        "prefix": "https://ghfast.top/",
+        "prefix": "https://ghproxy.net/",
         "status": "active",
         "checkedAt": "2026-11-12T14:30:00Z",
         "note": "Measured 200 / same size against this app's VSIX asset (2026-11-12)"

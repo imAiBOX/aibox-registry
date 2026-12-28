@@ -45,9 +45,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/earendil-works/pi/releases/download/v1.12.0/pi-windows-x64.zip",
+          "url": "https://ghproxy.net/https://github.com/earendil-works/pi/releases/download/v1.12.0/pi-windows-x64.zip",
           "region": "cn",
-          "operator": "ghfast",
+          "operator": "ghproxy.net",
           "note": "CN gateway"
         },
         {
@@ -97,9 +97,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/earendil-works/pi/releases/download/v1.12.0/pi-windows-arm64.zip",
+          "url": "https://ghproxy.net/https://github.com/earendil-works/pi/releases/download/v1.12.0/pi-windows-arm64.zip",
           "region": "cn",
-          "operator": "ghfast",
+          "operator": "ghproxy.net",
           "note": "CN gateway"
         },
         {
@@ -149,9 +149,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/earendil-works/pi/releases/download/v1.12.0/pi-darwin-arm64.tar.gz",
+          "url": "https://ghproxy.net/https://github.com/earendil-works/pi/releases/download/v1.12.0/pi-darwin-arm64.tar.gz",
           "region": "cn",
-          "operator": "ghfast",
+          "operator": "ghproxy.net",
           "note": "CN gateway"
         },
         {
@@ -198,9 +198,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/earendil-works/pi/releases/download/v1.12.0/pi-darwin-x64.tar.gz",
+          "url": "https://ghproxy.net/https://github.com/earendil-works/pi/releases/download/v1.12.0/pi-darwin-x64.tar.gz",
           "region": "cn",
-          "operator": "ghfast",
+          "operator": "ghproxy.net",
           "note": "CN gateway"
         },
         {
@@ -262,7 +262,7 @@
     "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); hash acquisition only through these sources plus GitHub release metadata.",
     "proxyGateways": [
       {
-        "prefix": "https://ghfast.top/",
+        "prefix": "https://ghproxy.net/",
         "status": "active",
         "checkedAt": "2026-11-12T14:30:00Z",
         "note": "Measured 200 / same size against this app's asset (2026-11-12)"

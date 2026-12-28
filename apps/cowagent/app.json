@@ -55,9 +55,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/zhayujie/CowAgent/releases/download/2.3.1/CowAgent-Setup-2.3.1-x64.exe",
+          "url": "https://ghproxy.net/https://github.com/zhayujie/CowAgent/releases/download/2.3.1/CowAgent-Setup-2.3.1-x64.exe",
           "region": "cn",
-          "operator": "ghfast.top",
+          "operator": "ghproxy.net",
           "note": "Community GitHub accelerator (2026-11-12 measured 200, size 189761792 identical)"
         }
       ],
@@ -102,9 +102,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/zhayujie/CowAgent/releases/download/2.3.1/CowAgent-2.3.1-arm64.dmg",
+          "url": "https://ghproxy.net/https://github.com/zhayujie/CowAgent/releases/download/2.3.1/CowAgent-2.3.1-arm64.dmg",
           "region": "cn",
-          "operator": "ghfast.top",
+          "operator": "ghproxy.net",
           "note": "Community GitHub accelerator (2026-11-12 measured 200, size 228228555 identical)"
         }
       ],
@@ -151,9 +151,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/zhayujie/CowAgent/releases/download/2.3.1/CowAgent-2.3.1-x64.dmg",
+          "url": "https://ghproxy.net/https://github.com/zhayujie/CowAgent/releases/download/2.3.1/CowAgent-2.3.1-x64.dmg",
           "region": "cn",
-          "operator": "ghfast.top",
+          "operator": "ghproxy.net",
           "note": "Community GitHub accelerator (2026-11-12 measured 200, size 239855555 identical)"
         }
       ],
@@ -216,7 +216,7 @@
         "note": "2026-11-12 measured 200 with identical size on all three CowAgent release assets; used as this app's CN channel."
       },
       {
-        "prefix": "https://ghfast.top/",
+        "prefix": "https://ghproxy.net/",
         "status": "active",
         "checkedAt": "2026-11-12T12:30:00Z",
         "note": "2026-11-12 measured 200 with identical size on all three CowAgent release assets; used as this app's CN channel."

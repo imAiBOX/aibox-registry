@@ -53,9 +53,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.22/anarlog-windows-x86_64-setup.exe",
+          "url": "https://ghproxy.net/https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.22/anarlog-windows-x86_64-setup.exe",
           "region": "cn",
-          "operator": "ghfast",
+          "operator": "ghproxy.net",
           "note": "CN gateway"
         },
         {
@@ -106,9 +106,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.22/anarlog-macos-aarch64.dmg",
+          "url": "https://ghproxy.net/https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.22/anarlog-macos-aarch64.dmg",
           "region": "cn",
-          "operator": "ghfast",
+          "operator": "ghproxy.net",
           "note": "CN gateway"
         },
         {
@@ -159,9 +159,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.22/anarlog-macos-x86_64.dmg",
+          "url": "https://ghproxy.net/https://github.com/fastrepl/anarlog/releases/download/desktop_v2.0.22/anarlog-macos-x86_64.dmg",
           "region": "cn",
-          "operator": "ghfast",
+          "operator": "ghproxy.net",
           "note": "CN gateway"
         },
         {
@@ -225,7 +225,7 @@
     "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); hash acquisition only through these sources plus GitHub release metadata (asset digest field).",
     "proxyGateways": [
       {
-        "prefix": "https://ghfast.top/",
+        "prefix": "https://ghproxy.net/",
         "status": "active",
         "checkedAt": "2026-12-08T01:45:00Z",
         "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL."

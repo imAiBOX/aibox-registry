@@ -49,9 +49,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/harry0703/MoneyPrinterTurbo/releases/download/v1.3.14/MoneyPrinterTurbo-Desktop-windows-x64.zip",
+          "url": "https://ghproxy.net/https://github.com/harry0703/MoneyPrinterTurbo/releases/download/v1.3.14/MoneyPrinterTurbo-Desktop-windows-x64.zip",
           "region": "cn",
-          "operator": "ghfast",
+          "operator": "ghproxy.net",
           "note": "CN gateway"
         },
         {
@@ -109,9 +109,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/harry0703/MoneyPrinterTurbo/releases/download/v1.3.14/MoneyPrinterTurbo-Desktop-macos-arm64.zip",
+          "url": "https://ghproxy.net/https://github.com/harry0703/MoneyPrinterTurbo/releases/download/v1.3.14/MoneyPrinterTurbo-Desktop-macos-arm64.zip",
           "region": "cn",
-          "operator": "ghfast",
+          "operator": "ghproxy.net",
           "note": "CN gateway"
         },
         {
@@ -178,7 +178,7 @@
     "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); hash acquisition only through these sources plus GitHub release metadata — this app ships no GitHub assets, so its VSIX hash came from a full Open VSX download measured on 2026-11-14.",
     "proxyGateways": [
       {
-        "prefix": "https://ghfast.top/",
+        "prefix": "https://ghproxy.net/",
         "status": "active",
         "checkedAt": "2026-11-14T08:30:00Z",
         "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL. This app's channels are on open-vsx.org and do not route through it."

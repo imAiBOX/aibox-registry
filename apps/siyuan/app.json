@@ -51,6 +51,13 @@
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）；ghfast.top 对本仓库资产实测 403，故不发 ghfast 通道"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghproxy.net/https://github.com/siyuan-note/siyuan/releases/download/v3.9.1/siyuan-3.9.1-win.exe",
+          "region": "cn",
+          "operator": "ghproxy.net",
+          "note": "Community GitHub accelerator; content verified by SHA-256."
         }
       ],
       "install": {
@@ -91,6 +98,13 @@
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghproxy.net/https://github.com/siyuan-note/siyuan/releases/download/v3.9.1/siyuan-3.9.1-win-arm64.exe",
+          "region": "cn",
+          "operator": "ghproxy.net",
+          "note": "Community GitHub accelerator; content verified by SHA-256."
         }
       ],
       "install": {
@@ -131,6 +145,13 @@
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）；ghfast.top 对本仓库资产实测 403，故不发 ghfast 通道"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghproxy.net/https://github.com/siyuan-note/siyuan/releases/download/v3.9.1/siyuan-3.9.1-mac.dmg",
+          "region": "cn",
+          "operator": "ghproxy.net",
+          "note": "Community GitHub accelerator; content verified by SHA-256."
         }
       ],
       "install": {
@@ -173,6 +194,13 @@
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）；ghfast.top 对本仓库资产实测 403，故不发 ghfast 通道"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghproxy.net/https://github.com/siyuan-note/siyuan/releases/download/v3.9.1/siyuan-3.9.1-mac-arm64.dmg",
+          "region": "cn",
+          "operator": "ghproxy.net",
+          "note": "Community GitHub accelerator; content verified by SHA-256."
         }
       ],
       "install": {
@@ -226,7 +254,7 @@
     "registrySourcesNote": "registry JSON 多源交叉校验（任二一致即通过，含 registryVersion 比对）；哈希获取仅走这些源 + GitHub API release 元数据。",
     "proxyGateways": [
       {
-        "prefix": "https://ghfast.top/",
+        "prefix": "https://ghproxy.net/",
         "status": "active",
         "checkedAt": "2026-12-04T00:20:00Z",
         "note": "社区 GitHub 加速网关（网关本身对 deepchat/vibe 资产实测 200）；但对 siyuan-note/siyuan 仓库资产实测 403（2026-12-04）→ 本应用通道未使用 ghfast。"

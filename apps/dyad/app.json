@@ -46,9 +46,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/dyad-sh/dyad/releases/download/v1.26.0/dyad-1.26.0.Setup.exe",
+          "url": "https://ghproxy.net/https://github.com/dyad-sh/dyad/releases/download/v1.26.0/dyad-1.26.0.Setup.exe",
           "region": "cn",
-          "operator": "ghfast",
+          "operator": "ghproxy.net",
           "note": "CN gateway"
         },
         {
@@ -93,9 +93,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/dyad-sh/dyad/releases/download/v1.26.0/dyad-darwin-x64-1.26.0.zip",
+          "url": "https://ghproxy.net/https://github.com/dyad-sh/dyad/releases/download/v1.26.0/dyad-darwin-x64-1.26.0.zip",
           "region": "cn",
-          "operator": "ghfast",
+          "operator": "ghproxy.net",
           "note": "CN gateway"
         },
         {
@@ -142,9 +142,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/dyad-sh/dyad/releases/download/v1.26.0/dyad-darwin-arm64-1.26.0.zip",
+          "url": "https://ghproxy.net/https://github.com/dyad-sh/dyad/releases/download/v1.26.0/dyad-darwin-arm64-1.26.0.zip",
           "region": "cn",
-          "operator": "ghfast",
+          "operator": "ghproxy.net",
           "note": "CN gateway"
         },
         {
@@ -208,7 +208,7 @@
     "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); hash acquisition only through these sources plus GitHub release metadata.",
     "proxyGateways": [
       {
-        "prefix": "https://ghfast.top/",
+        "prefix": "https://ghproxy.net/",
         "status": "active",
         "checkedAt": "2026-11-19T01:40:00Z",
         "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL."

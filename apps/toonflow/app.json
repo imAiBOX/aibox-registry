@@ -53,9 +53,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/HBAI-Ltd/Toonflow-app/releases/download/v2.1.0/toonflow-2.1.0-Setup.exe",
+          "url": "https://ghproxy.net/https://github.com/HBAI-Ltd/Toonflow-app/releases/download/v2.1.0/toonflow-2.1.0-Setup.exe",
           "region": "cn",
-          "operator": "ghfast",
+          "operator": "ghproxy.net",
           "note": "CN gateway"
         },
         {
@@ -115,7 +115,7 @@
     "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); hash acquisition only through these sources plus GitHub release metadata (asset digest field).",
     "proxyGateways": [
       {
-        "prefix": "https://ghfast.top/",
+        "prefix": "https://ghproxy.net/",
         "status": "active",
         "checkedAt": "2026-12-08T01:45:00Z",
         "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL."

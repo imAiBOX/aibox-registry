@@ -43,7 +43,7 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/SillyTavern/SillyTavern/archive/refs/tags/1.20.1.tar.gz",
+          "url": "https://ghproxy.net/https://github.com/SillyTavern/SillyTavern/archive/refs/tags/1.20.1.tar.gz",
           "region": "cn",
           "note": "2026-12-07 实测：该网关以 chunked（无 Content-Length）方式下发这个 36 MiB 源归档，耗时超过旧的 10s 测量预算，中途 abort 曾被误判成「通道失效」（issue #310）。探活已改为每通道独立 60s + 2 次重试、chunked 读到 EOF 再算摘要——实测一次通过、38,082,710 字节与登记 sizeBytes 一致、摘要相符。通道保留（客户端有换源 + 慢速熔断）。",
           "operator": "github"
@@ -97,7 +97,7 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/SillyTavern/SillyTavern/archive/refs/tags/1.20.1.tar.gz",
+          "url": "https://ghproxy.net/https://github.com/SillyTavern/SillyTavern/archive/refs/tags/1.20.1.tar.gz",
           "region": "cn",
           "note": "2026-12-07 实测：该网关以 chunked（无 Content-Length）方式下发这个 36 MiB 源归档，耗时超过旧的 10s 测量预算，中途 abort 曾被误判成「通道失效」（issue #310）。探活已改为每通道独立 60s + 2 次重试、chunked 读到 EOF 再算摘要——实测一次通过、38,082,710 字节与登记 sizeBytes 一致、摘要相符。通道保留（客户端有换源 + 慢速熔断）。",
           "operator": "github"
@@ -158,6 +158,13 @@
           "region": "global",
           "operator": "nodejs.org",
           "note": "Official nodejs.org binary archive (measured 2026-12-24; sha256 matches SHASUMS256.txt)."
+        },
+        {
+          "type": "mirror",
+          "url": "https://cdn.npmmirror.com/binaries/node/v22.24.0/node-v22.24.0-win-x64.zip",
+          "region": "cn",
+          "operator": "npmmirror",
+          "note": "Domestic Node.js binary mirror; byte-identical checked by SHA-256."
         }
       ],
       "runtime": {
@@ -203,6 +210,13 @@
           "region": "global",
           "operator": "nodejs.org",
           "note": "Official nodejs.org binary archive (measured 2026-12-24; sha256 matches SHASUMS256.txt)."
+        },
+        {
+          "type": "mirror",
+          "url": "https://cdn.npmmirror.com/binaries/node/v22.24.0/node-v22.24.0-darwin-arm64.tar.gz",
+          "region": "cn",
+          "operator": "npmmirror",
+          "note": "Domestic Node.js binary mirror; byte-identical checked by SHA-256."
         }
       ],
       "runtime": {
@@ -248,6 +262,13 @@
           "region": "global",
           "operator": "nodejs.org",
           "note": "Official nodejs.org binary archive (measured 2026-12-24; sha256 matches SHASUMS256.txt)."
+        },
+        {
+          "type": "mirror",
+          "url": "https://cdn.npmmirror.com/binaries/node/v22.24.0/node-v22.24.0-darwin-x64.tar.gz",
+          "region": "cn",
+          "operator": "npmmirror",
+          "note": "Domestic Node.js binary mirror; byte-identical checked by SHA-256."
         }
       ],
       "runtime": {
@@ -509,7 +530,7 @@
     "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); hash acquisition only through these sources plus GitHub release metadata — this app ships no GitHub assets, so its VSIX hash came from a full Open VSX download measured on 2026-11-14.",
     "proxyGateways": [
       {
-        "prefix": "https://ghfast.top/",
+        "prefix": "https://ghproxy.net/",
         "status": "active",
         "checkedAt": "2026-11-14T08:30:00Z",
         "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL. This app's proxy channels for the source archive do use these prefixes (see the per-channel notes)."

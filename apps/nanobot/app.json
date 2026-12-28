@@ -57,9 +57,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/HKUDS/nanobot/releases/download/v0.5.1/nanobot_ai-0.5.1-py3-none-win_amd64.whl",
+          "url": "https://ghproxy.net/https://github.com/HKUDS/nanobot/releases/download/v0.5.1/nanobot_ai-0.5.1-py3-none-win_amd64.whl",
           "region": "cn",
-          "operator": "ghfast.top",
+          "operator": "ghproxy.net",
           "note": "Community GitHub accelerator (2026-11-12 measured 200, size 63251352 identical)"
         }
       ],
@@ -112,9 +112,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/HKUDS/nanobot/releases/download/v0.5.1/nanobot_ai-0.5.1-py3-none-macosx_13_0_arm64.whl",
+          "url": "https://ghproxy.net/https://github.com/HKUDS/nanobot/releases/download/v0.5.1/nanobot_ai-0.5.1-py3-none-macosx_13_0_arm64.whl",
           "region": "cn",
-          "operator": "ghfast.top",
+          "operator": "ghproxy.net",
           "note": "Community GitHub accelerator (2026-11-12 measured 200, size 44161781 identical)"
         }
       ],
@@ -164,9 +164,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/HKUDS/nanobot/releases/download/v0.5.1/nanobot_ai-0.5.1-py3-none-macosx_13_0_x86_64.whl",
+          "url": "https://ghproxy.net/https://github.com/HKUDS/nanobot/releases/download/v0.5.1/nanobot_ai-0.5.1-py3-none-macosx_13_0_x86_64.whl",
           "region": "cn",
-          "operator": "ghfast.top",
+          "operator": "ghproxy.net",
           "note": "Community GitHub accelerator (2026-11-12 measured 200, size 46765483 identical)"
         }
       ],
@@ -210,6 +210,13 @@
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community GitHub accelerator (same bytes; fallback channel)."
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghproxy.net/https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-pc-windows-msvc-install_only.tar.gz",
+          "region": "cn",
+          "operator": "ghproxy.net",
+          "note": "Community GitHub accelerator; content verified by SHA-256."
         }
       ],
       "runtime": {
@@ -262,6 +269,13 @@
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community GitHub accelerator (same bytes; fallback channel)."
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghproxy.net/https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-aarch64-apple-darwin-install_only.tar.gz",
+          "region": "cn",
+          "operator": "ghproxy.net",
+          "note": "Community GitHub accelerator; content verified by SHA-256."
         }
       ],
       "runtime": {
@@ -313,6 +327,13 @@
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community GitHub accelerator (same bytes; fallback channel)."
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghproxy.net/https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-apple-darwin-install_only.tar.gz",
+          "region": "cn",
+          "operator": "ghproxy.net",
+          "note": "Community GitHub accelerator; content verified by SHA-256."
         }
       ],
       "runtime": {
@@ -389,7 +410,7 @@
         "note": "2026-11-12 measured 200 with identical size on all three nanobot wheel assets; used as this app's CN channel."
       },
       {
-        "prefix": "https://ghfast.top/",
+        "prefix": "https://ghproxy.net/",
         "status": "active",
         "checkedAt": "2026-11-12T12:30:00Z",
         "note": "2026-11-12 measured 200 with identical size on all three nanobot wheel assets; used as this app's CN channel."

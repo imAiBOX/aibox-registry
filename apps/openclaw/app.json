@@ -395,6 +395,13 @@
           "region": "global",
           "operator": "nodejs.org",
           "note": "Official nodejs.org binary archive."
+        },
+        {
+          "type": "mirror",
+          "url": "https://cdn.npmmirror.com/binaries/node/v26.13.0/node-v26.13.0-win-x64.zip",
+          "region": "cn",
+          "operator": "npmmirror",
+          "note": "Domestic Node.js binary mirror; byte-identical checked by SHA-256."
         }
       ],
       "runtime": {
@@ -440,6 +447,13 @@
           "region": "global",
           "operator": "nodejs.org",
           "note": "Official nodejs.org binary archive."
+        },
+        {
+          "type": "mirror",
+          "url": "https://cdn.npmmirror.com/binaries/node/v26.13.0/node-v26.13.0-win-arm64.zip",
+          "region": "cn",
+          "operator": "npmmirror",
+          "note": "Domestic Node.js binary mirror; byte-identical checked by SHA-256."
         }
       ],
       "runtime": {
@@ -485,6 +499,13 @@
           "region": "global",
           "operator": "nodejs.org",
           "note": "Official nodejs.org binary archive."
+        },
+        {
+          "type": "mirror",
+          "url": "https://cdn.npmmirror.com/binaries/node/v26.13.0/node-v26.13.0-darwin-arm64.tar.gz",
+          "region": "cn",
+          "operator": "npmmirror",
+          "note": "Domestic Node.js binary mirror; byte-identical checked by SHA-256."
         }
       ],
       "runtime": {
@@ -530,6 +551,13 @@
           "region": "global",
           "operator": "nodejs.org",
           "note": "Official nodejs.org binary archive."
+        },
+        {
+          "type": "mirror",
+          "url": "https://cdn.npmmirror.com/binaries/node/v26.13.0/node-v26.13.0-darwin-x64.tar.gz",
+          "region": "cn",
+          "operator": "npmmirror",
+          "note": "Domestic Node.js binary mirror; byte-identical checked by SHA-256."
         }
       ],
       "runtime": {

@@ -46,9 +46,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/zed-industries/zed/releases/download/v1.33.0/Zed-x86_64.exe",
+          "url": "https://ghproxy.net/https://github.com/zed-industries/zed/releases/download/v1.33.0/Zed-x86_64.exe",
           "region": "cn",
-          "operator": "ghfast",
+          "operator": "ghproxy.net",
           "note": "CN gateway"
         },
         {
@@ -96,9 +96,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/zed-industries/zed/releases/download/v1.33.0/Zed-aarch64.exe",
+          "url": "https://ghproxy.net/https://github.com/zed-industries/zed/releases/download/v1.33.0/Zed-aarch64.exe",
           "region": "cn",
-          "operator": "ghfast",
+          "operator": "ghproxy.net",
           "note": "CN gateway"
         },
         {
@@ -146,9 +146,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/zed-industries/zed/releases/download/v1.33.0/Zed-x86_64.dmg",
+          "url": "https://ghproxy.net/https://github.com/zed-industries/zed/releases/download/v1.33.0/Zed-x86_64.dmg",
           "region": "cn",
-          "operator": "ghfast",
+          "operator": "ghproxy.net",
           "note": "CN gateway"
         },
         {
@@ -195,9 +195,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/zed-industries/zed/releases/download/v1.33.0/Zed-aarch64.dmg",
+          "url": "https://ghproxy.net/https://github.com/zed-industries/zed/releases/download/v1.33.0/Zed-aarch64.dmg",
           "region": "cn",
-          "operator": "ghfast",
+          "operator": "ghproxy.net",
           "note": "CN gateway"
         },
         {
@@ -263,7 +263,7 @@
     "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); hash acquisition only through these sources plus GitHub release metadata.",
     "proxyGateways": [
       {
-        "prefix": "https://ghfast.top/",
+        "prefix": "https://ghproxy.net/",
         "status": "active",
         "checkedAt": "2026-11-19T03:45:00Z",
         "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL."

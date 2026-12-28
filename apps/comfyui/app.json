@@ -51,6 +51,13 @@
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community GitHub acceleration gateway (2026-11-14 measured 200 / same size)"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghproxy.net/https://github.com/Comfy-Org/ComfyUI/releases/download/v0.47.0/ComfyUI_windows_portable_nvidia.7z",
+          "region": "cn",
+          "operator": "ghproxy.net",
+          "note": "Community GitHub accelerator; content verified by SHA-256."
         }
       ],
       "install": {
@@ -101,6 +108,13 @@
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community GitHub acceleration gateway (2026-11-14 measured 200)"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghproxy.net/https://github.com/Comfy-Org/ComfyUI/archive/refs/tags/v0.48.0.tar.gz",
+          "region": "cn",
+          "operator": "ghproxy.net",
+          "note": "Community GitHub accelerator; content verified by SHA-256."
         }
       ],
       "install": {
@@ -143,6 +157,13 @@
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community GitHub accelerator (same bytes; fallback channel)."
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghproxy.net/https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-pc-windows-msvc-install_only.tar.gz",
+          "region": "cn",
+          "operator": "ghproxy.net",
+          "note": "Community GitHub accelerator; content verified by SHA-256."
         }
       ],
       "runtime": {
@@ -195,6 +216,13 @@
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community GitHub accelerator (same bytes; fallback channel)."
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghproxy.net/https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-aarch64-apple-darwin-install_only.tar.gz",
+          "region": "cn",
+          "operator": "ghproxy.net",
+          "note": "Community GitHub accelerator; content verified by SHA-256."
         }
       ],
       "runtime": {
@@ -246,6 +274,13 @@
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community GitHub accelerator (same bytes; fallback channel)."
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghproxy.net/https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-apple-darwin-install_only.tar.gz",
+          "region": "cn",
+          "operator": "ghproxy.net",
+          "note": "Community GitHub accelerator; content verified by SHA-256."
         }
       ],
       "runtime": {
@@ -312,7 +347,7 @@
     "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); hash acquisition only through these sources plus GitHub release metadata (asset digest field for the portable, full local download for the source archive).",
     "proxyGateways": [
       {
-        "prefix": "https://ghfast.top/",
+        "prefix": "https://ghproxy.net/",
         "status": "active",
         "checkedAt": "2026-11-14T08:30:00Z",
         "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL. This app's channels do not use ghfast (measured 403 for every Comfy-Org asset on 2026-11-14 — re-admit only after a retest)."

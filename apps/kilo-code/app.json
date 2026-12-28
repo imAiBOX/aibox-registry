@@ -51,9 +51,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/Kilo-Org/kilocode/releases/download/v7.10.0/kilo-vscode-win32-x64.vsix",
+          "url": "https://ghproxy.net/https://github.com/Kilo-Org/kilocode/releases/download/v7.10.0/kilo-vscode-win32-x64.vsix",
           "region": "cn",
-          "operator": "ghfast.top",
+          "operator": "ghproxy.net",
           "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
         },
         {
@@ -106,9 +106,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/Kilo-Org/kilocode/releases/download/v7.10.0/kilo-vscode-win32-arm64.vsix",
+          "url": "https://ghproxy.net/https://github.com/Kilo-Org/kilocode/releases/download/v7.10.0/kilo-vscode-win32-arm64.vsix",
           "region": "cn",
-          "operator": "ghfast.top",
+          "operator": "ghproxy.net",
           "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
         },
         {
@@ -161,9 +161,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/Kilo-Org/kilocode/releases/download/v7.10.0/kilo-vscode-darwin-arm64.vsix",
+          "url": "https://ghproxy.net/https://github.com/Kilo-Org/kilocode/releases/download/v7.10.0/kilo-vscode-darwin-arm64.vsix",
           "region": "cn",
-          "operator": "ghfast.top",
+          "operator": "ghproxy.net",
           "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
         },
         {
@@ -213,9 +213,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/Kilo-Org/kilocode/releases/download/v7.10.0/kilo-vscode-darwin-x64.vsix",
+          "url": "https://ghproxy.net/https://github.com/Kilo-Org/kilocode/releases/download/v7.10.0/kilo-vscode-darwin-x64.vsix",
           "region": "cn",
-          "operator": "ghfast.top",
+          "operator": "ghproxy.net",
           "note": "社区 GitHub 加速网关（CN 备选；字节仍以 sha256 校验）。"
         },
         {
@@ -281,7 +281,7 @@
     "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); hash acquisition only through these sources plus GitHub release metadata.",
     "proxyGateways": [
       {
-        "prefix": "https://ghfast.top/",
+        "prefix": "https://ghproxy.net/",
         "status": "active",
         "checkedAt": "2026-11-12T14:30:00Z",
         "note": "Measured 200 / same size against GitHub VSIX assets"

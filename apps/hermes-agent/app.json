@@ -51,6 +51,13 @@
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "CN acceleration for raw.githubusercontent.com (direct raw is unreachable from CN); same bytes, daily probe re-hashes both channels."
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/NousResearch/hermes-agent/v0.23.6/scripts/install.ps1",
+          "region": "cn",
+          "operator": "ghproxy.net",
+          "note": "Community GitHub accelerator; content verified by SHA-256."
         }
       ],
       "install": {
@@ -96,6 +103,13 @@
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "CN acceleration for raw.githubusercontent.com (direct raw is unreachable from CN); same bytes, daily probe re-hashes both channels."
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/NousResearch/hermes-agent/v0.23.6/scripts/install.sh",
+          "region": "cn",
+          "operator": "ghproxy.net",
+          "note": "Community GitHub accelerator; content verified by SHA-256."
         }
       ],
       "install": {
@@ -147,7 +161,7 @@
         "note": "Repo-wide gateway list (S3); probed daily against a GitHub release-asset URL. This app routes its CN channel through gh-proxy (raw.githubusercontent.com)."
       },
       {
-        "prefix": "https://ghfast.top/",
+        "prefix": "https://ghproxy.net/",
         "status": "active",
         "checkedAt": "2026-11-12T12:30:00Z",
         "note": "Repo-wide gateway list (S3); probed daily against a GitHub release-asset URL. This app routes its CN channel through gh-proxy (raw.githubusercontent.com)."

@@ -52,6 +52,13 @@
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community GitHub accelerator (same bytes; fallback channel)."
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghproxy.net/https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-pc-windows-msvc-install_only.tar.gz",
+          "region": "cn",
+          "operator": "ghproxy.net",
+          "note": "Community GitHub accelerator; content verified by SHA-256."
         }
       ],
       "runtime": {
@@ -104,6 +111,13 @@
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community GitHub accelerator (same bytes; fallback channel)."
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghproxy.net/https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-aarch64-apple-darwin-install_only.tar.gz",
+          "region": "cn",
+          "operator": "ghproxy.net",
+          "note": "Community GitHub accelerator; content verified by SHA-256."
         }
       ],
       "runtime": {
@@ -155,6 +169,13 @@
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community GitHub accelerator (same bytes; fallback channel)."
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghproxy.net/https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-apple-darwin-install_only.tar.gz",
+          "region": "cn",
+          "operator": "ghproxy.net",
+          "note": "Community GitHub accelerator; content verified by SHA-256."
         }
       ],
       "runtime": {
@@ -205,9 +226,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/lllyasviel/Fooocus/archive/refs/tags/v2.5.5.tar.gz",
+          "url": "https://ghproxy.net/https://github.com/lllyasviel/Fooocus/archive/refs/tags/v2.5.5.tar.gz",
           "region": "cn",
-          "operator": "ghfast",
+          "operator": "ghproxy.net",
           "note": "CN gateway"
         },
         {
@@ -262,9 +283,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/lllyasviel/Fooocus/archive/refs/tags/v2.5.5.tar.gz",
+          "url": "https://ghproxy.net/https://github.com/lllyasviel/Fooocus/archive/refs/tags/v2.5.5.tar.gz",
           "region": "cn",
-          "operator": "ghfast",
+          "operator": "ghproxy.net",
           "note": "CN gateway"
         },
         {
@@ -533,7 +554,7 @@
     "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); hash acquisition only through these sources plus GitHub release metadata — this app ships no GitHub assets, so its VSIX hash came from a full Open VSX download measured on 2026-11-14.",
     "proxyGateways": [
       {
-        "prefix": "https://ghfast.top/",
+        "prefix": "https://ghproxy.net/",
         "status": "active",
         "checkedAt": "2026-11-14T08:30:00Z",
         "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL. This app's channels are on open-vsx.org and do not route through it."

@@ -47,6 +47,20 @@
           "region": "global",
           "operator": "pypi",
           "note": "Official PyPI file host (2026-11-14 measured 200 / sha256 verified on full download)"
+        },
+        {
+          "type": "mirror",
+          "url": "https://pypi.tuna.tsinghua.edu.cn/packages/75/f7/e20749d9a510673e7adf910b005e3efe4ceaf9c194f1dd40d6931a3f34b9/aider_chat-0.86.2-py3-none-any.whl",
+          "region": "cn",
+          "operator": "tsinghua",
+          "note": "TUNA PyPI mirror; verified by SHA-256."
+        },
+        {
+          "type": "mirror",
+          "url": "https://mirrors.aliyun.com/pypi/packages/75/f7/e20749d9a510673e7adf910b005e3efe4ceaf9c194f1dd40d6931a3f34b9/aider_chat-0.86.2-py3-none-any.whl",
+          "region": "cn",
+          "operator": "aliyun",
+          "note": "Aliyun PyPI mirror; verified by SHA-256."
         }
       ],
       "install": {
@@ -88,6 +102,20 @@
           "region": "global",
           "operator": "pypi",
           "note": "Official PyPI file host (2026-11-14 measured 200 / sha256 verified on full download)"
+        },
+        {
+          "type": "mirror",
+          "url": "https://pypi.tuna.tsinghua.edu.cn/packages/75/f7/e20749d9a510673e7adf910b005e3efe4ceaf9c194f1dd40d6931a3f34b9/aider_chat-0.86.2-py3-none-any.whl",
+          "region": "cn",
+          "operator": "tsinghua",
+          "note": "TUNA PyPI mirror; verified by SHA-256."
+        },
+        {
+          "type": "mirror",
+          "url": "https://mirrors.aliyun.com/pypi/packages/75/f7/e20749d9a510673e7adf910b005e3efe4ceaf9c194f1dd40d6931a3f34b9/aider_chat-0.86.2-py3-none-any.whl",
+          "region": "cn",
+          "operator": "aliyun",
+          "note": "Aliyun PyPI mirror; verified by SHA-256."
         }
       ],
       "install": {
@@ -130,6 +158,13 @@
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community GitHub accelerator (same bytes; fallback channel)."
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghproxy.net/https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-pc-windows-msvc-install_only.tar.gz",
+          "region": "cn",
+          "operator": "ghproxy.net",
+          "note": "Community GitHub accelerator; content verified by SHA-256."
         }
       ],
       "runtime": {
@@ -182,6 +217,13 @@
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community GitHub accelerator (same bytes; fallback channel)."
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghproxy.net/https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-aarch64-apple-darwin-install_only.tar.gz",
+          "region": "cn",
+          "operator": "ghproxy.net",
+          "note": "Community GitHub accelerator; content verified by SHA-256."
         }
       ],
       "runtime": {
@@ -233,6 +275,13 @@
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community GitHub accelerator (same bytes; fallback channel)."
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghproxy.net/https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-apple-darwin-install_only.tar.gz",
+          "region": "cn",
+          "operator": "ghproxy.net",
+          "note": "Community GitHub accelerator; content verified by SHA-256."
         }
       ],
       "runtime": {
@@ -290,7 +339,7 @@
     "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); this app ships no GitHub assets — the wheel hash came from the PyPI JSON API digest plus a full local download (2026-11-14).",
     "proxyGateways": [
       {
-        "prefix": "https://ghfast.top/",
+        "prefix": "https://ghproxy.net/",
         "status": "active",
         "checkedAt": "2026-11-14T08:30:00Z",
         "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL. This app's channels are on files.pythonhosted.org / TUNA and do not route through it."

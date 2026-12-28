@@ -51,9 +51,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/unslothai/unsloth/releases/download/v0.1.942-beta/Unsloth-Desktop-Windows-x64.exe",
+          "url": "https://ghproxy.net/https://github.com/unslothai/unsloth/releases/download/v0.1.942-beta/Unsloth-Desktop-Windows-x64.exe",
           "region": "cn",
-          "operator": "ghfast",
+          "operator": "ghproxy.net",
           "note": "CN gateway (measured 2026-12-08 from the build network: connect timeout on this app's assets — the client falls back to the next channel)"
         },
         {
@@ -98,9 +98,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/unslothai/unsloth/releases/download/v0.1.942-beta/Unsloth-Desktop-MacOS.dmg",
+          "url": "https://ghproxy.net/https://github.com/unslothai/unsloth/releases/download/v0.1.942-beta/Unsloth-Desktop-MacOS.dmg",
           "region": "cn",
-          "operator": "ghfast",
+          "operator": "ghproxy.net",
           "note": "CN gateway (measured 2026-12-08 from the build network: connect timeout on this app's assets — the client falls back to the next channel)"
         },
         {
@@ -163,7 +163,7 @@
     "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); hash acquisition only through these sources plus GitHub release metadata (this release publishes sha256 digests in the GitHub API).",
     "proxyGateways": [
       {
-        "prefix": "https://ghfast.top/",
+        "prefix": "https://ghproxy.net/",
         "status": "degraded",
         "checkedAt": "2026-12-08T09:40:00Z",
         "note": "Measured 2026-12-08 while packaging this app: connect timeout (>70s, HTTP 000) on this app's assets. Kept in the channel list because the daily CI probe re-measures it, and the client falls through to the next channel."

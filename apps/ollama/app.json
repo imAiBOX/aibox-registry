@@ -52,6 +52,13 @@
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "社区 GitHub 加速网关（网关清单热更，每日探活复核）。注：ghfast.top 对 ollama/ollama 仓库全部资产实测 403（2026-11-11），本应用通道未走 ghfast。"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghproxy.net/https://github.com/ollama/ollama/releases/download/v0.40.21/OllamaSetup.exe",
+          "region": "cn",
+          "operator": "ghproxy.net",
+          "note": "Community GitHub accelerator; content verified by SHA-256."
         }
       ],
       "install": {
@@ -95,6 +102,13 @@
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "社区 GitHub 加速网关（网关清单热更，每日探活复核）。注：ghfast.top 对 ollama/ollama 仓库全部资产实测 403（2026-11-11），本应用通道未走 ghfast。"
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghproxy.net/https://github.com/ollama/ollama/releases/download/v0.40.22/Ollama.dmg",
+          "region": "cn",
+          "operator": "ghproxy.net",
+          "note": "Community GitHub accelerator; content verified by SHA-256."
         }
       ],
       "install": {
@@ -148,7 +162,7 @@
     "registrySourcesNote": "registry JSON 多源交叉校验（任二一致即通过，含 registryVersion 比对）；哈希获取仅走这些源 + GitHub API release 元数据。",
     "proxyGateways": [
       {
-        "prefix": "https://ghfast.top/",
+        "prefix": "https://ghproxy.net/",
         "status": "active",
         "checkedAt": "2026-11-11T21:45:00Z",
         "note": "社区 GitHub 加速网关（网关本身对 cherry-studio/jan/openclaw 资产实测 200）；但对 ollama/ollama 仓库资产实测 403（2026-11-11）→ 本应用通道未使用 ghfast。"

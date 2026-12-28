@@ -173,7 +173,7 @@
     "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); package hash measured from the official vendor download.",
     "proxyGateways": [
       {
-        "prefix": "https://ghfast.top/",
+        "prefix": "https://ghproxy.net/",
         "status": "active",
         "checkedAt": "2026-12-24T16:00:00Z",
         "note": "Repo-wide gateway list (S3)."

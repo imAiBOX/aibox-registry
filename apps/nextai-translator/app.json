@@ -51,9 +51,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/nextai-translator/nextai-translator/releases/download/v0.6.87/NextAI.Translator_0.6.87_x64-setup.exe",
+          "url": "https://ghproxy.net/https://github.com/nextai-translator/nextai-translator/releases/download/v0.6.87/NextAI.Translator_0.6.87_x64-setup.exe",
           "region": "cn",
-          "operator": "ghfast",
+          "operator": "ghproxy.net",
           "note": "CN gateway (repo-wide list)"
         },
         {
@@ -105,9 +105,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/nextai-translator/nextai-translator/releases/download/v0.6.87/NextAI.Translator_0.6.87_aarch64.dmg",
+          "url": "https://ghproxy.net/https://github.com/nextai-translator/nextai-translator/releases/download/v0.6.87/NextAI.Translator_0.6.87_aarch64.dmg",
           "region": "cn",
-          "operator": "ghfast",
+          "operator": "ghproxy.net",
           "note": "CN gateway (repo-wide list)"
         },
         {
@@ -176,7 +176,7 @@
     "registrySourcesNote": "Registry JSON cross-check from multiple sources (any two must agree); hash acquisition only through these sources plus GitHub release metadata.",
     "proxyGateways": [
       {
-        "prefix": "https://ghfast.top/",
+        "prefix": "https://ghproxy.net/",
         "status": "active",
         "checkedAt": "2026-12-06T18:30:00Z",
         "note": "Repo-wide gateway list (S3), probed daily against a GitHub release-asset URL."
