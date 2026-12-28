@@ -2,17 +2,17 @@
   "id": "aidog",
   "name": "AiDog",
   "category": "agent",
-  "version": "0.5.230",
+  "version": "0.5.237",
   "description": {
     "zh-CN": "本地运行的私人 AI 伙伴：常驻电脑，自带技能、定时任务与持续记忆，可通过 Telegram、飞书、钉钉和本机网页控制台随时对话，密钥与数据只留在自己电脑上。",
     "en": "A private AI companion that runs on your computer: built-in skills, scheduled tasks and evolving memory, reachable from its local web console and Telegram, Feishu or DingTalk — with keys and data kept on your machine."
   },
-  "updatedAt": "2026-12-28T07:09:22Z",
+  "updatedAt": "2026-12-28T22:40:47Z",
   "upstream": {
     "github": [
       {
         "repo": "AiDog-im/AiDog",
-        "tag": "v0.5.230"
+        "tag": "v0.5.237"
       }
     ]
   },
@@ -79,7 +79,7 @@
       "id": "aidog-win",
       "name": "AiDog portable (Windows 10/11 x64, native, bundled runtime)",
       "kind": "app",
-      "version": "0.5.230",
+      "version": "0.5.237",
       "platforms": [
         "windows"
       ],
@@ -91,27 +91,27 @@
       "residualPaths": [
         "~/AppData/Local/Programs/AiDog"
       ],
-      "sha256": "dd0a15cad66e8bec038a2eb32f98553e905fe8c141024c740bccfecdf55a26be",
-      "sizeBytes": 82103427,
+      "sha256": "ea77061d43aefb38e57d55f14a8d7a3daa02b9551a71e8b6a2588270967c8952",
+      "sizeBytes": 82109448,
       "hashSource": "GitHub API release asset digest (measured 2026-12-28 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/AiDog-im/AiDog/releases/download/v0.5.230/aidog-portable-windows.zip",
+          "url": "https://github.com/AiDog-im/AiDog/releases/download/v0.5.237/aidog-portable-windows.zip",
           "region": "global",
           "operator": "GitHub",
           "note": "Official release asset."
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/AiDog-im/AiDog/releases/download/v0.5.230/aidog-portable-windows.zip",
+          "url": "https://gh-proxy.com/https://github.com/AiDog-im/AiDog/releases/download/v0.5.237/aidog-portable-windows.zip",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community accelerator for the same release asset."
         },
         {
           "type": "proxy",
-          "url": "https://ghproxy.net/https://github.com/AiDog-im/AiDog/releases/download/v0.5.230/aidog-portable-windows.zip",
+          "url": "https://ghproxy.net/https://github.com/AiDog-im/AiDog/releases/download/v0.5.237/aidog-portable-windows.zip",
           "region": "cn",
           "operator": "ghproxy.net",
           "note": "Community GitHub accelerator; added 2026-12-28 after range check; content verified by SHA-256."
@@ -125,7 +125,7 @@
           "-ExecutionPolicy",
           "Bypass",
           "-Command",
-          "$ErrorActionPreference='Stop'; try { & \"$env:USERPROFILE\\.aibox\\cache\\downloads\\8ca7d2ea8edb600c4e9125c9b237807ceecadb3c05a1275d33406ba9c83be18b.ps1\" -Version 0.5.230 -ZipPath \"$env:USERPROFILE\\.aibox\\cache\\downloads\\dd0a15cad66e8bec038a2eb32f98553e905fe8c141024c740bccfecdf55a26be.zip\" -Sha256 dd0a15cad66e8bec038a2eb32f98553e905fe8c141024c740bccfecdf55a26be; if ($LASTEXITCODE) { exit $LASTEXITCODE } } catch { Write-Error $_; exit 1 }"
+          "$ErrorActionPreference='Stop'; try { & \"$env:USERPROFILE\\.aibox\\cache\\downloads\\8ca7d2ea8edb600c4e9125c9b237807ceecadb3c05a1275d33406ba9c83be18b.ps1\" -Version 0.5.237 -ZipPath \"$env:USERPROFILE\\.aibox\\cache\\downloads\\ea77061d43aefb38e57d55f14a8d7a3daa02b9551a71e8b6a2588270967c8952.zip\" -Sha256 ea77061d43aefb38e57d55f14a8d7a3daa02b9551a71e8b6a2588270967c8952; if ($LASTEXITCODE) { exit $LASTEXITCODE } } catch { Write-Error $_; exit 1 }"
         ],
         "notes": "Runs the official deploy/install.ps1 (hash-verified in AiBOX cache) against the already-downloaded portable zip with matching SHA-256. Installs per-user to %LOCALAPPDATA%\\Programs\\AiDog (no admin rights, no WSL2, no system Python/Node, no reboot), preserves state/profiles/data/secrets.env/web/settings.json on upgrade, creates Start Menu shortcut and self-checks the bundled console.",
         "probe": {
@@ -139,7 +139,7 @@
       "id": "aidog-mac-arm64",
       "name": "AiDog portable (macOS Apple Silicon, bundled runtime)",
       "kind": "app",
-      "version": "0.5.230",
+      "version": "0.5.237",
       "platforms": [
         "macos"
       ],
@@ -151,27 +151,27 @@
       "residualPaths": [
         "~/Applications/AiDog"
       ],
-      "sha256": "2d0a7faa75827e057c94b69e6487b014fdd8aff28df90a27eb1658706db86cb0",
-      "sizeBytes": 72800968,
+      "sha256": "08541b970895e6cb23b93fe38374263eb11f3c9365c7086e7524b00cbad61d7d",
+      "sizeBytes": 72806989,
       "hashSource": "GitHub API release asset digest (measured 2026-12-28 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/AiDog-im/AiDog/releases/download/v0.5.230/aidog-portable-macos.zip",
+          "url": "https://github.com/AiDog-im/AiDog/releases/download/v0.5.237/aidog-portable-macos.zip",
           "region": "global",
           "operator": "GitHub",
           "note": "Official release asset."
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/AiDog-im/AiDog/releases/download/v0.5.230/aidog-portable-macos.zip",
+          "url": "https://gh-proxy.com/https://github.com/AiDog-im/AiDog/releases/download/v0.5.237/aidog-portable-macos.zip",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community accelerator for the same release asset."
         },
         {
           "type": "proxy",
-          "url": "https://ghproxy.net/https://github.com/AiDog-im/AiDog/releases/download/v0.5.230/aidog-portable-macos.zip",
+          "url": "https://ghproxy.net/https://github.com/AiDog-im/AiDog/releases/download/v0.5.237/aidog-portable-macos.zip",
           "region": "cn",
           "operator": "ghproxy.net",
           "note": "Community GitHub accelerator; added 2026-12-28 after range check; content verified by SHA-256."
@@ -182,7 +182,7 @@
         "args": [
           "sh",
           "-c",
-          "set -e; Z=\"$HOME/.aibox/cache/downloads/2d0a7faa75827e057c94b69e6487b014fdd8aff28df90a27eb1658706db86cb0.zip\"; D=\"$HOME/Applications/AiDog\"; P=\"$(dirname \"$D\")\"; mkdir -p \"$P\"; S=\"$(mktemp -d)\"; trap 'rm -rf \"$S\"' EXIT; /usr/bin/ditto -x -k \"$Z\" \"$S\"; R=\"$S/aidog-portable-macos\"; if [ ! -d \"$R\" ]; then R=\"$(find \"$S\" -maxdepth 2 -type f -name VERSION -exec dirname {} \\; | head -n 1)\"; fi; test -d \"$R\"; test -f \"$R/VERSION\"; test -f \"$R/web/server.py\"; test -f \"$R/runtime/bin/python3\"; [ \"$(tr -d ' \\r\\n' < \"$R/VERSION\")\" = \"0.5.230\" ]; if [ -d \"$D\" ]; then pkill -f \"$D/\" 2>/dev/null || true; for x in state profiles data; do if [ -d \"$D/$x\" ]; then mkdir -p \"$R/$x\"; cp -R \"$D/$x/.\" \"$R/$x/\" 2>/dev/null || true; fi; done; for x in secrets.env web/settings.json; do if [ -f \"$D/$x\" ]; then mkdir -p \"$R/$(dirname \"$x\")\"; cp \"$D/$x\" \"$R/$x\"; fi; done; for x in \"$D\"/*.local \"$D\"/deploy/*.local; do if [ -f \"$x\" ]; then rel=\"${x#$D/}\"; mkdir -p \"$R/$(dirname \"$rel\")\"; cp \"$x\" \"$R/$rel\"; fi; done; B=\"$P/.aidog-backup-$$\"; mv \"$D\" \"$B\"; if mv \"$R\" \"$D\"; then rm -rf \"$B\"; else mv \"$B\" \"$D\"; exit 1; fi; else mv \"$R\" \"$D\"; fi; chmod +x \"$D/Start AiDog.command\" \"$D/start-aidog.sh\" \"$D/runtime/bin/python3\" \"$D/runtime/bin/python3.12\" 2>/dev/null || true; \"$D/runtime/bin/python3\" \"$D/launch.py\" --check --no-browser"
+          "set -e; Z=\"$HOME/.aibox/cache/downloads/08541b970895e6cb23b93fe38374263eb11f3c9365c7086e7524b00cbad61d7d.zip\"; D=\"$HOME/Applications/AiDog\"; P=\"$(dirname \"$D\")\"; mkdir -p \"$P\"; S=\"$(mktemp -d)\"; trap 'rm -rf \"$S\"' EXIT; /usr/bin/ditto -x -k \"$Z\" \"$S\"; R=\"$S/aidog-portable-macos\"; if [ ! -d \"$R\" ]; then R=\"$(find \"$S\" -maxdepth 2 -type f -name VERSION -exec dirname {} \\; | head -n 1)\"; fi; test -d \"$R\"; test -f \"$R/VERSION\"; test -f \"$R/web/server.py\"; test -f \"$R/runtime/bin/python3\"; [ \"$(tr -d ' \\r\\n' < \"$R/VERSION\")\" = \"0.5.237\" ]; if [ -d \"$D\" ]; then pkill -f \"$D/\" 2>/dev/null || true; for x in state profiles data; do if [ -d \"$D/$x\" ]; then mkdir -p \"$R/$x\"; cp -R \"$D/$x/.\" \"$R/$x/\" 2>/dev/null || true; fi; done; for x in secrets.env web/settings.json; do if [ -f \"$D/$x\" ]; then mkdir -p \"$R/$(dirname \"$x\")\"; cp \"$D/$x\" \"$R/$x\"; fi; done; for x in \"$D\"/*.local \"$D\"/deploy/*.local; do if [ -f \"$x\" ]; then rel=\"${x#$D/}\"; mkdir -p \"$R/$(dirname \"$rel\")\"; cp \"$x\" \"$R/$rel\"; fi; done; B=\"$P/.aidog-backup-$$\"; mv \"$D\" \"$B\"; if mv \"$R\" \"$D\"; then rm -rf \"$B\"; else mv \"$B\" \"$D\"; exit 1; fi; else mv \"$R\" \"$D\"; fi; chmod +x \"$D/Start AiDog.command\" \"$D/start-aidog.sh\" \"$D/runtime/bin/python3\" \"$D/runtime/bin/python3.12\" 2>/dev/null || true; \"$D/runtime/bin/python3\" \"$D/launch.py\" --check --no-browser"
         ],
         "notes": "Extracts the official portable macOS zip (embedded Python runtime) to ~/Applications/AiDog, preserves state/profiles/data/secrets.env/web/settings.json/*.local on upgrade, marks launchers executable and runs the bundled launch.py --check --no-browser health check. No admin rights, Homebrew, system Python or tmux needed.",
         "probe": {
@@ -196,7 +196,7 @@
       "id": "aidog-mac-x64",
       "name": "AiDog portable (macOS Intel, bundled runtime)",
       "kind": "app",
-      "version": "0.5.230",
+      "version": "0.5.237",
       "platforms": [
         "macos"
       ],
@@ -208,27 +208,27 @@
       "residualPaths": [
         "~/Applications/AiDog"
       ],
-      "sha256": "0d110f132905d584632e8ec453be5d4fba78d8ac7c5a044ed1ce6031a6532c8e",
-      "sizeBytes": 87036049,
+      "sha256": "c6c77f1e2ededb8b1f5a13c08f6c3ff991e71ea9c2c9051c4d2d7d58ec86cf38",
+      "sizeBytes": 87042070,
       "hashSource": "GitHub API release asset digest (measured 2026-12-28 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/AiDog-im/AiDog/releases/download/v0.5.230/aidog-portable-macos-x64.zip",
+          "url": "https://github.com/AiDog-im/AiDog/releases/download/v0.5.237/aidog-portable-macos-x64.zip",
           "region": "global",
           "operator": "GitHub",
           "note": "Official release asset."
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/AiDog-im/AiDog/releases/download/v0.5.230/aidog-portable-macos-x64.zip",
+          "url": "https://gh-proxy.com/https://github.com/AiDog-im/AiDog/releases/download/v0.5.237/aidog-portable-macos-x64.zip",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community accelerator for the same release asset."
         },
         {
           "type": "proxy",
-          "url": "https://ghproxy.net/https://github.com/AiDog-im/AiDog/releases/download/v0.5.230/aidog-portable-macos-x64.zip",
+          "url": "https://ghproxy.net/https://github.com/AiDog-im/AiDog/releases/download/v0.5.237/aidog-portable-macos-x64.zip",
           "region": "cn",
           "operator": "ghproxy.net",
           "note": "Community GitHub accelerator; added 2026-12-28 after range check; content verified by SHA-256."
@@ -239,7 +239,7 @@
         "args": [
           "sh",
           "-c",
-          "set -e; Z=\"$HOME/.aibox/cache/downloads/0d110f132905d584632e8ec453be5d4fba78d8ac7c5a044ed1ce6031a6532c8e.zip\"; D=\"$HOME/Applications/AiDog\"; P=\"$(dirname \"$D\")\"; mkdir -p \"$P\"; S=\"$(mktemp -d)\"; trap 'rm -rf \"$S\"' EXIT; /usr/bin/ditto -x -k \"$Z\" \"$S\"; R=\"$S/aidog-portable-macos\"; if [ ! -d \"$R\" ]; then R=\"$(find \"$S\" -maxdepth 2 -type f -name VERSION -exec dirname {} \\; | head -n 1)\"; fi; test -d \"$R\"; test -f \"$R/VERSION\"; test -f \"$R/web/server.py\"; test -f \"$R/runtime/bin/python3\"; [ \"$(tr -d ' \\r\\n' < \"$R/VERSION\")\" = \"0.5.230\" ]; if [ -d \"$D\" ]; then pkill -f \"$D/\" 2>/dev/null || true; for x in state profiles data; do if [ -d \"$D/$x\" ]; then mkdir -p \"$R/$x\"; cp -R \"$D/$x/.\" \"$R/$x/\" 2>/dev/null || true; fi; done; for x in secrets.env web/settings.json; do if [ -f \"$D/$x\" ]; then mkdir -p \"$R/$(dirname \"$x\")\"; cp \"$D/$x\" \"$R/$x\"; fi; done; for x in \"$D\"/*.local \"$D\"/deploy/*.local; do if [ -f \"$x\" ]; then rel=\"${x#$D/}\"; mkdir -p \"$R/$(dirname \"$rel\")\"; cp \"$x\" \"$R/$rel\"; fi; done; B=\"$P/.aidog-backup-$$\"; mv \"$D\" \"$B\"; if mv \"$R\" \"$D\"; then rm -rf \"$B\"; else mv \"$B\" \"$D\"; exit 1; fi; else mv \"$R\" \"$D\"; fi; chmod +x \"$D/Start AiDog.command\" \"$D/start-aidog.sh\" \"$D/runtime/bin/python3\" \"$D/runtime/bin/python3.12\" 2>/dev/null || true; \"$D/runtime/bin/python3\" \"$D/launch.py\" --check --no-browser"
+          "set -e; Z=\"$HOME/.aibox/cache/downloads/c6c77f1e2ededb8b1f5a13c08f6c3ff991e71ea9c2c9051c4d2d7d58ec86cf38.zip\"; D=\"$HOME/Applications/AiDog\"; P=\"$(dirname \"$D\")\"; mkdir -p \"$P\"; S=\"$(mktemp -d)\"; trap 'rm -rf \"$S\"' EXIT; /usr/bin/ditto -x -k \"$Z\" \"$S\"; R=\"$S/aidog-portable-macos\"; if [ ! -d \"$R\" ]; then R=\"$(find \"$S\" -maxdepth 2 -type f -name VERSION -exec dirname {} \\; | head -n 1)\"; fi; test -d \"$R\"; test -f \"$R/VERSION\"; test -f \"$R/web/server.py\"; test -f \"$R/runtime/bin/python3\"; [ \"$(tr -d ' \\r\\n' < \"$R/VERSION\")\" = \"0.5.237\" ]; if [ -d \"$D\" ]; then pkill -f \"$D/\" 2>/dev/null || true; for x in state profiles data; do if [ -d \"$D/$x\" ]; then mkdir -p \"$R/$x\"; cp -R \"$D/$x/.\" \"$R/$x/\" 2>/dev/null || true; fi; done; for x in secrets.env web/settings.json; do if [ -f \"$D/$x\" ]; then mkdir -p \"$R/$(dirname \"$x\")\"; cp \"$D/$x\" \"$R/$x\"; fi; done; for x in \"$D\"/*.local \"$D\"/deploy/*.local; do if [ -f \"$x\" ]; then rel=\"${x#$D/}\"; mkdir -p \"$R/$(dirname \"$rel\")\"; cp \"$x\" \"$R/$rel\"; fi; done; B=\"$P/.aidog-backup-$$\"; mv \"$D\" \"$B\"; if mv \"$R\" \"$D\"; then rm -rf \"$B\"; else mv \"$B\" \"$D\"; exit 1; fi; else mv \"$R\" \"$D\"; fi; chmod +x \"$D/Start AiDog.command\" \"$D/start-aidog.sh\" \"$D/runtime/bin/python3\" \"$D/runtime/bin/python3.12\" 2>/dev/null || true; \"$D/runtime/bin/python3\" \"$D/launch.py\" --check --no-browser"
         ],
         "notes": "Extracts the official portable macOS zip (embedded Python runtime) to ~/Applications/AiDog, preserves state/profiles/data/secrets.env/web/settings.json/*.local on upgrade, marks launchers executable and runs the bundled launch.py --check --no-browser health check. No admin rights, Homebrew, system Python or tmux needed.",
         "probe": {
