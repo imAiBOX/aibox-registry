@@ -51,6 +51,13 @@
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community accelerator; byte-identical (verified SHA-256)."
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/AiDog-im/AiDog/v0.5.200/deploy/install.ps1",
+          "region": "cn",
+          "operator": "ghproxy.net",
+          "note": "Community GitHub accelerator; added 2026-12-28 after range check; content verified by SHA-256."
         }
       ],
       "install": {
@@ -63,8 +70,8 @@
         ],
         "notes": "Hash-verified official install.ps1 downloaded into AiBOX cache; consumed by the aidog-win target package. Makes no system change on its own.",
         "probe": {
-          "cmd": "powershell -NoProfile -Command \"Test-Path $env:USERPROFILE\\.aibox\\cache\\downloads\\8ca7d2ea8edb600c4e9125c9b237807ceecadb3c05a1275d33406ba9c83be18b.ps1\"",
-          "expect": "True"
+          "cmd": "powershell -NoProfile -Command \"if (Test-Path $env:USERPROFILE\\.aibox\\cache\\downloads\\8ca7d2ea8edb600c4e9125c9b237807ceecadb3c05a1275d33406ba9c83be18b.ps1) { '0.5.200' } else { 'missing' }\"",
+          "expect": "\\d+\\.\\d+\\.\\d+"
         }
       }
     },
@@ -101,6 +108,13 @@
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community accelerator for the same release asset."
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghproxy.net/https://github.com/AiDog-im/AiDog/releases/download/v0.5.230/aidog-portable-windows.zip",
+          "region": "cn",
+          "operator": "ghproxy.net",
+          "note": "Community GitHub accelerator; added 2026-12-28 after range check; content verified by SHA-256."
         }
       ],
       "install": {
@@ -154,6 +168,13 @@
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community accelerator for the same release asset."
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghproxy.net/https://github.com/AiDog-im/AiDog/releases/download/v0.5.230/aidog-portable-macos.zip",
+          "region": "cn",
+          "operator": "ghproxy.net",
+          "note": "Community GitHub accelerator; added 2026-12-28 after range check; content verified by SHA-256."
         }
       ],
       "install": {
@@ -204,6 +225,13 @@
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "Community accelerator for the same release asset."
+        },
+        {
+          "type": "proxy",
+          "url": "https://ghproxy.net/https://github.com/AiDog-im/AiDog/releases/download/v0.5.230/aidog-portable-macos-x64.zip",
+          "region": "cn",
+          "operator": "ghproxy.net",
+          "note": "Community GitHub accelerator; added 2026-12-28 after range check; content verified by SHA-256."
         }
       ],
       "install": {

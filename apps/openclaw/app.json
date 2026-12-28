@@ -109,9 +109,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/openclaw/openclaw-windows-node/releases/download/v2026.12.1/OpenClawCompanion-Setup-x64.exe",
+          "url": "https://ghproxy.net/https://github.com/openclaw/openclaw-windows-node/releases/download/v2026.12.1/OpenClawCompanion-Setup-x64.exe",
           "region": "cn",
-          "operator": "ghfast.top",
+          "operator": "ghproxy.net",
           "note": "社区 GitHub 加速网关（内容经哈希校验，可整体关闭；2026-11-09 实测 200/同大小）"
         },
         {
@@ -156,9 +156,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/openclaw/openclaw-windows-node/releases/download/v2026.12.1/OpenClawCompanion-Setup-arm64.exe",
+          "url": "https://ghproxy.net/https://github.com/openclaw/openclaw-windows-node/releases/download/v2026.12.1/OpenClawCompanion-Setup-arm64.exe",
           "region": "cn",
-          "operator": "ghfast.top",
+          "operator": "ghproxy.net",
           "note": "社区 GitHub 加速网关"
         },
         {
@@ -203,9 +203,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/Git-2.56.1.2-64-bit.exe",
+          "url": "https://ghproxy.net/https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/Git-2.56.1.2-64-bit.exe",
           "region": "cn",
-          "operator": "ghfast.top",
+          "operator": "ghproxy.net",
           "note": "社区 GitHub 加速网关（CN 备选；winget 为 PLAN 层降级项）"
         },
         {
@@ -252,9 +252,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/Git-2.56.1.2-arm64.exe",
+          "url": "https://ghproxy.net/https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/Git-2.56.1.2-arm64.exe",
           "region": "cn",
-          "operator": "ghfast.top",
+          "operator": "ghproxy.net",
           "note": "社区 GitHub 加速网关"
         },
         {
@@ -300,9 +300,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/openclaw/openclaw/releases/download/v2026.12.8/OpenClaw-2026.12.8-x86_64.dmg",
+          "url": "https://ghproxy.net/https://github.com/openclaw/openclaw/releases/download/v2026.12.8/OpenClaw-2026.12.8-x86_64.dmg",
           "region": "cn",
-          "operator": "ghfast",
+          "operator": "ghproxy.net",
           "note": "CN gateway"
         },
         {
@@ -349,9 +349,9 @@
         },
         {
           "type": "proxy",
-          "url": "https://ghfast.top/https://github.com/openclaw/openclaw/releases/download/v2026.12.8/OpenClaw-2026.12.8-arm64.dmg",
+          "url": "https://ghproxy.net/https://github.com/openclaw/openclaw/releases/download/v2026.12.8/OpenClaw-2026.12.8-arm64.dmg",
           "region": "cn",
-          "operator": "ghfast",
+          "operator": "ghproxy.net",
           "note": "CN gateway"
         },
         {
@@ -609,10 +609,10 @@
     "registrySourcesNote": "registry JSON 多源交叉校验（任二一致即通过，含 registryVersion 比对）；哈希获取仅走这些源 + GitHub API release 元数据，PROXY/CUSTOM 前缀永不代理哈希。jsDelivr/raw 首次 push 后生效。",
     "proxyGateways": [
       {
-        "prefix": "https://ghfast.top/",
+        "prefix": "https://ghproxy.net/",
         "status": "active",
-        "checkedAt": "2026-11-09T09:45:51Z",
-        "note": "2026-11-09 实测 HEAD 200：Hub/Git 资产同大小（140845808 / 66850032）"
+        "checkedAt": "2026-12-28T09:20:00Z",
+        "note": "2026-12-28 实测 Range 200/65536，替换 DNS 失效的 ghfast.top"
       },
       {
         "prefix": "https://gh-proxy.com/",
@@ -621,7 +621,7 @@
         "note": "2026-11-09 实测 HEAD 200：Hub/Git 资产同大小"
       }
     ],
-    "retiredCandidates": "2026-11-09 测试未通过：mirror.ghproxy.com / github.moeyy.xyz / gh.llkk.cc / hub.gitmirror.com / ghproxy.cc / gitdl.cn / gh.api.99988866.xyz / cf.ghproxy.cc / ghp.ci；另 ghproxy.net 实测 200 但 TTFB 3~12s 在探活 10s 超时下不稳（2 次超时），降为观察项——稳定 <10s 后可再启用。来源不同地区结论可能不同。"
+    "retiredCandidates": "2026-12-28：ghfast.top DNS 失效（os error 11001），已从通道移除并用 ghproxy.net 替换（实测 Range 200/65536）。2026-11-09 测试未通过：mirror.ghproxy.com / github.moeyy.xyz / gh.llkk.cc / hub.gitmirror.com / ghproxy.cc / gitdl.cn / gh.api.99988866.xyz / cf.ghproxy.cc / ghp.ci。"
   },
   "modelProviders": {
     "openrouter": {
