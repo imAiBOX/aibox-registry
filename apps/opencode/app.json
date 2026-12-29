@@ -1,17 +1,17 @@
 {
   "id": "opencode",
   "name": "OpenCode",
-  "version": "2.6.7",
+  "version": "2.7.0",
   "description": {
     "zh-CN": "OpenCode 是 MIT 开源的 AI 开发工具：桌面应用与终端 TUI 二合一，接入 TokensHubs/OpenRouter/Anthropic/Ollama 等任意模型，帮你写代码、改文件、跑命令。",
     "en": "OpenCode is an MIT-licensed AI development tool (desktop app + terminal TUI). Plug in TokensHubs/OpenRouter/Anthropic/Ollama and let it write code, edit files and run commands."
   },
-  "updatedAt": "2026-12-22T14:35:22Z",
+  "updatedAt": "2026-12-29T20:11:03Z",
   "upstream": {
     "github": [
       {
         "repo": "sst/opencode",
-        "tag": "v2.6.7"
+        "tag": "v2.7.0"
       }
     ]
   },
@@ -29,37 +29,37 @@
       "id": "opencode-win-x64",
       "name": "OpenCode Desktop (NSIS, win32-x64)",
       "kind": "app",
-      "version": "2.6.7",
+      "version": "2.7.0",
       "arch": "x64",
       "platforms": [
         "windows"
       ],
-      "hashSource": "GitHub API release asset digest (measured 2026-12-22 UTC by auto-bump CI)",
+      "hashSource": "GitHub API release asset digest (measured 2026-12-29 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/sst/opencode/releases/download/v2.6.7/opencode-desktop-win-x64.exe",
+          "url": "https://github.com/sst/opencode/releases/download/v2.7.0/opencode-desktop-win-x64.exe",
           "region": "global",
           "operator": "github",
           "note": "Official electron-builder NSIS (oneClick, perMachine:false)"
         },
         {
           "type": "proxy",
-          "url": "https://ghproxy.net/https://github.com/sst/opencode/releases/download/v2.6.7/opencode-desktop-win-x64.exe",
+          "url": "https://ghproxy.net/https://github.com/sst/opencode/releases/download/v2.7.0/opencode-desktop-win-x64.exe",
           "region": "cn",
           "operator": "ghproxy.net",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/sst/opencode/releases/download/v2.6.7/opencode-desktop-win-x64.exe",
+          "url": "https://gh-proxy.com/https://github.com/sst/opencode/releases/download/v2.7.0/opencode-desktop-win-x64.exe",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
         }
       ],
-      "sha256": "a1c01f9824289eab1dbf34abcf0baf4c96d2bfcca121eb4f81ae53109b0c120c",
-      "sizeBytes": 166459784,
+      "sha256": "ba880e36b44b92181ad9f9fcc6a0d6e0899c2f28fe4d5dcaad211f692cee22a6",
+      "sizeBytes": 170144136,
       "install": {
         "type": "nsis-silent",
         "args": [
@@ -76,37 +76,37 @@
       "id": "opencode-win-arm64",
       "name": "OpenCode Desktop (NSIS, win32-arm64)",
       "kind": "app",
-      "version": "2.6.7",
+      "version": "2.7.0",
       "arch": "arm64",
       "platforms": [
         "windows"
       ],
-      "hashSource": "GitHub API release asset digest (measured 2026-12-22 UTC by auto-bump CI)",
+      "hashSource": "GitHub API release asset digest (measured 2026-12-29 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/sst/opencode/releases/download/v2.6.7/opencode-desktop-win-arm64.exe",
+          "url": "https://github.com/sst/opencode/releases/download/v2.7.0/opencode-desktop-win-arm64.exe",
           "region": "global",
           "operator": "github",
           "note": "Official electron-builder NSIS (oneClick, perMachine:false)"
         },
         {
           "type": "proxy",
-          "url": "https://ghproxy.net/https://github.com/sst/opencode/releases/download/v2.6.7/opencode-desktop-win-arm64.exe",
+          "url": "https://ghproxy.net/https://github.com/sst/opencode/releases/download/v2.7.0/opencode-desktop-win-arm64.exe",
           "region": "cn",
           "operator": "ghproxy.net",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/sst/opencode/releases/download/v2.6.7/opencode-desktop-win-arm64.exe",
+          "url": "https://gh-proxy.com/https://github.com/sst/opencode/releases/download/v2.7.0/opencode-desktop-win-arm64.exe",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
         }
       ],
-      "sha256": "52a9249926f3423c4d98e527fab2701c7536046e34faa0fa2f34721ee9f38912",
-      "sizeBytes": 156859784,
+      "sha256": "d092d34987e84147f1fa92f7776210152a9a08a94281460d776398314937d422",
+      "sizeBytes": 160432520,
       "install": {
         "type": "nsis-silent",
         "args": [
@@ -123,43 +123,43 @@
       "id": "opencode-mac-arm64",
       "name": "OpenCode Desktop (dmg, arm64)",
       "kind": "app",
-      "version": "2.6.7",
+      "version": "2.7.0",
       "arch": "arm64",
       "platforms": [
         "macos"
       ],
-      "hashSource": "GitHub API release asset digest (measured 2026-12-22 UTC by auto-bump CI)",
+      "hashSource": "GitHub API release asset digest (measured 2026-12-29 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/sst/opencode/releases/download/v2.6.7/opencode-desktop-mac-arm64.dmg",
+          "url": "https://github.com/sst/opencode/releases/download/v2.7.0/opencode-desktop-mac-arm64.dmg",
           "region": "global",
           "operator": "github",
           "note": "electron-builder dmg (contains OpenCode.app)"
         },
         {
           "type": "proxy",
-          "url": "https://ghproxy.net/https://github.com/sst/opencode/releases/download/v2.6.7/opencode-desktop-mac-arm64.dmg",
+          "url": "https://ghproxy.net/https://github.com/sst/opencode/releases/download/v2.7.0/opencode-desktop-mac-arm64.dmg",
           "region": "cn",
           "operator": "ghproxy.net",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/sst/opencode/releases/download/v2.6.7/opencode-desktop-mac-arm64.dmg",
+          "url": "https://gh-proxy.com/https://github.com/sst/opencode/releases/download/v2.7.0/opencode-desktop-mac-arm64.dmg",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
         }
       ],
-      "sha256": "b2a4ae8edd7df5692b5a5550aed2f7fd7307be54ec7cff7daf91d3514c3afdb6",
-      "sizeBytes": 177564091,
+      "sha256": "13206f01848cc72b965d19f7ff93077053b34da128ca3336637c99cdcbf37ab1",
+      "sizeBytes": 181792398,
       "install": {
         "type": "script",
         "args": [
           "bash",
           "-lc",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/b2a4ae8edd7df5692b5a5550aed2f7fd7307be54ec7cff7daf91d3514c3afdb6.dmg\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/13206f01848cc72b965d19f7ff93077053b34da128ca3336637c99cdcbf37ab1.dmg\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "electron-builder dmg ships OpenCode.app (productName from upstream config); copy into /Applications.",
         "probe": {
@@ -172,43 +172,43 @@
       "id": "opencode-mac-x64",
       "name": "OpenCode Desktop (dmg, x64)",
       "kind": "app",
-      "version": "2.6.7",
+      "version": "2.7.0",
       "arch": "x64",
       "platforms": [
         "macos"
       ],
-      "hashSource": "GitHub API release asset digest (measured 2026-12-22 UTC by auto-bump CI)",
+      "hashSource": "GitHub API release asset digest (measured 2026-12-29 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/sst/opencode/releases/download/v2.6.7/opencode-desktop-mac-x64.dmg",
+          "url": "https://github.com/sst/opencode/releases/download/v2.7.0/opencode-desktop-mac-x64.dmg",
           "region": "global",
           "operator": "github",
           "note": "electron-builder dmg (contains OpenCode.app)"
         },
         {
           "type": "proxy",
-          "url": "https://ghproxy.net/https://github.com/sst/opencode/releases/download/v2.6.7/opencode-desktop-mac-x64.dmg",
+          "url": "https://ghproxy.net/https://github.com/sst/opencode/releases/download/v2.7.0/opencode-desktop-mac-x64.dmg",
           "region": "cn",
           "operator": "ghproxy.net",
           "note": "CN gateway"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/sst/opencode/releases/download/v2.6.7/opencode-desktop-mac-x64.dmg",
+          "url": "https://gh-proxy.com/https://github.com/sst/opencode/releases/download/v2.7.0/opencode-desktop-mac-x64.dmg",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway"
         }
       ],
-      "sha256": "e0cbd668d3f36ae31fb0d74107ea8edbb35def100cf58041bb19ae0a55ac0541",
-      "sizeBytes": 184138300,
+      "sha256": "9918b1e59f8ecbe65948eeff0ae137476213b443b716a531baa19f88e6008126",
+      "sizeBytes": 189055947,
       "install": {
         "type": "script",
         "args": [
           "bash",
           "-lc",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/e0cbd668d3f36ae31fb0d74107ea8edbb35def100cf58041bb19ae0a55ac0541.dmg\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/9918b1e59f8ecbe65948eeff0ae137476213b443b716a531baa19f88e6008126.dmg\"; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "electron-builder dmg ships OpenCode.app (productName from upstream config); copy into /Applications.",
         "probe": {
