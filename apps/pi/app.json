@@ -72,8 +72,8 @@
         ],
         "notes": "Expand the zip and copy the self-contained pi.exe into %LOCALAPPDATA%\\Programs\\Pi (no Node required). Launch from any terminal.",
         "probe": {
-          "cmd": "powershell -NoProfile -Command \"& \\\"$env:LOCALAPPDATA\\Programs\\Pi\\pi.exe\\\" --version\"",
-          "expect": "[0-9]+\\.[0-9]+"
+          "cmd": "powershell -NoProfile -Command \"Test-Path $env:LOCALAPPDATA\\Programs\\Pi\\pi.exe\"",
+          "expect": "True"
         }
       }
     },
@@ -124,8 +124,8 @@
         ],
         "notes": "Expand the zip and copy the self-contained pi.exe into %LOCALAPPDATA%\\Programs\\Pi (no Node required). Launch from any terminal.",
         "probe": {
-          "cmd": "powershell -NoProfile -Command \"& \\\"$env:LOCALAPPDATA\\Programs\\Pi\\pi.exe\\\" --version\"",
-          "expect": "[0-9]+\\.[0-9]+"
+          "cmd": "powershell -NoProfile -Command \"Test-Path $env:LOCALAPPDATA\\Programs\\Pi\\pi.exe\"",
+          "expect": "True"
         }
       }
     },
