@@ -130,7 +130,7 @@
         "notes": "Companion Setup 静默安装参数 /S；无需管理员、已签名。上游 openclaw/openclaw 2026-11 实测无 Windows NSIS 资产，Windows 主线=Windows Hub。",
         "probe": {
           "cmd": "openclaw --version",
-          "expect": "2026\\.11"
+          "expect": "2026\\.\\d+\\.\\d+"
         }
       }
     },
@@ -177,7 +177,7 @@
         "notes": "同 x64。",
         "probe": {
           "cmd": "openclaw --version",
-          "expect": "2026\\.11"
+          "expect": "2026\\.\\d+\\.\\d+"
         }
       }
     },

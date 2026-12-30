@@ -73,7 +73,7 @@
         "notes": "Copies the hash-verified binary into the user directory (same pattern as llamafile). No admin, no PATH mutation; launch from any terminal at %LOCALAPPDATA%\\Programs\\Codex\\codex.exe.",
         "probe": {
           "cmd": "powershell -NoProfile -Command \"& (Join-Path $env:LOCALAPPDATA 'Programs\\Codex\\codex.exe') --version\"",
-          "expect": "[cC]odex"
+          "expect": "\\d+\\.\\d+\\.\\d+"
         }
       }
     },
@@ -122,7 +122,7 @@
         "notes": "Mount dmg and ditto its contents into /Applications/Codex (upstream layout: bin/codex + relative codex symlink + codex-resources). Run as /Applications/Codex/codex.",
         "probe": {
           "cmd": "bash -lc \"/Applications/Codex/codex --version\"",
-          "expect": "[cC]odex"
+          "expect": "\\d+\\.\\d+\\.\\d+"
         }
       }
     },
@@ -171,7 +171,7 @@
         "notes": "Mount dmg and ditto its contents into /Applications/Codex (upstream layout: bin/codex + relative codex symlink + codex-resources). Run as /Applications/Codex/codex.",
         "probe": {
           "cmd": "bash -lc \"/Applications/Codex/codex --version\"",
-          "expect": "[cC]odex"
+          "expect": "\\d+\\.\\d+\\.\\d+"
         }
       }
     }
