@@ -1,17 +1,17 @@
 {
   "id": "vibe",
   "name": "Vibe",
-  "version": "3.4.0",
+  "version": "3.5.0",
   "description": {
     "zh-CN": "完全离线的音视频转录桌面应用：把音频/视频拖进去就地转成文字（Whisper、Parakeet 等模型），支持字幕导出、批量转录、网页链接转录与语音识别总结，数据不出本机。",
     "en": "Fully offline audio/video transcription desktop app: drop a file and transcribe it locally (Whisper, Parakeet and more), with subtitle export, batch mode, URL transcription and AI summaries — your media never leaves your machine."
   },
-  "updatedAt": "2026-12-04T00:30:00Z",
+  "updatedAt": "2027-01-02T06:56:26Z",
   "upstream": {
     "github": [
       {
         "repo": "thewh1teagle/vibe",
-        "tag": "v3.4.0"
+        "tag": "v3.5.0"
       }
     ]
   },
@@ -29,32 +29,32 @@
       "id": "vibe-win-x64",
       "name": "Vibe Windows installer (x64)",
       "kind": "app",
-      "version": "3.4.0",
+      "version": "3.5.0",
       "arch": "any",
       "platforms": [
         "windows"
       ],
-      "sha256": "f8930c332a27b7d5fcb159b0795462861915f931b68b99f5dc218550fd2bfd27",
-      "sizeBytes": 45026768,
-      "hashSource": "GitHub API release asset digest (measured 2026-12-04 UTC by registry onboarding, zero download)",
+      "sha256": "07546274fb2b32dd72d69b21ced9eb45f1bc646e46e09973ac9aa396761cf400",
+      "sizeBytes": 45623784,
+      "hashSource": "GitHub API release asset digest (measured 2027-01-02 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/thewh1teagle/vibe/releases/download/v3.4.0/vibe_3.4.0_x64-setup.exe",
+          "url": "https://github.com/thewh1teagle/vibe/releases/download/v3.5.0/vibe_3.5.0_x64-setup.exe",
           "region": "global",
           "operator": "thewh1teagle",
           "note": "GitHub Releases 直连（探活 CI 每日 HEAD；2026-12-04 实测 200 / 45026768 字节）"
         },
         {
           "type": "proxy",
-          "url": "https://ghproxy.net/https://github.com/thewh1teagle/vibe/releases/download/v3.4.0/vibe_3.4.0_x64-setup.exe",
+          "url": "https://ghproxy.net/https://github.com/thewh1teagle/vibe/releases/download/v3.5.0/vibe_3.5.0_x64-setup.exe",
           "region": "cn",
           "operator": "ghproxy.net",
           "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/thewh1teagle/vibe/releases/download/v3.4.0/vibe_3.4.0_x64-setup.exe",
+          "url": "https://gh-proxy.com/https://github.com/thewh1teagle/vibe/releases/download/v3.5.0/vibe_3.5.0_x64-setup.exe",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）"
@@ -76,32 +76,32 @@
       "id": "vibe-mac-x64",
       "name": "Vibe macOS dmg (Intel)",
       "kind": "app",
-      "version": "3.4.0",
+      "version": "3.5.0",
       "arch": "x64",
       "platforms": [
         "macos"
       ],
-      "sha256": "f2765e24fea9166ee552196bff58d5b357242e76d4451682db772de99e325791",
-      "sizeBytes": 45087136,
-      "hashSource": "GitHub API release asset digest (measured 2026-12-04 UTC by registry onboarding, zero download)",
+      "sha256": "6ee80d208aae2148509176343e8cd4e2eebc4a1a4af7de878fffda4a82877ea8",
+      "sizeBytes": 45510390,
+      "hashSource": "GitHub API release asset digest (measured 2027-01-02 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/thewh1teagle/vibe/releases/download/v3.4.0/vibe_3.4.0_x64.dmg",
+          "url": "https://github.com/thewh1teagle/vibe/releases/download/v3.5.0/vibe_3.5.0_x64.dmg",
           "region": "global",
           "operator": "thewh1teagle",
           "note": "GitHub Releases 直连（2026-12-04 实测 200 / 同大小）"
         },
         {
           "type": "proxy",
-          "url": "https://ghproxy.net/https://github.com/thewh1teagle/vibe/releases/download/v3.4.0/vibe_3.4.0_x64.dmg",
+          "url": "https://ghproxy.net/https://github.com/thewh1teagle/vibe/releases/download/v3.5.0/vibe_3.5.0_x64.dmg",
           "region": "cn",
           "operator": "ghproxy.net",
           "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/thewh1teagle/vibe/releases/download/v3.4.0/vibe_3.4.0_x64.dmg",
+          "url": "https://gh-proxy.com/https://github.com/thewh1teagle/vibe/releases/download/v3.5.0/vibe_3.5.0_x64.dmg",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）"
@@ -112,7 +112,7 @@
         "args": [
           "sh",
           "-c",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/f2765e24fea9166ee552196bff58d5b357242e76d4451682db772de99e325791.dmg\"; rm -rf /Applications/vibe.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/6ee80d208aae2148509176343e8cd4e2eebc4a1a4af7de878fffda4a82877ea8.dmg\"; rm -rf /Applications/vibe.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "dmg 挂载 → 删除旧的 vibe.app → 拷贝 dmg 内 .app（Tauri productName=vibe → vibe.app）到 /Applications（用户可写，零提权）→ 卸载挂载点；缓存文件名 = 内容寻址 <sha256>.dmg（destName=URL 末段）。",
         "probe": {
@@ -125,32 +125,32 @@
       "id": "vibe-mac-arm64",
       "name": "Vibe macOS dmg (Apple Silicon)",
       "kind": "app",
-      "version": "3.4.0",
+      "version": "3.5.0",
       "arch": "arm64",
       "platforms": [
         "macos"
       ],
-      "sha256": "30b999997c4a0fc430f474d9119d3f8dd10e79f4e04f7b7265d514a84c092f30",
-      "sizeBytes": 38830881,
-      "hashSource": "GitHub API release asset digest (measured 2026-12-04 UTC by registry onboarding, zero download)",
+      "sha256": "b403d4d0af12751449937e3ce0aafc4bc5e214a6f4b8bd4a68d9efadcac6e187",
+      "sizeBytes": 39229533,
+      "hashSource": "GitHub API release asset digest (measured 2027-01-02 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/thewh1teagle/vibe/releases/download/v3.4.0/vibe_3.4.0_aarch64.dmg",
+          "url": "https://github.com/thewh1teagle/vibe/releases/download/v3.5.0/vibe_3.5.0_aarch64.dmg",
           "region": "global",
           "operator": "thewh1teagle",
           "note": "GitHub Releases 直连（上游资产名用 aarch64，2026-12-04 实测 200 / 同大小）"
         },
         {
           "type": "proxy",
-          "url": "https://ghproxy.net/https://github.com/thewh1teagle/vibe/releases/download/v3.4.0/vibe_3.4.0_aarch64.dmg",
+          "url": "https://ghproxy.net/https://github.com/thewh1teagle/vibe/releases/download/v3.5.0/vibe_3.5.0_aarch64.dmg",
           "region": "cn",
           "operator": "ghproxy.net",
           "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/thewh1teagle/vibe/releases/download/v3.4.0/vibe_3.4.0_aarch64.dmg",
+          "url": "https://gh-proxy.com/https://github.com/thewh1teagle/vibe/releases/download/v3.5.0/vibe_3.5.0_aarch64.dmg",
           "region": "cn",
           "operator": "gh-proxy.com",
           "note": "社区 GitHub 加速网关（2026-12-04 实测 200 / 同大小）"
@@ -161,7 +161,7 @@
         "args": [
           "sh",
           "-c",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/30b999997c4a0fc430f474d9119d3f8dd10e79f4e04f7b7265d514a84c092f30.dmg\"; rm -rf /Applications/vibe.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/b403d4d0af12751449937e3ce0aafc4bc5e214a6f4b8bd4a68d9efadcac6e187.dmg\"; rm -rf /Applications/vibe.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "同 x64 变体（dmg 挂载 + 拷贝 vibe.app），缓存名 = 内容寻址 <sha256>.dmg。",
         "probe": {
