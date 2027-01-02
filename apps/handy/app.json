@@ -2,8 +2,8 @@
   "id": "handy",
   "name": "Handy",
   "category": "audio",
-  "version": "0.10.3",
-  "updatedAt": "2026-12-07T15:52:37Z",
+  "version": "0.10.4",
+  "updatedAt": "2027-01-02T18:35:55Z",
   "description": {
     "zh-CN": "按住快捷键说话，文字直接出现在任意软件里：完全离线的开源语音输入，用本地 Whisper/Parakeet 模型识别，不用账号、不传音频。",
     "en": "Hold a shortcut, speak, and the text appears in whatever app you are typing into — offline open-source dictation running local Whisper/Parakeet models. No account, no audio leaves your machine."
@@ -17,7 +17,7 @@
     "github": [
       {
         "repo": "cjpais/Handy",
-        "tag": "v0.10.3"
+        "tag": "v0.10.4"
       }
     ]
   },
@@ -35,37 +35,37 @@
       "id": "handy-win-x64",
       "name": "Handy (NSIS, win32-x64)",
       "kind": "app",
-      "version": "0.10.3",
+      "version": "0.10.4",
       "arch": "x64",
       "platforms": [
         "windows"
       ],
-      "hashSource": "GitHub API release asset digest (measured 2026-12-07 UTC by auto-bump CI)",
+      "hashSource": "GitHub API release asset digest (measured 2027-01-02 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_x64-setup.exe",
+          "url": "https://github.com/cjpais/Handy/releases/download/v0.10.4/Handy_0.10.4_x64-setup.exe",
           "region": "global",
           "operator": "github",
           "note": "Official Tauri NSIS installer"
         },
         {
           "type": "proxy",
-          "url": "https://ghproxy.net/https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_x64-setup.exe",
+          "url": "https://ghproxy.net/https://github.com/cjpais/Handy/releases/download/v0.10.4/Handy_0.10.4_x64-setup.exe",
           "region": "cn",
           "operator": "ghproxy.net",
           "note": "CN gateway (repo-wide list)"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_x64-setup.exe",
+          "url": "https://gh-proxy.com/https://github.com/cjpais/Handy/releases/download/v0.10.4/Handy_0.10.4_x64-setup.exe",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway (repo-wide list)"
         }
       ],
-      "sha256": "aefe94ed92b2caa89813827fbc08e230b2809edda9c381a0f7e576353d7d437a",
-      "sizeBytes": 17215632,
+      "sha256": "afccca1a7d1bc2127a4b23e0d436167e6b4b9295726cb9eee95d849e2abe2f22",
+      "sizeBytes": 17232088,
       "install": {
         "type": "nsis-silent",
         "args": [
@@ -88,43 +88,43 @@
       "id": "handy-mac-x64",
       "name": "Handy (dmg, macOS Intel)",
       "kind": "app",
-      "version": "0.10.3",
+      "version": "0.10.4",
       "arch": "x64",
       "platforms": [
         "macos"
       ],
-      "hashSource": "GitHub API release asset digest (measured 2026-12-07 UTC by auto-bump CI)",
+      "hashSource": "GitHub API release asset digest (measured 2027-01-02 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_x64.dmg",
+          "url": "https://github.com/cjpais/Handy/releases/download/v0.10.4/Handy_0.10.4_x64.dmg",
           "region": "global",
           "operator": "github",
           "note": "Intel dmg"
         },
         {
           "type": "proxy",
-          "url": "https://ghproxy.net/https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_x64.dmg",
+          "url": "https://ghproxy.net/https://github.com/cjpais/Handy/releases/download/v0.10.4/Handy_0.10.4_x64.dmg",
           "region": "cn",
           "operator": "ghproxy.net",
           "note": "CN gateway (repo-wide list)"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_x64.dmg",
+          "url": "https://gh-proxy.com/https://github.com/cjpais/Handy/releases/download/v0.10.4/Handy_0.10.4_x64.dmg",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway (repo-wide list)"
         }
       ],
-      "sha256": "db423c517001da10947bfebd3ed67e67c5ebc2a23a4f6b90f9081a3eadbb33c6",
-      "sizeBytes": 15609035,
+      "sha256": "71b17539c52a615ba8c7f702e6e67e95f3bb5565495632b05562682039397093",
+      "sizeBytes": 15671611,
       "install": {
         "type": "script",
         "args": [
           "bash",
           "-lc",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/db423c517001da10947bfebd3ed67e67c5ebc2a23a4f6b90f9081a3eadbb33c6.dmg\"; rm -rf /Applications/Handy.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/71b17539c52a615ba8c7f702e6e67e95f3bb5565495632b05562682039397093.dmg\"; rm -rf /Applications/Handy.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "Mount the dmg at a temp mountpoint, copy the single contained bundle (Handy.app) into /Applications (user-writable, no admin), detach. The bundle name comes from tauri.conf.json productName (Handy), so the probe can name it. macOS blocks the keystroke hook and the mic until the user grants two permissions: System Settings → Privacy & Security → Accessibility (required — without it the hotkey never fires) and Microphone. Grant both, then relaunch Handy. Measured 2026-12-09: log shows 'Failed to create event tap … Accessibility' until Accessibility is granted.",
         "probe": {
@@ -141,43 +141,43 @@
       "id": "handy-mac-arm64",
       "name": "Handy (dmg, macOS Apple silicon)",
       "kind": "app",
-      "version": "0.10.3",
+      "version": "0.10.4",
       "arch": "arm64",
       "platforms": [
         "macos"
       ],
-      "hashSource": "GitHub API release asset digest (measured 2026-12-07 UTC by auto-bump CI)",
+      "hashSource": "GitHub API release asset digest (measured 2027-01-02 UTC by auto-bump CI)",
       "channels": [
         {
           "type": "direct",
-          "url": "https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_aarch64.dmg",
+          "url": "https://github.com/cjpais/Handy/releases/download/v0.10.4/Handy_0.10.4_aarch64.dmg",
           "region": "global",
           "operator": "github",
           "note": "Apple silicon dmg"
         },
         {
           "type": "proxy",
-          "url": "https://ghproxy.net/https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_aarch64.dmg",
+          "url": "https://ghproxy.net/https://github.com/cjpais/Handy/releases/download/v0.10.4/Handy_0.10.4_aarch64.dmg",
           "region": "cn",
           "operator": "ghproxy.net",
           "note": "CN gateway (repo-wide list)"
         },
         {
           "type": "proxy",
-          "url": "https://gh-proxy.com/https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_aarch64.dmg",
+          "url": "https://gh-proxy.com/https://github.com/cjpais/Handy/releases/download/v0.10.4/Handy_0.10.4_aarch64.dmg",
           "region": "cn",
           "operator": "gh-proxy",
           "note": "CN gateway (repo-wide list)"
         }
       ],
-      "sha256": "b3309a06ff4ed8b9347761051207827a430181038ba9d2f6f589b09032a25a83",
-      "sizeBytes": 15363329,
+      "sha256": "3070f02ab8b6fba6b7c6540d3799c27be20e45edeaa30294f79639c17356a6ff",
+      "sizeBytes": 15477961,
       "install": {
         "type": "script",
         "args": [
           "bash",
           "-lc",
-          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/b3309a06ff4ed8b9347761051207827a430181038ba9d2f6f589b09032a25a83.dmg\"; rm -rf /Applications/Handy.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
+          "set -e; M=$(mktemp -d); hdiutil attach -nobrowse -mountpoint \"$M\" \"$HOME/.aibox/cache/downloads/3070f02ab8b6fba6b7c6540d3799c27be20e45edeaa30294f79639c17356a6ff.dmg\"; rm -rf /Applications/Handy.app; cp -R \"$M\"/*.app /Applications/; hdiutil detach \"$M\"; rmdir \"$M\""
         ],
         "notes": "Same dmg route as the Intel build; the two dmgs install the same Handy.app bundle, only the architecture differs. macOS blocks the keystroke hook and the mic until the user grants two permissions: System Settings → Privacy & Security → Accessibility (required — without it the hotkey never fires) and Microphone. Grant both, then relaunch Handy. Measured 2026-12-09: log shows 'Failed to create event tap … Accessibility' until Accessibility is granted.",
         "probe": {
